@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="DeVoc — واژه‌نامه جامع زبان آلمانی از سطح A1 تا C1 با ترجمه فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه، پخش تلفظ آفلاین و آزمون هر سطح — کاملا آفلاین">
+<meta name="theme-color" content="rgb(15, 23, 42)">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DeVoc">
+<meta name="application-name" content="DeVoc">
+<meta name="referrer" content="no-referrer">
+<title>DeVoc — واژه‌نامه آلمانی</title>
+<script>try{var a=localStorage.getItem("devoc-accent");if(a){document.documentElement.setAttribute("data-accent",a);}var d=localStorage.getItem("devoc-density");if(d){document.documentElement.setAttribute("data-density",d);}var r=localStorage.getItem("devoc-rail");if(r==="1"){document.documentElement.classList.add("rail");}}catch(e){}</script>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar" role="navigation" aria-label="انتخاب سطح">
+  <div class="brand">
+    <img class="brand-logo" src="assets/devoc-logo.jpg" alt="DeVoc" aria-hidden="true">
+    <div class="brand-text">
+      <strong>DeVoc</strong>
+      <small data-i18n="appSub">از مبتدی تا پیشرفته</small>
+    </div>
+    <button class="profile-card" type="button" id="sidebarProfileBtn" aria-label="مشاهده پروفایل">
+      <span class="profile-card-avatar" id="sidebarAvatar">ز</span>
+      <span class="profile-card-text">
+        <strong id="sidebarProfileName">زبان‌آموز</strong>
+        <small id="sidebarProfileRank">تازه‌کار</small>
+      </span>
+    </button>
+  </div>
+
+  <div class="side-section" data-section="today">
+    <div class="review-box">
+      <button class="side-btn side-btn-accent" type="button" id="todayOpenBtn" data-i18n="todayPlan"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>برنامه امروز</button>
+    </div>
+  </div>
+
+  <div class="side-section" data-section="levels">
+    <button class="side-section-head" type="button" aria-expanded="true" aria-controls="levelsWrap">
+      <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span data-i18n="wordsSection">لغات</span>
+      <span class="side-section-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="side-section-body" id="levelsWrap">
+      <nav class="levels" id="levels" aria-label="لیست سطوح"></nav>
+    </div>
+  </div>
+
+<div class="side-section" data-section="grammar">
+    <button class="side-section-head" type="button" aria-expanded="false" aria-controls="grammarMenuWrap">
+      <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="grammar">گرامر</span>
+      <span class="side-section-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="side-section-body" id="grammarMenuWrap" hidden>
+      <nav class="quiz-menu" id="grammarMenu" aria-label="گرامر آلمانی"></nav>
+    </div>
+  </div>
+
+  <button class="side-settings-btn" type="button" id="quizSideBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span> <span data-i18n="quizzes">آزمون</span></button>
+
+  <div class="side-section" data-section="review">
+    <button class="side-section-head" type="button" aria-expanded="false" aria-controls="reviewWrap">
+      <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><span data-i18n="review">مرور</span>
+      <span class="side-section-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="side-section-body" id="reviewWrap" hidden>
+      <div class="review-box">
+        <div class="review-count" id="reviewCount">هنوز کلمه‌ای علامت نزده‌اید</div>
+        <div class="review-count" id="reviewDueCount"></div>
+        <button class="side-btn side-btn-accent" type="button" id="reviewPickerBtn" data-i18n="pickerReviewTitle"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>مرور</button>
+        <button class="side-btn" type="button" id="difficultOpenBtn" data-i18n="difficult"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>واژه‌های دشوار</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="side-settings-btn" type="button" id="catSideBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> <span data-i18n="categories">دسته‌بندی‌ها</span></button>
+
+  <div class="side-section" data-section="practice">
+    <button class="side-section-head" type="button" aria-expanded="false" aria-controls="practiceWrap">
+      <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span data-i18n="practice">تمرین</span>
+      <span class="side-section-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="side-section-body" id="practiceWrap" hidden>
+      <div class="review-box">
+        <button class="side-btn" type="button" id="flashOpenBtn" data-i18n="goFlash"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>فلش‌کارت</button>
+        <button class="side-btn" type="button" id="dictOpenBtn" data-i18n="goDict"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>دیکته شنیداری</button>
+        <button class="side-btn" type="button" id="speedOpenBtn" data-i18n="speedReview"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>مرور سرعتی</button>
+        <button class="side-btn" type="button" id="writeOpenBtn" data-i18n="convWrite"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>نوشتار</button>
+        <button class="side-btn" type="button" id="statsOpenBtn" data-i18n="goStats"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>آمار پیشرفت</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="side-settings-btn" type="button" id="convSideBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> <span data-i18n="conv">مکالمه‌ها</span></button>
+
+  <div class="side-section" data-section="exam">
+    <button class="side-section-head" type="button" aria-expanded="false" aria-controls="examWrap">
+      <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></span><span data-i18n="exam">آزمون رسمی</span>
+      <span class="side-section-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="side-section-body" id="examWrap" hidden>
+      <div class="review-box">
+        <button class="side-btn side-btn-accent" type="button" id="examOpenBtn" onclick="EXAM_openExamPicker()"><span data-i18n="exam">آزمون رسمی</span></button>
+        <button class="side-btn" type="button" onclick="EXAM_openCompletionPicker()"><span data-i18n="examCompletion">وضعیت سطح</span></button>
+        <button class="side-btn" type="button" id="readingOpenBtn" onclick="EXAM_openReadingPicker()"><span data-i18n="examReading">بانک خواندن</span></button>
+        <button class="side-btn" type="button" id="writingWorkshopBtn" onclick="EXAM_openWritingPicker()"><span data-i18n="examWriting">کارگاه نوشتار</span></button>
+        <button class="side-btn" type="button" id="listeningOpenBtn" onclick="EXAM_openListenPicker()"><span data-i18n="examListening">بانک شنیدن</span></button>
+        <button class="side-btn" type="button" id="speakingOpenBtn" onclick="EXAM_openSpeakTrainer()"><span data-i18n="examSpeaking">تمرین گفتار</span></button>
+        <button class="side-btn" type="button" onclick="EXAM_openSprachPicker()"><span data-i18n="examSprach">تمرین Sprachbausteine</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-section" data-section="dailylife">
+    <button class="side-section-head" type="button" aria-expanded="false" aria-controls="dailyLifeWrap">
+      <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="dailyLife">روزمرگی در آلمان</span>
+      <span class="side-section-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="side-section-body" id="dailyLifeWrap" hidden>
+      <nav class="cat-menu" id="sentMenu" aria-label="جملات محاوره‌ای"></nav>
+      <nav class="cat-menu" id="casualMenu" aria-label="جملات خودمونی"></nav>
+    </div>
+  </div>
+
+  <button class="side-settings-btn" type="button" id="settingsOpenBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="settings">تنظیمات</span></button>
+  <div class="side-about-box" role="group" aria-label="درباره و تماس">
+    <button class="side-about-btn" type="button" id="aboutOpenBtn"><span data-i18n="goAbout">درباره ما</span></button>
+    <button class="side-about-btn" type="button" id="contactOpenBtn"><span data-i18n="goContact">تماس با ما</span></button>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="footer-row">
+      <div class="total">
+        <span id="totalCount">۰</span>
+        <small data-i18n="totalWords">واژه در مجموع</small>
+      </div>
+      <button class="telegram-box" type="button" id="telegramCopyBox" aria-label="کپی آیدی کانال تلگرام">
+        <span class="telegram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+        <span class="telegram-handle" dir="ltr">@DeVocab</span>
+      </button>
+    </div>
+    <div class="telegram-toast" id="telegramToast" data-i18n="telegramCopied" hidden>آیدی کانال کپی شد</div>
+    <div class="audio-note" id="audioNote" data-i18n="audioNote">این برنامه به‌صورت رایگان برای کاربران ایرانی در سراسر جهان ساخته شده است!</div>
+  </div>
+</aside>
+
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+<button class="drawer-handle" id="drawerHandle" type="button" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="2.6" height="14" rx="1.3"/><rect x="10.7" y="5" width="2.6" height="14" rx="1.3"/><rect x="14.9" y="5" width="2.6" height="14" rx="1.3"/></svg></button>
+
+<main class="main" role="main">
+  <header class="topbar">
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="باز و بسته کردن منو" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topbar-brand" aria-label="DeVoc">
+      <span class="topbar-brand-mark" aria-hidden="true">D</span>
+      <span class="topbar-brand-name">DeVoc</span>
+    </div>
+    <div class="topbar-section-icon" id="topbarSectionIcon" aria-hidden="true"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+    <div class="topbar-actions">
+      <button class="theme-btn avatar-btn" id="profileBtn" type="button" aria-label="پروفایل">
+        <span class="avatar-mini" id="avatarMini">ز</span>
+      </button>
+      <button class="theme-btn" id="homeBtn" type="button" aria-label="بازگشت به منوی اصلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+      <button class="theme-btn cal-btn" id="calBtn" type="button" aria-label="تقویم و استریک">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+        <span class="streak-badge" id="streakBadge" hidden></span>
+      </button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت شب و روز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="جستجو و فیلتر">
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="جستجو در همه واژه‌ها و جملات…"
+        data-i18n-ph="searchAllPh"
+        inputmode="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="جستجوی واژه"
+      >
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M21 21l-4.3-4.3" stroke-linecap="round"></path>
+      </svg>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="فیلتر دسته‌بندی"></div>
+  </section>
+
+  <section class="content">
+    <div class="meta-row">
+      <span class="meta-count" id="count" aria-live="polite"></span>
+      <button class="quiz-btn" id="levelQuizBtn" type="button" data-i18n="levelQuizBtn">آزمون این سطح</button>
+      <button class="quiz-btn level-cats-btn" id="levelCatsBtn" type="button" data-i18n="levelCatsBtn">دسته‌بندی‌های این سطح</button>
+      <div class="legend" aria-label="راهنمای جنسیت اسم">
+        <span class="legend-item"><span class="legend-dot" style="background: rgb(30, 64, 175)"></span>der</span>
+        <span class="legend-item"><span class="legend-dot" style="background: rgb(153, 27, 27)"></span>die</span>
+        <span class="legend-item"><span class="legend-dot" style="background: rgb(20, 83, 45)"></span>das</span>
+      </div>
+    </div>
+    <div class="level-tools" id="levelTools"></div>
+    <div class="grid" id="grid"></div>
+    <section class="quiz-section" id="quizSection" hidden aria-label="آزمون"></section>
+    <div class="empty" id="empty">
+      <div class="empty-title" data-i18n="emptyTitle">واژه‌ای یافت نشد</div>
+      <div class="empty-sub" data-i18n="emptySub">عبارت جستجو یا فیلتر دسته را تغییر دهید.</div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay lang-opaque" id="langOverlay" hidden>
+  <div class="overlay-panel lang-panel" role="dialog" aria-modal="true" aria-label="انتخاب زبان">
+    <button class="overlay-close lang-close" type="button" data-close="langOverlay" aria-label="بستن">✕</button>
+    <div class="lang-brand" aria-hidden="true">DeVoc</div>
+    <h2 class="lang-title">زبان خود را انتخاب کنید</h2>
+    <p class="lang-sub" dir="ltr">Choose your language</p>
+    <p class="lang-sub">زبان برنامه را انتخاب کنید؛ بعدا از تنظیمات می‌توانید آن را عوض کنید.</p>
+    <div class="lang-grid">
+      <button class="lang-btn" type="button" data-lang="fa">فارسی</button>
+      <button class="lang-btn" type="button" data-lang="en" dir="ltr">English</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="welcomeOverlay" hidden>
+  <div class="overlay-panel welcome-panel" role="dialog" aria-modal="true" aria-label="منوی شروع">
+    <button class="overlay-close welcome-close-x" type="button" data-close="welcomeOverlay" aria-label="بستن">✕</button>
+    <div class="welcome-main" id="welcomeMain">
+      <img class="welcome-logo" src="assets/devoc-logo.jpg" alt="DeVoc">
+      <p class="welcome-sub" data-i18n="welcomeSub">واژه‌نامه جامع آلمانی</p>
+      <p class="welcome-q" data-i18n="welcomeQ">می‌خوای چی رو چک کنی؟</p>
+      <div class="welcome-stats" id="welcomeStats"></div>
+      <div class="welcome-grid">
+        <button class="welcome-btn welcome-hero" type="button" id="welcomeContinueBtn" data-go="today"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>برنامه امروز</button>
+        <button class="welcome-btn" type="button" data-go="words" data-i18n="goWords"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>لغات</button>
+        <button class="welcome-btn" type="button" data-go="quizzes" data-i18n="quizzes"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>آزمون</button>
+        <button class="welcome-btn" type="button" data-go="review" data-i18n="review"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>مرور</button>
+        <button class="welcome-btn" type="button" data-go="categories" data-i18n="categories"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>دسته‌بندی‌ها</button>
+        <button class="welcome-btn" type="button" data-go="flash" data-i18n="goFlash"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>فلش‌کارت</button>
+        <button class="welcome-btn" type="button" data-go="dict" data-i18n="goDict"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>دیکته شنیداری</button>
+        <button class="welcome-btn" type="button" data-go="writing" data-i18n="convWrite"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>نوشتار</button>
+        <button class="welcome-btn" type="button" data-go="grammar" data-i18n="grammar"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>گرامر</button>
+        <button class="welcome-btn" type="button" data-go="stories" data-i18n="stories"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>داستان‌ها</button>
+        <button class="welcome-btn" type="button" data-go="conv" data-i18n="conv"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>مکالمه‌ها</button>
+        <button class="welcome-btn" type="button" data-go="dailylife" data-i18n="dailyLife"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>روزمرگی در آلمان</button>
+        <button class="welcome-btn" type="button" data-go="stats" data-i18n="goStats"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>آمار</button>
+        <button class="welcome-btn" type="button" data-go="profile" data-i18n="goProfile"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>پروفایل</button>
+        <button class="welcome-btn" type="button" data-go="share" data-i18n="shareTitle"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>اشتراک‌گذاری پروفایل</button>
+        <button class="welcome-btn" type="button" data-go="settings" data-i18n="settings"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>تنظیمات</button>
+        <button class="welcome-btn" type="button" data-go="help" data-i18n="goHelp"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>راهنما</button>
+        <button class="welcome-btn" type="button" data-go="about" data-i18n="goAbout"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>درباره ما</button>
+      </div>
+      <button class="welcome-close" type="button" id="welcomeCloseBtn" data-i18n="close">بستن</button>
+    </div>
+    <div class="welcome-about" id="welcomeAbout" hidden>
+      <h2 class="welcome-title">درباره ما</h2>
+      <p class="about-text">DeVoc — برنامه رایگان برای کاربران ایرانی ساخته شده تا لغات زبان آلمانی را به‌صورت ویژه و مرحله‌به‌مرحله یاد بگیرند؛ از سطح مبتدی تا پیشرفته، همراه با تلفظ فارسی، نوع کلمه، پخش صدای آفلاین و آزمون هر سطح.</p>
+      <p class="about-text">کانال ارتباطی در تلگرام: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p>
+      <div class="about-toast" id="aboutToast" data-i18n="linkCopied" hidden>لینک کانال کپی شد</div>
+      <button class="welcome-close" type="button" id="welcomeAboutBackBtn">بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="tourOverlay" hidden>
+  <div class="overlay-panel tour-panel" role="dialog" aria-modal="true" aria-label="تور راهنما">
+    <div id="tourBody"></div>
+    <div class="tour-actions">
+      <button class="quiz-btn tour-skip" type="button" id="tourSkipBtn" data-i18n="tourSkip">رد کردن تور</button>
+      <button class="quiz-btn" type="button" id="tourNextBtn" data-i18n="tourNext">بعدی</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="contactOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="تماس با ما">
+    <div class="overlay-head">
+      <h2 data-i18n="goContact">تماس با ما</h2>
+      <button class="overlay-close" type="button" data-close="contactOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div class="contact-body">
+      <p data-i18n="contactIntro">برای پیشنهاد، گزارش مشکل یا همکاری با ما در ارتباط باشید:</p>
+      <a class="contact-row" href="mailto:d_b_amir98@yahoo.com"><span data-i18n="contactEmail">ایمیل</span><span dir="ltr">d_b_amir98@yahoo.com</span></a>
+      <button class="contact-row" type="button" id="contactTelegramBtn"><span data-i18n="contactTelegram">تلگرام</span><span dir="ltr">@DeVocab</span></button>
+      <div class="about-toast" id="contactToast" data-i18n="linkCopied" hidden>لینک کانال کپی شد</div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="shareOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="اشتراک‌گذاری پروفایل">
+    <div class="overlay-head">
+      <h2 data-i18n="shareTitle">اشتراک‌گذاری پروفایل</h2>
+      <button class="overlay-close" type="button" data-close="shareOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="shareBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="profileOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="پروفایل">
+    <div class="overlay-head">
+      <h2 data-i18n="profileTitle">پروفایل</h2>
+      <button class="overlay-close" type="button" data-close="profileOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="profileBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="flashOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="فلش‌کارت">
+    <div class="overlay-head">
+      <h2 data-i18n="flashTitle">فلش‌کارت</h2>
+      <button class="overlay-close" type="button" data-close="flashOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="flashBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="dictOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="دیکته شنیداری">
+    <div class="overlay-head">
+      <h2 data-i18n="dictTitle">دیکته شنیداری</h2>
+      <button class="overlay-close" type="button" data-close="dictOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="dictBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="writeOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="نوشتار">
+    <div class="overlay-head">
+      <h2 data-i18n="convWrite">نوشتار</h2>
+      <button class="overlay-close" type="button" data-close="writeOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="writeBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="statsOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="آمار پیشرفت">
+    <div class="overlay-head">
+      <h2 data-i18n="statsTitle">آمار پیشرفت</h2>
+      <button class="overlay-close" type="button" data-close="statsOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="statsBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="calOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="تقویم و استریک">
+    <div class="overlay-head">
+      <h2 data-i18n="streakTitle">تقویم و استریک</h2>
+      <button class="overlay-close" type="button" data-close="calOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div id="calBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="helpOverlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-label="راهنما">
+    <div class="overlay-head">
+      <h2 data-i18n="goHelp">راهنما</h2>
+      <button class="overlay-close" type="button" data-close="helpOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div class="help-body">
+      <h3>لغات</h3>
+      <p>از منو یک سطح را انتخاب کن؛ کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی و نوع کلمه را نشان می‌دهد. با دکمه «پخش» تلفظ را بشنو و با «آهسته ۰٫۵×» آن را کندتر بشنو. با جستجو می‌توانی در همه کلمه‌ها بگردی و با فیلترهای بالای صفحه فقط یک دسته را ببینی.</p>
+      <h3>آزمون‌ها</h3>
+      <p>برای هر سطح یک آزمون ۱۰، ۲۰ یا ۳۰ سؤالی هست (تعدادش در تنظیمات عوض می‌شود)؛ سؤال‌ها معنی، شنیداری و نوع کلمه‌اند. بعد از هر پاسخ، درست یا غلط بودن و توضیح کامل نشان داده می‌شود و در پایان نمره و فهرست موارد غلط را می‌بینی. «آزمون جامع» از هر ۱۰ سطح سؤال می‌دهد.</p>
+      <h3>مرور</h3>
+      <p>کنار هر کلمه دکمه «مرور» هست؛ با زدنش کلمه به قسمت مرور اضافه می‌شود و کارت سبز می‌شود. «آزمون مرور» فقط از کلمات علامت‌زده سؤال می‌دهد و کلماتی را که غلط جواب داده‌ای اول می‌آورد. کلمات سررسیدشده (۱، ۳ و ۷ روز بعد از آخرین پاسخ) در «مرور سررسید امروز» می‌آیند.</p>
+      <h3>دسته‌بندی‌ها</h3>
+      <p>۱۵۶ دسته با تعداد واژه‌های هر دسته؛ با باز کردن یک دسته، همه واژه‌های آن دسته از همه سطح‌ها را می‌بینی و کنار هر کارت سطح آن واژه نوشته شده است. می‌توانی فقط یک سطح را فیلتر کنی یا از همان دسته آزمون بگیری.</p>
+      <h3>فلش‌کارت</h3>
+      <p>یک سطح (یا کلمات مرور، یا همه سطح‌ها) را انتخاب کن؛ کارت آلمانی را ببین، روی آن بزن تا برگردد و معنی‌اش را ببینی، بعد بگو «بلد بودم» یا «بلد نبودم». کارت‌هایی که بلد بودی به مرور اضافه می‌شوند.</p>
+      <h3>دیکته شنیداری</h3>
+      <p>تلفظ کلمه پخش می‌شود؛ املای آلمانی آن را تایپ کن و «بررسی» را بزن. اگر گیر کردی، دکمه «راهنما» هر بار یک حرف بیشتر از کلمه را نشان می‌دهد.</p>
+      <h3>جملات محاوره‌ای</h3>
+      <p>جملات روزمره آلمانی با ترجمه فارسی و انگلیسی و تلفظ؛ هر جمله را می‌توانی با سرعت عادی یا آهسته بشنوی.</p>
+      <h3>آمار</h3>
+      <p>برای هر سطح می‌بینی چند کلمه یاد گرفته‌ای، بهترین نمره آزمونت چقدر است و هدف امروزت چقدر پیش رفته است.</p>
+      <h3>تقویم و استریک</h3>
+      <p>آیکون تقویم بالای صفحه استریک (روزهای متوالی فعالیت) و تقویم ماه را نشان می‌دهد؛ روزهای سبز روزهایی‌اند که در برنامه فعالیت داشته‌ای. هر روز که آزمون بدهی، دیکته یا فلش‌کارت کار کنی یا کلمه‌ای علامت بزنی، آن روز ثبت می‌شود.</p>
+      <h3>تنظیمات</h3>
+      <p>حالت روشن و تیره، اندازه فونت‌ها، نمایش IPA و تلفظ فارسی و معنی انگلیسی، تعداد سؤال آزمون، هدف روزانه و تعداد تمرین در هر دور؛ و پشتیبان‌گیری از همه پیشرفتت در یک فایل.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pickerOverlay" hidden>
+  <div class="overlay-panel picker-panel" role="dialog" aria-modal="true" aria-label="انتخاب">
+    <div class="overlay-head">
+      <h2 id="pickerTitle">انتخاب</h2>
+      <button class="overlay-close" type="button" data-close="pickerOverlay" aria-label="بستن">✕</button>
+    </div>
+    <div class="picker-body" id="pickerBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="settingsOverlay" hidden>
+  <div class="overlay-panel settings-panel" role="dialog" aria-modal="true" aria-label="تنظیمات">
+    <div class="overlay-head">
+      <h2 data-i18n="settingsTitle">تنظیمات</h2>
+      <button class="overlay-close" type="button" id="settingsCloseBtn" aria-label="بستن تنظیمات">✕</button>
+    </div>
+    <div class="settings-body" id="settingsBody"></div>
+  </div>
+</div>
+
+<noscript>
+  <div style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgb(248, 249, 251); color: rgb(17, 24, 39); font-family: Tahoma, sans-serif; padding: 24px; text-align: center; z-index: 9999;">
+    <div>
+      <h2 style="margin-bottom: 12px;">برای استفاده از واژه‌نامه، جاوااسکریپت باید فعال باشد</h2>
+      <p style="font-size: 0.95rem;">لطفاً از تنظیمات مرورگر، جاوااسکریپت را فعال کنید و صفحه را دوباره بارگذاری نمایید.</p>
+    </div>
+  </div>
+</noscript>
+
+<script src="data/levels/level-1.js"></script>
+<script src="data/levels/level-2.js"></script>
+<script src="data/levels/level-3.js"></script>
+<script src="data/levels/level-4.js"></script>
+<script src="data/levels/level-5.js"></script>
+<script src="data/levels/level-6.js"></script>
+<script src="data/levels/level-7.js"></script>
+<script src="data/levels/level-8.js"></script>
+<script src="data/levels/level-9.js"></script>
+<script src="data/levels/level-10.js"></script>
+<script src="data/words/sentences.js"></script>
+<script src="data/words/casual-sentences.js"></script>
+<script src="data/grammar.js"></script>
+<script src="data/stories.js"></script>
+<script src="data/words/swear.js"></script>
+<script src="data/words/catchphrases.js"></script>
+<script src="data/conversations.js"></script>
+<script src="audio/manifest.js"></script>
+<script src="assets/logo.js"></script>
+<script src="assets/qrcode.min.js"></script>
+<script src="assets/jsqr.js"></script>
+<script src="app/engine.js"></script>
+<script src="app/tour.js"></script>
+<script src="data/words/examples.js"></script>
+<script src="data/inflections_a.js"></script>
+<script src="data/inflections_verbs.js"></script>
+<script src="data/word_notes.js"></script>
+<script src="data/word_families.js"></script>
+<script src="data/reading_low.js"></script>
+<script src="data/reading_high.js"></script>
+<script src="data/writing_workshop.js"></script>
+<script src="app/prod.js"></script>
+<script src="app/app.js"></script>
+
+</body>
+</html>
