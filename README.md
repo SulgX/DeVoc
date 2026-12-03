@@ -13,7 +13,7 @@
 
 ## Use it
 
-Open **https://devoc.github.io/** — nothing to install. Your progress is saved in your browser (back it up from Settings).
+Open **https://sulgx.github.io/DeVocab/** — nothing to install. Your progress is saved in your browser (back it up from Settings).
 
 ## Free, always
 
@@ -38,7 +38,7 @@ Contact: **@DeVocab** on Telegram.
 
 ## استفاده
 
-آدرس **https://devoc.github.io/** را باز کن — نیازی به نصب نیست. پیشرفتت داخل مرورگر ذخیره می‌شود (از تنظیمات پشتیبان بگیر).
+آدرس **https://sulgx.github.io/DeVocab/** را باز کن — نیازی به نصب نیست. پیشرفتت داخل مرورگر ذخیره می‌شود (از تنظیمات پشتیبان بگیر).
 
 ## همیشه رایگان
 
