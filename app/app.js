@@ -1677,6 +1677,14 @@ Object.assign(STR.fa, {
   microCorrectWhy: "درست گفتی. چرا؟",
   microWrongWhy: "پاسخ درست این است؛ چرا؟",
   microAnswerFirst: "اول به سؤال پاسخ بده",
+  microCriteria: "معیار قبولی این تمرین: از {a} سؤال، دست‌کم {b} پاسخ درست لازم است.",
+  microProgressLine: "سؤال {a} از {b} · پاسخ درست تا حالا: {c} از {d} لازم",
+  microPassTitle: "قبول شدی!",
+  microFailTitle: "این بار قبول نشدی",
+  microPassBody: "از {a} سؤال، {b} پاسخ درست دادی و معیار قبولی {c} بود. این تمرین کامل شد.",
+  microFailBody: "از {a} سؤال، {b} پاسخ درست دادی ولی برای قبولی دست‌کم {c} پاسخ درست لازم بود. دوباره تلاش کن؛ اشتباه‌هایت در دفترچه اشتباه‌ها ثبت شده‌اند.",
+  microRetry: "تلاش دوباره",
+  microBackHome: "بازگشت به خانه",
   homePath: "نقشه مسیر A1 تا C1",
   homePathSub: "هر جلد با واژه‌ها و زیرسطح گرامرش؛ درصدها انجام‌شده تقسیم بر کل‌اند",
   homeVolume: "جلد {a}",
@@ -1844,6 +1852,14 @@ Object.assign(STR.en, {
   microCorrectWhy: "Correct. Why?",
   microWrongWhy: "The correct answer is this; why?",
   microAnswerFirst: "Answer the question first",
+  microCriteria: "Pass mark for this exercise: at least {b} correct answers out of {a} questions.",
+  microProgressLine: "Question {a} of {b} · correct so far: {c} of {d} needed",
+  microPassTitle: "You passed!",
+  microFailTitle: "Not passed this time",
+  microPassBody: "You answered {b} of {a} questions correctly and the pass mark was {c}. This exercise is complete.",
+  microFailBody: "You answered {b} of {a} questions correctly, but at least {c} correct answers were needed to pass. Try again; your mistakes are saved in the mistakes notebook.",
+  microRetry: "Try again",
+  microBackHome: "Back to home",
   homePath: "Path map A1 to C1",
   homePathSub: "Each volume with its words and grammar sublevel; percentages are completed divided by total",
   homeVolume: "Volume {a}",
@@ -5789,6 +5805,7 @@ function microQuestionHtml(st, q) {
     q.options.map((opt, i) => "<button class=\"quiz-option micro-option\" type=\"button\" data-micro-opt=\"" + i + "\" dir=\"" + q.optionsDir + "\"><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + escapeHtml(opt) + "</span></button>").join("") +
     "</div><div class=\"micro-feedback\" id=\"microFeedback\" aria-live=\"polite\" hidden></div></section>";
 }
+let grammarDoseSession = null;
 function openGrammarMicro(doseId) {
   let st = nextGrammarMicro();
   if (doseId) {
@@ -5800,6 +5817,19 @@ function openGrammarMicro(doseId) {
     }
   }
   if (!st) { openToday(); return; }
+  const dose = st.dose || null;
+  let session = null;
+  if (dose && st.total > 0) {
+    const startStep = Math.floor(st.total * (dose.dose - 1) / dose.doses);
+    const endStep = Math.max(startStep + 1, Math.ceil(st.total * dose.dose / dose.doses));
+    if (!grammarDoseSession || grammarDoseSession.doseId !== dose.id || grammarDoseSession.finished) {
+      grammarDoseSession = { doseId: dose.id, chapter: st.ch.id, startStep: startStep, endStep: endStep, step: startStep, answered: 0, correct: 0, totalQ: endStep - startStep, needCorrect: Math.max(1, Math.ceil((endStep - startStep) * 0.6)), finished: false, passed: false };
+    }
+    session = grammarDoseSession;
+    st.step = Math.min(session.step, st.total - 1);
+    st.quizPending = false;
+    st.chapterDone = false;
+  }
   const en = settings.lang === "en";
   const ch = st.ch;
   navPush("grammar-micro:" + st.lv + ":" + ch.id, navCurrentRestore());
@@ -5836,7 +5866,10 @@ function openGrammarMicro(doseId) {
   grid.innerHTML = "<div class=\"grammar-view micro-view\">" +
     "<div class=\"grammar-head\"><div class=\"grammar-head-sub\"><span class=\"grammar-chapter-chip side-badge\">" + escapeHtml(t("microStepOf", { a: num(Math.min(st.step + 1, st.total + 1)), b: num(st.total + 1) })) + "</span> <span>" + escapeHtml(t("homeMicroNote")) + "</span></div>" +
     "<h2 class=\"grammar-chapter-heading\">" + escapeHtml(title) + "</h2>" +
-    "<div class=\"today-stat-line\">" + escapeHtml(stepLabel) + "</div></div>" +
+    "<div class=\"today-stat-line\">" + escapeHtml(stepLabel) + "</div>" +
+    (session ? "<div class=\"today-stat-line micro-criteria\">" + escapeHtml(t("microCriteria", { a: num(session.totalQ), b: num(session.needCorrect) })) + "</div>" +
+    "<div class=\"today-stat-line micro-progress-line\">" + escapeHtml(t("microProgressLine", { a: num(Math.min(session.answered + 1, session.totalQ)), b: num(session.totalQ), c: num(session.correct), d: num(session.needCorrect) })) + "</div>" : "") +
+    "</div>" +
     "<div class=\"grammar-body micro-body\">" + bodyHtml + "</div>" +
     (st.quizPending ? "" : microQuestionHtml(st, microQ)) +
     "<div class=\"grammar-actions micro-actions\">" +
@@ -5850,6 +5883,37 @@ function openGrammarMicro(doseId) {
   if (countEl) countEl.textContent = t("homeStepGrammar");
   const doneBtn = $("microDoneBtn");
   if (doneBtn) doneBtn.addEventListener("click", () => {
+    if (session) {
+      session.step++;
+      if (session.step < session.endStep) { openGrammarMicro(session.doseId); return; }
+      session.finished = true;
+      session.passed = session.correct >= session.needCorrect;
+      if (session.passed) {
+        const micro = loadMicro();
+        micro.grammar[ch.id] = Math.max(parseInt(micro.grammar[ch.id], 10) || 0, Math.min(st.total, session.endStep));
+        saveMicro(micro);
+        recordDayTaught("grammar", ch.id);
+        playFeedback("complete");
+      } else {
+        playFeedback("wrong");
+      }
+      grid.innerHTML = "<div class=\"grammar-view micro-view\"><div class=\"grammar-head\">" +
+        "<h2 class=\"grammar-chapter-heading\">" + escapeHtml(t(session.passed ? "microPassTitle" : "microFailTitle")) + "</h2>" +
+        "<div class=\"today-stat-line\">" + escapeHtml(t(session.passed ? "microPassBody" : "microFailBody", { a: num(session.totalQ), b: num(session.correct), c: num(session.needCorrect) })) + "</div></div>" +
+        "<div class=\"grammar-actions micro-actions\">" +
+        (session.passed ? "" : "<button class=\"quiz-btn\" type=\"button\" id=\"microRetryBtn\">" + escapeHtml(t("microRetry")) + "</button>") +
+        "<button class=\"quiz-btn\" type=\"button\" id=\"microHomeBtn\">" + escapeHtml(t("microBackHome")) + "</button>" +
+        "<button class=\"quiz-close\" type=\"button\" id=\"microFullBtn2\">" + escapeHtml(t("microFullChapter")) + "</button>" +
+        "</div></div>";
+      const retryBtn = $("microRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", () => { grammarDoseSession = null; openGrammarMicro(session.doseId); });
+      const homeBtn = $("microHomeBtn");
+      if (homeBtn) homeBtn.addEventListener("click", () => { grammarDoseSession = null; openHome(); });
+      const fullBtn2 = $("microFullBtn2");
+      if (fullBtn2) fullBtn2.addEventListener("click", () => openGrammarChapter(st.lv, ch.id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const micro = loadMicro();
     micro.grammar[ch.id] = Math.min(st.total, st.step + 1);
     saveMicro(micro);
@@ -5863,6 +5927,13 @@ function openGrammarMicro(doseId) {
         btn.addEventListener("click", () => {
           const chosen = parseInt(btn.dataset.microOpt, 10);
           const correct = chosen === q.correctIndex;
+          if (session && !btn.dataset.microCounted) {
+            grid.querySelectorAll("[data-micro-opt]").forEach(b => { b.dataset.microCounted = "1"; });
+            session.answered++;
+            if (correct) session.correct++;
+            const pl = grid.querySelector(".micro-progress-line");
+            if (pl) pl.textContent = t("microProgressLine", { a: num(Math.min(session.answered, session.totalQ)), b: num(session.totalQ), c: num(session.correct), d: num(session.needCorrect) });
+          }
           playFeedback(correct ? "correct" : "wrong");
           grid.querySelectorAll("[data-micro-opt]").forEach((b, i) => {
             b.disabled = true;
@@ -8239,12 +8310,12 @@ function plantWordsForLevel(levelNum) {
   const level = LEVELS.find(l => l.number === levelNum) || LEVELS[0];
   return coreOrderedWords(level.words).filter(w => !learned.has(w.d)).slice(0, 5);
 }
-function openPlanting(levelNum) {
+function openPlanting(levelNum, presetWords) {
   navPush("plant", navCurrentRestore());
   resetViewState();
   const fixedLevel = (typeof levelNum === "number" && levelNum >= 1 && levelNum <= LEVELS.length) ? levelNum : 0;
   const next = { level: fixedLevel || todayLevel() };
-  let words = plantWordsForLevel(next.level);
+  let words = Array.isArray(presetWords) && presetWords.length ? presetWords.slice(0, 5) : plantWordsForLevel(next.level);
   if (!words.length && !fixedLevel) {
     for (let n = next.level + 1; n <= LEVELS.length; n++) {
       words = plantWordsForLevel(n);
@@ -8485,6 +8556,7 @@ function resetViewState() {
   if (qb) qb.style.display = "none";
   const mr = document.querySelector(".meta-row");
   if (mr) mr.style.display = "none";
+  if (typeof updatePathBackButton === "function") updatePathBackButton();
 }
 function openSpeedReview() {
   navPush("speed", navCurrentRestore());
@@ -13946,12 +14018,55 @@ function startPathExam(unit, gateThrough) {
   });
   startQuiz({ id: "path-exam-u" + unit.index, title: t("pathTypeExam") + " — " + t("pathUnit", { a: num(unit.index + 1) }), questions: qs }, undefined, true);
 }
+function pathUnitWords(unit, count) {
+  const levelObj = LEVELS.find(l => l.number === unit.section) || LEVELS[0];
+  const ordered = coreOrderedWords(levelObj.words);
+  const start = unit.unitInSection * 5;
+  let slice = ordered.slice(start, start + (count || 10));
+  if (slice.length < Math.min(count || 10, 5)) slice = ordered.slice(Math.max(0, ordered.length - (count || 10)));
+  return slice;
+}
+function openPathFlashcards(unit) {
+  navPush("flashcards", navHide("flashOverlay"));
+  syncNavCurrent("flashcards");
+  const body = $("flashBody");
+  body.innerHTML = "<div id=\"flashCard\" hidden></div>";
+  recordLastView("flash");
+  $("flashOverlay").hidden = false;
+  closeSidebar();
+  beginFlashcards(pathUnitWords(unit, 10), function () { openPathFlashcards(unit); });
+}
+function openPathDictation(unit) {
+  navPush("dictation", navHide("dictOverlay"));
+  syncNavCurrent("dictation");
+  const body = $("dictBody");
+  body.innerHTML = "<div id=\"dictCard\" hidden></div>";
+  recordLastView("dict");
+  $("dictOverlay").hidden = false;
+  closeSidebar();
+  dict = { words: shuffle(pathUnitWords(unit, 10).slice()), index: 0, correct: 0, revealed: 0, answered: false };
+  renderDictCard();
+}
+function openPathWriting(unit) {
+  navPush("writing", navHide("writeOverlay"));
+  syncNavCurrent("writing");
+  writingLevel = unit.section <= 2 ? "a1" : unit.section <= 4 ? "a2" : unit.section <= 6 ? "b1" : unit.section <= 8 ? "b2" : "c1";
+  const body = $("writeBody");
+  body.innerHTML = "<div id=\"writeCard\" hidden></div>";
+  recordLastView("writing");
+  $("writeOverlay").hidden = false;
+  const writePanel = document.querySelector("#writeOverlay .overlay-panel");
+  if (writePanel) writePanel.scrollTop = 0;
+  closeSidebar();
+  startWriting();
+}
 function launchPathNode(node) {
   savePathPending({ nodeId: node.id, snapshot: pathSnapshot(), gateThrough: null });
   const unit = node.unit;
   if (node.type === "words") {
-    if (plantWordsForLevel(unit.section).length) openPlanting(unit.section);
-    else switchLevel(unit.section);
+    const fresh = pathUnitWords(unit, 10).filter(w => !learned.has(w.d)).slice(0, 5);
+    if (fresh.length) openPlanting(unit.section, fresh);
+    else openPathFlashcards(unit);
   } else if (node.type === "grammar") {
     openGrammarMicro(unit.dose.id);
   } else if (node.type === "conv") {
@@ -13959,9 +14074,9 @@ function launchPathNode(node) {
     else if (node.convItem) showConversation(node.convItem.id);
     else openConvPicker();
   } else if (node.type === "matching") {
-    if (window.DeVocMatching) window.DeVocMatching.open({ onBack: function () { openHome(); } });
+    if (window.DeVocMatching) window.DeVocMatching.open({ mode: "custom", level: unit.section, categories: [], hidePool: true, words: pathUnitWords(unit, 20), onBack: function () { openHome(); } });
   } else if (node.type === "flash") {
-    openFlashcards();
+    openPathFlashcards(unit);
   } else if (node.type === "reading") {
     const band = unit.band.toUpperCase();
     const store = EXAM_loadStore();
@@ -13969,15 +14084,24 @@ function launchPathNode(node) {
     if (tx) EXAM_openReadingText(tx.id, true);
     else openTodaySkill("reading");
   } else if (node.type === "dictation" || node.type === "listening") {
-    openDictation(unit.section);
+    openPathDictation(unit);
   } else if (node.type === "writing") {
-    openWriting();
+    openPathWriting(unit);
   } else if (node.type === "speaking") {
     if (typeof EXAM_openSpeakTopic === "function") EXAM_openSpeakTopic(unit.section);
     else if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer();
   } else if (node.type === "cases") {
-    if (typeof openCases === "function") openCases(node.kase === "drill" ? "quiz" : "teach");
-    syncNavCurrent("cases:teach");
+    if (typeof openCases === "function") {
+      if (node.kase === "drill") {
+        openCases("quiz");
+        if (typeof startCasesQuiz === "function") startCasesQuiz();
+      } else {
+        openCases("teach");
+        const anchor = $("casesTeach-case-" + node.kase);
+        if (anchor && anchor.scrollIntoView) setTimeout(function () { anchor.scrollIntoView({ block: "start" }); }, 60);
+      }
+    }
+    syncNavCurrent(node.kase === "drill" ? "cases:quiz" : "cases:teach");
   } else if (node.type === "review") {
     if (srsDueWords().length > 0) startDueQuiz();
     else openReviewCenter(mistakesCounts().total > 0 ? "mistakes" : undefined);
@@ -14062,23 +14186,36 @@ function scrollToCurrentPathNode() {
   updatePathBackButton();
   return true;
 }
+function ensurePathBackButton() {
+  let btn = $("pathBackFloatingBtn");
+  if (!btn) {
+    const holder = document.createElement("div");
+    holder.innerHTML = pathBackToLevelButtonHtml("pathBackFloatingBtn", "path-back-floating");
+    btn = holder.firstElementChild;
+    document.body.appendChild(btn);
+  } else if (btn.parentElement !== document.body) {
+    document.body.appendChild(btn);
+  }
+  if (!btn.dataset.pathBackBound) {
+    btn.dataset.pathBackBound = "1";
+    btn.addEventListener("click", scrollToCurrentPathNode);
+  }
+  btn.setAttribute("aria-label", t("pathBackToLevel"));
+  btn.setAttribute("title", t("pathBackToLevel"));
+  return btn;
+}
 function updatePathBackButton() {
   const btn = $("pathBackFloatingBtn");
   if (!btn) return;
-  const node = document.querySelector(".path-node.current");
-  if (!node || (!homeMode && !todayMode)) { btn.hidden = true; return; }
+  const node = document.querySelector("#grid .path-node.current");
+  if (!node || !homeMode) { btn.hidden = true; btn.setAttribute("aria-hidden", "true"); return; }
   const rect = node.getBoundingClientRect();
   const away = rect.bottom < 90 || rect.top > window.innerHeight - 90;
   btn.hidden = !away;
   btn.setAttribute("aria-hidden", away ? "false" : "true");
 }
 function bindPathBackButtons(root) {
-  if (!root) return;
-  root.querySelectorAll(".path-back-to-level").forEach(btn => {
-    if (btn.dataset.pathBackBound) return;
-    btn.dataset.pathBackBound = "1";
-    btn.addEventListener("click", scrollToCurrentPathNode);
-  });
+  ensurePathBackButton();
   updatePathBackButton();
 }
 
@@ -14153,7 +14290,7 @@ function renderHomePath() {
   });
   const wrap = document.createElement("div");
   wrap.className = "today-wrap path-wrap";
-  wrap.innerHTML = html + pathBackToLevelButtonHtml("pathBackFloatingBtn", "path-back-floating");
+  wrap.innerHTML = html;
   grid.innerHTML = "";
   grid.appendChild(wrap);
   if (countEl) countEl.textContent = t("homeTitle");
@@ -14194,7 +14331,6 @@ function renderTodayLevel() {
     "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("quests")) + "</div>" +
     quests.map(q => "<div class=\"today-quest" + (q.done ? " done" : "") + "\"><span class=\"today-quest-icon\">" + (q.done ? icon("check") : icon("target")) + "</span><span class=\"today-quest-text\"><span class=\"today-quest-title\">" + escapeHtml(settings.lang === "en" ? q.en : q.fa) + "</span><span class=\"today-quest-sub\">" + escapeHtml(t("questReward", { a: plusText(q.xp), b: plusText(q.gems) })) + " · " + escapeHtml(fracText(q.prog, q.target)) + (q.done ? " · " + escapeHtml(t("questDone")) : "") + "</span></span></div>").join("") +
     "</div>";
-  wrap.insertAdjacentHTML("beforeend", pathBackToLevelButtonHtml("pathBackFloatingBtn", "path-back-floating"));
   grid.innerHTML = "";
   grid.appendChild(wrap);
   if (countEl) countEl.textContent = t("todayPlan");

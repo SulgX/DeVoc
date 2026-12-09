@@ -234,13 +234,14 @@ function casesAllNouns() {
   if (casesNounCache) return casesNounCache;
   const out = [];
   LEVELS.forEach(l => {
-    l.words.forEach(w => {
+    const ordered = typeof coreOrderedWords === "function" ? coreOrderedWords(l.words) : l.words;
+    ordered.forEach((w, idx) => {
       if (w.a === "der" || w.a === "die" || w.a === "das" || w.a === "der/die") {
-        out.push({ w: w, level: l.number, entry: nounCaseEntryFor(w, l.number) });
+        out.push({ w: w, level: l.number, idx: idx, entry: nounCaseEntryFor(w, l.number) });
       }
     });
   });
-  out.sort((x, y) => x.w.d.localeCompare(y.w.d, "de") || x.level - y.level);
+  out.sort((x, y) => x.level - y.level || x.idx - y.idx || x.w.d.localeCompare(y.w.d, "de"));
   casesNounCache = out;
   return out;
 }

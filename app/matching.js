@@ -579,6 +579,8 @@
     var completeEl = wrap.querySelector(".matching-complete");
 
     function renderPool() {
+      if (opts.hidePool) { poolEl.hidden = true; poolEl.innerHTML = ""; return; }
+      poolEl.hidden = false;
       var counts = poolCounts();
       var chips = [
         ["smart", tr("matchingPoolSmart"), counts.smart],
