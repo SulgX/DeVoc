@@ -10140,6 +10140,7 @@ function renderSettings() {
 
 function openSettings() {
   navPush("settings", closeSettings);
+  syncNavCurrent("settings");
   renderSettings();
   const ov = $("settingsOverlay");
   if (ov) ov.hidden = false;
@@ -11744,6 +11745,7 @@ function updateAvatarDisplays() {
   }
 }
 function openProfile(edit) {
+  germanScore();
   navPush("profile", navHide("profileOverlay"), ["share"]);
   const so = $("shareOverlay");
   if (so) so.hidden = true;

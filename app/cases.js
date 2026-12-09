@@ -607,6 +607,7 @@ function openCases(part) {
   if (mr) mr.style.display = "none";
   if (typeof setSectionOpen === "function") setSectionOpen("cases", true);
   renderCasesView();
+  if (typeof syncNavCurrent === "function") syncNavCurrent("cases:" + target);
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
