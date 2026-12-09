@@ -3683,3 +3683,7 @@ body .path-node .path-node-done-badge svg { display: block; width: 14px; height:
 #writeOverlay { align-items: flex-start; }
 #writeOverlay .overlay-panel { margin-top: max(8px, env(safe-area-inset-top)); max-height: var(--write-vh, calc(100dvh - 16px)); overflow-y: auto; }
 body.amoled .path-reading-text { border-color: var(--line-2, rgba(255,255,255,.22)); }
+/* v45: named lessons */
+.path-level-head { flex-wrap: wrap; }
+.path-level-name { overflow-wrap: anywhere; line-height: 1.8; }
+.path-popup-level { overflow-wrap: anywhere; line-height: 1.8; }

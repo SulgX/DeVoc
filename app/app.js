@@ -956,7 +956,7 @@ const STR = {
     shareStatQuizzes: "آزمون‌ها",
     shareStatCorrect: "پاسخ صحیح",
     aboutHtml: `<img class="about-logo" src="assets/devoc-logo.jpg" alt="DeVoc"><h2 class="welcome-title">درباره ما</h2><p class="about-text">این برنامه رایگان برای کاربران ایرانی ساخته شده تا لغات زبان آلمانی را به‌صورت ویژه و مرحله‌به‌مرحله یاد بگیرند؛ از سطح مبتدی تا پیشرفته، همراه با تلفظ فارسی، نوع کلمه، پخش صدای آفلاین و آزمون هر سطح.</p><p class="about-text">برای ارتباط با من، به ایمیل <a class="about-link" href="mailto:d_b_amir98@yahoo.com" dir="ltr">d_b_amir98@yahoo.com</a> پیام بدهید یا به کانال تلگرام مراجعه کنید: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p><div class="about-toast" id="aboutToast" hidden>لینک کانال کپی شد</div>`,
-    helpHtml: `<h2>راهنما</h2><p><strong>خانه و برنامه امروز:</strong> خانه مسیر کامل دایره‌ای ۸۹ سطح از A1.1 تا C1.2 است و برنامه امروز فقط سطح فعلی تو را قطاری نشان می‌دهد؛ روی هر دایره بزن تا جایزه XP و شروع یا بعداً را ببینی. نمره آلمانی از ۱۰۰ در خانه و پروفایل است. نوار پایین: خانه، برنامه امروز، لغات، گرامر، حالت‌ها، تنظیمات.</p><p><strong>لغات:</strong> در هر سطح، کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه و صدای آفلاین را نشان می‌دهد. با دکمه پخش، صدا را بشنو؛ با «آهسته» نسخه آرام‌تر را بشنو؛ با «مرور» کلمه را برای مرور علامت بزن.</p><p><strong>آزمون‌ها:</strong> هر سطح یک آزمون چندگزینه‌ای دارد؛ پاسخ درست و غلط مشخص می‌شود و در صورت اشتباه، پاسخ درست با توضیح نمایش داده می‌شود. «آزمون جامع» همه ۱۰ سطح را می‌پوشاند.</p><p><strong>مرور:</strong> کلمات علامت‌زده‌شده اینجا جمع می‌شوند؛ با تکرار هوشمند، کلمات سررسیدشده امروز را مرور کن.</p><p><strong>دسته‌بندی‌ها:</strong> کلمات را بر اساس موضوع ببین و آزمون هر دسته را بده.</p><p><strong>حالت‌ها:</strong> در نوار پایین سه زیربخش جدا دارد: «آموزش کامل» جدول حرف تعریف، چهار حالت و قاعده‌ها را یاد می‌دهد؛ «اسم‌های دسته‌بندی‌شده» همهٔ اسم‌ها را بر اساس نوع صرفشان با توضیح و صدا نشان می‌دهد؛ و «آزمون حالت‌ها» آزمون اختصاصی حالت‌هاست.</p><p><strong>فلش‌کارت:</strong> کارت را برگردان و بگو بلد بودی یا نه.</p><p><strong>دیکته شنیداری:</strong> به صدا گوش کن و کلمه را بنویس؛ «راهنما» هر بار یک حرف بیشتر نشان می‌دهد. نیازی به علائم نگارشی نیست.</p><p><strong>جملات محاوره‌ای:</strong> جمله‌های روزمره با صدا، در ۱۰ دسته.</p><p><strong>آمار و تقویم:</strong> پیشرفت هر سطح، استریک روزهای متوالی و تقویم فعالیت.</p><p><strong>پروفایل:</strong> نام و آواتار خودت، درجه پیشرفت بر اساس کلمات یاد گرفته‌شده و مدال‌هایی که با تمرین به دست می‌آوری.</p><p><strong>تنظیمات:</strong> تم، زبان، صدا، اندازه فونت، تعداد سوال آزمون، هدف روزانه و پشتیبان‌گیری.</p>`,
+    helpHtml: `<h2>راهنما</h2><p><strong>خانه و برنامه امروز:</strong> خانه مسیر کامل دایره‌ای ۱۱۷ درسنامه از A1.1 تا C1.2 است و برنامه امروز فقط سطح فعلی تو را قطاری نشان می‌دهد؛ روی هر دایره بزن تا جایزه XP و شروع یا بعداً را ببینی. نمره آلمانی از ۱۰۰ در خانه و پروفایل است. نوار پایین: خانه، برنامه امروز، لغات، گرامر، حالت‌ها، تنظیمات.</p><p><strong>لغات:</strong> در هر سطح، کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه و صدای آفلاین را نشان می‌دهد. با دکمه پخش، صدا را بشنو؛ با «آهسته» نسخه آرام‌تر را بشنو؛ با «مرور» کلمه را برای مرور علامت بزن.</p><p><strong>آزمون‌ها:</strong> هر سطح یک آزمون چندگزینه‌ای دارد؛ پاسخ درست و غلط مشخص می‌شود و در صورت اشتباه، پاسخ درست با توضیح نمایش داده می‌شود. «آزمون جامع» همه ۱۰ سطح را می‌پوشاند.</p><p><strong>مرور:</strong> کلمات علامت‌زده‌شده اینجا جمع می‌شوند؛ با تکرار هوشمند، کلمات سررسیدشده امروز را مرور کن.</p><p><strong>دسته‌بندی‌ها:</strong> کلمات را بر اساس موضوع ببین و آزمون هر دسته را بده.</p><p><strong>حالت‌ها:</strong> در نوار پایین سه زیربخش جدا دارد: «آموزش کامل» جدول حرف تعریف، چهار حالت و قاعده‌ها را یاد می‌دهد؛ «اسم‌های دسته‌بندی‌شده» همهٔ اسم‌ها را بر اساس نوع صرفشان با توضیح و صدا نشان می‌دهد؛ و «آزمون حالت‌ها» آزمون اختصاصی حالت‌هاست.</p><p><strong>فلش‌کارت:</strong> کارت را برگردان و بگو بلد بودی یا نه.</p><p><strong>دیکته شنیداری:</strong> به صدا گوش کن و کلمه را بنویس؛ «راهنما» هر بار یک حرف بیشتر نشان می‌دهد. نیازی به علائم نگارشی نیست.</p><p><strong>جملات محاوره‌ای:</strong> جمله‌های روزمره با صدا، در ۱۰ دسته.</p><p><strong>آمار و تقویم:</strong> پیشرفت هر سطح، استریک روزهای متوالی و تقویم فعالیت.</p><p><strong>پروفایل:</strong> نام و آواتار خودت، درجه پیشرفت بر اساس کلمات یاد گرفته‌شده و مدال‌هایی که با تمرین به دست می‌آوری.</p><p><strong>تنظیمات:</strong> تم، زبان، صدا، اندازه فونت، تعداد سوال آزمون، هدف روزانه و پشتیبان‌گیری.</p>`,
     today: "امروز",
     todayPlan: "برنامه امروز",
     continueLearning: "ادامه یادگیری",
@@ -1548,7 +1548,7 @@ const STR = {
     shareStatQuizzes: "Quizzes",
     shareStatCorrect: "Correct",
     aboutHtml: `<img class="about-logo" src="assets/devoc-logo.jpg" alt="DeVoc"><h2 class="welcome-title">About Us</h2><p class="about-text">This free app was made for Iranian users to learn German vocabulary step by step, from beginner to advanced, with Persian pronunciation, word types, offline audio and a quiz for every level.</p><p class="about-text">To contact me, send an email to <a class="about-link" href="mailto:d_b_amir98@yahoo.com" dir="ltr">d_b_amir98@yahoo.com</a> or visit the Telegram channel: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p><div class="about-toast" id="aboutToast" hidden>Channel link copied</div>`,
-    helpHtml: `<h2>Help</h2><p><strong>Home and Today's plan:</strong> Home is the full circular path of 89 levels from A1.1 to C1.2 and Today's plan shows only your current level in a train; tap any circle to see its XP reward and choose Start or Later. Your German score out of 100 is on Home and in your profile. Bottom bar: Home, Today's plan, Words, Grammar, Cases, Settings.</p><p><strong>Words:</strong> In each level, every word card shows the Persian and English meanings, IPA and Persian pronunciation, word type and offline audio. Tap play to listen, “Slow” for the slower version, and “Review” to mark a word for review.</p><p><strong>Quizzes:</strong> Each level has a multiple-choice quiz; correct and wrong answers are marked, and a wrong answer shows the correct one with an explanation. The “Cumulative Quiz” covers all 10 levels.</p><p><strong>Review:</strong> Your marked words gather here; smart repetition brings back the words due today.</p><p><strong>Categories:</strong> Browse words by topic and take a quiz for each category.</p><p><strong>Cases:</strong> The bottom bar entry has three separate sub-sections: “Complete teaching” covers the article table, the four cases and the rules; “Categorized nouns” lists every noun by declension type with explanations and audio; and “Cases quiz” is the dedicated cases quiz.</p><p><strong>Flashcards:</strong> Flip the card and say whether you knew it.</p><p><strong>Listening Dictation:</strong> Listen and type the word; “Hint” reveals one more letter each time. No punctuation needed.</p><p><strong>Everyday Sentences:</strong> Daily sentences with audio, in 10 categories.</p><p><strong>Statistics & Calendar:</strong> Progress per level, your day streak and the activity calendar.</p><p><strong>Profile:</strong> Your name and avatar, a rank based on words you have learned, and badges you earn by practicing.</p><p><strong>Settings:</strong> Theme, language, sounds, font sizes, quiz length, daily goal and backup.</p>`,
+    helpHtml: `<h2>Help</h2><p><strong>Home and Today's plan:</strong> Home is the full circular path of 117 lessons from A1.1 to C1.2 and Today's plan shows only your current level in a train; tap any circle to see its XP reward and choose Start or Later. Your German score out of 100 is on Home and in your profile. Bottom bar: Home, Today's plan, Words, Grammar, Cases, Settings.</p><p><strong>Words:</strong> In each level, every word card shows the Persian and English meanings, IPA and Persian pronunciation, word type and offline audio. Tap play to listen, “Slow” for the slower version, and “Review” to mark a word for review.</p><p><strong>Quizzes:</strong> Each level has a multiple-choice quiz; correct and wrong answers are marked, and a wrong answer shows the correct one with an explanation. The “Cumulative Quiz” covers all 10 levels.</p><p><strong>Review:</strong> Your marked words gather here; smart repetition brings back the words due today.</p><p><strong>Categories:</strong> Browse words by topic and take a quiz for each category.</p><p><strong>Cases:</strong> The bottom bar entry has three separate sub-sections: “Complete teaching” covers the article table, the four cases and the rules; “Categorized nouns” lists every noun by declension type with explanations and audio; and “Cases quiz” is the dedicated cases quiz.</p><p><strong>Flashcards:</strong> Flip the card and say whether you knew it.</p><p><strong>Listening Dictation:</strong> Listen and type the word; “Hint” reveals one more letter each time. No punctuation needed.</p><p><strong>Everyday Sentences:</strong> Daily sentences with audio, in 10 categories.</p><p><strong>Statistics & Calendar:</strong> Progress per level, your day streak and the activity calendar.</p><p><strong>Profile:</strong> Your name and avatar, a rank based on words you have learned, and badges you earn by practicing.</p><p><strong>Settings:</strong> Theme, language, sounds, font sizes, quiz length, daily goal and backup.</p>`,
     today: "Today",
     todayPlan: "Today's plan",
     continueLearning: "Continue learning",
@@ -1742,6 +1742,7 @@ Object.assign(STR.fa, {
   pathNodesDone: "{a} از {b} تمرین مسیر کامل شده",
   pathSection: "بخش {a}",
   pathUnit: "سطح {a}",
+  pathLesson: "درسنامه {a} – {b}",
   pathUnitOf: "سطح {a} از {b}",
   pathPosition: "سطح {a} از {b}، تمرین {c} از {d}",
   pathGoal: "هدف این بخش: {a}",
@@ -1933,6 +1934,7 @@ Object.assign(STR.en, {
   pathNodesDone: "{a} of {b} path exercises completed",
   pathSection: "Section {a}",
   pathUnit: "Level {a}",
+  pathLesson: "Lesson {a} – {b}",
   pathUnitOf: "Level {a} of {b}",
   pathPosition: "Level {a} of {b}, exercise {c} of {d}",
   pathGoal: "Goal of this section: {a}",
@@ -5654,7 +5656,14 @@ function nextLesson() {
 }
 function coreOrderedWords(words) {
   const order = (window.CURRICULUM && window.CURRICULUM.wordCoreOrder) || [];
-  const rank = c => { const i = order.indexOf(c); return i < 0 ? order.length : i; };
+  const thematic = words.filter(w => order.indexOf(w.c) < 0).length;
+  const firstSeen = {};
+  words.forEach((w, i) => { if (!(w.c in firstSeen)) firstSeen[w.c] = i; });
+  const rank = c => {
+    const i = order.indexOf(c);
+    if (thematic > words.length / 2) return i < 0 ? firstSeen[c] / 10000 : 100 + i;
+    return i < 0 ? order.length : i;
+  };
   return words.map((w, i) => ({ w: w, i: i })).sort((a, b) => (rank(a.w.c) - rank(b.w.c)) || (a.i - b.i)).map(x => x.w);
 }
 function nextUnlearnedWord(levelNum) {
@@ -13763,12 +13772,42 @@ function syncTopbarLabels() {
 }
 const PATH_STORE_KEY = "de-path-v1";
 const PATH_PENDING_KEY = "de-path-pending-v1";
+function pathMigrateUnitIndex(oldIndex) {
+  const oldCounts = [17, 12, 11, 8, 10, 11, 6, 5, 5, 4];
+  const newCounts = (window.CURRICULUM && window.CURRICULUM.pathSectionUnits) || oldCounts;
+  let rest = oldIndex;
+  for (let s = 0; s < oldCounts.length; s++) {
+    if (rest < oldCounts[s]) {
+      const newStart = newCounts.slice(0, s).reduce((a, b) => a + b, 0);
+      if (rest === oldCounts[s] - 1) return newStart + newCounts[s] - 1;
+      return newStart + Math.min(newCounts[s] - 1, Math.floor(rest / oldCounts[s] * newCounts[s]));
+    }
+    rest -= oldCounts[s];
+  }
+  return oldIndex;
+}
 function loadPathStore() {
   try {
     const o = JSON.parse(localStorage.getItem(PATH_STORE_KEY) || "{}");
-    if (o && typeof o === "object") return { done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
+    if (o && typeof o === "object") {
+      const store = { v: 2, done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
+      if (o.v !== 2) {
+        const remap = bag => {
+          const out = {};
+          Object.keys(bag).forEach(k => {
+            const m = /^u(\d+)-(\d+)$/.exec(k);
+            out[m ? "u" + pathMigrateUnitIndex(parseInt(m[1], 10)) + "-" + m[2] : k] = bag[k];
+          });
+          return out;
+        };
+        store.done = remap(store.done);
+        store.xpAwarded = remap(store.xpAwarded);
+        if (store.verifiedThrough >= 0) store.verifiedThrough = pathMigrateUnitIndex(store.verifiedThrough);
+      }
+      return store;
+    }
   } catch (e) {}
-  return { done: {}, xpAwarded: {}, baseline: 0, verifiedThrough: -1 };
+  return { v: 2, done: {}, xpAwarded: {}, baseline: 0, verifiedThrough: -1 };
 }
 function savePathStore(o) {
   try { localStorage.setItem(PATH_STORE_KEY, JSON.stringify(o)); } catch (e) {}
@@ -13790,6 +13829,14 @@ function pathClamp01(x) { return Math.max(0, Math.min(1, x || 0)); }
 function pathScoreText(x) {
   const v = Math.round((x || 0) * 10) / 10;
   return num(v);
+}
+function pathLessonTitle(unit) {
+  const names = (window.CURRICULUM && window.CURRICULUM.lessonNames) || [];
+  const pair = names[unit.index] || [];
+  return settings.lang === "en" ? (pair[1] || "") : (pair[0] || "");
+}
+function pathLessonName(unit) {
+  return t("pathLesson", { a: num(unit.index + 1), b: pathLessonTitle(unit) });
 }
 function pathGoalKey(section) {
   const map = { 1: "pathGoalA11", 2: "pathGoalA12", 3: "pathGoalA21", 4: "pathGoalA22", 5: "pathGoalB11", 6: "pathGoalB12", 7: "pathGoalB21", 8: "pathGoalB22", 9: "pathGoalC11", 10: "pathGoalC12" };
@@ -14042,8 +14089,7 @@ function pathCheckPending() {
 }
 function buildPathExamQuestions(unit) {
   const levelObj = LEVELS.find(l => l.number === unit.section) || LEVELS[0];
-  const ordered = coreOrderedWords(levelObj.words);
-  const slice = ordered.slice(unit.unitInSection * 5, unit.unitInSection * 5 + 10);
+  const slice = pathUnitWords(unit, 10);
   const qs = [];
   slice.slice(0, 5).forEach((w, idx) => {
     const ds = pickDistractors(levelObj.words, w, x => x.f, 3, true);
@@ -14092,13 +14138,21 @@ function startPathExam(unit, gateThrough) {
   });
   startQuiz({ id: "path-exam-u" + unit.index, title: t("pathTypeExam") + " — " + t("pathUnit", { a: num(unit.index + 1) }), questions: qs }, undefined, true);
 }
-function pathUnitWords(unit, count) {
+function pathLessonWords(unit) {
   const levelObj = LEVELS.find(l => l.number === unit.section) || LEVELS[0];
   const ordered = coreOrderedWords(levelObj.words);
-  const start = unit.unitInSection * 5;
-  let slice = ordered.slice(start, start + (count || 10));
-  if (slice.length < Math.min(count || 10, 5)) slice = ordered.slice(Math.max(0, ordered.length - (count || 10)));
-  return slice;
+  const unitsInSection = unit.unitsInSection || 1;
+  const start = Math.floor(unit.unitInSection * ordered.length / unitsInSection);
+  const end = Math.floor((unit.unitInSection + 1) * ordered.length / unitsInSection);
+  return ordered.slice(start, end);
+}
+function pathUnitWords(unit, count) {
+  const chunk = pathLessonWords(unit);
+  const fresh = chunk.filter(w => !learned.has(w.d));
+  const known = chunk.filter(w => learned.has(w.d));
+  const rot = known.length ? known.length % known.length : 0;
+  const ordered = fresh.concat(known.slice(rot), known.slice(0, rot));
+  return ordered.slice(0, count || 10);
 }
 function openPathFlashcards(unit) {
   navPush("flashcards", navHide("flashOverlay"));
@@ -14151,7 +14205,7 @@ function pathScopeWords(unit) {
   const out = [];
   LEVELS.forEach(l => {
     if (l.number < unit.section) out.push.apply(out, coreOrderedWords(l.words));
-    else if (l.number === unit.section) out.push.apply(out, coreOrderedWords(l.words).slice(0, unit.unitInSection * 5 + 10));
+    else if (l.number === unit.section) out.push.apply(out, coreOrderedWords(l.words).slice(0, Math.floor((unit.unitInSection + 1) * l.words.length / (unit.unitsInSection || 1))));
   });
   return out;
 }
@@ -14176,7 +14230,7 @@ function pathUnknownTokens(unit, text) {
 function pathSentenceItems(unit) {
   const items = [];
   const seen = new Set();
-  pathUnitWords(unit, 10).forEach(w => {
+  pathUnitWords(unit, 40).forEach(w => {
     const list = (typeof EXAMPLES !== "undefined" && EXAMPLES && EXAMPLES[w.d]) || [];
     list.forEach(x => {
       const key = normWrite(x.d);
@@ -14477,7 +14531,7 @@ function openPathPopup(nodeId) {
   } else {
     body = "<div class=\"path-popup-icon\">" + icon(pathNodeIcon(node)) + "</div>" +
       "<h2 class=\"path-popup-title\">" + escapeHtml(pathNodeTitle(node)) + "</h2>" +
-      "<div class=\"path-popup-level\">" + escapeHtml(t("pathLevelNow", { a: num(node.unit.index + 1), b: node.unit.code })) + (node.done ? " · " + escapeHtml(t("pathDone")) : node.state === "current" ? " · " + escapeHtml(t("pathCurrent")) : "") + "</div>" +
+      "<div class=\"path-popup-level\">" + escapeHtml(pathLessonName(node.unit)) + " · " + escapeHtml(node.unit.code) + (node.done ? " · " + escapeHtml(t("pathDone")) : node.state === "current" ? " · " + escapeHtml(t("pathCurrent")) : "") + "</div>" +
       "<p class=\"path-popup-teach\">" + escapeHtml(pathNodeTeach(node)) + "</p>" +
       "<div class=\"path-popup-xp\">" + icon("zap") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
       "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathStartBtn\">" + escapeHtml(t(node.done ? "pathReplay" : "pathStart")) + "</button>" +
@@ -14614,7 +14668,7 @@ function renderHomePath() {
         lastUnit = n.unit.index;
         const unitNodes = secNodes.filter(x => x.unit.index === lastUnit);
         const unitDone = unitNodes.filter(x => x.done).length;
-        html += "<div class=\"path-level-head\" data-path-level=\"" + (lastUnit + 1) + "\"><span class=\"path-level-name\">" + escapeHtml(t("pathLevelNow", { a: num(lastUnit + 1), b: code })) + "</span> <span class=\"side-badge\">" + escapeHtml(fracText(unitDone, unitNodes.length)) + "</span></div>";
+        html += "<div class=\"path-level-head\" data-path-level=\"" + (lastUnit + 1) + "\"><span class=\"path-level-name\">" + escapeHtml(pathLessonName(secNodes.find(x => x.unit.index === lastUnit).unit)) + " · " + escapeHtml(code) + "</span> <span class=\"side-badge\">" + escapeHtml(fracText(unitDone, unitNodes.length)) + "</span></div>";
       }
       html += pathNodeHtml(n, true);
     });
@@ -14655,7 +14709,7 @@ function renderTodayLevel() {
     "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(streak) })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("pathScore")) + ": " + escapeHtml(pathScoreText(gs.score)) + "/100</span></div></section>" +
     "<section class=\"path-section current path-today-level\" data-path-section=\"" + unit.section + "\">" +
     "<div class=\"path-section-banner\"><div class=\"path-section-code\" dir=\"ltr\">" + escapeHtml(unit.code) + "</div>" +
-    "<div class=\"path-section-text\"><div class=\"path-section-title\">" + escapeHtml(t("pathTodayTitle")) + ": " + escapeHtml(t("pathLevelNow", { a: num(unit.index + 1), b: unit.code })) + "</div>" +
+    "<div class=\"path-section-text\"><div class=\"path-section-title\">" + escapeHtml(t("pathTodayTitle")) + ": " + escapeHtml(pathLessonName(unit)) + " · " + escapeHtml(unit.code) + "</div>" +
     "<div class=\"path-section-goal\">" + escapeHtml(t("pathGoal", { a: t(pathGoalKey(unit.section)) })) + "</div>" +
     "<div class=\"path-section-meta\">" + escapeHtml(t("pathLevelDoneCount", { a: num(levelDone), b: num(levelNodes.length) })) + " · " + escapeHtml(pathPositionText(gs)) + "</div></div></div>" +
     "<div class=\"path-train\">" + levelNodes.map(n => pathNodeHtml(n, true)).join("") + "</div></section>" +
@@ -14684,7 +14738,7 @@ function positionPathCurrent(instant) {
 function germanScoreHtml() {
   const gs = germanScore();
   return "<div class=\"profile-score-card\"><div class=\"path-score-num\" dir=\"ltr\">" + escapeHtml(pathScoreText(gs.score)) + "<span class=\"path-score-max\">/100</span></div>" +
-    "<div class=\"path-score-label\">" + escapeHtml(t("pathScore")) + " · " + escapeHtml(t("pathScoreLevel", { a: gs.code })) + " · " + escapeHtml(pathPositionText(gs)) + "</div>" +
+    "<div class=\"path-score-label\">" + escapeHtml(t("pathScore")) + " · " + escapeHtml(t("pathScoreLevel", { a: gs.code })) + " · " + escapeHtml(gs.current ? pathLessonName(gs.current.unit) : pathPositionText(gs)) + "</div>" +
     "<div class=\"stat-bar path-score-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + gs.score + "\" aria-label=\"" + escapeHtml(t("pathScore")) + "\"><span class=\"stat-fill\" style=\"width: " + gs.score + "%\"></span></div>" +
     "<div class=\"stat-sub\">" + escapeHtml(t("pathNodesDone", { a: num(gs.done), b: num(gs.total) })) + "</div>" +
     "<div class=\"stat-sub\">" + escapeHtml(t("pathScoreFormula")) + "</div></div>";
