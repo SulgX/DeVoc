@@ -30,6 +30,8 @@
       matchingColFa: "فارسی",
       matchingColEn: "انگلیسی",
       matchingSlow: "آهسته ۰٫۵×",
+      matchingEmptySmart: "تمرین با پیشنهاد مرور",
+      matchingEmptyBack: "بازگشت",
       matchingPlay: "پخش تلفظ",
       matchingSlowPlay: "پخش آهسته تلفظ"
     },
@@ -61,6 +63,8 @@
       matchingColFa: "Persian",
       matchingColEn: "English",
       matchingSlow: "Slow 0.5×",
+      matchingEmptySmart: "Practice with the review mix",
+      matchingEmptyBack: "Back",
       matchingPlay: "Play pronunciation",
       matchingSlowPlay: "Play slow pronunciation"
     }
@@ -500,14 +504,14 @@
     if (state.mode === "custom" && !state.customWords) state.mode = "smart";
 
     el.innerHTML =
-      "<div class=\"matching-wrap\">" +
+      "<div class=\"matching-wrap\" dir=\"" + (lang === "en" ? "ltr" : "rtl") + "\" lang=\"" + lang + "\">" +
         "<div class=\"matching-head\">" +
           "<h2 class=\"matching-title\">" + iconHtml("layers") + "<span>" + esc(tr("matchingTitle")) + "</span></h2>" +
           "<p class=\"matching-sub\">" + esc(tr("matchingSub")) + "</p>" +
         "</div>" +
         "<div class=\"matching-pool\" role=\"group\" aria-label=\"" + esc(tr("matchingPoolLabel")) + "\"></div>" +
         "<div class=\"matching-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\">" +
-          "<div class=\"matching-progress-bar\"></div>" +
+          "<div class=\"matching-progress-bar\"><span class=\"matching-progress-fill\"></span></div>" +
         "</div>" +
         "<div class=\"matching-status\">" +
           "<span class=\"matching-round-label\"></span>" +
@@ -521,7 +525,7 @@
     var wrap = el.querySelector(".matching-wrap");
     var poolEl = wrap.querySelector(".matching-pool");
     var progressEl = wrap.querySelector(".matching-progress");
-    var progressBar = wrap.querySelector(".matching-progress-bar");
+    var progressBar = wrap.querySelector(".matching-progress-fill");
     var roundLabel = wrap.querySelector(".matching-round-label");
     var progressText = wrap.querySelector(".matching-progress-text");
     var feedbackEl = wrap.querySelector(".matching-feedback");
@@ -857,10 +861,26 @@
         state.rounds = [];
         state.round = null;
         boardEl.innerHTML = "";
+        var showEmptyBack = state.standalone || typeof opts.onBack === "function" || typeof opts.onDone === "function";
         completeEl.innerHTML =
           "<div class=\"matching-complete-title\">" + esc(tr("matchingEmpty")) + "</div>" +
-          "<p class=\"matching-complete-line\">" + esc(tr("matchingEmptySub")) + "</p>";
+          "<p class=\"matching-complete-line\">" + esc(tr("matchingEmptySub")) + "</p>" +
+          "<div class=\"matching-complete-actions matching-empty-actions\">" +
+            (state.mode !== "smart" ? "<button type=\"button\" class=\"quiz-btn matching-empty-smart\">" + esc(tr("matchingEmptySmart")) + "</button>" : "") +
+            (showEmptyBack ? "<button type=\"button\" class=\"quiz-close matching-empty-back\">" + esc(tr("matchingEmptyBack")) + "</button>" : "") +
+          "</div>";
         completeEl.hidden = false;
+        var emptySmartBtn = completeEl.querySelector(".matching-empty-smart");
+        if (emptySmartBtn) emptySmartBtn.addEventListener("click", function () {
+          state.mode = "smart";
+          startSession();
+        });
+        var emptyBackBtn = completeEl.querySelector(".matching-empty-back");
+        if (emptyBackBtn) emptyBackBtn.addEventListener("click", function () {
+          if (typeof opts.onBack === "function") opts.onBack(result());
+          else if (typeof openReviewCenter === "function") openReviewCenter();
+          else if (typeof opts.onDone === "function") opts.onDone(result());
+        });
         setFeedback("", "");
         updateProgress();
         return;

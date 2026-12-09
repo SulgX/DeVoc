@@ -285,10 +285,40 @@ const ICONS = {
   telegram: '<path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>',
+  headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  pen: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  notebook: '<path d="M2 6a2 2 0 0 1 2-2h16v16H4a2 2 0 0 1-2-2z"/><path d="M2 18a2 2 0 0 1 2-2h16"/><path d="M8 2v20"/>',
+  cards: '<rect x="3" y="6" width="13" height="16" rx="2"/><path d="M16 6V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/>',
+  shuffle: '<path d="M2 18h4l10-12h4"/><path d="m18 4 2 2-2 2"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m18 16 2 2-2 2"/>',
+  menu: '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>',
+  chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+  chevronUp: '<polyline points="18 15 12 9 6 15"/>',
+  chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
+  chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+  arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  glasses: '<circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15a2 2 0 0 1 4 0"/><path d="M2 15 4 7h2"/><path d="M22 15 20 7h-2"/>',
+  bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  puzzle: '<path d="M14 3v4a2 2 0 1 0 4 0h3v7h-4a2 2 0 1 0 0 4h4v3H14v-4a2 2 0 1 0-4 0v4H3v-7h4a2 2 0 1 0 0-4H3V3h7v4a2 2 0 1 0 4 0z"/>',
+  list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+  checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  xCircle: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+  alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+  edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
 };
 function svgIcon(name) {
   const dir = name.indexOf("arrow") === 0 || name.indexOf("chevron") === 0 || name === "undo" || name === "redo" || name === "corner-up-left" || name === "corner-up-right";
-  return "<svg class=\"icon-anim" + (dir ? " icon-dir" : "") + "\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" + (ICONS[name] || ICONS.tag) + "</svg>";
+  return "<svg data-icon-name=\"" + name + "\" class=\"icon-anim" + (dir ? " icon-dir" : "") + "\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" + (ICONS[name] || ICONS.tag) + "</svg>";
 }
 function icon(name, cls) {
   return "<span class=\"icon " + (cls || "nav-icon") + "\">" + svgIcon(name) + "</span>";
@@ -786,9 +816,7 @@ const STR = {
     settingsTitle: "تنظیمات",
     theme: "تم",
     themeLight: "روشن",
-    themeDark: "تاریک",
     accent: "رنگ اصلی",
-    themeSystem: "خودکار",
     themeAmoled: "AMOLED",
     sound: "صدا",
     soundOn: "روشن",
@@ -1375,9 +1403,7 @@ const STR = {
     settingsTitle: "Settings",
     theme: "Theme",
     themeLight: "Light",
-    themeDark: "Dark",
     accent: "Accent",
-    themeSystem: "Auto",
     themeAmoled: "AMOLED",
     sound: "Sound",
     soundOn: "On",
@@ -1633,6 +1659,24 @@ Object.assign(STR.fa, {
   homeStepDone: "انجام شد",
   homeStepCurrent: "قدم فعلی",
   homeStepUpcoming: "بعدی",
+  homeStartHere: "از اینجا شروع کن",
+  homeMicroNote: "قدم‌های کوچک و پیوسته: هر روز فقط یک قدم کوچک از هر مهارت؛ درس کامل گرامر هیچ‌وقت یک‌جا داده نمی‌شود.",
+  microStepOf: "قدم {a} از {b}",
+  microGrammarSub: "{a} — قدم {b} از {c} (فقط یک نکته)",
+  microGrammarQuizSub: "{a} — قدم پایانی: آزمون کوتاه فصل",
+  microDoneNext: "خواندم، قدم بعدی",
+  microQuizStart: "شروع آزمون کوتاه فصل",
+  microBackToday: "بازگشت به برنامه امروز",
+  microFullChapter: "مشاهده فصل کامل",
+  microWritingSub: "فقط یک تمرین نوشتاری کوتاه",
+  microReadingSub: "فقط یک گفت‌وگو یا داستان کوتاه",
+  microSpeakingSub: "فقط یک تمرین کوتاه گفتار",
+  microListeningSub: "فقط یک دیکته کوتاه",
+  homeStepSpeaking: "گفتار و شنیدن",
+  microQuestion: "حالا یک سؤال از همین نکته",
+  microCorrectWhy: "درست گفتی. چرا؟",
+  microWrongWhy: "پاسخ درست این است؛ چرا؟",
+  microAnswerFirst: "اول به سؤال پاسخ بده",
   homePath: "نقشه مسیر A1 تا C1",
   homePathSub: "هر جلد با واژه‌ها و زیرسطح گرامرش؛ درصدها انجام‌شده تقسیم بر کل‌اند",
   homeVolume: "جلد {a}",
@@ -1677,7 +1721,9 @@ Object.assign(STR.fa, {
   grammarExplainLabel: "توضیح",
   grammarMistakeLabel: "اشتباه رایج",
   navMenu: "منو",
-  navTheme: "تغییر حالت شب و روز",
+  primaryNav: "ناوبری اصلی",
+  homeYouAreHere: "الان اینجایی: {a}",
+  navTheme: "تغییر تم روشن و AMOLED",
   navCalendar: "تقویم و استریک"
 });
 Object.assign(STR.en, {
@@ -1696,6 +1742,24 @@ Object.assign(STR.en, {
   homeStepDone: "Done",
   homeStepCurrent: "Current step",
   homeStepUpcoming: "Up next",
+  homeStartHere: "Start here",
+  homeMicroNote: "Small, steady steps: one small step per skill each day; a whole grammar chapter is never given at once.",
+  microStepOf: "Step {a} of {b}",
+  microGrammarSub: "{a} — step {b} of {c} (one point only)",
+  microGrammarQuizSub: "{a} — final step: short chapter quiz",
+  microDoneNext: "Done, next step",
+  microQuizStart: "Start the short chapter quiz",
+  microBackToday: "Back to today's plan",
+  microFullChapter: "View the full chapter",
+  microWritingSub: "Just one short writing task",
+  microReadingSub: "Just one short dialogue or story",
+  microSpeakingSub: "Just one short speaking drill",
+  microListeningSub: "Just one short dictation",
+  homeStepSpeaking: "Speaking and listening",
+  microQuestion: "Now one question on this point",
+  microCorrectWhy: "Correct. Why?",
+  microWrongWhy: "The correct answer is this; why?",
+  microAnswerFirst: "Answer the question first",
   homePath: "Path map A1 to C1",
   homePathSub: "Each volume with its words and grammar sublevel; percentages are completed divided by total",
   homeVolume: "Volume {a}",
@@ -1740,14 +1804,16 @@ Object.assign(STR.en, {
   grammarExplainLabel: "Explanation",
   grammarMistakeLabel: "Common mistake",
   navMenu: "Menu",
-  navTheme: "Toggle light and dark theme",
+  primaryNav: "Primary navigation",
+  homeYouAreHere: "You are here: {a}",
+  navTheme: "Toggle light and AMOLED theme",
   navCalendar: "Calendar and streak"
 });
 
 const SETTINGS_KEY = "de-settings-v1";
 const DEFAULT_SETTINGS = {
   lang: null,
-  theme: "dark",
+  theme: "amoled",
   sound: true,
   faSize: 1,
   deSize: 1,
@@ -1765,12 +1831,19 @@ function loadSettings() {
   if (s.theme == null) {
     try {
       const old = localStorage.getItem("theme");
-      if (old === "dark" || old === "light") s.theme = old;
+      if (old === "dark" || old === "amoled") s.theme = "amoled";
+      else if (old === "light") s.theme = "light";
     } catch (e) {}
   }
   const out = Object.assign({}, DEFAULT_SETTINGS, s);
   if (["fa", "en"].indexOf(out.lang) === -1) out.lang = null;
-  if (["dark", "light", "system", "amoled"].indexOf(out.theme) === -1) out.theme = DEFAULT_SETTINGS.theme;
+  if (out.theme === "dark") out.theme = "amoled";
+  else if (out.theme === "system") {
+    let prefersDark = false;
+    try { prefersDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) {}
+    out.theme = prefersDark ? "amoled" : "light";
+  }
+  if (["light", "amoled"].indexOf(out.theme) === -1) out.theme = DEFAULT_SETTINGS.theme;
   if (typeof out.sound !== "boolean") out.sound = DEFAULT_SETTINGS.sound;
   if ([0.9, 1, 1.15].indexOf(out.faSize) === -1) out.faSize = DEFAULT_SETTINGS.faSize;
   if ([0.9, 1, 1.15].indexOf(out.deSize) === -1) out.deSize = DEFAULT_SETTINGS.deSize;
@@ -1780,6 +1853,14 @@ function loadSettings() {
   return out;
 }
 let settings = loadSettings();
+function normalizeThemeValue(v) {
+  if (v === "light" || v === "amoled") return v;
+  if (v === "dark") return "amoled";
+  if (v === "system") {
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "amoled" : "light"; } catch (e) { return "amoled"; }
+  }
+  return DEFAULT_SETTINGS.theme;
+}
 function saveSettings() {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
 }
@@ -2605,8 +2686,7 @@ function playFeedback(kind) {
   }
 }
 function audioButton(text, label, article, extra) {
-  const icon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>`;
-  return `<span class="audio-group"><button class="audio-btn" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} aria-label="${escapeHtml(label || (t("playPron") + " " + text))}">${icon}<span>${t("play")}</span></button><button class="audio-btn slow" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} data-rate="0.5" aria-label="${t("slowPron")} ${escapeHtml(text)}">${icon}<span>${t("slowPlay")}</span></button></span>`;
+  return `<span class="audio-group"><button class="audio-btn" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} aria-label="${escapeHtml(label || (t("playPron") + " " + text))}">${svgIcon("volume")}<span>${t("play")}</span></button><button class="audio-btn slow" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} data-rate="0.5" aria-label="${t("slowPron")} ${escapeHtml(text)}">${svgIcon("gauge")}<span>${t("slowPlay")}</span></button></span>`;
 }
 
 function categoryLabel(cat) {
@@ -3530,8 +3610,8 @@ function convBubbleHtml(line, stepIdx, mark, correctionLabel) {
     <div class="conv-bubble-head">
       <span class="conv-avatar conv-avatar-${sp}">${escapeHtml(name.charAt(0))}</span>
       <span class="conv-name">${name}</span>
-      ${mark === "correct" ? `<span class="conv-mark conv-mark-ok">✓</span>` : ""}
-      ${mark === "wrong" ? `<span class="conv-mark conv-mark-bad">✕</span>` : ""}
+      ${mark === "correct" ? `<span class="conv-mark conv-mark-ok" aria-hidden="true">${svgIcon("check")}</span>` : ""}
+      ${mark === "wrong" ? `<span class="conv-mark conv-mark-bad" aria-hidden="true">${svgIcon("x")}</span>` : ""}
     </div>
     ${correctionLabel ? `<div class="conv-correction-label">${escapeHtml(correctionLabel)}</div>` : ""}
     <div class="conv-de grammar-forms" dir="ltr">${masked ? `<span class="conv-masked">• • •</span>` : escapeHtml(line.d)}</div>
@@ -4335,7 +4415,7 @@ function openGrammarLevel(id) {
         <span class="grammar-chapter-num side-badge">${num(idx + 1)}</span>
         <span class="grammar-chapter-title">${escapeHtml(en ? ch.title_en : ch.title_fa)}</span>
         <span class="grammar-chapter-meta">${escapeHtml(t("grammarChapterOf", { a: num(idx + 1), b: num(lv.chapters.length) }))}</span>
-        ${grammarChapterDone(ch.id) ? `<span class="grammar-chapter-done" aria-hidden="true">✓</span>` : ""}
+        ${grammarChapterDone(ch.id) ? `<span class="grammar-chapter-done" aria-hidden="true">${svgIcon("check")}</span>` : ""}
       </button>`).join("")}
     </div>
     <button class="quiz-btn" type="button" id="grammarReviewBtn">${t("grammarReviewBtn")}</button>
@@ -4405,6 +4485,14 @@ function grammarInlineParts(txt) {
   var i = 0;
   while (i < txt.length) {
     var c = txt.charAt(i);
+    if (c === "(" && i > 0 && /[A-Za-zÄÖÜäöüß]/.test(txt.charAt(i - 1))) {
+      var closeInline = grammarParenClose(txt, i);
+      if (closeInline > i && closeInline + 1 < txt.length && /[A-Za-zÄÖÜäöüß]/.test(txt.charAt(closeInline + 1))) {
+        out += '<span dir="ltr" class="grammar-de">' + escapeHtml(txt.slice(i, closeInline + 1)) + "</span>";
+        i = closeInline + 1;
+        continue;
+      }
+    }
     if (c === "(" || c === "«" || c === "[") {
       var j = grammarParenClose(txt, i);
       if (j > i) {
@@ -4531,41 +4619,125 @@ function grammarIsGermanForms(txt) {
   });
   return deScore > enScore;
 }
-function grammarItemsOut(parts) {
-  var pairs = grammarItemsNorm(parts);
-  var out = "";
-  for (var j = 0; j < pairs.length; j++) {
-    var forms = grammarIsGermanForms(pairs[j][0]);
-    var cls = forms ? "grammar-item grammar-forms" : "grammar-item grammar-explain";
-    var dir = forms ? "ltr" : (isFaText(pairs[j][0]) ? "rtl" : "ltr");
-    out += '<span class="' + cls + '" dir="' + dir + '">' + grammarInlineHtml(pairs[j][0]) + escapeHtml(pairs[j][1] || "") + "</span>";
-  }
-  return out;
-}
-function grammarItemsHtml(rest) {
+function grammarListItems(rest) {
   var semi = grammarItemsNorm(grammarSplitItems(rest, "semi"));
-  if (semi.length >= 3) return grammarItemsOut(grammarSplitItems(rest, "semi"));
+  if (semi.length >= 3) return semi.map(function (p) { return p[0]; });
   var sent = grammarItemsNorm(grammarSplitItems(rest, "sent"));
-  if (sent.length >= 4) return grammarItemsOut(grammarSplitItems(rest, "sent"));
+  if (sent.length >= 4) return sent.map(function (p) { return p[0]; });
   var comma = grammarItemsNorm(grammarSplitItems(rest, "comma"));
   var commaShort = comma.filter(function (p) { return p[0].trim().length <= 80; }).length;
   var commaLatin = comma.filter(function (p) { return /[A-Za-zÄÖÜäöüß0-9]/.test(p[0]); }).length;
   var commaLong = comma.filter(function (p) { return p[0].trim().length > 80; }).length;
   var commaMax = 0;
   comma.forEach(function (p) { if (p[0].trim().length > commaMax) commaMax = p[0].trim().length; });
-  if (comma.length >= 5 && commaLatin >= 3 && (commaShort >= comma.length - 1 || (commaLong <= 2 && commaMax <= 160))) return grammarItemsOut(grammarSplitItems(rest, "comma"));
-  if (isFaText(rest)) {
-    var commaLat = grammarItemsNorm(grammarSplitItems(rest, "commaLat"));
-    var commaLatShort = commaLat.filter(function (p) { return p[0].trim().length <= 80; }).length;
-    var commaLatLatin = commaLat.filter(function (p) { return /[A-Za-zÄÖÜäöüß0-9]/.test(p[0]); }).length;
-    if (commaLat.length >= 5 && commaLatShort >= commaLat.length - 1 && commaLatLatin >= 3 && grammarCommaLatOk(commaLat)) return grammarItemsOut(grammarSplitItems(rest, "commaLat"));
-  }
+  if (comma.length >= 5 && commaLatin >= 3 && (commaShort >= comma.length - 1 || (commaLong <= 2 && commaMax <= 160))) return comma.map(function (p) { return p[0]; });
+  var commaLat = grammarItemsNorm(grammarSplitItems(rest, "commaLat"));
+  var commaLatShort = commaLat.filter(function (p) { return p[0].trim().length <= 80; }).length;
+  var commaLatLatin = commaLat.filter(function (p) { return /[A-Za-zÄÖÜäöüß0-9]/.test(p[0]); }).length;
+  if (commaLat.length >= 5 && commaLatShort >= commaLat.length - 1 && commaLatLatin >= 3 && (isFaText(rest) ? grammarCommaLatOk(commaLat) : commaLatShort === commaLat.length)) return commaLat.map(function (p) { return p[0]; });
+  var mixed = [];
+  grammarItemsNorm(grammarSplitItems(rest, "comma")).forEach(function (piece) {
+    grammarItemsNorm(grammarSplitItems(piece[0], "commaLat")).forEach(function (sub2) { mixed.push(sub2[0]); });
+  });
+  var mixedShort = mixed.filter(function (it) { return it.trim().length <= 90; }).length;
+  if (mixed.length >= 6 && mixedShort >= mixed.length - 1) return mixed;
   var sub = grammarItemsNorm(grammarSplitItems(rest, "sub"));
   var subLatin = sub.filter(function (p) { return /[A-Za-zÄÖÜäöüß0-9]/.test(p[0]); }).length;
-  if (sub.length >= 3 && subLatin >= 3) return grammarItemsOut(grammarSplitItems(rest, "sub"));
-  var num = grammarItemsNorm(grammarSplitItems(rest, "num"));
-  if (num.length >= 3) return grammarItemsOut(grammarSplitItems(rest, "num"));
-  return grammarInlineHtml(rest);
+  if (sub.length >= 3 && subLatin >= 3) return sub.map(function (p) { return p[0]; });
+  var numItems = grammarItemsNorm(grammarSplitItems(rest, "num"));
+  if (numItems.length >= 3) return numItems.map(function (p) { return p[0]; });
+  return null;
+}
+function grammarIsGermanChunk(txt) {
+  var t = String(txt || "").trim();
+  if (!t || isFaText(t) || !/[A-Za-zÄÖÜäöüß]/.test(t)) return false;
+  if (grammarIsGermanForms(t)) return true;
+  if (/[äöüßÄÖÜ]/.test(t)) return true;
+  var englishWords = ["the", "and", "is", "are", "you", "your", "with", "for", "this", "that", "when", "use", "used", "means", "form", "forms", "example", "note", "rule", "article", "noun", "verb", "plural", "singular", "case", "ending", "endings", "word", "words", "sentence", "before", "after", "only", "always", "never", "often", "also", "foreign", "long", "short", "vowel", "letter", "letters"];
+  var tokens = t.replace(/[^A-Za-zÄÖÜäöüß\- ]/g, " ").split(/\s+/).filter(Boolean);
+  if (tokens.some(function (w) { return englishWords.indexOf(w.toLowerCase()) !== -1; })) return false;
+  if (t.indexOf(",") !== -1 && tokens.length >= 2) return true;
+  if (tokens.some(function (w) { return /-$/.test(w) || /^-/.test(w); })) return true;
+  return settings.lang !== "en";
+}
+function grammarExtractForms(item) {
+  var forms = [];
+  var main = "";
+  var i = 0;
+  var txt = String(item || "");
+  while (i < txt.length) {
+    var c = txt.charAt(i);
+    if (c === "(" && i > 0 && /[A-Za-zÄÖÜäöüß]/.test(txt.charAt(i - 1))) {
+      var closeInline = grammarParenClose(txt, i);
+      if (closeInline > i && closeInline + 1 < txt.length && /[A-Za-zÄÖÜäöüß]/.test(txt.charAt(closeInline + 1))) {
+        main += txt.slice(i, closeInline + 1);
+        i = closeInline + 1;
+        continue;
+      }
+    }
+    if (c === "(" || c === "«" || c === "[") {
+      var j = grammarParenClose(txt, i);
+      if (j > i) {
+        var inner = txt.slice(i + 1, j).trim();
+        if (grammarIsGermanChunk(inner)) {
+          forms.push(inner);
+          i = j + 1;
+          continue;
+        }
+      }
+    }
+    main += c;
+    i++;
+  }
+  main = main.replace(/\s+([،؛,.!?؟:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  main = main.replace(/([:：])\s*[؛;,،]+\s*/g, "$1 ").replace(/\s*[؛;]+\s*(?=[؛;]|$)/g, "").replace(/^[؛;,،\s]+/, "").replace(/\s{2,}/g, " ").trim();
+  if (!main && forms.length) return { main: "", forms: forms };
+  var colon = main.match(/^([\s\S]*?:)\s+([^:]+)$/);
+  if (colon && isFaText(colon[1]) && grammarIsGermanChunk(colon[2]) && !isFaText(colon[2])) {
+    forms.push(colon[2].trim());
+    main = colon[1].trim();
+  }
+  if (main && !isFaText(main) && grammarIsGermanChunk(main)) {
+    forms.unshift(main);
+    main = "";
+  }
+  return { main: main, forms: forms };
+}
+function grammarItemHtml(item) {
+  var parts = grammarExtractForms(item);
+  var explainDir = /[\u0627-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/.test(parts.main) ? "rtl" : "ltr";
+  var html = "";
+  if (parts.main) {
+    html += '<p class="grammar-explain-block grammar-explain" dir="' + explainDir + '"' + (explainDir === "ltr" && settings.lang === "en" ? ' lang="en"' : "") + ">" + grammarInlineHtml(parts.main) + "</p>";
+  }
+  if (parts.forms.length) {
+    html += '<p class="grammar-forms-block grammar-forms" dir="ltr" lang="de" aria-label="' + escapeHtml(t("grammarFormsLabel")) + '">' +
+      parts.forms.map(function (f) { return '<span class="grammar-form-chip" dir="ltr" lang="de">' + grammarInlineHtml(f) + "</span>"; }).join("") + "</p>";
+  }
+  return html;
+}
+function grammarExampleCardsHtml(rest) {
+  var cards = [];
+  var re = /([^()«»]+?)\s*\(([^()]*)\)/g;
+  var m;
+  var consumed = 0;
+  while ((m = re.exec(rest)) !== null) {
+    var de = m[1].trim();
+    var tr = m[2].trim();
+    if (!de || !tr || isFaText(de) || !/[A-Za-zÄÖÜäöüß]/.test(de)) return null;
+    if (settings.lang !== "en" && !isFaText(tr)) return null;
+    cards.push({ de: de, tr: tr });
+    consumed = re.lastIndex;
+  }
+  if (!cards.length || rest.slice(consumed).trim() !== "") return null;
+  return '<div class="grammar-example-cards">' + cards.map(function (card) {
+    var trDir = isFaText(card.tr) ? "rtl" : "ltr";
+    return '<div class="grammar-example grammar-example-card">' +
+      '<p class="grammar-example-de grammar-forms" dir="ltr" lang="de">' + escapeHtml(card.de) + "</p>" +
+      '<p class="grammar-example-tr grammar-explain" dir="' + trDir + '">' + grammarInlineHtml(card.tr) + "</p>" +
+      (audioFileFor(card.de) ? '<div class="grammar-example-audio">' + audioButton(card.de, undefined, "") + "</div>" : "") +
+      "</div>";
+  }).join("") + "</div>";
 }
 function grammarParaKind(label) {
   if (!label) return "";
@@ -4576,44 +4748,71 @@ function grammarParaKind(label) {
   if (t.indexOf("اشتباه رایج") === 0 || t.indexOf("Common mistake") === 0) return "grammar-mistake";
   return "";
 }
-function grammarParaHtml(txt) {
-  var isGerman = !isFaText(txt) && /[A-Za-zÄÖÜäöüß]/.test(txt);
-  var dir = isGerman ? "ltr" : "rtl";
-  var cls = "grammar-p";
+function grammarBlockHtml(txt, index) {
   var m = txt.match(/^([^:؛;.!?؟]{2,40}):\s+(\S[\s\S]*)$/);
-  var labelHtml = "";
+  var label = "";
   var rest = txt;
+  var kind = "";
   if (m) {
-    var kind = grammarParaKind(m[1]);
-    if (kind) cls += " " + kind;
-    labelHtml = '<strong class="grammar-label">' + grammarInlineHtml(m[1] + ":") + "</strong> ";
+    label = m[1].trim();
     rest = m[2];
-  } else if (grammarIsGermanForms(txt)) {
-    cls += " grammar-forms";
+    kind = grammarParaKind(label);
   }
-  return '<p class="' + cls + '" dir="' + dir + '">' + labelHtml + grammarItemsHtml(rest) + "</p>";
+  var bodyHtml = "";
+  if (kind === "grammar-para-example") bodyHtml = grammarExampleCardsHtml(rest) || "";
+  if (!bodyHtml) {
+    var items = grammarListItems(rest);
+    if (items && items.length >= 3) {
+      var shortItems = items.filter(function (it) { return it.trim().length <= 28; }).length;
+      var listCls = items.length >= 8 && shortItems >= items.length - 2 ? "grammar-list grammar-item-grid" : "grammar-list";
+      bodyHtml = '<ul class="' + listCls + '">' + items.map(function (it) {
+        return '<li class="grammar-list-item">' + grammarItemHtml(it.trim()) + "</li>";
+      }).join("") + "</ul>";
+    } else {
+      bodyHtml = '<div class="grammar-block-body">' + grammarItemHtml(rest) + "</div>";
+    }
+  }
+  var headHtml = '<div class="grammar-block-head"><span class="grammar-block-num side-badge" aria-hidden="true">' + num(index + 1) + "</span>" +
+    (label ? '<h3 class="grammar-h grammar-block-title" dir="' + (isFaText(label) ? "rtl" : "ltr") + '">' + grammarInlineHtml(label + ":") + "</h3>" : "") + "</div>";
+  return '<section class="grammar-block' + (kind ? " " + kind : "") + '">' + headHtml + bodyHtml + "</section>";
 }
-function grammarBodyHtml(body) {
+function grammarBodyBlocks(body) {
   var lines = body.split("\n").filter(function (p) { return p.trim() !== ""; });
   var out = [];
   var i = 0;
+  var blockIndex = 0;
   while (i < lines.length) {
     var txt = lines[i].trim();
     if (grammarTableRow(txt)) {
       var rows = [];
       var j = i;
       while (j < lines.length && grammarTableRow(lines[j].trim())) { rows.push(lines[j].trim()); j++; }
-      if (rows.length >= 3) { out.push(grammarTableHtml(rows)); i = j; continue; }
+      if (rows.length >= 3) {
+        out.push('<section class="grammar-block grammar-block-table"><div class="grammar-block-head"><span class="grammar-block-num side-badge" aria-hidden="true">' + num(blockIndex + 1) + "</span></div>" + grammarTableHtml(rows) + "</section>");
+        blockIndex++;
+        i = j;
+        continue;
+      }
     }
     if (/:\s*$/.test(txt) && i + 1 < lines.length && grammarTableRow(lines[i + 1].trim())) {
-      out.push('<h3 class="grammar-h grammar-explain" dir="' + (isFaText(txt) ? "rtl" : "ltr") + '">' + grammarInlineHtml(txt) + "</h3>");
-      i++;
-      continue;
+      var tableRows = [];
+      var k = i + 1;
+      while (k < lines.length && grammarTableRow(lines[k].trim())) { tableRows.push(lines[k].trim()); k++; }
+      if (tableRows.length >= 3) {
+        out.push('<section class="grammar-block grammar-block-table"><div class="grammar-block-head"><span class="grammar-block-num side-badge" aria-hidden="true">' + num(blockIndex + 1) + '</span><h3 class="grammar-h grammar-block-title" dir="' + (isFaText(txt) ? "rtl" : "ltr") + '">' + grammarInlineHtml(txt) + "</h3></div>" + grammarTableHtml(tableRows) + "</section>");
+        blockIndex++;
+        i = k;
+        continue;
+      }
     }
-    out.push(grammarParaHtml(txt));
+    out.push(grammarBlockHtml(txt, blockIndex));
+    blockIndex++;
     i++;
   }
-  return out.join("");
+  return out;
+}
+function grammarBodyHtml(body) {
+  return grammarBodyBlocks(body).join("");
 }
 function openGrammarChapter(lvId, chId) {
   const chapterFromToday = todayMode;
@@ -4647,20 +4846,20 @@ function openGrammarChapter(lvId, chId) {
   const body = en ? ch.body_en : ch.body_fa;
   const chapterIndex = lv.chapters.findIndex(c => c.id === ch.id);
   const examples = ch.examples.map(ex => `
-    <div class="grammar-example">
-      <div class="grammar-example-de grammar-forms" dir="ltr">${escapeHtml(ex.d)}</div>
-      <div class="grammar-example-fa grammar-explain" dir="rtl">${grammarInlineHtml(ex.f)}</div>
-      <div class="grammar-example-en grammar-explain" dir="ltr">${escapeHtml(ex.e)}</div>
+    <article class="grammar-example grammar-example-card">
+      <p class="grammar-example-de grammar-forms" dir="ltr" lang="de">${escapeHtml(ex.d)}</p>
+      <p class="grammar-example-fa grammar-explain" dir="rtl" lang="fa">${grammarInlineHtml(ex.f)}</p>
+      <p class="grammar-example-en grammar-explain" dir="ltr" lang="en">${escapeHtml(ex.e)}</p>
       ${audioFileFor(ex.d) ? `<div class="grammar-example-audio">${audioButton(ex.d, undefined, "")}</div>` : ""}
-    </div>`).join("");
+    </article>`).join("");
   grid.innerHTML = `
   <div class="grammar-view">
     <div class="grammar-head">
-      <div class="grammar-head-sub">${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)} · ${escapeHtml(t("grammarChapterOf", { a: num(chapterIndex + 1), b: num(lv.chapters.length) }))}</div>
-      <h2>${escapeHtml(en ? ch.title_en : ch.title_fa)}</h2>
+      <div class="grammar-head-sub"><span class="grammar-chapter-chip side-badge">${escapeHtml(t("grammarChapterOf", { a: num(chapterIndex + 1), b: num(lv.chapters.length) }))}</span><span>${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)}</span></div>
+      <h2 class="grammar-chapter-heading">${escapeHtml(en ? ch.title_en : ch.title_fa)}</h2>
     </div>
     <div class="grammar-body">${grammarBodyHtml(body)}</div>
-    <div class="grammar-examples-title">${t("grammarExamples")}</div>
+    <h2 class="grammar-examples-title">${t("grammarExamples")}</h2>
     <div class="grammar-examples">${examples}</div>
     <div class="grammar-actions">
       <button class="quiz-btn" type="button" id="grammarChapterQuizBtn">${t("grammarQuizBtn")}</button>
@@ -5119,6 +5318,173 @@ function nextTodayReading() {
   if (tx) return { kind: "text", id: tx.id };
   return null;
 }
+
+const MICRO_KEY = "de-micro-v1";
+function loadMicro() {
+  try {
+    const o = JSON.parse(localStorage.getItem(MICRO_KEY) || "{}");
+    if (o && typeof o === "object") return { grammar: (o.grammar && typeof o.grammar === "object") ? o.grammar : {} };
+  } catch (e) {}
+  return { grammar: {} };
+}
+function saveMicro(o) {
+  try { localStorage.setItem(MICRO_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function grammarChapterBlockCount(ch) {
+  return grammarBodyBlocks(ch.body_fa || "").length;
+}
+function grammarMicroState(lvId, ch) {
+  const total = grammarChapterBlockCount(ch);
+  if (grammarChapterDone(ch.id)) return { lv: lvId, ch: ch, step: total, total: total, quizPending: false, chapterDone: true };
+  const stored = parseInt(loadMicro().grammar[ch.id], 10) || 0;
+  const step = Math.max(0, Math.min(total, stored));
+  return { lv: lvId, ch: ch, step: step, total: total, quizPending: step >= total, chapterDone: false };
+}
+function nextGrammarMicro() {
+  const lv = GRAMMAR.levels[todayLevel() - 1];
+  if (!lv) return null;
+  for (let i = 0; i < lv.chapters.length; i++) {
+    const st = grammarMicroState(lv.id, lv.chapters[i]);
+    if (!st.chapterDone) return st;
+  }
+  const last = lv.chapters[lv.chapters.length - 1];
+  return last ? grammarMicroState(lv.id, last) : null;
+}
+function grammarMicroProgress(levelNum) {
+  const lv = GRAMMAR.levels[levelNum - 1];
+  if (!lv) return { done: 0, total: 0, pct: 0 };
+  let done = 0, total = 0;
+  lv.chapters.forEach(ch => {
+    const st = grammarMicroState(lv.id, ch);
+    total += st.total + 1;
+    done += st.chapterDone ? st.total + 1 : st.step;
+  });
+  return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+function microQuestionFor(st) {
+  const qs = grammarQuestionsForChapter(st.lv, st.ch.id);
+  if (!qs.length) return null;
+  return qs[st.step % qs.length];
+}
+function microQuestionHtml(st, q) {
+  if (!q) return "";
+  const en = settings.lang === "en";
+  return "<section class=\"today-section micro-question\" id=\"microQuestion\">" +
+    "<h3 class=\"today-section-title\">" + escapeHtml(t("microQuestion")) + "</h3>" +
+    "<p class=\"grammar-explain-block grammar-explain micro-question-prompt\" dir=\"" + (en ? "ltr" : "rtl") + "\">" + escapeHtml(q.prompt) + "</p>" +
+    "<div class=\"quiz-options micro-options\">" +
+    q.options.map((opt, i) => "<button class=\"quiz-option micro-option\" type=\"button\" data-micro-opt=\"" + i + "\" dir=\"" + q.optionsDir + "\"><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + escapeHtml(opt) + "</span></button>").join("") +
+    "</div><div class=\"micro-feedback\" id=\"microFeedback\" aria-live=\"polite\" hidden></div></section>";
+}
+function openGrammarMicro() {
+  const st = nextGrammarMicro();
+  if (!st) { openToday(); return; }
+  const en = settings.lang === "en";
+  const ch = st.ch;
+  navPush("grammar-micro:" + st.lv + ":" + ch.id, navCurrentRestore());
+  resetViewState();
+  closeQuiz();
+  todayMode = true;
+  grammarMode = true;
+  convMode = false;
+  storyMode = false;
+  activeGrammar = { lv: st.lv, ch: ch.id };
+  setTopbarIcon("grammar");
+  recordLastView("today");
+  const qb = $("levelQuizBtn");
+  if (qb) qb.style.display = "none";
+  const toolbar = document.querySelector(".toolbar");
+  if (toolbar) toolbar.style.display = "none";
+  const tools = $("levelTools");
+  if (tools) tools.style.display = "none";
+  const empty = $("empty");
+  if (empty) empty.style.display = "none";
+  const grid = $("grid");
+  if (grid) grid.style.display = "";
+  const title = en ? ch.title_en : ch.title_fa;
+  const microQ = st.quizPending ? null : microQuestionFor(st);
+  const stepLabel = st.quizPending
+    ? t("microGrammarQuizSub", { a: title })
+    : t("microGrammarSub", { a: title, b: num(st.step + 1), c: num(st.total) });
+  let bodyHtml = "";
+  if (st.quizPending) {
+    bodyHtml = "<div class=\"grammar-block grammar-mistake\"><div class=\"grammar-block-body\"><p class=\"grammar-explain-block grammar-explain\">" + escapeHtml(stepLabel) + "</p></div></div>";
+  } else {
+    const blocks = grammarBodyBlocks(en ? ch.body_en : ch.body_fa);
+    bodyHtml = blocks[Math.min(st.step, blocks.length - 1)] || "";
+  }
+  grid.innerHTML = "<div class=\"grammar-view micro-view\">" +
+    "<div class=\"grammar-head\"><div class=\"grammar-head-sub\"><span class=\"grammar-chapter-chip side-badge\">" + escapeHtml(t("microStepOf", { a: num(Math.min(st.step + 1, st.total + 1)), b: num(st.total + 1) })) + "</span><span>" + escapeHtml(t("homeMicroNote")) + "</span></div>" +
+    "<h2 class=\"grammar-chapter-heading\">" + escapeHtml(title) + "</h2>" +
+    "<div class=\"today-stat-line\">" + escapeHtml(stepLabel) + "</div></div>" +
+    "<div class=\"grammar-body micro-body\">" + bodyHtml + "</div>" +
+    (st.quizPending ? "" : microQuestionHtml(st, microQ)) +
+    "<div class=\"grammar-actions micro-actions\">" +
+    (st.quizPending
+      ? "<button class=\"quiz-btn\" type=\"button\" id=\"microQuizBtn\">" + escapeHtml(t("microQuizStart")) + "</button>"
+      : "<button class=\"quiz-btn\" type=\"button\" id=\"microDoneBtn\" disabled>" + escapeHtml(t("microAnswerFirst")) + "</button>") +
+    "<button class=\"quiz-close\" type=\"button\" id=\"microFullBtn\">" + escapeHtml(t("microFullChapter")) + "</button>" +
+    "<button class=\"quiz-close\" type=\"button\" id=\"microBackBtn\">" + escapeHtml(t("microBackToday")) + "</button>" +
+    "</div></div>";
+  const countEl = $("count");
+  if (countEl) countEl.textContent = t("homeStepGrammar");
+  const doneBtn = $("microDoneBtn");
+  if (doneBtn) doneBtn.addEventListener("click", () => {
+    const micro = loadMicro();
+    micro.grammar[ch.id] = Math.min(st.total, st.step + 1);
+    saveMicro(micro);
+    recordDayTaught("grammar", ch.id);
+    openHome();
+  });
+  if (!st.quizPending) {
+    const q = microQ;
+    if (q) {
+      grid.querySelectorAll("[data-micro-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = parseInt(btn.dataset.microOpt, 10);
+          const correct = chosen === q.correctIndex;
+          grid.querySelectorAll("[data-micro-opt]").forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.correctIndex) b.classList.add("correct");
+            else if (i === chosen) b.classList.add("wrong");
+          });
+          const explain = en ? (q.explain_en || q.explain) : (q.explain_fa || q.explain);
+          const fb = $("microFeedback");
+          if (fb) {
+            fb.hidden = false;
+            fb.className = "micro-feedback " + (correct ? "correct" : "wrong");
+            fb.innerHTML = "<div class=\"grammar-explain-block grammar-explain\" dir=\"" + (en ? "ltr" : "rtl") + "\"><strong>" +
+              escapeHtml(t(correct ? "microCorrectWhy" : "microWrongWhy")) + "</strong> " +
+              (correct ? "" : escapeHtml(q.options[q.correctIndex]) + " — ") +
+              escapeHtml(explain || "") + "</div>";
+          }
+          if (correct) {
+            if (typeof awardAction === "function") awardAction("quizCorrect");
+          } else {
+            recordMistake({ source: "grammar-micro", skill: "grammar", key: ch.id, prompt: q.prompt, chosen: q.options[chosen], correct: q.options[q.correctIndex], explanationFa: q.explain_fa || "", explanationEn: q.explain_en || "", audioKey: q.word && q.word.d ? q.word.d : "" });
+          }
+          if (doneBtn) { doneBtn.disabled = false; doneBtn.textContent = t("microDoneNext"); }
+        });
+      });
+    } else if (doneBtn) {
+      doneBtn.disabled = false;
+      doneBtn.textContent = t("microDoneNext");
+    }
+  }
+  const quizBtn = $("microQuizBtn");
+  if (quizBtn) quizBtn.addEventListener("click", () => {
+    recordDayTaught("grammar", ch.id);
+    const qs = grammarQuestionsForChapter(st.lv, ch.id);
+    startQuiz({ id: "grammar-" + ch.id, title: t("quizGrammar") + " — " + title, questions: qs }, undefined, true);
+  });
+  const fullBtn = $("microFullBtn");
+  if (fullBtn) fullBtn.addEventListener("click", () => openGrammarChapter(st.lv, ch.id));
+  const backBtn = $("microBackBtn");
+  if (backBtn) backBtn.addEventListener("click", () => openToday());
+  syncNavCurrent("today");
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 function openTodaySkill(kind) {
   const lvl = todayLevel();
   if (kind === "vocab") {
@@ -5129,10 +5495,17 @@ function openTodaySkill(kind) {
     return;
   }
   if (kind === "grammar") {
-    const g = nextTodayGrammar();
-    if (!g) return;
-    recordDayTaught("grammar", g.ch);
-    openGrammarChapter(g.lv, g.ch);
+    openGrammarMicro();
+    return;
+  }
+  if (kind === "speaking") {
+    recordDayTaught("speaking", "speak");
+    if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer();
+    return;
+  }
+  if (kind === "listening") {
+    recordDayTaught("listening", "dict");
+    openDictation();
     return;
   }
   if (kind === "writing") {
@@ -7475,11 +7848,12 @@ function renderToday() {
       "<div class=\"today-stat-line\">" + t("retention", { a: num(fc.retention) }) + "</div>" +
       "<div class=\"today-stat-line\">" + t("weekXp", { a: num(week.thisWeek) }) + " · " + t("weekXpVs", { a: num(week.lastWeek) }) + "</div>" +
     "</div>" +
+    "<div class=\"today-note micro-note\">" + escapeHtml(t("homeMicroNote")) + "</div>" +
     "<div class=\"today-section\">" +
       "<div class=\"today-section-title\">" + t("todaySkills") + " — " + t("todayLevelLine", { a: num(lvl) }) + "</div>" +
       "<div class=\"today-stat-line\">" + escapeHtml(levelTitle(levelObj)) + "</div>" +
       skillRow("Vocab", "book", "skillVocab", tracks.vocab, taughtCount("vocab"), plan.due > 0 ? t("planReview", { a: num(plan.due) }) : "") +
-      skillRow("Grammar", "type", "skillGrammar", tracks.grammar, taughtCount("grammar"), "") +
+      skillRow("Grammar", "type", "skillGrammar", tracks.grammar, taughtCount("grammar"), (function () { const m = nextGrammarMicro(); if (!m) return ""; const ttl = settings.lang === "en" ? m.ch.title_en : m.ch.title_fa; return m.quizPending ? t("microGrammarQuizSub", { a: ttl }) : t("microGrammarSub", { a: ttl, b: num(m.step + 1), c: num(m.total) }); })()) +
       skillRow("Writing", "file", "skillWriting", tracks.writing, taughtCount("writing"), "") +
       skillRow("Reading", "chat", "skillReading", tracks.reading, taughtCount("reading"), "") +
       "<button class=\"today-row\" type=\"button\" id=\"todayExamBtn\"" + (examQs.length ? "" : " disabled") + ">" +
@@ -9158,7 +9532,7 @@ function answerQuiz(chosenIdx) {
           <button class="quiz-grade" type="button" data-grade="2">${t("hard")}</button>
           <button class="quiz-grade ok" type="button" data-grade="3">${t("good")}</button>
           <button class="quiz-grade easy" type="button" data-grade="4">${t("easy")}</button>
-          <button class="quiz-grade known" type="button" data-known="1">✓ ${t("markKnown")}</button>
+          <button class="quiz-grade known" type="button" data-known="1">${svgIcon("check")} ${t("markKnown")}</button>
         </div>`;
       fb.appendChild(gradeRow);
       gradeRow.querySelectorAll(".quiz-grade").forEach(btn => {
@@ -9304,23 +9678,29 @@ function renderQuizResults() {
 
 const ACCENT_NAMES = ["blue", "violet", "teal", "rose", "green", "indigo", "amber", "cyan"];
 function applySettings() {
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  settings.theme = normalizeThemeValue(settings.theme);
   const amoled = settings.theme === "amoled";
-  const dark = amoled || settings.theme === "dark" || (settings.theme === "system" && prefersDark);
-  document.body.classList.toggle("dark", dark);
+  document.body.classList.toggle("dark", amoled);
   document.body.classList.toggle("amoled", amoled);
+  document.body.classList.toggle("theme-light", !amoled);
+  document.body.classList.toggle("theme-amoled", amoled);
   document.documentElement.classList.remove("pre-dark", "pre-amoled");
-  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  document.documentElement.style.colorScheme = amoled ? "dark" : "light";
   const metaTheme = document.querySelector("meta[name=\"theme-color\"]");
-  if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : (dark ? "#101318" : "#f7f4ee"));
+  if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : "#f7f4ee");
   const tb = $("themeBtn");
-  if (tb) tb.innerHTML = svgIcon(amoled ? "sun" : (dark ? "sparkles" : "moon")) + "<span class=\"topbar-btn-label\">" + escapeHtml(t("theme")) + "</span>";
+  if (tb) {
+    tb.innerHTML = svgIcon(amoled ? "sun" : "moon");
+    tb.setAttribute("aria-label", t("navTheme"));
+    tb.setAttribute("title", t("navTheme"));
+    tb.setAttribute("aria-pressed", amoled ? "true" : "false");
+  }
   document.documentElement.style.setProperty("--fa-scale", settings.faSize);
   document.documentElement.style.setProperty("--de-scale", settings.deSize);
   document.body.classList.toggle("hide-ipa", !settings.showIpa);
   document.body.classList.toggle("hide-fp", !settings.showFp);
   document.body.classList.toggle("hide-en", !settings.showEn);
-  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  try { localStorage.setItem("theme", amoled ? "amoled" : "light"); } catch (e) {}
   applyRail();
   try { const acc = localStorage.getItem("devoc-accent"); document.documentElement.setAttribute("data-accent", ACCENT_NAMES.indexOf(acc) !== -1 ? acc : "blue"); } catch (e) {}
 }
@@ -9361,9 +9741,7 @@ function renderSettings() {
     ])}
     ${segRow(t("theme"), "theme", [
       { value: "light", text: t("themeLight") },
-      { value: "dark", text: t("themeDark") },
-      { value: "amoled", text: t("themeAmoled") },
-      { value: "system", text: t("themeSystem") }
+      { value: "amoled", text: t("themeAmoled") }
     ], "settings-row-stack")}
     ${accentRow()}
     ${segRow(t("sound"), "sound", [
@@ -9689,9 +10067,24 @@ function bindTelegramBtn() {
 }
 function applyI18n() {
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const ic = el.querySelector(".icon");
-    el.textContent = t(el.dataset.i18n);
-    if (ic) el.prepend(ic);
+    const label = el.querySelector(".side-row-label, .side-head-label, .bottom-nav-label");
+    if (label && label !== el) {
+      label.textContent = t(el.dataset.i18n);
+      return;
+    }
+    const ic = el.querySelector(".icon, .bottom-nav-icon");
+    const badge = el.querySelector(".side-badge, .cat-count, .bottom-nav-badge, .streak-badge");
+    if (ic || badge) {
+      el.textContent = "";
+      if (ic) el.appendChild(ic);
+      const span = document.createElement("span");
+      span.className = el.closest && el.closest("#bottomNav") ? "bottom-nav-label" : "side-row-label";
+      span.textContent = t(el.dataset.i18n);
+      el.appendChild(span);
+      if (badge) el.appendChild(badge);
+    } else {
+      el.textContent = t(el.dataset.i18n);
+    }
   });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => {
     el.placeholder = t(el.dataset.i18nPh);
@@ -9919,7 +10312,7 @@ function updateContinueBtn() {
 }
 function toggleTheme() {
   document.body.classList.add("theme-switching");
-  settings.theme = settings.theme === "light" ? "dark" : (settings.theme === "dark" ? "amoled" : (settings.theme === "amoled" ? "light" : (document.body.classList.contains("dark") ? "light" : "dark")));
+  settings.theme = normalizeThemeValue(settings.theme) === "light" ? "amoled" : "light";
   saveSettings();
   applySettings();
   requestAnimationFrame(() => {
@@ -10263,7 +10656,7 @@ function renderFlashCard() {
       <button class="flash-grade easy" type="button" data-grade="4">${t("easy")}</button>
     </div>
     <div class="flash-actions flash-known-row">
-      <button class="flash-known-btn" type="button" id="flashKnownBtn"><span aria-hidden="true">✓</span> ${t("markKnown")}</button>
+      <button class="flash-known-btn" type="button" id="flashKnownBtn"><span aria-hidden="true">${svgIcon("check")}</span> ${t("markKnown")}</button>
     </div>
   `;
   $("flashFlip").addEventListener("click", () => {
@@ -11987,6 +12380,7 @@ function restoreBackup(data) {
       if (o.achievements) saveAchievements(Object.assign({}, loadAchievements(), o.achievements));
       if (o.settings) {
         settings = Object.assign({}, DEFAULT_SETTINGS, o.settings);
+        settings.theme = normalizeThemeValue(settings.theme);
         saveSettings();
         applySettings();
       }
@@ -12029,6 +12423,7 @@ function restoreBackup(data) {
       if (o.placement && typeof o.placement === "object") savePlacement(o.placement);
       if (o.settings) {
         settings = Object.assign({}, DEFAULT_SETTINGS, o.settings);
+        settings.theme = normalizeThemeValue(settings.theme);
         saveSettings();
         applySettings();
       }
@@ -12064,6 +12459,7 @@ function restoreBackup(data) {
     }
     if (o.settings) {
       settings = Object.assign({}, DEFAULT_SETTINGS, o.settings);
+        settings.theme = normalizeThemeValue(settings.theme);
       saveSettings();
       applySettings();
     }
@@ -12320,7 +12716,19 @@ function bindEvents() {
   const rcb = $("reviewCenterBtn");
   if (rcb) rcb.addEventListener("click", () => openReviewCenter());
   document.querySelectorAll("[data-bottom-go]").forEach(btn => {
-    btn.addEventListener("click", () => welcomeGo(btn.dataset.bottomGo));
+    btn.addEventListener("click", () => {
+      const dest = btn.dataset.bottomGo;
+      if (dest === "menu") {
+        if (!sidebarOpenBlocked()) openSidebar();
+        return;
+      }
+      if (dest === "words") {
+        const saved = loadLastView();
+        const m = String(saved || "").match(/^words:(\d+)$/);
+        if (m) { switchLevel(parseInt(m[1], 10)); return; }
+      }
+      welcomeGo(dest);
+    });
   });
   const hmb = $("homeBtn");
   const cb = $("calBtn");
@@ -12510,12 +12918,6 @@ function bindEvents() {
 
 function init() {
   applySettings();
-  try {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onScheme = () => { if (settings.theme === "system") applySettings(); };
-    if (mq.addEventListener) mq.addEventListener("change", onScheme);
-    else if (mq.addListener) mq.addListener(onScheme);
-  } catch (e) {}
   buildSidebar();
   migrateFsrs();
   buildGlobalSearchIndex();
@@ -12643,16 +13045,19 @@ function syncNavCurrent(dest) {
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
-  const sectionFor = { home: "today", today: "today", reviewcenter: "today", difficult: "review", quizzes: "today", categories: "levels", conv: "practice", settings: "today" };
+  const sectionFor = { home: "today", today: "today", reviewcenter: "today", difficult: "review", stories: "practice", matching: "practice", stats: "practice", dailylife: "dailylife" };
   let section = sectionFor[target] || "";
   if (target.indexOf("words:") === 0) section = "levels";
   if (target.indexOf("grammar:") === 0) section = "grammar";
   if (target.indexOf("cases:") === 0) section = "cases";
   if (section && typeof setSectionOpen === "function") setSectionOpen(section, true);
+  const bottomDests = ["home", "today", "reviewcenter", "words"];
   const bottomTarget = target.indexOf("words:") === 0 ? "words" : target;
+  const inBottom = bottomDests.indexOf(bottomTarget) !== -1;
   document.querySelectorAll("[data-bottom-go]").forEach(el => {
-    const on = el.dataset.bottomGo === bottomTarget;
-    el.classList.toggle("active", on);
+    const dest = el.dataset.bottomGo;
+    const on = inBottom && dest === bottomTarget;
+    el.classList.toggle("active", on || (dest === "menu" && !inBottom && target !== ""));
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
@@ -12665,7 +13070,8 @@ function decorateSidebar() {
     const label = (el.textContent || "").replace(/\s+/g, " ").trim();
     if (label) el.setAttribute("title", label);
     const ic = el.querySelector(".icon");
-    if (ic) ic.classList.add("side-subicon");
+    if (ic) ic.classList.add("side-subicon", "side-row-icon");
+    el.querySelectorAll(":scope > span:not(.icon):not(.cat-count):not(.side-badge):not(.level-num):not(.level-info)").forEach(sp => sp.classList.add("side-row-label"));
     el.querySelectorAll(".cat-count").forEach(c => c.classList.add("side-badge"));
   });
   document.querySelectorAll(".level-tile[data-level]").forEach(el => { el.dataset.nav = "words:" + el.dataset.level; });
@@ -12676,14 +13082,18 @@ function decorateSidebar() {
     if (!el.dataset.nav) el.dataset.nav = "exam:" + idx;
     if (!el.querySelector(".icon")) {
       const span = document.createElement("span");
-      span.innerHTML = icon(examIcons[idx] || "award", "nav-icon side-subicon");
+      span.innerHTML = icon(examIcons[idx] || "award", "nav-icon side-subicon side-row-icon");
       el.prepend(span.firstChild);
+    } else {
+      el.querySelector(".icon").classList.add("side-row-icon");
     }
+    el.querySelectorAll(":scope > span:not(.icon)").forEach(sp => sp.classList.add("side-row-label"));
   });
   document.querySelectorAll("#practiceWrap .side-btn, #dailyLifeWrap .cat-menu-btn, #reviewWrap .side-btn, #casesMenuWrap .side-btn").forEach(el => {
     el.classList.add("side-subrow");
     const ic = el.querySelector(".icon");
-    if (ic) ic.classList.add("side-subicon");
+    if (ic) ic.classList.add("side-subicon", "side-row-icon");
+    el.querySelectorAll(":scope > span:not(.icon):not(.cat-count):not(.side-badge)").forEach(sp => sp.classList.add("side-row-label"));
   });
   syncTopbarLabels();
 }
@@ -12695,13 +13105,14 @@ function syncTopbarLabels() {
     el.setAttribute("aria-label", pair[1]);
     el.setAttribute("title", pair[1]);
   });
-  const tb = $("themeBtn");
-  if (tb && !tb.querySelector(".topbar-btn-label")) {
-    const span = document.createElement("span");
-    span.className = "topbar-btn-label";
-    span.textContent = t("theme");
-    tb.appendChild(span);
-  }
+  const dh = $("drawerHandle");
+  if (dh) dh.setAttribute("aria-label", t("navMenu"));
+  const bn = $("bottomNav");
+  if (bn) bn.setAttribute("aria-label", t("primaryNav"));
+  const sb = $("sidebar");
+  if (sb) sb.setAttribute("aria-label", t("navMenu"));
+  document.querySelectorAll(".overlay").forEach(ov => ov.classList.add("dialog-backdrop", "dialog-opaque"));
+  document.querySelectorAll(".overlay-panel").forEach(panel => panel.classList.add("dialog-panel"));
 }
 function continueInfo() {
   const saved = loadLastView();
@@ -12719,12 +13130,22 @@ function todaySequence() {
   const lvl = todayLevel();
   const nextWord = nextUnlearnedWord(lvl);
   const plan = loadPlanDone();
+  const micro = nextGrammarMicro();
+  const en = settings.lang === "en";
+  const microTitle = micro ? (en ? micro.ch.title_en : micro.ch.title_fa) : "";
+  const grammarSub = micro
+    ? (micro.quizPending
+      ? t("microGrammarQuizSub", { a: microTitle })
+      : t("microGrammarSub", { a: microTitle, b: num(micro.step + 1), c: num(micro.total) }))
+    : t("todayTaughtToday", { a: num(dayTaughtCount("grammar")) });
+  const speakDay = (new Date().getDate() % 2) === 0;
   const steps = [
     { id: "review", icon: "review", title: t("homeStepReview"), sub: due ? t("dueToday", { n: num(due) }) : t("noDueToday"), done: due === 0 },
     { id: "new", icon: "book", title: t("homeStepNew"), sub: t("todayGoalOf", { a: num(learnedToday), g: num(goal) }) + (nextWord ? " — " + wordDisplay(nextWord) : ""), done: learnedToday >= goal || !nextWord },
-    { id: "grammar", icon: "type", title: t("homeStepGrammar"), sub: t("todayTaughtToday", { a: num(dayTaughtCount("grammar")) }), done: dayTaughtCount("grammar") > 0 },
-    { id: "reading", icon: "chat", title: t("homeStepReading"), sub: t("todayTaughtToday", { a: num(dayTaughtCount("reading")) }), done: dayTaughtCount("reading") > 0 || !!plan.conv },
-    { id: "writing", icon: "file", title: t("homeStepWriting"), sub: t("todayTaughtToday", { a: num(dayTaughtCount("writing")) }), done: dayTaughtCount("writing") > 0 },
+    { id: "grammar", icon: "type", title: t("homeStepGrammar"), sub: grammarSub, done: dayTaughtCount("grammar") > 0 },
+    { id: "reading", icon: "chat", title: t("homeStepReading"), sub: t("microReadingSub"), done: dayTaughtCount("reading") > 0 || !!plan.conv },
+    { id: "writing", icon: "pen", title: t("homeStepWriting"), sub: t("microWritingSub"), done: dayTaughtCount("writing") > 0 },
+    { id: speakDay ? "speaking" : "listening", icon: speakDay ? "mic" : "headphones", title: t("homeStepSpeaking"), sub: t(speakDay ? "microSpeakingSub" : "microListeningSub"), done: dayTaughtCount("speaking") > 0 || dayTaughtCount("listening") > 0 },
     { id: "exam", icon: "quiz", title: t("homeStepExam"), sub: t("todayExamSub"), done: !!plan.quiz }
   ];
   let currentFound = false;
@@ -12746,7 +13167,9 @@ function openTodayStep(id) {
     else switchLevel(todayLevel());
     return;
   }
-  if (id === "grammar") { openTodaySkill("grammar"); return; }
+  if (id === "grammar") { openGrammarMicro(); return; }
+  if (id === "speaking") { openTodaySkill("speaking"); return; }
+  if (id === "listening") { openTodaySkill("listening"); return; }
   if (id === "reading") { openTodaySkill("reading"); return; }
   if (id === "writing") { openTodaySkill("writing"); return; }
   if (id === "exam") {
@@ -12796,7 +13219,7 @@ function reviewSummaryHtml() {
   const difficult = difficultWords().length;
   const weak = weakSkillRows().filter(r => r.mistakes > 0).length;
   const tile = (action, iconName, title, value) => "<button class=\"review-tile\" type=\"button\" data-review-action=\"" + action + "\"><span class=\"review-tile-icon\">" + icon(iconName) + "</span><span class=\"review-tile-title\">" + escapeHtml(title) + "</span><span class=\"review-tile-count side-badge\">" + num(value) + "</span></button>";
-  return "<section class=\"review-summary\"><div class=\"today-section-title\">" + escapeHtml(t("reviewCenter")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("reviewCenterSub")) + "</div><div class=\"review-grid\">" +
+  return "<section class=\"review-summary home-section\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("reviewCenter")) + "</h2><div class=\"today-stat-line\">" + escapeHtml(t("reviewCenterSub")) + "</div><div class=\"review-grid\">" +
     tile("due", "clock", t("reviewDueTile"), due) +
     tile("mistakes", "target", t("reviewMistakesTile"), mistakes) +
     tile("difficult", "zap", t("reviewDifficultTile"), difficult) +
@@ -12849,6 +13272,7 @@ function renderHome() {
   if (pageObserver) pageObserver.disconnect();
   const cont = continueInfo();
   const steps = todaySequence();
+  const currentStep = steps.find(step => step.state === "current") || null;
   const lvl = todayLevel();
   const xp = loadXpSafe();
   const rank = rankFor(xp.total);
@@ -12860,26 +13284,27 @@ function renderHome() {
     const done = v.total > 0 && v.done >= v.total && g.total > 0 && g.done >= g.total;
     const state = done ? "done" : (level.number === lvl ? "current" : "upcoming");
     const cefr = (LEVEL_EN[level.number] || {}).cefr || "";
-    return "<button class=\"path-level " + state + "\" type=\"button\" data-path-level=\"" + level.number + "\"" + (state === "current" ? " aria-current=\"step\"" : "") + ">" +
-      "<span class=\"path-level-head\"><span class=\"path-level-code\" dir=\"ltr\">" + escapeHtml(cefr) + "</span><span class=\"path-level-title\">" + escapeHtml(t("homeVolume", { a: num(level.number) })) + " — " + escapeHtml(levelTitle(level)) + "</span>" + (done ? "<span class=\"path-check\" aria-hidden=\"true\">✓</span>" : "") + "</span>" +
-      "<span class=\"path-unit\"><span>" + escapeHtml(t("homeWordsUnit")) + "</span><span>" + escapeHtml(t("skillOf", { a: num(v.done), b: num(v.total) })) + " (" + num(v.pct) + (settings.lang === "en" ? "%" : "٪") + ")</span><span class=\"stat-bar\"><span class=\"stat-fill\" style=\"width: " + v.pct + "%\"></span></span></span>" +
-      "<span class=\"path-unit\"><span>" + escapeHtml(t("homeGrammarUnit", { a: glv ? glv.code : "" })) + "</span><span>" + escapeHtml(t("skillOf", { a: num(g.done), b: num(g.total) })) + " (" + num(g.pct) + (settings.lang === "en" ? "%" : "٪") + ")</span><span class=\"stat-bar\"><span class=\"stat-fill\" style=\"width: " + g.pct + "%\"></span></span></span>" +
-      "</button>";
+    const unit = (label, track) => "<span class=\"path-unit\"><span class=\"path-unit-label\">" + escapeHtml(label) + "</span><span class=\"path-unit-count\">" + escapeHtml(t("skillOf", { a: num(track.done), b: num(track.total) })) + " (" + num(track.pct) + (settings.lang === "en" ? "%" : "٪") + ")</span><span class=\"stat-bar path-unit-bar\" role=\"progressbar\" aria-label=\"" + escapeHtml(label) + "\" aria-valuemin=\"0\" aria-valuemax=\"" + track.total + "\" aria-valuenow=\"" + track.done + "\"><span class=\"stat-fill\" style=\"width: " + track.pct + "%\"></span></span></span>";
+    return "<li class=\"path-item " + state + "\"><button class=\"path-level " + state + "\" type=\"button\" data-path-level=\"" + level.number + "\"" + (state === "current" ? " aria-current=\"step\"" : "") + ">" +
+      "<span class=\"path-level-head\"><span class=\"path-level-code\" dir=\"ltr\">" + escapeHtml(cefr) + "</span><span class=\"path-level-title\">" + escapeHtml(t("homeVolume", { a: num(level.number) })) + " — " + escapeHtml(levelTitle(level)) + "</span>" + (done ? "<span class=\"path-check\" aria-hidden=\"true\">" + svgIcon("check") + "</span>" : "") + (state === "current" ? "<span class=\"path-here side-badge\">" + escapeHtml(t("homeYouAreHere", { a: cefr })) + "</span>" : "") + "</span>" +
+      unit(t("homeWordsUnit"), v) +
+      unit(t("homeGrammarUnit", { a: glv ? glv.code : "" }), g) +
+      "</button></li>";
   }).join("");
   grid.innerHTML = "<div class=\"home-dashboard\">" +
-    "<section class=\"home-hero\"><h1>" + escapeHtml(t("homeTitle")) + "</h1><p>" + escapeHtml(t("homeSub")) + "</p>" +
-    "<div class=\"home-hero-meta\"><span>" + escapeHtml(t("homeStreakLine", { a: num(getStreak()) })) + "</span><span>" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span><span>" + escapeHtml(t("homeGoalLine", { a: num(learnedTodayCount()), b: num(goal) })) + "</span></div></section>" +
-    "<section class=\"continue-card\"><div class=\"continue-card-text\"><div class=\"today-section-title\">" + escapeHtml(t("continueLearning")) + "</div><div class=\"today-stat-line\">" + escapeHtml(cont.resumed ? t("homeContinueSub", { a: cont.label }) : t("homeNextSub", { a: cont.label })) + "</div></div>" +
+    "<section class=\"home-hero\"><h1>" + escapeHtml(t("homeTitle")) + "</h1><p class=\"home-hero-sub\">" + escapeHtml(t("homeSub")) + "</p>" +
+    "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(getStreak()) })) + "</span><span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span><span class=\"home-meta-chip\">" + escapeHtml(t("homeGoalLine", { a: num(learnedTodayCount()), b: num(goal) })) + "</span></div></section>" +
+    "<section class=\"continue-card home-section\" data-continue-target=\"" + escapeHtml(cont.resumed ? cont.target : (currentStep ? currentStep.id : cont.target)) + "\"><div class=\"continue-card-text\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(cont.resumed ? t("continueLearning") : t("homeStartHere")) + "</h2><div class=\"continue-target\">" + escapeHtml(cont.resumed ? cont.label : (currentStep ? currentStep.title : cont.label)) + "</div><div class=\"today-stat-line\">" + escapeHtml(cont.resumed ? t("homeContinueSub", { a: cont.label }) : (currentStep ? currentStep.sub : t("homeNextSub", { a: cont.label }))) + "</div></div>" +
     "<button class=\"quiz-btn continue-btn\" type=\"button\" id=\"homeContinueBtn\">" + escapeHtml(t("homeContinue")) + "</button></section>" +
-    "<section class=\"today-sequence\"><div class=\"today-section-title\">" + escapeHtml(t("homeTodaySeq")) + "</div>" +
-    steps.map(step => "<button class=\"today-step " + step.state + "\" type=\"button\" data-today-step=\"" + step.id + "\"" + (step.state === "current" ? " aria-current=\"step\"" : "") + "><span class=\"today-step-check\" aria-hidden=\"true\">" + (step.state === "done" ? "✓" : icon(step.icon)) + "</span><span class=\"today-step-text\"><span class=\"today-step-title\">" + escapeHtml(step.title) + "</span><span class=\"today-step-sub\">" + escapeHtml(step.sub) + "</span></span><span class=\"today-step-state side-badge\">" + escapeHtml(t(step.state === "done" ? "homeStepDone" : step.state === "current" ? "homeStepCurrent" : "homeStepUpcoming")) + "</span></button>").join("") +
-    "</section>" +
+    "<section class=\"today-sequence home-section\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("homeTodaySeq")) + "</h2><div class=\"today-stat-line micro-note\">" + escapeHtml(t("homeMicroNote")) + "</div><ol class=\"today-sequence-list\">" +
+    steps.map((step, idx) => "<li class=\"today-step-item " + step.state + "\"><button class=\"today-step " + step.state + "\" type=\"button\" data-today-step=\"" + step.id + "\"" + (step.state === "current" ? " aria-current=\"step\"" : "") + "><span class=\"today-step-check\" aria-hidden=\"true\">" + (step.state === "done" ? svgIcon("check") : num(idx + 1)) + "</span><span class=\"today-step-icon\" aria-hidden=\"true\">" + icon(step.icon) + "</span><span class=\"today-step-text\"><span class=\"today-step-title\">" + escapeHtml(step.title) + "</span><span class=\"today-step-sub\">" + escapeHtml(step.sub) + "</span></span><span class=\"today-step-state side-badge\">" + escapeHtml(t(step.state === "done" ? "homeStepDone" : step.state === "current" ? "homeStepCurrent" : "homeStepUpcoming")) + "</span></button></li>").join("") +
+    "</ol></section>" +
     reviewSummaryHtml() +
-    "<section class=\"path-map\"><div class=\"today-section-title\">" + escapeHtml(t("homePath")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("homePathSub")) + "</div>" + path + "</section>" +
+    "<section class=\"path-map home-section\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("homePath")) + "</h2><div class=\"today-stat-line\">" + escapeHtml(t("homePathSub")) + "</div><ol class=\"path-list\">" + path + "</ol></section>" +
     "</div>";
   if (countEl) countEl.textContent = t("homeTitle");
   const cb = $("homeContinueBtn");
-  if (cb) cb.addEventListener("click", () => welcomeGo(cont.target));
+  if (cb) cb.addEventListener("click", () => { if (!cont.resumed && currentStep) openTodayStep(currentStep.id); else welcomeGo(cont.target); });
   grid.querySelectorAll("[data-today-step]").forEach(btn => btn.addEventListener("click", () => openTodayStep(btn.dataset.todayStep)));
   grid.querySelectorAll("[data-path-level]").forEach(btn => btn.addEventListener("click", () => switchLevel(parseInt(btn.dataset.pathLevel, 10))));
   bindReviewSummary(grid);

@@ -39,6 +39,7 @@ const PROD_STR = {
     prodPlayAudio: "پخش صدا",
     prodSlowAudio: "آهسته",
     prodNoItems: "موردی برای تمرین نیست.",
+    prodBackToMenu: "بازگشت به تمرین‌ها",
     prodChapterCloze: "تمرین جای خالی این فصل",
     prodPersonIch: "ich",
     prodPersonDu: "du",
@@ -122,6 +123,7 @@ const PROD_STR = {
     prodPlayAudio: "Play audio",
     prodSlowAudio: "Slow",
     prodNoItems: "Nothing to practice here.",
+    prodBackToMenu: "Back to practice",
     prodChapterCloze: "Cloze practice for this chapter",
     prodPersonIch: "ich",
     prodPersonDu: "du",
@@ -1281,7 +1283,7 @@ function PROD_conjItem(verb) {
   if (!answer) { answer = verb.forms.ich; }
   return { verb: verb.d, f: verb.f, e: verb.e, person: person, label: label, answer: answer, irregular: verb.irregular, stem: verb.forms.stem || "", forms: verb.forms };
 }
-const PROD_CSS = ".prod-overlay-panel{background:var(--surface);color:var(--text-1);opacity:1}.prod-overlay-panel .practice-note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--text-1);opacity:1}.prod-overlay-panel .dict-feedback{opacity:1}.prod-overlay-panel .dict-feedback.ok{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text-1)}.prod-overlay-panel .dict-feedback.bad{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--text-1)}.prod-overlay-panel .grammar-explain{line-height:1.85;text-align:start;overflow-wrap:anywhere}.prod-overlay-panel .grammar-forms{direction:ltr;text-align:start;line-height:1.7;overflow-wrap:anywhere}.prod-feedback-title{font-weight:700;font-size:16px}.prod-answer-label{font-weight:600;margin-block-start:8px}.prod-menu{display:grid;gap:8px}.prod-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);color:var(--text-1);cursor:pointer}.prod-card b{font-size:15px;font-weight:600}.prod-card span{font-size:13px;color:var(--text-2)}.prod-card:focus-visible,.prod-wo-chip:focus-visible,.prod-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.prod-opt-list{display:grid;gap:8px;margin-block-start:12px}.prod-opt{text-align:start}.prod-opt-sub{display:block;font-size:13px;color:var(--text-2);font-weight:400}.prod-blank{font-weight:600;color:var(--accent)}.prod-wo-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:1px dashed var(--line-2);border-radius:var(--radius-m);background:var(--surface);margin-block:8px}.prod-wo-bank{display:flex;flex-wrap:wrap;gap:6px}.prod-wo-chip{padding:8px 12px;min-height:48px;border-radius:var(--radius-m);border:1px solid var(--line-2);background:var(--surface);color:var(--text-1);cursor:pointer;font-size:15px;font-weight:500}.prod-wo-chip.picked{background:var(--surface-2);color:var(--text-2)}.prod-diff-bad{color:var(--danger,red);font-weight:700}.prod-diff-ok{color:var(--text-1)}.prod-mean{font-size:13px;color:var(--text-2);margin-block-start:6px}.prod-select{width:100%;min-height:48px;padding:10px 12px;border-radius:var(--radius-m);border:1px solid var(--line);background:var(--surface);color:var(--text-1);margin-block:8px}.prod-stats{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);color:var(--text-1);margin-block-end:12px}.prod-stats-title{font-weight:600;font-size:15px}.prod-stats-row{display:flex;justify-content:space-between;gap:8px;font-size:14px}.prod-stats-row b{font-weight:600}.prod-stats-sub{font-size:13px;color:var(--text-2)}.prod-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prod-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface)}.prod-stat b{font-size:17px;font-weight:700}.prod-stat span{font-size:12px;color:var(--text-2);text-align:center}";
+const PROD_CSS = ".prod-overlay-panel{background:var(--surface);color:var(--text-1);opacity:1;max-width:100%;min-width:0;box-sizing:border-box}.prod-overlay-panel .practice-note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--text-1);opacity:1;border-radius:14px;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .dict-feedback{opacity:1;border-radius:14px;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .dict-feedback.ok{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text-1)}.prod-overlay-panel .dict-feedback.bad{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--text-1)}.prod-overlay-panel .grammar-explain{line-height:1.85;text-align:start;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .grammar-forms{direction:ltr;text-align:start;line-height:1.7;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .quiz-btn,.prod-overlay-panel .quiz-next,.prod-overlay-panel .dict-input{border-radius:10px;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}.prod-feedback-title{font-weight:700;font-size:16px}.prod-answer-label{font-weight:600;margin-block-start:8px}.prod-menu{display:grid;gap:8px;min-width:0}.prod-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text-1);cursor:pointer;overflow-wrap:anywhere}.prod-card b{font-size:15px;font-weight:600;overflow-wrap:anywhere}.prod-card span{font-size:13px;color:var(--text-2);overflow-wrap:anywhere}.prod-card:focus-visible,.prod-wo-chip:focus-visible,.prod-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.prod-opt-list{display:grid;gap:8px;margin-block-start:12px;min-width:0}.prod-opt{text-align:start}.prod-opt-sub{display:block;font-size:13px;color:var(--text-2);font-weight:400}.prod-blank{font-weight:600;color:var(--accent)}.prod-wo-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:1px dashed var(--line-2);border-radius:14px;background:var(--surface);margin-block:8px;min-width:0;box-sizing:border-box}.prod-wo-bank{display:flex;flex-wrap:wrap;gap:6px;min-width:0}.prod-wo-chip{padding:8px 12px;min-height:48px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-1);cursor:pointer;font-size:15px;font-weight:500;max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}.prod-wo-chip.picked{background:var(--surface-2);color:var(--text-2)}.prod-diff-bad{color:var(--danger,red);font-weight:700}.prod-diff-ok{color:var(--text-1)}.prod-mean{font-size:13px;color:var(--text-2);margin-block-start:6px;overflow-wrap:anywhere}.prod-select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text-1);margin-block:8px}.prod-stats{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text-1);margin-block-end:12px;min-width:0;box-sizing:border-box}.prod-stats-title{font-weight:600;font-size:15px}.prod-stats-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap;min-width:0}.prod-stats-row b{font-weight:600}.prod-stats-sub{font-size:13px;color:var(--text-2)}.prod-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:8px;min-width:0}.prod-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}.prod-stat b{font-size:17px;font-weight:700}.prod-stat span{font-size:12px;color:var(--text-2);text-align:center;overflow-wrap:anywhere}.prod-empty{display:grid;gap:10px;min-width:0}.prod-empty-actions{display:flex;flex-wrap:wrap;gap:8px}";
 function PROD_el(id) { return document.getElementById(id); }
 function PROD_esc(s) {
   if (typeof escapeHtml === "function") return escapeHtml(s);
@@ -1316,10 +1318,10 @@ function PROD_init() {
     st.textContent = PROD_CSS;
     document.head.appendChild(st);
     const ov = document.createElement("div");
-    ov.className = "overlay";
+    ov.className = "overlay dialog-backdrop dialog-opaque";
     ov.id = "prodOverlay";
     ov.hidden = true;
-    ov.innerHTML = "<div class=\"overlay-panel prod-overlay-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"prodTitle\" tabindex=\"-1\"><div class=\"overlay-head\"><h2 id=\"prodTitle\"></h2><button class=\"overlay-close\" type=\"button\" id=\"prodCloseBtn\">✕</button></div><div id=\"prodBody\"></div></div>";
+    ov.innerHTML = "<div class=\"overlay-panel dialog-panel prod-overlay-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"prodTitle\" tabindex=\"-1\"><div class=\"overlay-head\"><h2 id=\"prodTitle\"></h2><button class=\"overlay-close\" type=\"button\" id=\"prodCloseBtn\"><svg class=\"icon-anim\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg></button></div><div id=\"prodBody\"></div></div>";
     document.body.appendChild(ov);
     const cb = PROD_el("prodCloseBtn");
     if (cb) {
@@ -1333,16 +1335,27 @@ function PROD_init() {
   }
   const wrap = PROD_el("practiceWrap");
   const existingBtn = PROD_el("prodOpenBtn");
-  if (existingBtn) existingBtn.textContent = PROD_t("prodTitle");
+  const prodBtnHtml = "<span class=\"side-icon\" aria-hidden=\"true\"><svg class=\"icon-anim\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/></svg></span><span class=\"side-label\">" + PROD_esc(PROD_t("prodTitle")) + "</span>";
+  if (existingBtn) existingBtn.innerHTML = prodBtnHtml;
   if (wrap && !existingBtn) {
     const btn = document.createElement("button");
     btn.className = "side-btn";
     btn.type = "button";
     btn.id = "prodOpenBtn";
-    btn.textContent = PROD_t("prodTitle");
+    btn.innerHTML = prodBtnHtml;
     btn.addEventListener("click", () => PROD_openSection());
     wrap.appendChild(btn);
   }
+}
+function PROD_emptyHtml() {
+  return "<div class=\"prod-empty\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">"
+    + PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note")
+    + "<div class=\"prod-empty-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodEmptyBackBtn\">" + PROD_esc(PROD_t("prodBackToMenu")) + "</button></div></div>";
+}
+function PROD_showEmpty(body) {
+  body.innerHTML = PROD_emptyHtml();
+  const btn = PROD_el("prodEmptyBackBtn");
+  if (btn) btn.addEventListener("click", () => PROD_openSection());
 }
 function PROD_show(title) {
   navPush("prod", navHide("prodOverlay"));
@@ -1388,7 +1401,7 @@ function PROD_openCloze(chapterId) {
   if (!chapterId) {
     const chapters = PROD_chapterList();
     const opts = chapters.map(ch => "<option value=\"" + ch.id + "\">" + PROD_esc(ch.code + " — " + (PROD_lang() === "en" ? ch.title_en : ch.title_fa)) + "</option>").join("");
-    body.innerHTML = "<div class=\"practice-setup\"><label class=\"practice-label\" for=\"prodChapterSel\">" + PROD_esc(PROD_t("prodChooseChapter")) + "</label><select class=\"prod-select\" id=\"prodChapterSel\"><option value=\"all\">" + PROD_esc(PROD_t("prodAllChapters")) + "</option>" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodClozeStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+    body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\"><label class=\"practice-label\" for=\"prodChapterSel\">" + PROD_esc(PROD_t("prodChooseChapter")) + "</label><select class=\"prod-select\" id=\"prodChapterSel\"><option value=\"all\">" + PROD_esc(PROD_t("prodAllChapters")) + "</option>" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodClozeStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
     PROD_el("prodClozeStartBtn").addEventListener("click", () => PROD_startCloze(PROD_el("prodChapterSel").value));
     return;
   }
@@ -1398,7 +1411,7 @@ function PROD_startCloze(chapterId) {
   const items = PROD_shuffle(PROD_clozeFor(chapterId)).slice(0, 10);
   const body = PROD_el("prodBody");
   if (items.length === 0) {
-    body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
+    PROD_showEmpty(body);
     return;
   }
   PROD_session = { kind: "cloze", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1516,11 +1529,11 @@ function PROD_checkCloze(optIdx) {
 function PROD_openConj() {
   PROD_show(PROD_t("prodConj"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\">" + PROD_explainBlock(PROD_esc(PROD_t("prodConjSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodConjStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_explainBlock(PROD_esc(PROD_t("prodConjSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodConjStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
   PROD_el("prodConjStartBtn").addEventListener("click", () => {
     const verbs = PROD_shuffle(PROD_allVerbs()).slice(0, 10);
     if (verbs.length === 0) {
-      body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
+      PROD_showEmpty(body);
       return;
     }
     PROD_session = { kind: "conj", items: verbs.map(v => PROD_conjItem(v)), total: 10, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1591,7 +1604,7 @@ function PROD_openWordOrder(level) {
   const body = PROD_el("prodBody");
   if (!level) {
     const pool = PROD_wordOrderPool();
-    body.innerHTML = "<div class=\"practice-setup\"><div class=\"prod-menu\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" +
+    body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\"><div class=\"prod-menu\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" +
       "<button class=\"prod-card\" type=\"button\" data-wo=\"short\"><b>" + PROD_esc(PROD_t("prodShort")) + "</b><span>" + PROD_num(pool.short.length) + "</span></button>" +
       "<button class=\"prod-card\" type=\"button\" data-wo=\"medium\"><b>" + PROD_esc(PROD_t("prodMedium")) + "</b><span>" + PROD_num(pool.medium.length) + "</span></button>" +
       "<button class=\"prod-card\" type=\"button\" data-wo=\"long\"><b>" + PROD_esc(PROD_t("prodLong")) + "</b><span>" + PROD_num(pool.long.length) + "</span></button></div></div><div id=\"prodCard\" hidden></div>";
@@ -1610,7 +1623,7 @@ function PROD_startWordOrder(level) {
   }
   const body = PROD_el("prodBody");
   if (items.length === 0) {
-    body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
+    PROD_showEmpty(body);
     return;
   }
   PROD_session = { kind: "wordorder", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0, picked: [] };
@@ -1725,11 +1738,11 @@ function PROD_checkWordOrder() {
 function PROD_openDictation() {
   PROD_show(PROD_t("prodDictation"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\">" + PROD_explainBlock(PROD_esc(PROD_t("prodDictationSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodDictStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_explainBlock(PROD_esc(PROD_t("prodDictationSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodDictStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
   PROD_el("prodDictStartBtn").addEventListener("click", () => {
     const items = PROD_shuffle(PROD_dictationPool()).slice(0, 10);
     if (items.length === 0) {
-      body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
+      PROD_showEmpty(body);
       return;
     }
     PROD_session = { kind: "dictation", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1850,7 +1863,7 @@ function PROD_openWriting(band) {
     const countFor = (b) => b === "all" ? all.length : all.filter(it => it.level === b).length;
     const opt = (b, label) => "<option value=\"" + b + "\">" + PROD_esc(label) + " (" + PROD_num(countFor(b)) + ")</option>";
     const opts = opt("all", PROD_t("prodAllBands")) + ["A1", "A2", "B1", "B2", "C1"].map(b => opt(b, b)).join("");
-    body.innerHTML = "<div class=\"practice-setup\"><label class=\"practice-label\" for=\"prodWritingSel\">" + PROD_esc(PROD_t("prodChooseBand")) + "</label><select class=\"prod-select\" id=\"prodWritingSel\">" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodWritingStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+    body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\"><label class=\"practice-label\" for=\"prodWritingSel\">" + PROD_esc(PROD_t("prodChooseBand")) + "</label><select class=\"prod-select\" id=\"prodWritingSel\">" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodWritingStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
     PROD_el("prodWritingStartBtn").addEventListener("click", () => PROD_startWriting(PROD_el("prodWritingSel").value));
     return;
   }
@@ -1860,7 +1873,7 @@ function PROD_startWriting(band) {
   const items = PROD_shuffle(PROD_writingPool(band)).slice(0, 10);
   const body = PROD_el("prodBody");
   if (items.length === 0) {
-    body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
+    PROD_showEmpty(body);
     return;
   }
   PROD_session = { kind: "writing", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };

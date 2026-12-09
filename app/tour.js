@@ -2,7 +2,7 @@ window.TOUR2_STR = {
   fa: {
     TOUR2_replay: "مشاهده دوباره تور",
     TOUR2_homeTitle: "خانه",
-    TOUR2_homeBody: "برنامه با خانه باز می‌شود: دکمه ادامه از آخرین جایی که بودی، ترتیب امروز با قدم‌های انجام‌شده و فعلی و بعدی، نقشه مسیر A1 تا C1 و خلاصه مرکز مرور. استریک و XP پایین‌تر از قدم بعدی‌اند.",
+    TOUR2_homeBody: "برنامه با خانه باز می‌شود: دکمه ادامه از آخرین جایی که بودی، ترتیب امروز با قدم‌های انجام‌شده و فعلی و بعدی، نقشه مسیر A1 تا C1 و خلاصه مرکز مرور. نوار پایین صفحه خانه، برنامه امروز، مرکز مرور، لغات و منو را دارد؛ «منو» همه بخش‌ها را باز می‌کند.",
     TOUR2_reviewCenterTitle: "مرکز مرور",
     TOUR2_reviewCenterBody: "مرکز مرور سررسیدها، دفتر اشتباه‌ها، واژه‌های دشوار و مهارت‌های ضعیف را یکجا نشان می‌دهد. هر پاسخ غلط خودکار در دفتر اشتباه‌ها ثبت می‌شود؛ با تلاش دوباره و پاسخ درست، آن اشتباه تسلط‌یافته و حذف می‌شود.",
     TOUR2_help_home: "<p><strong>خانه:</strong> صفحه شروع برنامه است. ادامه از آخرین بخش، ترتیب امروز، نقشه مسیر هر جلد با واژه‌ها و زیرسطح گرامرش و خلاصه مرور را نشان می‌دهد؛ درصدها انجام‌شده تقسیم بر کل‌اند.</p>",
@@ -62,7 +62,7 @@ window.TOUR2_STR = {
   en: {
     TOUR2_replay: "View the tour again",
     TOUR2_homeTitle: "Home",
-    TOUR2_homeBody: "The app opens on Home: a continue button from where you left off, today's order with done, current and upcoming steps, the A1 to C1 path map and a review-center summary. Streak and XP sit below the next step.",
+    TOUR2_homeBody: "The app opens on Home: a continue button from where you left off, today's order with done, current and upcoming steps, the A1 to C1 path map and a review-center summary. The bottom bar holds Home, Today's plan, Review center, Words and Menu; Menu opens every section.",
     TOUR2_reviewCenterTitle: "Review center",
     TOUR2_reviewCenterBody: "The review center brings due words, the mistakes notebook, difficult words and weak skills together. Every wrong answer is recorded in the notebook automatically; retry it correctly and that mistake is mastered and removed.",
     TOUR2_help_home: "<p><strong>Home:</strong> the app's start screen. It shows continue from your last section, today's order, the path map for each volume with its words and grammar sublevel, and a review summary; percentages are completed divided by total.</p>",
