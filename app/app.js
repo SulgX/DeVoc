@@ -464,6 +464,7 @@ const STR = {
     review: "مرور",
     categories: "دسته‌بندی‌ها",
     practice: "تمرین",
+    prodPracticeTitle: "تمرین‌های تولیدی",
     sentences: "جملات محاوره‌ای",
     dailyLife: "روزمرگی در آلمان",
     settings: "تنظیمات",
@@ -479,7 +480,6 @@ const STR = {
     goStats: "آمار",
     goProfile: "پروفایل",
     goHelp: "راهنما",
-    goAbout: "درباره ما",
     goAbout: "درباره ما",
     grammar: "گرامر",
     cases: "حالت‌ها",
@@ -858,7 +858,6 @@ const STR = {
     langTitle: "زبان خود را انتخاب کنید",
     langSub: "زبان برنامه را انتخاب کنید؛ بعدا از تنظیمات می‌توانید آن را عوض کنید.",
     welcomeBack: "بازگشت",
-    catAll: "همه",
     catQuiz: "آزمون دسته‌بندی",
     replayAudio: "پخش دوباره تلفظ",
     promptEnMean: "معنی انگلیسی آن:",
@@ -1056,6 +1055,7 @@ const STR = {
     review: "Review",
     categories: "Categories",
     practice: "Practice",
+    prodPracticeTitle: "Production practice",
     sentences: "Everyday Sentences",
     dailyLife: "Daily life in Germany",
     settings: "Settings",
@@ -1071,7 +1071,6 @@ const STR = {
     goStats: "Statistics",
     goProfile: "Profile",
     goHelp: "Help",
-    goAbout: "About Us",
     goAbout: "About Us",
     grammar: "Grammar",
     cases: "Cases",
@@ -1450,7 +1449,6 @@ const STR = {
     langTitle: "Choose your language",
     langSub: "Choose the app language; you can change it later in Settings.",
     welcomeBack: "Back",
-    catAll: "All",
     catQuiz: "Category Quiz",
     replayAudio: "Replay pronunciation",
     promptEnMean: "Its English meaning:",
@@ -1737,6 +1735,8 @@ Object.assign(STR.fa, {
   pathPosition: "سطح {a} از {b}، تمرین {c} از {d}",
   pathGoal: "هدف این بخش: {a}",
   pathStart: "شروع کن",
+  pathStartBadge: "شروع",
+  pathBackToLevel: "بازگشت به سطح",
   pathLater: "بعداً",
   pathClose: "بستن",
   pathReplay: "تمرین دوباره",
@@ -1902,6 +1902,8 @@ Object.assign(STR.en, {
   pathPosition: "Level {a} of {b}, exercise {c} of {d}",
   pathGoal: "Goal of this section: {a}",
   pathStart: "Start",
+  pathStartBadge: "Start",
+  pathBackToLevel: "Back to my level",
   pathLater: "Later",
   pathClose: "Close",
   pathReplay: "Practise again",
@@ -2264,7 +2266,8 @@ function grammarLevelProgressLabel(lvId) {
 }
 function grammarProgressHtml(lvId) {
   const p = grammarLevelProgress(lvId);
-  return "<div class=\"stat-row\" data-grammar-progress=\"" + lvId + "\"><div class=\"stat-row-head\"><span>" + escapeHtml(t("grammarDosesDone", { a: num(p.done), b: num(p.total) })) + "</span><span>" + pctText(p.pct) + "</span></div><div class=\"stat-bar\"><div class=\"stat-fill\" style=\"width: " + p.pct + "%\"></div></div></div>";
+  const label = t("grammarDosesDone", { a: num(p.done), b: num(p.total) });
+  return "<div class=\"stat-row grammar-progress\" data-grammar-progress=\"" + lvId + "\"><div class=\"stat-row-head grammar-progress-head\"><span class=\"grammar-progress-label\"><bdi>" + escapeHtml(label) + "</bdi></span><span class=\"grammar-progress-pct\" dir=\"ltr\"><bdi dir=\"ltr\">" + pctText(p.pct) + "</bdi></span></div><div class=\"stat-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + p.pct + "\" aria-label=\"" + escapeHtml(label) + "\"><div class=\"stat-fill\" style=\"width: " + p.pct + "%\"></div></div></div>";
 }
 function refreshGrammarMenu() {
   document.querySelectorAll("[data-grammar-menu-progress]").forEach(el => {
@@ -2858,28 +2861,39 @@ function feedbackTone(ctx, freq, start, dur, type, vol) {
   o.start(ctx.currentTime + start);
   o.stop(ctx.currentTime + start + dur + 0.05);
 }
+let lastFeedbackKind = "";
+let lastFeedbackAt = 0;
 function playFeedback(kind) {
   if (settings.sound === false) return;
+  const now = Date.now();
+  if (kind === lastFeedbackKind && now - lastFeedbackAt < 140) return;
+  lastFeedbackKind = kind;
+  lastFeedbackAt = now;
   const ctx = feedbackAudioCtx();
   if (!ctx) return;
   if (kind === "correct") {
-    feedbackTone(ctx, 659.25, 0, 0.16, "sine", 0.5);
-    feedbackTone(ctx, 880, 0.11, 0.28, "sine", 0.5);
+    feedbackTone(ctx, 659.25, 0, 0.14, "sine", 0.14);
+    feedbackTone(ctx, 880, 0.09, 0.22, "sine", 0.14);
+    feedbackTone(ctx, 1318.5, 0.09, 0.18, "sine", 0.05);
   } else if (kind === "wrong") {
-    feedbackTone(ctx, 196, 0, 0.25, "triangle", 0.45);
-    feedbackTone(ctx, 147, 0.1, 0.32, "triangle", 0.45);
+    feedbackTone(ctx, 233.08, 0, 0.18, "triangle", 0.11);
+    feedbackTone(ctx, 174.61, 0.09, 0.24, "triangle", 0.11);
   } else if (kind === "flip") {
-    feedbackTone(ctx, 1200, 0, 0.07, "sine", 0.25);
+    feedbackTone(ctx, 1046.5, 0, 0.06, "sine", 0.06);
   } else if (kind === "complete") {
-    feedbackTone(ctx, 523.25, 0, 0.16, "sine", 0.5);
-    feedbackTone(ctx, 659.25, 0.12, 0.16, "sine", 0.5);
-    feedbackTone(ctx, 783.99, 0.24, 0.3, "sine", 0.5);
+    feedbackTone(ctx, 523.25, 0, 0.14, "sine", 0.13);
+    feedbackTone(ctx, 659.25, 0.1, 0.14, "sine", 0.13);
+    feedbackTone(ctx, 783.99, 0.2, 0.24, "sine", 0.13);
   } else if (kind === "perfect") {
-    feedbackTone(ctx, 523.25, 0, 0.16, "sine", 0.5);
-    feedbackTone(ctx, 659.25, 0.12, 0.16, "sine", 0.5);
-    feedbackTone(ctx, 783.99, 0.24, 0.16, "sine", 0.5);
-    feedbackTone(ctx, 1046.5, 0.36, 0.34, "sine", 0.5);
+    feedbackTone(ctx, 523.25, 0, 0.14, "sine", 0.13);
+    feedbackTone(ctx, 659.25, 0.1, 0.14, "sine", 0.13);
+    feedbackTone(ctx, 783.99, 0.2, 0.14, "sine", 0.13);
+    feedbackTone(ctx, 1046.5, 0.3, 0.28, "sine", 0.14);
   }
+}
+if (typeof window !== "undefined") {
+  window.playFeedback = playFeedback;
+  window.DeVocPlayFeedback = playFeedback;
 }
 function scrollDownToFeedback(el, nextEl, force) {
   if (!el || typeof window === "undefined") return;
@@ -2961,6 +2975,7 @@ function allCategoriesCount() {
 
 function showCategory(cat) {
   navPush("cat:" + cat, navCurrentRestore());
+  syncNavCurrent("cat:" + cat);
   resetViewState();
   closeQuiz();
   todayMode = false;
@@ -3023,8 +3038,8 @@ function buildSidebar() {
       <div class="level-num">${level.number.toLocaleString(LOCALE())}</div>
       <div class="level-info">
         <div class="level-title">${icon(LEVEL_ICONS[level.number - 1] || "layers", "tile-icon")}<span class="level-title-text">${escapeHtml(levelTitle(level))}</span></div>
-        <div class="level-subtitle">${escapeHtml(levelSubtitle(level))}</div>
-        <div class="level-count">${t("wordsCount", { n: count })}</div>
+        <div class="level-subtitle card-meta">${escapeHtml(levelSubtitle(level))}</div>
+        <div class="level-count card-meta">${t("wordsCount", { n: count })}</div>
         <div class="level-mastery"><div class="level-mastery-fill" style="width: ${m}%"></div></div>
         <div class="level-mastery-label">${levelKnownLabel(level.number)}</div>
       </div>
@@ -3164,7 +3179,7 @@ function pickerOption(label, sub, onPick, iconName) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "picker-option";
-  b.innerHTML = (iconName ? icon(iconName, "cat-icon") : "") + `<span class="picker-option-label">${pickerLtrHtml(label)}</span>${sub ? `<span class="picker-option-sub">${pickerLtrHtml(sub)}</span>` : ""}`;
+  b.innerHTML = (iconName ? icon(iconName, "cat-icon") : "") + `<span class="picker-option-text"><span class="picker-option-label">${pickerLtrHtml(label)}</span>${sub ? `<span class="card-meta picker-option-meta picker-option-sub">${pickerLtrHtml(sub)}</span>` : ""}</span>`;
   b.addEventListener("click", () => { closePicker(); onPick(); });
   return b;
 }
@@ -3378,11 +3393,22 @@ function openCategoryPicker() {
   const cats = Array.from(counts.keys()).sort((a, b) => categoryLabel(a).localeCompare(categoryLabel(b), LOCALE()));
   recordLastView("categories");
   syncNavCurrent("categories");
+  const searchWrap = document.createElement("div");
+  searchWrap.className = "search-wrap search-field picker-search-wrap";
+  searchWrap.innerHTML = searchIconHtml();
   const search = document.createElement("input");
   search.type = "search";
-  search.className = "picker-search";
+  search.className = "picker-search search-input";
   search.placeholder = t("pickerCatSearch");
-  body.appendChild(search);
+  search.setAttribute("aria-label", t("pickerCatSearch"));
+  search.setAttribute("autocomplete", "off");
+  search.setAttribute("autocorrect", "off");
+  search.setAttribute("autocapitalize", "off");
+  search.setAttribute("spellcheck", "false");
+  search.setAttribute("inputmode", "search");
+  search.setAttribute("enterkeyhint", "search");
+  searchWrap.appendChild(search);
+  body.appendChild(searchWrap);
   const list = document.createElement("div");
   list.className = "picker-list";
   body.appendChild(list);
@@ -3409,6 +3435,7 @@ function openCategoryPicker() {
 }
 function openReviewPicker() {
   openPicker(t("pickerReviewTitle"));
+  syncNavCurrent("reviewcenter");
   const body = $("pickerBody");
   const n = learned.size;
   const due = srsDueWords().length;
@@ -3426,6 +3453,7 @@ function openReviewPicker() {
 }
 function openSentencePicker() {
   openPicker(t("pickerSentTitle"));
+  syncNavCurrent("dailylife");
   const body = $("pickerBody");
   const counts = new Map();
   SENTENCES.forEach(s => counts.set(s.c, (counts.get(s.c) || 0) + 1));
@@ -3602,6 +3630,7 @@ function dailyQuestionsFor(subs) {
 }
 function openStoryPicker() {
   openPicker(t("storyPickTitle"));
+  syncNavCurrent("stories");
   const body = $("pickerBody");
   const list = document.createElement("div");
   recordLastView("stories");
@@ -3613,7 +3642,7 @@ function openStoryPicker() {
     const inner = document.createElement("div");
     inner.className = "picker-list";
     STORIES.filter(st => st.level === lv).forEach(st => {
-      inner.appendChild(pickerOption(settings.lang === "en" ? st.title_en : st.title_fa, settings.lang === "en" ? st.topic_en : st.topic_fa, () => showStory(st.id), "book"));
+      inner.appendChild(pickerOption(settings.lang === "en" ? st.title_en : st.title_fa, (settings.lang === "en" ? st.topic_en : st.topic_fa) + " · " + num(st.lines.length) + " " + t("convLines"), () => showStory(st.id), "book"));
     });
     group.appendChild(inner);
     list.appendChild(group);
@@ -3647,7 +3676,7 @@ function storyHtml(story) {
     </div>`).join("");
   return `
   <div class="story-view">
-    <div class="story-meta">${escapeHtml(topic)} — ${escapeHtml(story.level)}</div>
+    <div class="story-meta card-meta"><span class="card-meta-item">${escapeHtml(topic)}</span><span class="card-meta-sep" aria-hidden="true">·</span><span class="card-meta-item"><bdi dir="ltr">${escapeHtml(story.level)}</bdi></span><span class="card-meta-sep" aria-hidden="true">·</span><span class="card-meta-item">${escapeHtml(num(story.lines.length) + " " + t("convLines"))}</span></div>
     <div class="story-actions">
       <button class="quiz-btn" type="button" id="storyPlayAllBtn">${t("playAll")}</button>
     </div>
@@ -3693,6 +3722,7 @@ function showStory(id) {
   if (ready) ready.addEventListener("click", () => startStoryQuiz(story));
   const back = $("storyBackBtn");
   if (back) back.addEventListener("click", () => { if (storyFromToday) returnToToday(); else openStoryPicker(); });
+  syncNavCurrent(storyFromToday ? "today" : "stories");
   const playAll = $("storyPlayAllBtn");
   if (playAll) playAll.addEventListener("click", () => playStoryLines(story, 0));
   closeSidebar();
@@ -3935,6 +3965,7 @@ function showConversation(id) {
     const rh = e.target.closest ? e.target.closest(".conv-rate-hard") : null;
     if (rh) { convShadowRate(parseInt(rh.dataset.step, 10)); return; }
   });
+  syncNavCurrent(convFromToday ? "today" : "conv");
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
   convAdvance();
@@ -4230,6 +4261,7 @@ function writeSourceLabel(it) {
 }
 function openWriting() {
   navPush("writing", navHide("writeOverlay"));
+  syncNavCurrent("writing");
   const body = $("writeBody");
   body.innerHTML = `
     <div class="practice-setup">
@@ -4584,8 +4616,8 @@ function buildGrammarMenu() {
       <div class="level-num">${escapeHtml(lv.code)}</div>
       <div class="level-info">
         <div class="level-title">${icon("book", "tile-icon")}<span class="level-title-text">${escapeHtml(settings.lang === "en" ? lv.title_en : lv.title_fa)}</span></div>
-        <div class="level-subtitle">${escapeHtml(t("grammarChapters"))}</div>
-        <div class="level-count">${t("grammarChaptersCount", { n: num(lv.chapters.length) })}</div>
+        <div class="level-subtitle card-meta">${escapeHtml(t("grammarChapters"))}</div>
+        <div class="level-count card-meta">${t("grammarChaptersCount", { n: num(lv.chapters.length) })}</div>
         <div class="level-mastery"><div class="level-mastery-fill" style="width: ${p.pct}%"></div></div>
         <div class="level-mastery-label">${grammarLevelProgressLabel(lv.id)}</div>
       </div>
@@ -4595,6 +4627,120 @@ function buildGrammarMenu() {
   });
   refreshGrammarMenu();
 }
+
+function searchIconHtml() {
+  return "<svg class=\"search-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"M21 21l-4.3-4.3\"></path></svg>";
+}
+let searchNormalizeGuard = false;
+function normalizeSearchFields() {
+  if (searchNormalizeGuard || typeof document === "undefined") return;
+  searchNormalizeGuard = true;
+  try {
+    document.querySelectorAll("input[type=\"search\"], .picker-search, #casesSearch").forEach(input => {
+      let wrap = input.parentElement;
+      const isWrap = wrap && (wrap.classList.contains("search-wrap") || wrap.classList.contains("cases-search-wrap"));
+      if (!isWrap) {
+        wrap = document.createElement("div");
+        wrap.className = "search-wrap search-field";
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+      }
+      wrap.classList.add("search-field");
+      if (!wrap.classList.contains("cases-search-wrap")) wrap.classList.add("search-wrap");
+      if (wrap.hasAttribute("style")) wrap.removeAttribute("style");
+      input.classList.add("search-input");
+      if (input.hasAttribute("style")) input.removeAttribute("style");
+      let iconEl = wrap.querySelector(":scope > .search-icon");
+      if (!iconEl) {
+        const holder = document.createElement("span");
+        holder.innerHTML = searchIconHtml();
+        iconEl = holder.firstChild;
+        wrap.insertBefore(iconEl, wrap.firstChild);
+      } else if (wrap.firstChild !== iconEl) {
+        wrap.insertBefore(iconEl, wrap.firstChild);
+      }
+      if (input.previousElementSibling !== iconEl) wrap.insertBefore(iconEl, input);
+    });
+  } finally {
+    searchNormalizeGuard = false;
+  }
+}
+let searchObserverStarted = false;
+function startSearchObserver() {
+  if (searchObserverStarted || typeof MutationObserver === "undefined" || !document.body) return;
+  searchObserverStarted = true;
+  const observer = new MutationObserver(() => { normalizeSearchFields(); normalizeProdRow(); normalizeDialogHeads(); });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+function normalizeDialogHeads() {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll(".overlay-panel, .dialog-panel, .path-popup").forEach(panel => {
+    let head = panel.querySelector(":scope > .overlay-head, :scope > .dialog-head");
+    const looseClose = panel.querySelector(":scope > .overlay-close");
+    if (!head && looseClose) {
+      head = document.createElement("div");
+      head.className = "overlay-head dialog-head dialog-sticky-head dialog-head-close-only";
+      panel.insertBefore(head, panel.firstChild);
+      head.appendChild(looseClose);
+    }
+    if (head) {
+      if (!head.classList.contains("dialog-head")) head.classList.add("dialog-head");
+      if (!head.classList.contains("dialog-sticky-head")) head.classList.add("dialog-sticky-head");
+      if (panel.firstElementChild !== head) panel.insertBefore(head, panel.firstChild);
+    }
+    panel.querySelectorAll(".overlay-close").forEach(btn => {
+      if (!btn.classList.contains("dialog-close-sticky")) btn.classList.add("dialog-close-sticky");
+      if (btn.getAttribute("aria-label") !== t("close")) btn.setAttribute("aria-label", t("close"));
+      if (btn.getAttribute("title") !== t("close")) btn.setAttribute("title", t("close"));
+    });
+  });
+}
+
+function normalizeProdRow() {
+  const btn = $("prodOpenBtn");
+  if (!btn) return;
+  const box = document.querySelector("#practiceWrap .review-box");
+  if (box && btn.parentElement !== box) {
+    const statsBtn = $("statsOpenBtn");
+    if (statsBtn && statsBtn.parentElement === box) box.insertBefore(btn, statsBtn);
+    else box.appendChild(btn);
+  }
+  if (!btn.classList.contains("side-btn") || !btn.classList.contains("side-subrow")) btn.classList.add("side-btn", "side-subrow");
+  if (btn.type !== "button") btn.type = "button";
+  if (btn.dataset.nav !== "prod") btn.dataset.nav = "prod";
+  if (btn.getAttribute("title") !== t("prodPracticeTitle")) btn.setAttribute("title", t("prodPracticeTitle"));
+  const labelEl = btn.querySelector(":scope > .side-row-label");
+  const iconEl = btn.querySelector(":scope > .icon.nav-icon.side-subicon.side-row-icon svg.icon-anim");
+  if (!labelEl || labelEl.textContent !== t("prodPracticeTitle") || !iconEl || btn.children.length !== 2) {
+    btn.innerHTML = icon("edit", "nav-icon side-subicon side-row-icon") + "<span class=\"side-row-label\">" + escapeHtml(t("prodPracticeTitle")) + "</span>";
+  }
+  if (!btn.dataset.prodBound) {
+    btn.dataset.prodBound = "1";
+    btn.addEventListener("click", () => {
+      syncNavCurrent("prod");
+      if (typeof PROD_openSection === "function") PROD_openSection();
+      else if (window.PROD && typeof window.PROD.open === "function") window.PROD.open();
+      closeSidebar();
+    });
+  }
+}
+function grammarSublevelSwitcherHtml(currentId) {
+  const en = settings.lang === "en";
+  return "<div class=\"grammar-sublevel-switcher chips\" role=\"group\" aria-label=\"" + escapeHtml(t("grammarLevelLabel")) + "\">" + GRAMMAR.levels.map(lv => {
+    const on = lv.id === currentId;
+    return "<button class=\"chip grammar-sublevel-chip" + (on ? " active" : "") + "\" type=\"button\" data-grammar-sublevel=\"" + escapeHtml(lv.id) + "\" aria-pressed=\"" + (on ? "true" : "false") + "\"" + (on ? " aria-current=\"page\"" : "") + " title=\"" + escapeHtml(lv.code + " — " + (en ? lv.title_en : lv.title_fa)) + "\"><bdi dir=\"ltr\" class=\"grammar-sublevel-code\">" + escapeHtml(lv.code) + "</bdi><span class=\"card-meta grammar-sublevel-meta\">" + escapeHtml(t("grammarChaptersCount", { n: num(lv.chapters.length) })) + "</span></button>";
+  }).join("") + "</div>";
+}
+function bindGrammarSublevelSwitcher(scope, currentId) {
+  if (!scope) return;
+  scope.querySelectorAll("[data-grammar-sublevel]").forEach(b => {
+    b.addEventListener("click", () => {
+      if (b.dataset.grammarSublevel !== currentId) openGrammarLevel(b.dataset.grammarSublevel);
+    });
+  });
+}
+
 function openGrammarLevel(id) {
   navPush("grammar:" + id, navCurrentRestore());
   resetViewState();
@@ -4627,8 +4773,9 @@ function openGrammarLevel(id) {
   grid.innerHTML = `
   <div class="grammar-view">
     <div class="grammar-head">
-      <h2>${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)}</h2>
-      <div class="grammar-head-sub">${escapeHtml(t("grammarChapters"))} · ${escapeHtml(t("grammarChaptersCount", { n: num(lv.chapters.length) }))}</div>
+      <h2 class="grammar-level-title"><bdi dir="ltr" class="grammar-level-code">${escapeHtml(lv.code)}</bdi><span class="grammar-title-sep" aria-hidden="true"> — </span><span class="grammar-level-name">${escapeHtml(en ? lv.title_en : lv.title_fa)}</span></h2>
+      <div class="grammar-head-sub card-meta"><span class="card-meta-item grammar-head-chapters"><bdi>${escapeHtml(t("grammarChapters"))}</bdi></span><span class="card-meta-sep" aria-hidden="true">·</span><span class="card-meta-item grammar-head-count"><bdi>${escapeHtml(t("grammarChaptersCount", { n: num(lv.chapters.length) }))}</bdi></span></div>
+      ${grammarSublevelSwitcherHtml(lv.id)}
       ${grammarProgressHtml(lv.id)}
     </div>
     <div class="grammar-chapters">
@@ -4636,12 +4783,13 @@ function openGrammarLevel(id) {
       <button class="grammar-chapter side-subrow" type="button" data-ch="${ch.id}" title="${escapeHtml(en ? ch.title_en : ch.title_fa)}">
         <span class="grammar-chapter-num side-badge">${num(idx + 1)}</span>
         <span class="grammar-chapter-title">${escapeHtml(en ? ch.title_en : ch.title_fa)}</span>
-        <span class="grammar-chapter-meta">${escapeHtml(t("grammarChapterOf", { a: num(idx + 1), b: num(assigned.length) }))}</span>
+        <span class="grammar-chapter-meta card-meta">${escapeHtml(t("grammarChapterOf", { a: num(idx + 1), b: num(assigned.length) }))}</span>
         ${grammarChapterDone(ch.id) ? `<span class="grammar-chapter-done" aria-hidden="true">${svgIcon("check")}</span>` : ""}
       </button>`; }).join("")}
     </div>
-    <button class="quiz-btn" type="button" id="grammarReviewBtn">${t("grammarReviewBtn")}</button>
+    <button class="quiz-btn" type="button" id="grammarReviewBtn">${icon("quiz", "nav-icon btn-icon")}<span>${t("grammarReviewBtn")}</span></button>
   </div>`;
+  bindGrammarSublevelSwitcher(grid, lv.id);
   grid.querySelectorAll(".grammar-chapter").forEach(b => {
     b.addEventListener("click", () => { const found = grammarChapterById(b.dataset.ch); openGrammarChapter(found ? found.lv.id : lv.id, b.dataset.ch); });
   });
@@ -5077,16 +5225,18 @@ function openGrammarChapter(lvId, chId) {
     <div class="grammar-head">
       <div class="grammar-head-sub"><span class="grammar-chapter-chip side-badge">${escapeHtml(t("grammarChapterOf", { a: num(chapterIndex + 1), b: num(lv.chapters.length) }))}</span> <span>${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)}</span></div>
       <h2 class="grammar-chapter-heading">${escapeHtml(en ? ch.title_en : ch.title_fa)}</h2>
+      ${grammarSublevelSwitcherHtml(lv.id)}
     </div>
     <div class="grammar-body">${grammarBodyHtml(body)}</div>
     <h2 class="grammar-examples-title">${t("grammarExamples")}</h2>
     <div class="grammar-examples">${examples}</div>
     <div class="grammar-actions">
       <button class="quiz-btn" type="button" id="grammarChapterQuizBtn">${icon("quiz", "nav-icon btn-icon")}<span>${t("grammarQuizBtn")}</span></button>
-      <button class="quiz-btn" type="button" id="grammarChapterProdBtn">${window.PROD ? window.PROD.t("prodChapterCloze") : ""}</button>
+      <button class="quiz-btn" type="button" id="grammarChapterProdBtn">${icon("edit", "nav-icon btn-icon")}<span>${window.PROD ? window.PROD.t("prodChapterCloze") : t("prodPracticeTitle")}</span></button>
       <button class="quiz-close" type="button" id="grammarBackBtn">${t("grammarBack")}</button>
     </div>
   </div>`;
+  bindGrammarSublevelSwitcher(grid, lv.id);
   const qb2 = $("grammarChapterQuizBtn");
   if (qb2) qb2.addEventListener("click", () => {
     const qs = grammarQuestionsForChapter(lv.id, ch.id);
@@ -5153,11 +5303,13 @@ function showSwear(level) {
   if (qb) qb.style.display = "none";
   buildChips();
   applyFilters();
+  syncNavCurrent("dailylife");
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function showCatchphrases() {
   navPush("catch", navCurrentRestore());
+  syncNavCurrent("dailylife");
   resetViewState();
   closeQuiz();
   todayMode = false;
@@ -5182,6 +5334,7 @@ function showCatchphrases() {
 }
 function openDailyLifePicker() {
   openPicker(t("dailyLife"));
+  syncNavCurrent("dailylife");
   const body = $("pickerBody");
   const list = document.createElement("div");
   list.className = "picker-list";
@@ -5673,6 +5826,7 @@ function openGrammarMicro(doseId) {
         btn.addEventListener("click", () => {
           const chosen = parseInt(btn.dataset.microOpt, 10);
           const correct = chosen === q.correctIndex;
+          playFeedback(correct ? "correct" : "wrong");
           grid.querySelectorAll("[data-micro-opt]").forEach((b, i) => {
             b.disabled = true;
             if (i === q.correctIndex) b.classList.add("correct");
@@ -7495,6 +7649,7 @@ function EXAM_renderSpeakTalk(item, container, onDone) {
   container.appendChild(doneBtn);
 }
 function EXAM_openExamPicker() {
+  syncNavCurrent("exam:0");
   navDrop("exam");
   EXAM_stopTimer();
   EXAM_run = null;
@@ -7530,6 +7685,7 @@ function EXAM_openExamPicker() {
   secGroup.appendChild(pickerOption(EXAM_t("STR_EXAM_sprach"), "", () => EXAM_openSprachPicker(), "zap"));
 }
 function EXAM_openCompletionPicker() {
+  syncNavCurrent("exam:1");
   openPicker(EXAM_t("STR_EXAM_completionTitle"));
   const body = document.getElementById("pickerBody");
   body.innerHTML = "";
@@ -7628,6 +7784,7 @@ function EXAM_readingQKind(q) {
   return "STR_EXAM_mcq";
 }
 function EXAM_openReadingPicker() {
+  syncNavCurrent("exam:2");
   if (typeof openPicker !== "function") return;
   openPicker(EXAM_t("STR_EXAM_readBank"));
   const body = EXAM_el("pickerBody");
@@ -7737,6 +7894,7 @@ function EXAM_runReadingQuestions(tx, wrap) {
   renderQ();
 }
 function EXAM_openWritingPicker() {
+  syncNavCurrent("exam:3");
   if (typeof openPicker !== "function") return;
   openPicker(EXAM_t("STR_EXAM_writeShop"));
   const body = EXAM_el("pickerBody");
@@ -7784,6 +7942,7 @@ function EXAM_openWritingTask(id, fromToday) {
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => { if (fromToday) returnToToday(); else EXAM_openWritingPicker(); }));
 }
 function EXAM_openListenPicker() {
+  syncNavCurrent("exam:4");
   if (typeof openPicker !== "function") return;
   openPicker(EXAM_t("STR_EXAM_listenBank"));
   const body = EXAM_el("pickerBody");
@@ -7889,6 +8048,7 @@ function EXAM_openListenItem(id) {
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openListenPicker()));
 }
 function EXAM_openSpeakTrainer() {
+  syncNavCurrent("exam:5");
   if (typeof openPicker !== "function") return;
   openPicker(EXAM_t("STR_EXAM_speakTrainer"));
   const body = EXAM_el("pickerBody");
@@ -7923,6 +8083,7 @@ function EXAM_openSpeakTopic(level) {
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openSpeakTrainer()));
 }
 function EXAM_openSprachPicker() {
+  syncNavCurrent("exam:6");
   navPush("exam-sprach", function () { EXAM_openExamPicker(); });
   const grid = EXAM_setView("STR_EXAM_sprach", "STR_EXAM_sprachSub");
   if (!grid) return;
@@ -8161,6 +8322,7 @@ function plantCheckType() {
   if (!input || !plant) return;
   const w = plant.words[plant.wi];
   const ok = normWrite(input.value) === normWrite(w.d);
+  playFeedback(ok ? "correct" : "wrong");
   if (ok) {
     plantWordDone(w);
   } else {
@@ -8289,6 +8451,7 @@ function resetViewState() {
 }
 function openSpeedReview() {
   navPush("speed", navCurrentRestore());
+  syncNavCurrent("speed");
   resetViewState();
   closeQuiz();
   todayMode = true;
@@ -8369,6 +8532,7 @@ function renderSpeedQuestion() {
 }
 function speedAnswer(btn) {
   if (!speed) return;
+  playFeedback(btn && btn.dataset.correct === "1" ? "correct" : "wrong");
   if (speed.qTimer) { clearTimeout(speed.qTimer); speed.qTimer = null; }
   const correct = btn && btn.dataset.correct === "1";
   if (!correct) {
@@ -8415,6 +8579,7 @@ function finishSpeedReview(reason) {
 }
 function showReview() {
   navPush("review", navCurrentRestore());
+  syncNavCurrent("reviewcenter");
   resetViewState();
   closeQuiz();
   reviewMode = true;
@@ -8621,6 +8786,7 @@ function openLevelCats() {
   const toolbar = document.querySelector(".toolbar");
   if (toolbar) toolbar.style.display = "none";
   renderLevelCatsPage();
+  syncNavCurrent("levelcats:" + activeLevel.number);
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -8650,7 +8816,7 @@ function renderLevelCatsPage() {
     const row = document.createElement("button");
     row.type = "button";
     row.className = "picker-option" + (isActive ? " active" : "");
-    row.innerHTML = (cat ? icon(categoryIcon(cat), "cat-icon") : "") + `<span class="picker-option-label">${pickerLtrHtml(label)}</span><span class="picker-option-sub">${pickerLtrHtml(t("wordsCount", { n: num(count) }))}</span>`;
+    row.innerHTML = (cat ? icon(categoryIcon(cat), "cat-icon") : "") + `<span class="picker-option-text"><span class="picker-option-label">${pickerLtrHtml(label)}</span><span class="card-meta picker-option-meta picker-option-sub">${pickerLtrHtml(t("wordsCount", { n: num(count) }))}</span></span>`;
     row.addEventListener("click", onPick);
     list.appendChild(row);
   };
@@ -8691,6 +8857,7 @@ function showLevelWords() {
   syncLevelCatsBtn();
   buildChips();
   applyFilters();
+  if (activeLevel && activeLevel.number) syncNavCurrent("words:" + activeLevel.number);
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -10150,6 +10317,7 @@ function closeSettings() {
   navDrop("settings");
   const ov = $("settingsOverlay");
   if (ov) ov.hidden = true;
+  restoreNavAfterSettings();
 }
 
 
@@ -10311,6 +10479,10 @@ function applyLanguage() {
   applyI18n();
   buildSidebar();
   if (window.PROD) PROD_init();
+  normalizeProdRow();
+  normalizeSearchFields();
+  normalizeDialogHeads();
+  startSearchObserver();
   updateReviewCount();
   updateStreakBadge();
   updateAvatarDisplays();
@@ -10334,9 +10506,11 @@ function applyLanguage() {
   } else if (typeof casesMode !== "undefined" && casesMode && typeof renderCasesView === "function") {
     if (tools) tools.style.display = "none";
     renderCasesView();
+    syncNavCurrent("cases:" + (typeof casesPartId === "function" ? casesPartId() : "teach"));
   } else if (todayMode) {
     if (tools) tools.style.display = "none";
     renderToday();
+    syncNavCurrent("today");
   } else if (grammarMode && activeGrammar) {
     if (tools) tools.style.display = "none";
     if (activeGrammar.ch) openGrammarChapter(activeGrammar.lv, activeGrammar.ch);
@@ -10359,7 +10533,11 @@ function applyLanguage() {
   } else {
     applyFilters();
     buildChips();
+    if (activeLevel && activeLevel.number) syncNavCurrent("words:" + activeLevel.number);
   }
+  normalizeProdRow();
+  normalizeSearchFields();
+  normalizeDialogHeads();
   const so = $("settingsOverlay");
   if (so && !so.hidden) renderSettings();
 }
@@ -10407,6 +10585,7 @@ function welcomeGo(target) {
   } else if (target === "settings") {
     openSettings();
   } else if (target === "matching") {
+    syncNavCurrent("matching");
     if (window.DeVocMatching) window.DeVocMatching.open({ onBack: openReviewCenter });
   } else if (target === "flash") {
     openFlashcards();
@@ -10423,9 +10602,12 @@ function welcomeGo(target) {
   } else if (target === "grammar") {
     if (GRAMMAR.levels.length) openGrammarLevel(GRAMMAR.levels[0].id);
   } else if (resumeParts[0] === "cases") {
-    if (typeof openCases === "function") openCases(resumeParts[1] || "teach");
+    const part = resumeParts[1] === "words" || resumeParts[1] === "quiz" ? resumeParts[1] : "teach";
+    if (typeof openCases === "function") openCases(part);
+    syncNavCurrent("cases:" + part);
   } else if (target === "stories") {
     openStoryPicker();
+    syncNavCurrent("stories");
   } else if (target === "conv") {
     openConvPicker();
   } else if (target === "writing") {
@@ -10747,6 +10929,7 @@ function refreshFlashCats() {
 }
 function openFlashcards() {
   navPush("flashcards", navHide("flashOverlay"));
+  syncNavCurrent("flashcards");
   const body = $("flashBody");
   body.innerHTML = `
     <div class="practice-setup">
@@ -10871,6 +11054,7 @@ function renderFlashCard() {
   speakGerman(w.d, null, undefined, w.a);
 }
 function flashAnswer(grade) {
+  playFeedback((grade === true || (parseInt(grade, 10) || 3) > 1) ? "correct" : "wrong");
   const w = flash.words[flash.index];
   const g = grade === true ? 3 : grade === false ? 1 : Math.min(4, Math.max(1, parseInt(grade, 10) || 3));
   if (g > 1) {
@@ -10931,6 +11115,7 @@ function dictNorm(s) {
 let dict = null;
 function openDictation(levelNum) {
   navPush("dictation", navHide("dictOverlay"));
+  syncNavCurrent("dictation");
   const body = $("dictBody");
   body.innerHTML = `
     <div class="practice-setup">
@@ -11055,6 +11240,7 @@ function nextDictation() {
 
 function openStats() {
   navPush("stats", navHide("statsOverlay"));
+  syncNavCurrent("stats");
   const body = $("statsBody");
   const stats = loadQuizStats();
   const totalWords = LEVELS.reduce((s, l) => s + l.words.length, 0);
@@ -11130,6 +11316,7 @@ function jalaliMonthLength(y, m) {
 }
 function openCalendar() {
   navPush("calendar", navHide("calOverlay"));
+  syncNavCurrent("calendar");
   const now = new Date();
   calYear = now.getFullYear();
   calMonth = now.getMonth();
@@ -11274,6 +11461,7 @@ function buildSentenceMenu() {
   menu.appendChild(b);
 }
 function showSentences(cat) {
+  syncNavCurrent("dailylife");
   navPush("sentences:" + cat, navCurrentRestore());
   resetViewState();
   closeQuiz();
@@ -11317,6 +11505,7 @@ function buildCasualMenu() {
 }
 function openCasualPicker() {
   openPicker(t("pickerCasualTitle"));
+  syncNavCurrent("dailylife");
   const body = $("pickerBody");
   const counts = new Map();
   CASUAL_SENTENCES.forEach(s => counts.set(s.c, (counts.get(s.c) || 0) + 1));
@@ -11330,6 +11519,7 @@ function openCasualPicker() {
   body.appendChild(list);
 }
 function showCasualSentences(cat) {
+  syncNavCurrent("dailylife");
   navPush("casual:" + cat, navCurrentRestore());
   resetViewState();
   closeQuiz();
@@ -11361,6 +11551,7 @@ function showCasualSentences(cat) {
 
 function openHelp() {
   navPush("help", navHide("helpOverlay"));
+  syncNavCurrent("help");
   const help = document.querySelector("#helpOverlay .help-body");
   if (help) {
     help.innerHTML = t("helpHtml") + (typeof TOUR2_helpHtml === "function" ? TOUR2_helpHtml(settings.lang === "en" ? "en" : "fa") : "");
@@ -11745,6 +11936,7 @@ function updateAvatarDisplays() {
   }
 }
 function openProfile(edit) {
+  syncNavCurrent("profile");
   germanScore();
   navPush("profile", navHide("profileOverlay"), ["share"]);
   const so = $("shareOverlay");
@@ -12972,14 +13164,15 @@ function bindEvents() {
   const cb = $("calBtn");
   const fob = $("flashOpenBtn");
   const mob = $("matchingOpenBtn");
-  if (mob) mob.addEventListener("click", () => { if (window.DeVocMatching) window.DeVocMatching.open({ onBack: openReviewCenter }); });
+  if (mob) mob.addEventListener("click", () => { syncNavCurrent("matching"); if (window.DeVocMatching) window.DeVocMatching.open({ onBack: openReviewCenter }); });
   const dob = $("dictOpenBtn");
   const stb = $("statsOpenBtn");
   const hpb = $("helpOpenBtn");
   const pfb = $("profileBtn");
   const spb = $("sidebarProfileBtn");
   if (hb) hb.addEventListener("click", toggleSidebar);
-  window.addEventListener("resize", () => {
+  window.addEventListener("scroll", updatePathBackButton, { passive: true });
+  window.addEventListener("resize", () => { updatePathBackButton();
     if (window.matchMedia && window.matchMedia("(min-width: 1025px)").matches) closeSidebar();
   });
   const dh = $("drawerHandle");
@@ -13019,7 +13212,7 @@ function bindEvents() {
   if (stb) stb.addEventListener("click", openStats);
   if (hpb) hpb.addEventListener("click", openHelp);
   const ab = $("aboutOpenBtn");
-  if (ab) ab.addEventListener("click", () => { showWelcome(); welcomeGo("about"); closeSidebar(); });
+  if (ab) ab.addEventListener("click", () => { syncNavCurrent("about"); showWelcome(); welcomeGo("about"); closeSidebar(); });
   const tgb = $("telegramCopyBox");
   if (tgb) tgb.addEventListener("click", () => {
     const id = "t.me/DeVocab";
@@ -13040,10 +13233,12 @@ function bindEvents() {
   if (spb) spb.addEventListener("click", () => openProfile(false));
   const tsb = $("tourSkipBtn");
   if (tsb) tsb.addEventListener("click", closeTour);
+  const tcb = $("tourCloseBtn");
+  if (tcb) tcb.addEventListener("click", closeTour);
   const tnb = $("tourNextBtn");
   if (tnb) tnb.addEventListener("click", advanceTour);
   const cob = $("contactOpenBtn");
-  if (cob) cob.addEventListener("click", () => { const co = $("contactOverlay"); if (co) co.hidden = false; closeSidebar(); });
+  if (cob) cob.addEventListener("click", () => { syncNavCurrent("contact"); const co = $("contactOverlay"); if (co) co.hidden = false; closeSidebar(); });
   const ctb = $("contactTelegramBtn");
   if (ctb) ctb.addEventListener("click", () => {
     const link = "https://t.me/DeVocab";
@@ -13169,6 +13364,10 @@ function init() {
   lastViewPaused = false;
   bindEvents();
   if (window.PROD) PROD_init();
+  normalizeProdRow();
+  normalizeSearchFields();
+  normalizeDialogHeads();
+  startSearchObserver();
   if (!settings.lang) {
     const ov = $("langOverlay");
     if (ov) ov.hidden = false;
@@ -13262,8 +13461,20 @@ function updateReviewBadge() {
     badge.textContent = n ? num(n) : "";
   });
 }
+let currentNavDest = "";
+let navDestBeforeSettings = "";
+function bottomDestForNav(target) {
+  const head = String(target || "").split(":")[0];
+  if (head === "home" || head === "today" || head === "grammar" || head === "cases" || head === "settings") return head;
+  if (head === "words" || head === "levelcats" || head === "categories" || head === "cat") return "words";
+  if (head === "grammar-ch" || head === "grammar-micro") return "grammar";
+  if (head === "plant") return "today";
+  return "";
+}
 function syncNavCurrent(dest) {
   const target = String(dest || "");
+  if (target === "settings" && currentNavDest && currentNavDest !== "settings") navDestBeforeSettings = currentNavDest;
+  if (target) currentNavDest = target;
   document.querySelectorAll("[data-nav]").forEach(el => {
     const on = el.dataset.nav === target;
     el.classList.toggle("active", on);
@@ -13271,7 +13482,7 @@ function syncNavCurrent(dest) {
     else el.removeAttribute("aria-current");
   });
   document.querySelectorAll(".level-tile[data-level]").forEach(el => {
-    const on = target === "words:" + el.dataset.level;
+    const on = target === "words:" + el.dataset.level || target === "levelcats:" + el.dataset.level;
     el.classList.toggle("active", on);
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
@@ -13282,23 +13493,39 @@ function syncNavCurrent(dest) {
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
-  const sectionFor = { difficult: "review", matching: "practice", stats: "practice", dailylife: "dailylife" };
-  let section = sectionFor[target] || "";
-  if (target.indexOf("words:") === 0) section = "levels";
-  if (target.indexOf("grammar:") === 0) section = "grammar";
-  if (target.indexOf("cases:") === 0) section = "cases";
+  document.querySelectorAll("[data-grammar-sublevel]").forEach(el => {
+    const on = target === "grammar:" + el.dataset.grammarSublevel;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  const sectionFor = { difficult: "review", matching: "practice", stats: "practice", flashcards: "practice", dictation: "practice", speed: "practice", writing: "practice", prod: "practice", dailylife: "dailylife", sentences: "dailylife", casual: "dailylife", swear: "dailylife", catch: "dailylife", categories: "levels", cat: "levels" };
+  const head = target.split(":")[0];
+  let section = sectionFor[head] || "";
+  if (head === "words" || head === "levelcats") section = "levels";
+  if (head === "grammar" || head === "grammar-ch" || head === "grammar-micro") section = "grammar";
+  if (head === "cases") section = "cases";
   if (section && typeof setSectionOpen === "function") setSectionOpen(section, true);
-  const bottomDests = ["home", "today", "words", "grammar", "cases", "settings"];
-  const bottomTarget = target.indexOf("words:") === 0 ? "words" : target.indexOf("grammar:") === 0 || target === "grammar" ? "grammar" : target.indexOf("cases:") === 0 || target === "cases" ? "cases" : target.indexOf("conv:") === 0 || target === "conv" ? "conv" : target;
-  const inBottom = bottomDests.indexOf(bottomTarget) !== -1;
+  const bottomTarget = bottomDestForNav(target);
   document.querySelectorAll("[data-bottom-go]").forEach(el => {
-    const dest = el.dataset.bottomGo;
-    const on = inBottom && dest === bottomTarget;
+    const on = !!bottomTarget && el.dataset.bottomGo === bottomTarget;
     el.classList.toggle("active", on);
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
   updateReviewBadge();
+}
+function restoreNavAfterSettings() {
+  const back = navDestBeforeSettings && navDestBeforeSettings !== "settings" ? navDestBeforeSettings : "";
+  navDestBeforeSettings = "";
+  if (back) { syncNavCurrent(back); return; }
+  if (homeMode) syncNavCurrent("home");
+  else if (todayMode) syncNavCurrent("today");
+  else if (typeof casesMode !== "undefined" && casesMode) syncNavCurrent("cases:" + (typeof casesPartId === "function" ? casesPartId() : "teach"));
+  else if (grammarMode && activeGrammar) syncNavCurrent("grammar:" + activeGrammar.lv);
+  else if (activeLevel && activeLevel.number) syncNavCurrent("words:" + activeLevel.number);
+  else syncNavCurrent("home");
 }
 function decorateSidebar() {
   document.querySelectorAll(".side-section").forEach(sec => sec.classList.add("side-group"));
@@ -13567,10 +13794,14 @@ function pathNodeTeach(node) {
   return t(map[node.type] || "pathTeachWords");
 }
 function pathNodeIcon(node) {
-  if (node.done) return "check";
-  if (node.state === "locked") return "lock";
   const map = { words: "book", grammar: "type", conv: "chat", matching: "shuffle", flash: "cards", reading: "bookOpen", dictation: "headphones", writing: "pen", speaking: "mic", listening: "headphones", cases: "scale", review: "review", exam: "trophy" };
   return map[node.type] || "book";
+}
+function pathNodeStateClass(node) {
+  if (node.done) return "is-done is-shining";
+  if (node.state === "current") return "is-current";
+  if (node.state === "locked") return "is-upcoming is-muted";
+  return "is-available";
 }
 function pathSnapshot() {
   const ach = loadAchievements();
@@ -13724,7 +13955,7 @@ function openPathPopup(nodeId) {
   } else if (locked) {
     body = "<h2 class=\"path-popup-title\">" + escapeHtml(t("pathLockedTitle")) + "</h2>" +
       "<p class=\"path-popup-teach\">" + escapeHtml(t("pathLockedBody", { a: prevNode ? pathNodeTitle(prevNode) : "" })) + "</p>" +
-      "<div class=\"path-popup-xp\">" + icon("lock") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
+      "<div class=\"path-popup-xp\">" + icon(pathNodeIcon(node)) + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
       "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathClose")) + "</button></div>";
   } else {
     body = "<div class=\"path-popup-icon\">" + icon(pathNodeIcon(node)) + "</div>" +
@@ -13735,10 +13966,12 @@ function openPathPopup(nodeId) {
       "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathStartBtn\">" + escapeHtml(t(node.done ? "pathReplay" : "pathStart")) + "</button>" +
       "<button class=\"quiz-close path-popup-later\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathLater")) + "</button></div>";
   }
-  overlay.innerHTML = "<div class=\"path-popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + escapeHtml(pathNodeTitle(node)) + "\">" + body + "</div>";
+  overlay.innerHTML = "<div class=\"path-popup dialog-panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + escapeHtml(pathNodeTitle(node)) + "\"><div class=\"overlay-head dialog-head dialog-sticky-head dialog-head-close-only path-popup-head\"><button class=\"overlay-close dialog-close-sticky path-popup-close\" type=\"button\" id=\"pathPopupCloseBtn\" aria-label=\"" + escapeHtml(t("close")) + "\" title=\"" + escapeHtml(t("close")) + "\">" + svgIcon("x") + "</button></div>" + body + "</div>";
   document.body.appendChild(overlay);
   document.addEventListener("keydown", pathPopupKey);
   overlay.addEventListener("click", e => { if (e.target === overlay) closePathPopup(); });
+  const popupClose = document.getElementById("pathPopupCloseBtn");
+  if (popupClose) popupClose.addEventListener("click", closePathPopup);
   const later = document.getElementById("pathLaterBtn");
   if (later) later.addEventListener("click", closePathPopup);
   const start = document.getElementById("pathStartBtn");
@@ -13752,6 +13985,41 @@ function openPathPopup(nodeId) {
   const focusBtn = start || gate || later;
   if (focusBtn) focusBtn.focus();
 }
+
+function pathBackToLevelButtonHtml(id, extraClass) {
+  return "<button class=\"quiz-btn path-back-to-level " + (extraClass || "") + "\" type=\"button\" id=\"" + id + "\"" + (extraClass && extraClass.indexOf("floating") !== -1 ? " hidden" : "") + ">" + icon("target", "nav-icon btn-icon") + "<span>" + escapeHtml(t("pathBackToLevel")) + "</span></button>";
+}
+function scrollToCurrentPathNode() {
+  const el = document.querySelector(".path-node.current");
+  if (!el) return false;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }); }
+  catch (e) { el.scrollIntoView(); }
+  el.classList.add("path-node-flash");
+  setTimeout(() => el.classList.remove("path-node-flash"), 1600);
+  updatePathBackButton();
+  return true;
+}
+function updatePathBackButton() {
+  const btn = $("pathBackFloatingBtn");
+  if (!btn) return;
+  const node = document.querySelector(".path-node.current");
+  if (!node || (!homeMode && !todayMode)) { btn.hidden = true; return; }
+  const rect = node.getBoundingClientRect();
+  const away = rect.bottom < 90 || rect.top > window.innerHeight - 90;
+  btn.hidden = !away;
+  btn.setAttribute("aria-hidden", away ? "false" : "true");
+}
+function bindPathBackButtons(root) {
+  if (!root) return;
+  root.querySelectorAll(".path-back-to-level").forEach(btn => {
+    if (btn.dataset.pathBackBound) return;
+    btn.dataset.pathBackBound = "1";
+    btn.addEventListener("click", scrollToCurrentPathNode);
+  });
+  updatePathBackButton();
+}
+
 function pathHeaderHtml(gs) {
   const xp = loadXpSafe();
   const rank = rankFor(xp.total);
@@ -13762,7 +14030,8 @@ function pathHeaderHtml(gs) {
     "<div class=\"path-score-label\">" + escapeHtml(t("pathScore")) + " · " + escapeHtml(t("pathScoreLevel", { a: gs.code })) + "</div>" +
     "<div class=\"stat-bar path-score-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + gs.score + "\" aria-label=\"" + escapeHtml(t("pathScore")) + "\"><span class=\"stat-fill\" style=\"width: " + gs.score + "%\"></span></div>" +
     "<div class=\"today-stat-line\">" + escapeHtml(t("pathNodesDone", { a: num(gs.done), b: num(gs.total) })) + "</div></div>" +
-    "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(streak) })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(pathPositionText(gs)) + "</span></div></section>";
+    "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(streak) })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(pathPositionText(gs)) + "</span></div>" +
+    "<div class=\"path-back-row\">" + pathBackToLevelButtonHtml("pathBackHeaderBtn", "path-back-header") + "</div></section>";
 }
 function pathNodeHtml(node, winding) {
   const offsets = [0, 36, 60, 36, 0, -36, -60, -36, 0, 36];
@@ -13770,9 +14039,10 @@ function pathNodeHtml(node, winding) {
   const label = pathNodeTitle(node);
   const stateLabel = node.done ? t("pathDone") : node.state === "current" ? t("pathCurrent") : node.state === "locked" ? t("pathLocked") : t("pathAvailable");
   return "<div class=\"path-node-row\" style=\"transform: translateX(" + off + "px)\">" +
-    "<button class=\"path-node " + node.state + (node.type === "exam" ? " exam" : "") + "\" type=\"button\" data-path-node=\"" + node.id + "\" aria-label=\"" + escapeHtml(label + " — " + t("pathUnit", { a: num(node.unit.index + 1) }) + " — " + stateLabel + " — " + t("pathXpReward", { a: num(node.xp) })) + "\"" + (node.state === "current" ? " aria-current=\"step\"" : "") + ">" +
-    "<span class=\"path-node-icon\" aria-hidden=\"true\">" + svgIcon(pathNodeIcon(node)) + "</span>" +
-    (node.state === "current" ? "<span class=\"path-node-start\">" + escapeHtml(t("pathStart")) + "</span>" : "") +
+    "<button class=\"path-node " + node.state + " " + pathNodeStateClass(node) + (node.type === "exam" ? " exam" : "") + "\" type=\"button\" data-path-node=\"" + node.id + "\" data-node-type=\"" + escapeHtml(node.type) + "\" data-node-state=\"" + escapeHtml(node.done ? "done" : node.state) + "\" aria-label=\"" + escapeHtml(label + " — " + t("pathUnit", { a: num(node.unit.index + 1) }) + " — " + stateLabel + " — " + t("pathXpReward", { a: num(node.xp) })) + "\"" + (node.state === "current" ? " aria-current=\"step\"" : "") + ">" +
+    "<span class=\"path-node-icon " + pathNodeStateClass(node) + "\" aria-hidden=\"true\">" + svgIcon(pathNodeIcon(node)) + "</span>" +
+    (node.done ? "<span class=\"path-node-done-badge\" aria-hidden=\"true\">" + svgIcon("check") + "</span>" : "") +
+    (node.state === "current" ? "<span class=\"path-node-start path-start-badge\" aria-hidden=\"true\">" + escapeHtml(t("pathStartBadge")) + "</span>" : "") +
     "</button><span class=\"path-node-label\">" + escapeHtml(label) + "</span></div>";
 }
 function bindPathNodes(root) {
@@ -13821,11 +14091,12 @@ function renderHomePath() {
   });
   const wrap = document.createElement("div");
   wrap.className = "today-wrap path-wrap";
-  wrap.innerHTML = html;
+  wrap.innerHTML = html + pathBackToLevelButtonHtml("pathBackFloatingBtn", "path-back-floating");
   grid.innerHTML = "";
   grid.appendChild(wrap);
   if (countEl) countEl.textContent = t("homeTitle");
   bindPathNodes(wrap);
+  bindPathBackButtons(wrap);
 }
 function renderTodayLevel() {
   const grid = $("grid");
@@ -13861,10 +14132,12 @@ function renderTodayLevel() {
     "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("quests")) + "</div>" +
     quests.map(q => "<div class=\"today-quest" + (q.done ? " done" : "") + "\"><span class=\"today-quest-icon\">" + (q.done ? icon("check") : icon("target")) + "</span><span class=\"today-quest-text\"><span class=\"today-quest-title\">" + escapeHtml(settings.lang === "en" ? q.en : q.fa) + "</span><span class=\"today-quest-sub\">" + escapeHtml(t("questReward", { a: plusText(q.xp), b: plusText(q.gems) })) + " · " + escapeHtml(fracText(q.prog, q.target)) + (q.done ? " · " + escapeHtml(t("questDone")) : "") + "</span></span></div>").join("") +
     "</div>";
+  wrap.insertAdjacentHTML("beforeend", pathBackToLevelButtonHtml("pathBackFloatingBtn", "path-back-floating"));
   grid.innerHTML = "";
   grid.appendChild(wrap);
   if (countEl) countEl.textContent = t("todayPlan");
   bindPathNodes(wrap);
+  bindPathBackButtons(wrap);
 }
 function pathPositionText(gs) {
   const cur = gs.current;
