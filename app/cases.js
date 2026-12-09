@@ -33,14 +33,28 @@ function casesExplainBlock(inner, cls) {
 function casesFormsBlock(inner, cls) {
   return "<div class=\"grammar-forms" + (cls ? " " + cls : "") + "\" dir=\"ltr\" lang=\"de\">" + inner + "</div>";
 }
+function casesRichText(text) {
+  const raw = String(text == null ? "" : text);
+  if (!casesFa()) return escapeHtml(raw);
+  const re = /[-+][A-Za-z\u00C0-\u024F]+(?:\([A-Za-z]\))?|[-+]\([A-Za-z]\)[A-Za-z]+|[A-Za-z]\([A-Za-z]\)[-+]|[A-Za-z\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F]*(?:[ '\u2019\/-][A-Za-z0-9\u00C0-\u024F]+)*[?!.]?/g;
+  let out = "";
+  let last = 0;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    out += escapeHtml(raw.slice(last, m.index));
+    out += "<bdi class=\"de-inline" + (m[0].length > 34 ? " de-block" : "") + "\" dir=\"ltr\" lang=\"de\">" + escapeHtml(m[0]) + "</bdi>";
+    last = m.index + m[0].length;
+  }
+  return out + escapeHtml(raw.slice(last));
+}
 function casesP(text, cls) {
-  return "<p class=\"grammar-explain cases-p" + (cls ? " " + cls : "") + "\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(text || "") + "</p>";
+  return "<p class=\"grammar-explain cases-p" + (cls ? " " + cls : "") + "\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + casesRichText(text || "") + "</p>";
 }
 function casesDeSpan(text, cls) {
-  return "<span" + (cls ? " class=\"" + cls + "\"" : "") + " dir=\"ltr\" lang=\"de\">" + escapeHtml(text || "") + "</span>";
+  return "<bdi class=\"de-inline" + (cls ? " " + cls : "") + "\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + escapeHtml(text || "") + "</bdi>";
 }
 function casesLocSpan(text, cls) {
-  return "<span" + (cls ? " class=\"" + cls + "\"" : "") + " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(text || "") + "</span>";
+  return "<bdi" + (cls ? " class=\"" + cls + "\"" : "") + " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + escapeHtml(text || "") + "</bdi>";
 }
 function casesTx(k, vars) { return casesT(casesLang(), k, vars); }
 function casesNormalizeState() {
@@ -119,10 +133,10 @@ function caseAudioButtons(phrase) {
   if (!phrase) return "";
   const st = caseAudioState(phrase);
   if (!st.normal && !st.slow) return "";
-  const icon = "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\" fill=\"currentColor\" stroke=\"none\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M18.5 5.5a9 9 0 0 1 0 13\"></path></svg>";
-  let html = "<span class=\"audio-group case-audio-group\">";
-  if (st.normal) html += "<button class=\"audio-btn case-audio-btn\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" aria-label=\"" + escapeHtml(t("playPron") + " " + phrase) + "\">" + icon + "<span>" + escapeHtml(t("play")) + "</span></button>";
-  if (st.slow) html += "<button class=\"audio-btn slow case-audio-btn\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" data-rate=\"0.5\" aria-label=\"" + escapeHtml(t("slowPron") + " " + phrase) + "\">" + icon + "<span>" + escapeHtml(t("slowPlay")) + "</span></button>";
+  const icon = "<svg class=\"case-audio-icon no-mirror\" style=\"transform:none;width:16px;height:16px;flex:0 0 16px\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\" fill=\"currentColor\" stroke=\"none\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M18.5 5.5a9 9 0 0 1 0 13\"></path></svg>";
+  let html = "<span class=\"audio-group case-audio-group\" dir=\"ltr\" style=\"display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0\">";
+  if (st.normal) html += "<button class=\"audio-btn case-audio-btn case-audio-btn-compact\" style=\"min-height:36px;height:36px;padding:4px 10px;font-size:0.8rem;flex:0 0 auto;width:auto;white-space:nowrap\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" aria-label=\"" + escapeHtml(t("playPron") + " " + phrase) + "\">" + icon + "<span>" + escapeHtml(t("play")) + "</span></button>";
+  if (st.slow) html += "<button class=\"audio-btn slow case-audio-btn case-audio-btn-compact\" style=\"min-height:36px;height:36px;padding:4px 10px;font-size:0.8rem;flex:0 0 auto;width:auto;white-space:nowrap\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" data-rate=\"0.5\" aria-label=\"" + escapeHtml(t("slowPron") + " " + phrase) + "\">" + icon + "<span>" + escapeHtml(t("slowPlay")) + "</span></button>";
   return html + "</span>";
 }
 function caseEntryHasAudio(entry) {
@@ -139,10 +153,10 @@ function casePatternExamplesHtml(patternId) {
   if (!examples.length) return "";
   return "<div class=\"cases-pattern-examples\"><div class=\"cases-subtitle\">" + escapeHtml(t("casesPatternExamples")) + "</div>"
     + examples.map(item => "<article class=\"cases-pattern-example cases-noun-card card\">"
-      + "<div class=\"card-head\"><span class=\"word\" dir=\"ltr\" lang=\"de\">" + escapeHtml(item.entry.a) + " " + escapeHtml(item.entry.d) + "</span>"
+      + "<div class=\"card-head\"><bdi class=\"word de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere\">" + escapeHtml(item.entry.a) + " " + escapeHtml(item.entry.d) + "</bdi>"
       + "<span class=\"level-badge\">" + escapeHtml(t("levelWord") + " " + num(item.level)) + "</span></div>"
       + "<div class=\"card-actions cases-card-actions\">" + caseAudioButtons(casesBasePhrase(item.w, item.entry)) + "</div>"
-      + casesExplainBlock(escapeHtml(casesFa() ? (item.w.f || "") : (item.w.e || item.w.f || "")), casesFa() ? "fa" : "en")
+      + casesExplainBlock(casesRichText(casesFa() ? (item.w.f || "") : (item.w.e || item.w.f || "")), casesFa() ? "fa" : "en")
       + nounCaseTableHtml(item.entry, casesState.focus)
       + nounDeclReasonHtml(item.entry)
       + "</article>").join("")
@@ -156,7 +170,7 @@ function casesBasePhrase(w, entry) {
 }
 function casePhraseCell(phrase) {
   if (!phrase) return "<span class=\"case-none\">—</span>";
-  return "<div class=\"case-cell\"><span class=\"case-phrase\" dir=\"ltr\" lang=\"de\">" + escapeHtml(phrase) + "</span>" + caseAudioButtons(phrase) + "</div>";
+  return "<div class=\"case-cell\"><bdi class=\"case-phrase de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + escapeHtml(phrase) + "</bdi>" + caseAudioButtons(phrase) + "</div>";
 }
 function nounCaseTableHtml(entry, focus) {
   if (!entry || (!entry.sg && !entry.sg_m && !entry.pl)) return "";
@@ -171,7 +185,7 @@ function nounCaseTableHtml(entry, focus) {
   const head = "<thead><tr><th scope=\"col\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("cases")) + "</th>" + usable.map(col => "<th scope=\"col\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(col.label) + "</th>").join("") + "</tr></thead>";
   const rows = CASE_IDS.map(id => {
     const cls = focus && focus !== "all" ? (focus === id ? " class=\"case-row-focus\"" : " class=\"case-row-dim\"") : "";
-    return "<tr" + cls + "><th scope=\"row\" class=\"case-name\">" + casesDeSpan(CASE_DE[id]) + casesLocSpan(caseLabel(id), "case-name-fa") + "</th>" + usable.map(col => "<td dir=\"ltr\" lang=\"de\">" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>";
+    return "<tr" + cls + "><th scope=\"row\" class=\"case-name\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\"><span class=\"case-name-de\" style=\"display:block;white-space:normal;overflow-wrap:break-word;word-break:normal;hyphens:none\">" + casesDeSpan(CASE_DE[id]) + "</span> <span class=\"case-name-fa-wrap\" style=\"display:block;white-space:normal;overflow-wrap:break-word;word-break:normal\">" + casesLocSpan(caseLabel(id), "case-name-fa") + "</span></th>" + usable.map(col => "<td dir=\"ltr\" lang=\"de\">" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>";
   }).join("");
   return casesFormsBlock("<div class=\"grammar-table-wrap case-table-wrap case-table-wrap-fit\"><table class=\"grammar-table case-table case-table-fit case-table-cols-" + usable.length + "\" dir=\"ltr\" lang=\"de\">" + colgroup + head + "<tbody>" + rows + "</tbody></table></div>");
 }
@@ -179,19 +193,19 @@ function nounGenderReasonHtml(entry) {
   if (!entry) return "";
   const reason = casesFa() ? (entry.gender_fa || "") : (entry.gender_en || entry.gender_fa || "");
   if (!reason) return "";
-  return casesExplainBlock("<span class=\"case-gender-why-label\">" + escapeHtml(t("casesGenderWhy")) + "</span> " + escapeHtml(reason), "case-gender-why");
+  return casesExplainBlock("<span class=\"case-gender-why-label\">" + escapeHtml(t("casesGenderWhy")) + "</span> " + casesRichText(reason), "case-gender-why");
 }
 function nounDeclReasonHtml(entry) {
   if (!entry) return "";
   const reason = casesFa() ? (entry.decl_fa || "") : (entry.decl_en || entry.decl_fa || "");
   if (!reason) return "";
-  return casesExplainBlock("<span class=\"case-decl-why-label\">" + escapeHtml(t("casesDeclWhy")) + "</span> " + escapeHtml(reason), "case-decl-why");
+  return casesExplainBlock("<span class=\"case-decl-why-label\">" + escapeHtml(t("casesDeclWhy")) + "</span> " + casesRichText(reason), "case-decl-why");
 }
 function nounCaseBlockHtml(w) {
   const entry = nounCaseEntryFor(w);
   if (!entry || (!entry.sg && !entry.sg_m && !entry.pl)) return "";
   return "<div class=\"divider\"></div><div class=\"noun-cases\">"
-    + "<button class=\"noun-cases-toggle\" type=\"button\" aria-expanded=\"false\">▸ " + escapeHtml(t("casesToggle")) + " — <span dir=\"ltr\" lang=\"de\">" + escapeHtml(w.a) + " " + escapeHtml(w.d) + "</span></button>"
+    + "<button class=\"noun-cases-toggle\" type=\"button\" aria-expanded=\"false\">▸ " + escapeHtml(t("casesToggle")) + " — " + casesDeSpan(w.a + " " + w.d) + "</button>"
     + "<div class=\"noun-cases-body\" hidden>"
     + nounGenderReasonHtml(entry)
     + nounCaseTableHtml(entry, "all")
@@ -264,7 +278,7 @@ function casesViewSub(part) {
   if (part === "words") return t("casesPartWordsSub", { n: num(casesAllNouns().length), g: num(CASE_PATTERNS.length) });
   if (part === "quiz") {
     const prog = casesQuizProgress();
-    return t("casesPartQuizSub", { a: num(prog.done), b: num(prog.total) });
+    return t("casesQuizProgress", { a: num(prog.done), b: num(prog.total), p: num(prog.total ? Math.round((prog.done / prog.total) * 100) : 0) });
   }
   return t("casesPartTeachSub");
 }
@@ -284,7 +298,7 @@ function syncCasesMenuActive() {
   });
 }
 function casesTeachSectionHtml(id, titleHtml, bodyHtml) {
-  return "<section class=\"today-section cases-section cases-teach-section\" id=\"casesTeach-" + escapeHtml(id) + "\">"
+  return "<section class=\"cases-section cases-teach-section cases-plain-section\" style=\"border:none;background:transparent;box-shadow:none;padding:0;display:grid;gap:12px;min-width:0\" id=\"casesTeach-" + escapeHtml(id) + "\">"
     + "<h3 class=\"today-section-title cases-teach-title\">" + titleHtml + "</h3>"
     + "<div class=\"cases-teach-body\">" + bodyHtml + "</div></section>";
 }
@@ -301,8 +315,8 @@ function casesExplainHtml() {
   const nav = [["article", t("casesArticleTable")]]
     .concat((c.cases || []).map(cs => ["case-" + cs.id, cs.de]))
     .concat([["gender", t("casesGenderRules")], ["patterns", t("casesPatternRules")], ["examples", t("casesExamples")]]);
-  let html = "<div class=\"today-section cases-section cases-teach-nav-section\"><div class=\"cases-chips cases-teach-nav\" role=\"group\">"
-    + nav.map(pair => "<button type=\"button\" class=\"picker-chip cases-chip\" data-cases-teach-jump=\"" + escapeHtml(pair[0]) + "\">" + escapeHtml(pair[1]) + "</button>").join("")
+  let html = "<div class=\"cases-section cases-teach-nav-section cases-plain-section\" style=\"border:none;background:transparent;box-shadow:none;padding:0;min-width:0\"><div class=\"cases-chips cases-teach-nav\" role=\"group\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;min-width:0\">"
+    + nav.map(pair => "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-teach-jump=\"" + escapeHtml(pair[0]) + "\"" + (String(pair[0]).indexOf("case-") === 0 ? " dir=\"ltr\" lang=\"de\"" : " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"") + ">" + escapeHtml(pair[1]) + "</button>").join("")
     + "</div></div>";
   html += casesTeachSectionHtml("article",
     escapeHtml(t("cases")) + " — " + escapeHtml(t("casesArticleTable")),
@@ -312,15 +326,15 @@ function casesExplainHtml() {
     const body = fa ? (cs.body_fa || []) : (cs.body_en || cs.body_fa || []);
     html += casesTeachSectionHtml("case-" + cs.id,
       casesDeSpan(cs.de) + " — " + casesLocSpan(fa ? cs.fa : cs.en),
-      casesExplainBlock(escapeHtml(fa ? cs.question_fa : cs.question_en), "cases-question")
+      casesExplainBlock(casesRichText(fa ? cs.question_fa : cs.question_en), "cases-question")
       + body.map(p => casesP(p)).join(""));
   });
   let genderBody = casesP(fa ? (c.gender_intro_fa || "") : (c.gender_intro_en || c.gender_intro_fa || ""));
   (c.gender || []).forEach(g => {
-    genderBody += "<div class=\"cases-gender-block\"><div class=\"cases-subtitle\"><span class=\"case-art\" dir=\"ltr\" lang=\"de\" style=\"color: var(--" + escapeHtml(g.art) + ")\">" + escapeHtml(g.art) + "</span> — " + casesLocSpan(fa ? g.title_fa : g.title_en) + "</div>"
+    genderBody += "<div class=\"cases-gender-block\"><div class=\"cases-subtitle\"><bdi class=\"case-art de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;color: var(--" + escapeHtml(g.art) + ")\">" + escapeHtml(g.art) + "</bdi> — " + casesLocSpan(fa ? g.title_fa : g.title_en) + "</div>"
       + (g.rules || []).map(r => {
         const deLabel = r.de && (fa || !/[\u0600-\u06FF]/.test(r.de)) ? casesFormsBlock(escapeHtml(r.de), "cases-rule-de") : "";
-        return "<div class=\"cases-rule\">" + deLabel + casesExplainBlock(escapeHtml(fa ? r.fa : (r.en || "")), "cases-rule-why") + "</div>";
+        return "<div class=\"cases-rule\">" + deLabel + casesExplainBlock(casesRichText(fa ? r.fa : (r.en || "")), "cases-rule-why") + "</div>";
       }).join("")
       + "</div>";
   });
@@ -332,9 +346,9 @@ function casesExplainHtml() {
     examplesBody += "<div class=\"example cases-example\">"
       + casesFormsBlock(escapeHtml(ex.de), "example-de")
       + (audio ? "<div class=\"card-actions cases-card-actions cases-example-audio\">" + audio + "</div>" : "")
-      + (fa ? "<div class=\"grammar-explain example-fa\" dir=\"rtl\" lang=\"fa\">" + escapeHtml(ex.fa || "") + "</div>" : "")
+      + (fa ? "<div class=\"grammar-explain example-fa\" dir=\"rtl\" lang=\"fa\">" + casesRichText(ex.fa || "") + "</div>" : "")
       + "<div class=\"grammar-explain example-en\" dir=\"ltr\" lang=\"en\">" + escapeHtml(ex.en || "") + "</div>"
-      + casesExplainBlock(casesDeSpan(CASE_DE[ex.case] || "", "case-chip-label") + " " + escapeHtml(fa ? ex.why_fa : (ex.why_en || ex.why_fa)), "cases-why") + "</div>";
+      + casesExplainBlock(casesDeSpan(CASE_DE[ex.case] || "") + " — " + casesRichText(fa ? ex.why_fa : (ex.why_en || ex.why_fa)), "cases-why") + "</div>";
   });
   html += casesTeachSectionHtml("examples", escapeHtml(t("casesExamples")), examplesBody);
   return html;
@@ -344,17 +358,17 @@ function casesNounCardHtml(item) {
   const artClass = w.a === "der/die" ? "der die" : w.a;
   const artColor = w.a === "der/die" ? "die" : w.a;
   const pluralText = item.entry && item.entry.plural ? "die " + item.entry.plural : (w.p || "");
-  const meta = (w.i ? "<span class=\"ipa\" dir=\"ltr\" lang=\"de\">" + escapeHtml(w.i) + "</span>" : "")
-    + (pluralText ? "<span class=\"plural\" dir=\"ltr\" lang=\"de\">" + escapeHtml(t("plural")) + ": " + escapeHtml(pluralText) + "</span>" : "");
+  const meta = (w.i ? "<bdi class=\"ipa de-inline cases-ipa\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal;color:var(--text-1);opacity:1;font-weight:600\">" + escapeHtml(w.i) + "</bdi>" : "")
+    + (w.i && pluralText ? " <span class=\"cases-meta-sep\" aria-hidden=\"true\">·</span> " : "") + (pluralText ? "<bdi class=\"plural de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal;color:var(--text-1);opacity:1\">" + escapeHtml(t("plural")) + ": " + escapeHtml(pluralText) + "</bdi>" : "");
   return "<article class=\"cases-noun cases-noun-card card " + escapeHtml(artClass) + "\">"
-    + "<div class=\"card-head\"><span class=\"word\" dir=\"ltr\" lang=\"de\"><span class=\"word-art\" style=\"color: var(--" + escapeHtml(artColor) + ")\">" + escapeHtml(capFirst(w.a)) + "</span> " + escapeHtml(w.d) + "</span>"
+    + "<div class=\"card-head\"><bdi class=\"word de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere\"><span class=\"word-art\" style=\"color: var(--" + escapeHtml(artColor) + ")\">" + escapeHtml(capFirst(w.a)) + "</span> " + escapeHtml(w.d) + "</bdi>"
     + "<span class=\"level-badge\">" + escapeHtml(t("levelWord") + " " + num(item.level)) + "</span></div>"
     + "<div class=\"card-actions cases-card-actions\">" + caseAudioButtons(casesBasePhrase(w, item.entry)) + "</div>"
     + (meta ? "<div class=\"meta cases-card-meta\">" + meta + "</div>" : "")
     + (casesFa() && w.fp ? "<div class=\"pron-row cases-card-pron\"><span class=\"fp\" dir=\"rtl\" lang=\"fa\">" + escapeHtml(t("fpLabel")) + ": " + escapeHtml(w.fp) + "</span></div>" : "")
     + "<div class=\"divider\"></div>"
     + (casesFa()
-      ? "<div class=\"fa cases-card-meaning\" dir=\"rtl\" lang=\"fa\">" + escapeHtml(w.f || "") + "</div>"
+      ? "<div class=\"fa cases-card-meaning\" dir=\"rtl\" lang=\"fa\">" + casesRichText(w.f || "") + "</div>"
         + (w.e ? "<div class=\"en cases-card-meaning-en\" dir=\"ltr\" lang=\"en\">" + escapeHtml(w.e) + "</div>" : "")
       : "<div class=\"en cases-card-meaning\" dir=\"ltr\" lang=\"en\">" + escapeHtml(w.e || "") + "</div>")
     + nounGenderReasonHtml(item.entry)
@@ -380,7 +394,7 @@ function casesCatSelectHtml() {
     return "<button type=\"button\" class=\"cases-cat-option" + (on ? " selected" : "") + "\" data-cases-cat-toggle=\"" + escapeHtml(p.id) + "\" aria-pressed=\"" + on + "\">"
       + "<span class=\"cases-cat-check\" aria-hidden=\"true\">" + (on ? "<svg class=\"icon-anim\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>" : "") + "</span>"
       + "<span class=\"cases-cat-option-text\"><span class=\"cases-cat-option-title\">" + casesDeSpan(p.de) + " — " + casesLocSpan(casePatternTitle(p)) + "</span>"
-      + "<span class=\"cases-cat-option-rule\">" + escapeHtml(casesFa() ? p.rule_fa : p.rule_en) + "</span></span>"
+      + "<span class=\"cases-cat-option-rule\">" + casesRichText(casesFa() ? p.rule_fa : p.rule_en) + "</span></span>"
       + "<span class=\"cases-cat-count\">" + escapeHtml(num(counts[p.id] || 0)) + "</span></button>";
   }).join("");
   return "<div class=\"today-section cases-section cases-cat-select\" id=\"casesCatSelect\">"
@@ -407,9 +421,9 @@ function casesBrowseHtml() {
   const start = casesState.page * CASES_PAGE_SIZE;
   const pageItems = filtered.slice(start, start + CASES_PAGE_SIZE);
   const genderChips = [["all", t("catAll")], ["der", "der"], ["die", "die"], ["das", "das"]].map(pair =>
-    "<button type=\"button\" class=\"picker-chip cases-chip" + (casesState.gender === pair[0] ? " active" : "") + "\" data-cases-gender=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
+    "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid" + (casesState.gender === pair[0] ? " active" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-gender=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
   const focusChips = [["all", t("catAll")], ["nom", "Nominativ"], ["akk", "Akkusativ"], ["dat", "Dativ"], ["gen", "Genitiv"]].map(pair =>
-    "<button type=\"button\" class=\"picker-chip cases-chip" + (casesState.focus === pair[0] ? " active" : "") + "\" data-cases-focus=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
+    "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid" + (casesState.focus === pair[0] ? " active" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-focus=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
   const levelOptions = "<option value=\"all\"" + (casesState.level === "all" ? " selected" : "") + ">" + escapeHtml(t("allLevels")) + "</option>"
     + LEVELS.map(l => "<option value=\"" + l.number + "\"" + (String(l.number) === String(casesState.level) ? " selected" : "") + ">" + escapeHtml(t("levelWord") + " " + num(l.number)) + "</option>").join("");
   const catsSummary = casesState.cats.length
@@ -417,16 +431,16 @@ function casesBrowseHtml() {
     : casesTx("casesCatsAll");
   const selectedChips = casesState.cats.map(id => {
     const pattern = casePatternById(id);
-    return pattern ? "<span class=\"cases-selected-chip\">" + casesDeSpan(pattern.de) + " — " + casesLocSpan(casePatternTitle(pattern)) + "</span>" : "";
+    return pattern ? "<span class=\"cases-selected-chip\" style=\"flex-wrap:wrap;min-width:0\">" + casesDeSpan(pattern.de) + " — " + casesLocSpan(casePatternTitle(pattern)) + "</span>" : "";
   }).join("");
-  let html = "<div class=\"today-section cases-section\" id=\"casesBrowse\"><div class=\"today-section-title\">" + escapeHtml(t("casesPartWords")) + "</div>"
+  let html = "<div class=\"cases-section cases-browse cases-plain-section\" style=\"border:none;background:transparent;box-shadow:none;padding:0;display:grid;gap:12px;min-width:0\" id=\"casesBrowse\">"
     + casesP(t("casesPatternHint"))
     + "<div class=\"cases-cats-row\"><button type=\"button\" class=\"quiz-btn cases-cats-btn\" id=\"casesCatsOpen\">" + escapeHtml(casesTx("casesCatsBtn")) + " — " + escapeHtml(catsSummary) + "</button>"
     + (selectedChips ? "<div class=\"cases-selected-chips\">" + selectedChips + "</div>" : "") + "</div>"
-    + "<div class=\"cases-count-line cases-browse-count\">" + escapeHtml(t("casesCount", { a: num(filtered.length), b: num(all.length) })) + "</div>"
-    + "<div class=\"search-wrap cases-search-wrap\"><input type=\"search\" id=\"casesSearch\" placeholder=\"" + escapeHtml(t("casesSearchPh")) + "\" value=\"" + escapeHtml(casesState.query) + "\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" aria-label=\"" + escapeHtml(t("casesSearchPh")) + "\"></div>"
-    + "<div class=\"cases-filter-label\">" + escapeHtml(t("casesGenderFilter")) + "</div><div class=\"cases-chips\">" + genderChips + "</div>"
-    + "<div class=\"cases-filter-label\">" + escapeHtml(t("casesFocusFilter")) + "</div><div class=\"cases-chips\">" + focusChips + "</div>"
+    + "<div class=\"cases-count-line cases-browse-count\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\" style=\"display:block;min-width:0;overflow-wrap:break-word;word-break:normal\"><bdi style=\"unicode-bidi:isolate\">" + escapeHtml(t("casesCount", { a: num(filtered.length), b: num(all.length) })) + "</bdi></div>"
+    + "<div class=\"cases-search-wrap\" style=\"display:grid;min-width:0\"><input type=\"search\" id=\"casesSearch\" style=\"width:100%;min-width:0;box-sizing:border-box\" placeholder=\"" + escapeHtml(t("casesSearchPh")) + "\" value=\"" + escapeHtml(casesState.query) + "\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" aria-label=\"" + escapeHtml(t("casesSearchPh")) + "\"></div>"
+    + "<div class=\"cases-filter-label\">" + escapeHtml(t("casesGenderFilter")) + "</div><div class=\"cases-chips cases-chips-grid\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr));gap:8px;min-width:0\">" + genderChips + "</div>"
+    + "<div class=\"cases-filter-label\">" + escapeHtml(t("casesFocusFilter")) + "</div><div class=\"cases-chips cases-chips-grid cases-focus-chips\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;min-width:0\">" + focusChips + "</div>"
     + "<label class=\"cases-level-label\">" + escapeHtml(t("levelWord")) + " <select id=\"casesLevel\" class=\"cases-level-select\">" + levelOptions + "</select></label>"
     + casesSelectedCatsHtml()
     + "<div class=\"cases-card-list\">";
@@ -835,29 +849,28 @@ function casesQuizHtml() {
   const mode = casesState.quizMode || "mixed";
   const chips = CASES_QUIZ_MODES.map(m => {
     const n = m === "mixed" ? casesAllNouns().length : (counts[m] || 0);
-    return "<button type=\"button\" class=\"picker-chip cases-chip" + (mode === m ? " active" : "") + "\" data-cases-quiz-mode=\"" + m + "\">" + escapeHtml(casesQuizModeTitle(m)) + " (" + escapeHtml(num(n)) + ")</button>";
+    return "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid" + (mode === m ? " active" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-quiz-mode=\"" + m + "\"><span class=\"cases-chip-label\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + casesRichText(casesQuizModeTitle(m)) + "</span> <span class=\"cases-chip-count\" style=\"flex:0 0 auto\">(" + escapeHtml(num(n)) + ")</span></button>";
   }).join("");
-  let html = "<div class=\"today-section cases-section\" id=\"casesQuiz\"><div class=\"today-section-title\">" + escapeHtml(t("casesQuizTitle")) + "</div>"
+  let html = "<div class=\"cases-section cases-quiz cases-plain-section\" style=\"border:none;background:transparent;box-shadow:none;padding:0;display:grid;gap:12px;min-width:0\" id=\"casesQuiz\">"
     + casesP(t("casesQuizIntro"))
-    + "<div class=\"cases-count-line\">" + escapeHtml(t("casesQuizProgress", { a: num(prog.done), b: num(prog.total), p: num(pct) })) + "</div>"
-    + "<div class=\"cases-chips\">" + chips + "</div>";
+    + "<div class=\"cases-chips cases-chips-grid cases-quiz-chips\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;min-width:0\">" + chips + "</div>";
   if (!casesQuiz) {
     html += "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-next cases-quiz-start\" id=\"casesQuizStart\">" + escapeHtml(t("casesQuizStart", { n: num(CASES_QUIZ_COUNT) })) + "</button></div>";
   } else if (casesQuiz.finished) {
     const total = casesQuiz.questions.length;
     const scorePct = total ? Math.round((casesQuiz.score / total) * 100) : 0;
-    html += "<div class=\"cases-quiz-result\"><div class=\"cases-quiz-score\">" + escapeHtml(t("casesQuizResult", { a: num(casesQuiz.score), b: num(total), p: num(scorePct) })) + "</div>"
+    html += "<div class=\"cases-quiz-result\" style=\"min-width:0\"><div class=\"cases-quiz-score\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\" style=\"display:block;min-width:0;overflow-wrap:break-word;word-break:normal;text-align:center\"><bdi style=\"unicode-bidi:isolate\">" + escapeHtml(t("casesQuizResult", { a: num(casesQuiz.score), b: num(total), p: num(scorePct) })) + "</bdi></div>"
       + "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-next cases-quiz-start\" id=\"casesQuizStart\">" + escapeHtml(t("casesQuizAgain")) + "</button></div></div>";
   } else {
     const q = casesQuiz.questions[casesQuiz.index];
     const total = casesQuiz.questions.length;
-    html += "<div class=\"cases-quiz-panel\">"
-      + "<div class=\"cases-quiz-head\"><span>" + escapeHtml(casesQuizModeTitle(casesQuiz.mode)) + "</span><span>" + escapeHtml(t("casesQuizStep", { a: num(casesQuiz.index + 1), b: num(total), s: num(casesQuiz.score) })) + "</span></div>"
-      + "<div class=\"quiz-progress\"><div class=\"quiz-progress-fill\" style=\"width: " + Math.round((casesQuiz.index / total) * 100) + "%\"></div></div>"
+    html += "<div class=\"cases-quiz-panel\" id=\"casesQuizPanel\">"
+      + "<div class=\"cases-quiz-head\" style=\"display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;min-width:0\"><span class=\"cases-quiz-mode-label\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + casesRichText(casesQuizModeTitle(casesQuiz.mode)) + "</span> <span class=\"cases-quiz-step\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\"><bdi style=\"unicode-bidi:isolate\">" + escapeHtml(t("casesQuizStep", { a: num(casesQuiz.index + 1), b: num(total), s: num(casesQuiz.score) })) + "</bdi></span></div>"
+      + (casesQuiz.index > 0 ? "<div class=\"quiz-progress cases-quiz-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + Math.round((casesQuiz.index / total) * 100) + "\"><div class=\"quiz-progress-fill\" style=\"width: " + Math.round((casesQuiz.index / total) * 100) + "%\"></div></div>" : "")
       + (q.type === "gap"
         ? casesFormsBlock(escapeHtml(q.prompt), "cases-quiz-prompt")
-        : casesExplainBlock(escapeHtml(q.prompt), "cases-quiz-prompt") + casesFormsBlock(escapeHtml(q.type === "identify" ? q.phrase : (q.nounLabel || "")), "cases-quiz-forms"))
-      + (q.sub ? casesExplainBlock(escapeHtml(q.sub), "cases-quiz-sub") : "")
+        : casesExplainBlock(casesRichText(q.prompt), "cases-quiz-prompt") + casesFormsBlock(escapeHtml(q.type === "identify" ? q.phrase : (q.nounLabel || "")), "cases-quiz-forms"))
+      + (q.sub ? casesExplainBlock(casesRichText(q.sub), "cases-quiz-sub") : "")
       + "<div class=\"quiz-options cases-quiz-options\">"
       + q.options.map((opt, i) => {
         let cls = "quiz-option";
@@ -870,15 +883,15 @@ function casesQuizHtml() {
         const optHtml = q.type === "identify"
           ? casesDeSpan(opt.split(" — ")[0]) + (opt.indexOf(" — ") !== -1 ? " — " + casesLocSpan(opt.split(" — ").slice(1).join(" — ")) : "")
           : casesDeSpan(opt);
-        return "<button type=\"button\" class=\"" + cls + "\" data-cases-quiz-opt=\"" + i + "\" dir=\"ltr\" lang=\"de\"" + dis + "><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + optHtml + "</span></button>";
+        return "<button type=\"button\" class=\"" + cls + " cases-quiz-opt\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\" data-cases-quiz-opt=\"" + i + "\" dir=\"ltr\" lang=\"de\"" + dis + "><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + optHtml + "</span></button>";
       }).join("")
       + "</div>";
     if (q.chosen !== null && q.chosen !== undefined) {
       const ok = q.chosen === q.correctIndex;
-      html += "<div class=\"quiz-feedback " + (ok ? "ok" : "bad") + " cases-quiz-feedback\" role=\"status\" aria-live=\"polite\">"
+      html += "<div class=\"quiz-feedback " + (ok ? "ok" : "bad") + " cases-quiz-feedback\" id=\"casesQuizFeedback\" role=\"status\" aria-live=\"polite\">"
         + casesExplainBlock(escapeHtml(ok ? t("fbCorrect") : t("fbWrong")), "quiz-feedback-title")
-        + casesExplainBlock(escapeHtml(q.explain), "quiz-feedback-text")
-        + casesFormsBlock("<span dir=\"ltr\" lang=\"de\">" + escapeHtml(q.phrase) + "</span>" + caseAudioButtons(q.phrase), "cases-quiz-audio")
+        + casesExplainBlock(casesRichText(q.explain), "quiz-feedback-text")
+        + casesFormsBlock(casesDeSpan(q.phrase) + caseAudioButtons(q.phrase), "cases-quiz-audio")
         + "</div>"
         + "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-next\" id=\"casesQuizNext\">" + escapeHtml(casesQuiz.index === total - 1 ? t("seeResult") : t("nextQuestion")) + "</button></div>";
     }
@@ -893,7 +906,7 @@ function startCasesQuiz() {
   if (!questions.length) return;
   casesQuiz = { mode: mode, questions: questions, index: 0, score: 0, finished: false };
   renderCasesView();
-  scrollToCasesQuiz();
+  scrollCasesQuizQuestion();
 }
 function recordCasesMistake(q, idx) {
   try {
@@ -929,7 +942,7 @@ function answerCasesQuiz(idx) {
     if (typeof playFeedback === "function") playFeedback("wrong");
   }
   renderCasesView();
-  scrollToCasesQuiz();
+  scrollCasesQuizFeedback();
 }
 function nextCasesQuiz() {
   if (!casesQuiz) return;
@@ -942,11 +955,64 @@ function nextCasesQuiz() {
     if (typeof playFeedback === "function") playFeedback(casesQuiz.score === casesQuiz.questions.length ? "perfect" : "complete");
   }
   renderCasesView();
-  scrollToCasesQuiz();
+  scrollCasesQuizQuestion();
+}
+function casesQuizScrollBehavior() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+function casesQuizChromeHeight(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return 0;
+  const style = window.getComputedStyle ? window.getComputedStyle(el) : null;
+  if (style && (style.display === "none" || style.visibility === "hidden")) return 0;
+  return el.offsetHeight || 0;
+}
+function casesQuizScrollTo(top) {
+  window.scrollTo({ top: Math.max(0, top), behavior: casesQuizScrollBehavior() });
+}
+function scrollCasesQuizFeedback() {
+  const feedback = $("casesQuizFeedback");
+  const next = $("casesQuizNext");
+  if (!feedback) return;
+  const run = () => {
+    const headerH = casesQuizChromeHeight(".topbar");
+    const footerH = casesQuizChromeHeight(".bottom-nav");
+    const margin = 12;
+    const viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+    const fbRect = feedback.getBoundingClientRect();
+    const nextRect = next ? next.getBoundingClientRect() : fbRect;
+    const spanTop = Math.min(fbRect.top, nextRect.top);
+    const spanBottom = Math.max(fbRect.bottom, nextRect.bottom);
+    if (spanTop >= headerH + margin && spanBottom <= viewH - footerH - margin) return;
+    const availableH = viewH - headerH - footerH - margin * 2;
+    let target;
+    if (spanBottom - spanTop <= availableH) {
+      target = window.scrollY + spanBottom - (viewH - footerH - margin);
+    } else {
+      target = window.scrollY + fbRect.top - headerH - margin;
+    }
+    casesQuizScrollTo(Math.max(window.scrollY, target));
+  };
+  if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+  else run();
+}
+function scrollCasesQuizQuestion() {
+  const el = $("casesQuizPanel") || document.querySelector(".cases-quiz-result") || $("casesQuiz");
+  if (!el) return;
+  const run = () => {
+    const headerH = casesQuizChromeHeight(".topbar");
+    const margin = 12;
+    casesQuizScrollTo(window.scrollY + el.getBoundingClientRect().top - headerH - margin);
+  };
+  if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+  else run();
 }
 function scrollToCasesQuiz() {
   const el = $("casesQuiz");
-  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!el) return;
+  const headerH = casesQuizChromeHeight(".topbar");
+  const margin = 12;
+  casesQuizScrollTo(window.scrollY + el.getBoundingClientRect().top - headerH - margin);
 }
 function bindCasesQuiz() {
   const grid = $("grid");

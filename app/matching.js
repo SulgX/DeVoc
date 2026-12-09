@@ -505,17 +505,17 @@
 
     el.innerHTML =
       "<div class=\"matching-wrap\" dir=\"" + (lang === "en" ? "ltr" : "rtl") + "\" lang=\"" + lang + "\">" +
-        "<div class=\"matching-head\">" +
-          "<h2 class=\"matching-title\">" + iconHtml("layers") + "<span>" + esc(tr("matchingTitle")) + "</span></h2>" +
-          "<p class=\"matching-sub\">" + esc(tr("matchingSub")) + "</p>" +
+        "<div class=\"matching-head\" style=\"display:grid;gap:6px;min-width:0\">" +
+          "<h2 class=\"matching-title\" style=\"display:flex;align-items:center;gap:8px;min-width:0;margin:0\"><span class=\"matching-title-icon\" aria-hidden=\"true\" style=\"flex:0 0 auto;display:inline-flex\">" + iconHtml("layers") + "</span> <span class=\"matching-title-text\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingTitle")) + "</span></h2>" +
+          "<p class=\"matching-sub\" style=\"display:block;min-width:0;margin:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingSub")) + "</p>" +
         "</div>" +
         "<div class=\"matching-pool\" role=\"group\" aria-label=\"" + esc(tr("matchingPoolLabel")) + "\"></div>" +
-        "<div class=\"matching-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\">" +
+        "<div class=\"matching-progress\" hidden role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\">" +
           "<div class=\"matching-progress-bar\"><span class=\"matching-progress-fill\"></span></div>" +
         "</div>" +
-        "<div class=\"matching-status\">" +
-          "<span class=\"matching-round-label\"></span>" +
-          "<span class=\"matching-progress-text\"></span>" +
+        "<div class=\"matching-status\" style=\"display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;min-width:0\">" +
+          "<span class=\"matching-round-label\" style=\"min-width:0;overflow-wrap:anywhere\"></span>" +
+          "<span class=\"matching-progress-text\" style=\"min-width:0;overflow-wrap:anywhere\"></span>" +
         "</div>" +
         "<div class=\"matching-feedback\" aria-live=\"polite\"></div>" +
         "<div class=\"matching-board\"></div>" +
@@ -543,8 +543,8 @@
       ];
       var chipHtml = chips.map(function (chip) {
         var active = state.mode === chip[0];
-        return "<button type=\"button\" class=\"picker-chip matching-pool-chip" + (active ? " active" : "") + "\" data-matching-pool=\"" + chip[0] + "\" aria-pressed=\"" + (active ? "true" : "false") + "\">" +
-          esc(chip[1]) + " <span class=\"side-badge\">" + esc(fmtNum(chip[2])) + "</span></button>";
+        return "<button type=\"button\" class=\"picker-chip matching-pool-chip" + (active ? " active" : "") + "\" style=\"flex:1 1 30%;min-width:0;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-matching-pool=\"" + chip[0] + "\" aria-pressed=\"" + (active ? "true" : "false") + "\">" +
+          "<span class=\"matching-pool-chip-label\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(chip[1]) + "</span> <span class=\"side-badge matching-count-badge\" style=\"display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:30px;min-height:24px;padding:2px 9px;border-radius:999px;margin-inline-start:0\">" + esc(fmtNum(chip[2])) + "</span></button>";
       }).join("");
       var levelOptions = allLevels().map(function (level) {
         var selected = state.mode === "level" && state.level === level.number ? " selected" : "";
@@ -556,12 +556,12 @@
       }).join("");
       poolEl.innerHTML =
         "<div class=\"matching-pool-label practice-label\">" + esc(tr("matchingPoolLabel")) + "</div>" +
-        "<div class=\"matching-pool-chips pool-chip-row\">" + chipHtml + "</div>" +
-        "<div class=\"matching-pool-selects\">" +
-          "<label class=\"matching-select-wrap\"><span>" + esc(tr("matchingPoolLevel")) + "</span>" +
-            "<select class=\"matching-select matching-level-select\" aria-label=\"" + esc(tr("matchingPoolLevel")) + "\">" + levelOptions + "</select></label>" +
-          "<label class=\"matching-select-wrap\"><span>" + esc(tr("matchingPoolCategory")) + "</span>" +
-            "<select class=\"matching-select matching-category-select\" aria-label=\"" + esc(tr("matchingPoolCategory")) + "\">" + categoryOpts + "</select></label>" +
+        "<div class=\"matching-pool-chips pool-chip-row\" style=\"display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%\">" + chipHtml + "</div>" +
+        "<div class=\"matching-pool-selects\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;min-width:0;max-width:100%\">" +
+          "<label class=\"matching-select-wrap\" style=\"display:grid;gap:6px;min-width:0;max-width:100%\"><span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingPoolLevel")) + "</span>" +
+            "<select class=\"matching-select matching-level-select\" style=\"width:100%;min-width:0;max-width:100%;box-sizing:border-box\" aria-label=\"" + esc(tr("matchingPoolLevel")) + "\">" + levelOptions + "</select></label>" +
+          "<label class=\"matching-select-wrap\" style=\"display:grid;gap:6px;min-width:0;max-width:100%\"><span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingPoolCategory")) + "</span>" +
+            "<select class=\"matching-select matching-category-select\" style=\"width:100%;min-width:0;max-width:100%;box-sizing:border-box\" aria-label=\"" + esc(tr("matchingPoolCategory")) + "\">" + categoryOpts + "</select></label>" +
         "</div>";
       poolEl.querySelectorAll("[data-matching-pool]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -593,6 +593,7 @@
       var total = state.totalPairs;
       var pct = total > 0 ? Math.round((state.completed / total) * 100) : 0;
       progressBar.style.width = pct + "%";
+      progressEl.hidden = pct <= 0;
       progressEl.setAttribute("aria-valuenow", String(pct));
       progressText.textContent = tr("matchingProgress", { a: fmtNum(state.completed), b: fmtNum(total) });
       if (state.rounds.length > 0 && !state.finished) {
@@ -610,13 +611,36 @@
       feedbackEl.className = "matching-feedback" + (kind ? " " + kind : "");
     }
 
+    function scrollFeedbackIntoView() {
+      if (typeof scrollDownToFeedback !== "function" || typeof window === "undefined") return;
+      var run = function () {
+        var rect = feedbackEl.getBoundingClientRect();
+        var nav = document.querySelector(".bottom-nav");
+        var navStyle = nav && window.getComputedStyle ? window.getComputedStyle(nav) : null;
+        var navH = nav && (!navStyle || navStyle.display !== "none") ? nav.offsetHeight || 0 : 0;
+        var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+        if (rect.bottom > viewH - navH - 12) scrollDownToFeedback(feedbackEl, null);
+      };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+      else run();
+    }
+
+    function setFeedbackPair(prefix, deText, eqText) {
+      var eqDir = state.lang === "en" ? "ltr" : "rtl";
+      var eqLang = state.lang === "en" ? "en" : "fa";
+      feedbackEl.innerHTML = esc(prefix) + " " +
+        "<bdi class=\"de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + esc(deText) + "</bdi> = " +
+        "<bdi dir=\"" + eqDir + "\" lang=\"" + eqLang + "\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + esc(eqText) + "</bdi>";
+      feedbackEl.className = "matching-feedback correct";
+    }
+
     function deButton(pair, idx) {
       var slow = hasRealClip(pair.word, 0.5)
         ? "<button type=\"button\" class=\"matching-slow\" data-matching-slow=\"" + idx + "\" hidden aria-label=\"" + esc(tr("matchingSlowPlay") + " " + pair.display) + "\">" + esc(tr("matchingSlow")) + "</button>"
         : "";
       return "<div class=\"matching-cell\">" +
         "<button type=\"button\" class=\"matching-item matching-de\" data-matching-de=\"" + idx + "\" dir=\"ltr\" lang=\"de\" aria-pressed=\"false\" aria-label=\"" + esc(tr("matchingPlay") + " " + pair.display) + "\">" +
-          "<span class=\"matching-item-text\">" + esc(pair.display) + "</span>" +
+          "<bdi class=\"matching-item-text de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere;min-width:0\">" + esc(pair.display) + "</bdi>" +
         "</button>" + slow + "</div>";
     }
 
@@ -625,7 +649,7 @@
       var eqLang = state.lang === "en" ? "en" : "fa";
       return "<div class=\"matching-cell\">" +
         "<button type=\"button\" class=\"matching-item matching-eq\" data-matching-eq=\"" + idx + "\" dir=\"" + dir + "\" lang=\"" + eqLang + "\" aria-pressed=\"false\">" +
-          "<span class=\"matching-item-text\">" + esc(pair.equivalent) + "</span>" +
+          "<bdi class=\"matching-item-text\" dir=\"" + dir + "\" lang=\"" + eqLang + "\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere;min-width:0\">" + esc(pair.equivalent) + "</bdi>" +
         "</button></div>";
     }
 
@@ -718,7 +742,8 @@
           btn.classList.add("correct");
           btn.setAttribute("aria-pressed", "false");
         });
-        setFeedback(tr("matchingCorrect") + " " + dePair.display + " = " + dePair.equivalent, "correct");
+        setFeedbackPair(tr("matchingCorrect"), dePair.display, dePair.equivalent);
+        scrollFeedbackIntoView();
         updateProgress();
         var doneDe = state.selectedDe;
         var doneEq = state.selectedEq;
@@ -761,6 +786,7 @@
           if (btn) btn.classList.add("wrong");
         });
         setFeedback(tr("matchingWrong"), "wrong");
+        scrollFeedbackIntoView();
         setTimeout(function () {
           [deBtn, eqBtn].forEach(function (btn) {
             if (btn) btn.classList.remove("wrong");

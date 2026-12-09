@@ -248,3 +248,67 @@ window.FSRS = {
   xpLevel: xpLevel,
   dailyQuests: dailyQuests
 };
+const CURRICULUM_GRAMMAR_DOSES = [
+  ["g01", 1], ["g05", 1], ["g02", 1], ["g30", 1], ["g27", 1], ["g28", 1], ["g06", 1], ["g03", 1], ["g04", 1], ["g11", 1], ["g20", 1], ["g31", 1], ["g37", 1], ["g10", 1], ["g03", 1], ["g07", 1], ["g12", 1],
+  ["g13", 2], ["g18", 2], ["g08", 2], ["g03", 2], ["g11", 2], ["g20", 2], ["g04", 2], ["g12", 2], ["g22", 2], ["g25", 2], ["g32", 2], ["g29", 2],
+  ["g10", 3], ["g14", 3], ["g17", 3], ["g29", 3], ["g22", 3], ["g04", 3], ["g12", 3], ["g18", 3], ["g19", 3], ["g25", 3], ["g16", 3],
+  ["g15", 4], ["g23", 4], ["g22", 4], ["g28", 4], ["g24", 4], ["g21", 4], ["g39", 4], ["g11", 4],
+  ["g09", 5], ["g03", 5], ["g25", 5], ["g19", 5], ["g24", 5], ["g02", 5], ["g18", 5], ["g22", 5], ["g29", 5], ["g16", 5],
+  ["g21", 6], ["g33", 6], ["g38", 6], ["g04", 6], ["g10", 6], ["g11", 6], ["g23", 6], ["g24", 6], ["g25", 6], ["g22", 6], ["g28", 6],
+  ["g16", 7], ["g35", 7], ["g21", 7], ["g27", 7], ["g25", 7], ["g12", 7],
+  ["g26", 8], ["g31", 8], ["g32", 8], ["g19", 8], ["g13", 8],
+  ["g34", 9], ["g36", 9], ["g33", 9], ["g35", 9], ["g16", 9],
+  ["g37", 10], ["g39", 10], ["g40", 10], ["g27", 10]
+];
+const CURRICULUM_CASE_ORDER = [
+  { kase: "nominativ", chapter: "g06", sublevel: 1 },
+  { kase: "akkusativ", chapter: "g07", sublevel: 1 },
+  { kase: "dativ", chapter: "g08", sublevel: 2 },
+  { kase: "genitiv", chapter: "g09", sublevel: 5 }
+];
+const CURRICULUM_WORD_CORE_ORDER = ["greeting", "personal", "number", "family", "color", "food", "home", "place", "time", "profession", "clothing", "body", "transport", "school", "restaurant", "shopping", "question", "verb", "adjective", "preposition", "general", "hobby", "nature", "leisure", "work", "housing", "travel", "health", "education", "society", "relationships", "media", "technology", "environment"];
+function curriculumDoses() {
+  const counts = {};
+  CURRICULUM_GRAMMAR_DOSES.forEach(d => { counts[d[0]] = (counts[d[0]] || 0) + 1; });
+  const seen = {};
+  return CURRICULUM_GRAMMAR_DOSES.map((d, i) => {
+    seen[d[0]] = (seen[d[0]] || 0) + 1;
+    return { id: d[0] + "-dose" + seen[d[0]], chapter: d[0], sublevel: d[1], dose: seen[d[0]], doses: counts[d[0]], index: i };
+  });
+}
+window.CURRICULUM = {
+  grammarDoses: CURRICULUM_GRAMMAR_DOSES,
+  caseOrder: CURRICULUM_CASE_ORDER,
+  wordCoreOrder: CURRICULUM_WORD_CORE_ORDER,
+  doses: curriculumDoses
+};
+if (window.FSRS) window.FSRS.curriculum = window.CURRICULUM;
+const CURRICULUM_PATH_SECTIONS = [
+  { sublevel: 1, code: "A1.1", band: "a1", weight: 1 },
+  { sublevel: 2, code: "A1.2", band: "a1", weight: 1 },
+  { sublevel: 3, code: "A2.1", band: "a2", weight: 1.5 },
+  { sublevel: 4, code: "A2.2", band: "a2", weight: 1.5 },
+  { sublevel: 5, code: "B1.1", band: "b1", weight: 2 },
+  { sublevel: 6, code: "B1.2", band: "b1", weight: 2 },
+  { sublevel: 7, code: "B2.1", band: "b2", weight: 2.5 },
+  { sublevel: 8, code: "B2.2", band: "b2", weight: 2.5 },
+  { sublevel: 9, code: "C1.1", band: "c1", weight: 3 },
+  { sublevel: 10, code: "C1.2", band: "c1", weight: 3 }
+];
+const CURRICULUM_PATH_NODE_TYPES = ["words", "grammar", "conv", "matching", "flash", "reading", "writing", "speaking", "review", "exam"];
+const CURRICULUM_PATH_XP = { words: 10, grammar: 10, conv: 15, matching: 10, flash: 10, reading: 10, dictation: 10, writing: 10, speaking: 10, listening: 10, cases: 15, review: 10, exam: 20, sectionExam: 50 };
+function curriculumPathUnits() {
+  const doses = curriculumDoses();
+  const units = [];
+  CURRICULUM_PATH_SECTIONS.forEach(sec => {
+    const secDoses = doses.filter(d => d.sublevel === sec.sublevel);
+    secDoses.forEach((dose, k) => {
+      units.push({ index: units.length, section: sec.sublevel, code: sec.code, band: sec.band, weight: sec.weight, unitInSection: k, unitsInSection: secDoses.length, dose: dose, final: k === secDoses.length - 1 });
+    });
+  });
+  return units;
+}
+window.CURRICULUM.pathSections = CURRICULUM_PATH_SECTIONS;
+window.CURRICULUM.pathNodeTypes = CURRICULUM_PATH_NODE_TYPES;
+window.CURRICULUM.pathXp = CURRICULUM_PATH_XP;
+window.CURRICULUM.pathUnits = curriculumPathUnits;

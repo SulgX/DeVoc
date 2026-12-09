@@ -621,7 +621,6 @@ window.LEVEL_6 = {
     {d:"rühren",a:"",p:"",f:"هم زدن",e:"to stir",i:"/ˈʁyːʁən/",c:"آشپزی و شیرینی‌پزی",fp:"رورِن",t:"فعل"},
     {d:"würzen",a:"",p:"",f:"ادویه زدن",e:"to season",i:"/ˈvʏʁtsən/",c:"آشپزی و شیرینی‌پزی",fp:"وُرتسِن",t:"فعل"},
     {d:"Zutat",a:"die",p:"Zutaten",f:"ماده اولیه (غذا)",e:"ingredient",i:"/ˈtsuːˌtaːt/",c:"آشپزی و شیرینی‌پزی",fp:"تسوتات",t:"اسم"},
-    {d:"Schuh",a:"der",p:"Schuhe",f:"کفش",e:"shoe",i:"/ʃuː/",c:"مد و زیبایی",fp:"شو",t:"اسم"},
     {d:"Karton",a:"der",p:"Kartons",f:"کارتن",e:"cardboard box",i:"/kaʁˈtɔŋ/",c:"املاک و مستغلات",fp:"کَرتُنگ",t:"اسم"},
     {d:"wieso",a:"",p:"",f:"چرا",e:"why",i:"/ˈviːzoː/",c:"question",fp:"ویزو",t:"کلمه پرسشی"},
     {d:"weshalb",a:"",p:"",f:"چرا",e:"why",i:"/vɛsˈhalp/",c:"question",fp:"وِسهَلپ",t:"کلمه پرسشی"},

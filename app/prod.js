@@ -189,11 +189,28 @@ function PROD_explainBlock(inner, cls) {
 function PROD_formsBlock(inner, cls) {
   return "<div class=\"grammar-forms" + (cls ? " " + cls : "") + "\" dir=\"ltr\" lang=\"de\">" + inner + "</div>";
 }
+function PROD_richText(text) {
+  const raw = String(text == null ? "" : text);
+  if (PROD_lang() === "en") return PROD_esc(raw);
+  const re = /[-+][A-Za-z\u00C0-\u024F]+(?:\([A-Za-z]\))?|[-+]\([A-Za-z]\)[A-Za-z]+|[A-Za-z]\([A-Za-z]\)[-+]|[A-Za-z\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F]*(?:[ '\u2019\/-][A-Za-z0-9\u00C0-\u024F]+)*[?!.]?/g;
+  let out = "";
+  let last = 0;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    out += PROD_esc(raw.slice(last, m.index));
+    out += "<bdi class=\"de-inline" + (m[0].length > 34 ? " de-block" : "") + "\" dir=\"ltr\" lang=\"de\">" + PROD_esc(m[0]) + "</bdi>";
+    last = m.index + m[0].length;
+  }
+  return out + PROD_esc(raw.slice(last));
+}
+function PROD_explainText(text, cls) {
+  return PROD_explainBlock(PROD_richText(text), cls);
+}
 function PROD_meaningHtml(fa, en, cls) {
   const isEn = PROD_lang() === "en";
   const text = isEn ? (en || fa || "") : (fa || en || "");
   if (!text) return "";
-  return "<div class=\"grammar-explain " + (cls || "prod-mean") + "\" dir=\"" + (isEn ? "ltr" : "rtl") + "\" lang=\"" + (isEn ? "en" : "fa") + "\">" + PROD_esc(text) + "</div>";
+  return "<div class=\"grammar-explain " + (cls || "prod-mean") + "\" dir=\"" + (isEn ? "ltr" : "rtl") + "\" lang=\"" + (isEn ? "en" : "fa") + "\">" + PROD_richText(text) + "</div>";
 }
 function PROD_answerBlock(labelKey, value) {
   return PROD_explainBlock(PROD_esc(PROD_t(labelKey)), "prod-answer-label dict-feedback-line") + PROD_formsBlock(PROD_esc(value || "—"), "dict-feedback-word");
@@ -1283,8 +1300,18 @@ function PROD_conjItem(verb) {
   if (!answer) { answer = verb.forms.ich; }
   return { verb: verb.d, f: verb.f, e: verb.e, person: person, label: label, answer: answer, irregular: verb.irregular, stem: verb.forms.stem || "", forms: verb.forms };
 }
-const PROD_CSS = ".prod-overlay-panel{background:var(--surface);color:var(--text-1);opacity:1;max-width:100%;min-width:0;box-sizing:border-box}.prod-overlay-panel .practice-note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--text-1);opacity:1;border-radius:14px;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .dict-feedback{opacity:1;border-radius:14px;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .dict-feedback.ok{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text-1)}.prod-overlay-panel .dict-feedback.bad{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--text-1)}.prod-overlay-panel .grammar-explain{line-height:1.85;text-align:start;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .grammar-forms{direction:ltr;text-align:start;line-height:1.7;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .quiz-btn,.prod-overlay-panel .quiz-next,.prod-overlay-panel .dict-input{border-radius:10px;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}.prod-feedback-title{font-weight:700;font-size:16px}.prod-answer-label{font-weight:600;margin-block-start:8px}.prod-menu{display:grid;gap:8px;min-width:0}.prod-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text-1);cursor:pointer;overflow-wrap:anywhere}.prod-card b{font-size:15px;font-weight:600;overflow-wrap:anywhere}.prod-card span{font-size:13px;color:var(--text-2);overflow-wrap:anywhere}.prod-card:focus-visible,.prod-wo-chip:focus-visible,.prod-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.prod-opt-list{display:grid;gap:8px;margin-block-start:12px;min-width:0}.prod-opt{text-align:start}.prod-opt-sub{display:block;font-size:13px;color:var(--text-2);font-weight:400}.prod-blank{font-weight:600;color:var(--accent)}.prod-wo-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:1px dashed var(--line-2);border-radius:14px;background:var(--surface);margin-block:8px;min-width:0;box-sizing:border-box}.prod-wo-bank{display:flex;flex-wrap:wrap;gap:6px;min-width:0}.prod-wo-chip{padding:8px 12px;min-height:48px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-1);cursor:pointer;font-size:15px;font-weight:500;max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}.prod-wo-chip.picked{background:var(--surface-2);color:var(--text-2)}.prod-diff-bad{color:var(--danger,red);font-weight:700}.prod-diff-ok{color:var(--text-1)}.prod-mean{font-size:13px;color:var(--text-2);margin-block-start:6px;overflow-wrap:anywhere}.prod-select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text-1);margin-block:8px}.prod-stats{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text-1);margin-block-end:12px;min-width:0;box-sizing:border-box}.prod-stats-title{font-weight:600;font-size:15px}.prod-stats-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap;min-width:0}.prod-stats-row b{font-weight:600}.prod-stats-sub{font-size:13px;color:var(--text-2)}.prod-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:8px;min-width:0}.prod-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}.prod-stat b{font-size:17px;font-weight:700}.prod-stat span{font-size:12px;color:var(--text-2);text-align:center;overflow-wrap:anywhere}.prod-empty{display:grid;gap:10px;min-width:0}.prod-empty-actions{display:flex;flex-wrap:wrap;gap:8px}";
+const PROD_CSS = ".prod-overlay-panel{background:var(--surface);color:var(--text-1);opacity:1;max-width:100%;min-width:0;box-sizing:border-box}.prod-overlay-panel .practice-note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--text-1);opacity:1;border-radius:14px;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .dict-feedback{opacity:1;border-radius:14px;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .dict-feedback.ok{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text-1)}.prod-overlay-panel .dict-feedback.bad{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--text-1)}.prod-overlay-panel .grammar-explain{line-height:1.85;text-align:start;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .grammar-forms{direction:ltr;text-align:start;line-height:1.7;overflow-wrap:anywhere;min-width:0}.prod-overlay-panel .quiz-btn,.prod-overlay-panel .quiz-next,.prod-overlay-panel .dict-input{border-radius:10px;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}.prod-feedback-title{font-weight:700;font-size:16px}.prod-answer-label{font-weight:600;margin-block-start:8px}.prod-menu{display:grid;gap:8px;min-width:0}.prod-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text-1);cursor:pointer;overflow-wrap:anywhere}.prod-card b{font-size:15px;font-weight:600;overflow-wrap:anywhere}.prod-card span{font-size:13px;color:var(--text-2);overflow-wrap:anywhere}.prod-card:focus-visible,.prod-wo-chip:focus-visible,.prod-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.prod-opt-list{display:grid;gap:8px;margin-block-start:12px;min-width:0}.prod-opt{text-align:start}.prod-opt-sub{display:block;font-size:13px;color:var(--text-2);font-weight:400}.prod-blank{font-weight:600;color:var(--accent)}.prod-wo-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:1px dashed var(--line-2);border-radius:14px;background:var(--surface);margin-block:8px;min-width:0;box-sizing:border-box}.prod-wo-bank{display:flex;flex-wrap:wrap;gap:6px;min-width:0}.prod-wo-chip{padding:8px 12px;min-height:48px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-1);cursor:pointer;font-size:15px;font-weight:500;max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}.prod-wo-chip.picked{background:var(--surface-2);color:var(--text-2)}.prod-diff-bad{color:var(--danger,red);font-weight:700}.prod-diff-ok{color:var(--text-1)}.prod-mean{font-size:13px;color:var(--text-2);margin-block-start:6px;overflow-wrap:anywhere}.prod-select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text-1);margin-block:8px}.prod-stats{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text-1);margin-block-end:12px;min-width:0;box-sizing:border-box}.prod-stats-title{font-weight:600;font-size:15px}.prod-stats-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap;min-width:0}.prod-stats-row b{font-weight:600}.prod-stats-sub{font-size:13px;color:var(--text-2)}.prod-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:8px;min-width:0}.prod-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}.prod-stat b{font-size:17px;font-weight:700}.prod-stat span{font-size:12px;color:var(--text-2);text-align:center;overflow-wrap:anywhere}.prod-empty{display:grid;gap:10px;min-width:0}.prod-empty-actions{display:flex;flex-wrap:wrap;gap:8px}.de-inline{unicode-bidi:isolate;overflow-wrap:anywhere}.prod-card b,.prod-card span,.prod-stats-row span,.prod-stats-row b,.prod-opt .de-inline,.prod-opt-sub{min-width:0;max-width:100%}.prod-stats-row span{overflow-wrap:anywhere}.conv-lines{display:flex;flex-direction:column;gap:12px;min-width:0}.conv-bubble{max-width:92%;width:fit-content;min-width:min(280px,100%);box-sizing:border-box;overflow-wrap:break-word;word-break:normal}.conv-bubble.conv-amir{align-self:flex-start}.conv-bubble.conv-lara{align-self:flex-end}.conv-bubble .conv-de,.conv-bubble .conv-fa,.conv-bubble .conv-en,.conv-option .conv-option-de,.conv-option .conv-option-fa,.conv-option .conv-option-en{border:none;background:transparent;padding:0;box-shadow:none;overflow-wrap:break-word;word-break:normal;min-width:0}.conv-bubble .conv-de{direction:ltr;unicode-bidi:isolate;text-align:left}.conv-ipa{direction:ltr;unicode-bidi:isolate;text-align:left;color:var(--text-1);opacity:1;overflow-wrap:break-word;word-break:normal}.conv-lesson-label{font-weight:700}.conv-lesson .grammar-explain{overflow-wrap:break-word;word-break:normal}.audio-btn svg,.conv-audio svg,.case-audio-icon,.no-mirror{transform:none !important}.picker-option{flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}.picker-option-label{flex:1 1 55%;min-width:0;overflow-wrap:break-word;word-break:normal}.picker-option-sub{flex:1 1 100%;min-width:0;text-align:start;overflow-wrap:break-word;word-break:normal}.picker-list,.picker-group{min-width:0;max-width:100%}.de-inline{word-break:normal;overflow-wrap:break-word}";
 function PROD_el(id) { return document.getElementById(id); }
+function PROD_scrollToFeedback() {
+  const fb = PROD_el("prodFeedback");
+  const next = PROD_el("prodNextBtn");
+  if (fb && typeof scrollDownToFeedback === "function") scrollDownToFeedback(fb, next);
+}
+function PROD_scrollToQuestion() {
+  const card = PROD_el("prodCard");
+  const el = card && !card.hidden ? card : PROD_el("prodBody");
+  if (el && typeof scrollDownToFeedback === "function") scrollDownToFeedback(el, null, true);
+}
 function PROD_esc(s) {
   if (typeof escapeHtml === "function") return escapeHtml(s);
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1349,7 +1376,7 @@ function PROD_init() {
 }
 function PROD_emptyHtml() {
   return "<div class=\"prod-empty\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">"
-    + PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note")
+    + PROD_explainText(PROD_t("prodNoItems"), "practice-note")
     + "<div class=\"prod-empty-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodEmptyBackBtn\">" + PROD_esc(PROD_t("prodBackToMenu")) + "</button></div></div>";
 }
 function PROD_showEmpty(body) {
@@ -1383,7 +1410,7 @@ function PROD_statsHtml() {
 function PROD_openSection() {
   PROD_show(PROD_t("prodTitle"));
   const body = PROD_el("prodBody");
-  body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodIntro")), "practice-note") + PROD_statsHtml() + "<div class=\"prod-menu\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" +
+  body.innerHTML = PROD_explainText(PROD_t("prodIntro"), "practice-note") + PROD_statsHtml() + "<div class=\"prod-menu\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" +
     "<button class=\"prod-card\" type=\"button\" id=\"prodGoCloze\"><b>" + PROD_esc(PROD_t("prodCloze")) + "</b><span>" + PROD_esc(PROD_t("prodClozeSub")) + "</span></button>" +
     "<button class=\"prod-card\" type=\"button\" id=\"prodGoConj\"><b>" + PROD_esc(PROD_t("prodConj")) + "</b><span>" + PROD_esc(PROD_t("prodConjSub")) + "</span></button>" +
     "<button class=\"prod-card\" type=\"button\" id=\"prodGoWo\"><b>" + PROD_esc(PROD_t("prodWordOrder")) + "</b><span>" + PROD_esc(PROD_t("prodWordOrderSub")) + "</span></button>" +
@@ -1521,15 +1548,16 @@ function PROD_checkCloze(optIdx) {
   }
   fb.innerHTML = ok
     ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.original), "dict-feedback-word")
-    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodCorrectAnswer", it.answer) + PROD_formsBlock(PROD_esc(it.original), "dict-feedback-word") + PROD_explainBlock(PROD_esc(PROD_t("prodRule")) + ": " + PROD_esc(PROD_lang() === "en" ? it.hintEn : it.hintFa), "dict-feedback-line") + (why ? PROD_explainBlock(PROD_esc(why), "dict-feedback-line") : "");
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodCorrectAnswer", it.answer) + PROD_formsBlock(PROD_esc(it.original), "dict-feedback-word") + PROD_explainText(PROD_t("prodRule") + ": " + (PROD_lang() === "en" ? it.hintEn : it.hintFa), "dict-feedback-line") + (why ? PROD_explainText(why, "dict-feedback-line") : "");
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
+  PROD_scrollToFeedback();
 }
 function PROD_openConj() {
   PROD_show(PROD_t("prodConj"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_explainBlock(PROD_esc(PROD_t("prodConjSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodConjStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_explainText(PROD_t("prodConjSub"), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodConjStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
   PROD_el("prodConjStartBtn").addEventListener("click", () => {
     const verbs = PROD_shuffle(PROD_allVerbs()).slice(0, 10);
     if (verbs.length === 0) {
@@ -1551,7 +1579,7 @@ function PROD_renderConj() {
   host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
     PROD_formsBlock(PROD_esc(it.verb) + " — " + PROD_esc(it.label), "write-prompt") +
     PROD_meaningHtml(it.f, it.e) +
-    PROD_explainBlock(PROD_esc(PROD_t("prodTypeForm")), "dict-note") +
+    PROD_explainText(PROD_t("prodTypeForm"), "dict-note") +
     "<input type=\"text\" id=\"prodConjInput\" class=\"dict-input\" dir=\"ltr\" lang=\"de\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"go\" placeholder=\"…\" aria-label=\"" + PROD_esc(PROD_t("prodTypeForm")) + "\">" +
     "<div class=\"dict-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodConjCheckBtn\">" + PROD_esc(PROD_t("prodCheck")) + "</button></div>" +
     "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
@@ -1594,10 +1622,11 @@ function PROD_checkConj() {
   }
   fb.innerHTML = ok
     ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.answer), "dict-feedback-word")
-    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", typed) + PROD_answerBlock("prodCorrectAnswer", it.answer) + PROD_explainBlock(PROD_esc(diag || hint), "dict-feedback-line") + paradigm;
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", typed) + PROD_answerBlock("prodCorrectAnswer", it.answer) + PROD_explainText(diag || hint, "dict-feedback-line") + paradigm;
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
+  PROD_scrollToFeedback();
 }
 function PROD_openWordOrder(level) {
   PROD_show(PROD_t("prodWordOrder"));
@@ -1639,7 +1668,7 @@ function PROD_renderWordOrder() {
   if (setup) setup.style.display = "none";
   host.hidden = false;
   host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
-    PROD_explainBlock(PROD_esc(PROD_t("prodTapOrder")), "dict-note") +
+    PROD_explainText(PROD_t("prodTapOrder"), "dict-note") +
     "<div class=\"grammar-forms prod-wo-picked\" id=\"prodWoPicked\" dir=\"ltr\" lang=\"de\" role=\"group\" aria-label=\"" + PROD_esc(PROD_t("prodPickedWords")) + "\"></div>" +
     "<div class=\"grammar-forms prod-wo-bank\" id=\"prodWoBank\" dir=\"ltr\" lang=\"de\" role=\"group\" aria-label=\"" + PROD_esc(PROD_t("prodWordBank")) + "\"></div>" +
     "<div class=\"dict-actions\"><button class=\"side-btn\" type=\"button\" id=\"prodWoResetBtn\">" + PROD_esc(PROD_t("prodReset")) + "</button><button class=\"quiz-btn\" type=\"button\" id=\"prodWoCheckBtn\">" + PROD_esc(PROD_t("prodCheck")) + "</button></div>" +
@@ -1730,15 +1759,16 @@ function PROD_checkWordOrder() {
   }
   fb.innerHTML = ok
     ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.sentence), "dict-feedback-word")
-    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", built) + PROD_answerBlock("prodCorrectAnswer", it.sentence) + PROD_explainBlock(PROD_esc(PROD_t("prodWoRuleV2")), "dict-feedback-line") + (firstDiff ? PROD_explainBlock(PROD_esc(PROD_t("prodWoFirstDiff", { pos: PROD_num(firstDiff.pos), typed: firstDiff.typed, correct: firstDiff.correct })), "dict-feedback-line") : "");
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", built) + PROD_answerBlock("prodCorrectAnswer", it.sentence) + PROD_explainText(PROD_t("prodWoRuleV2"), "dict-feedback-line") + (firstDiff ? PROD_explainText(PROD_t("prodWoFirstDiff", { pos: PROD_num(firstDiff.pos), typed: firstDiff.typed, correct: firstDiff.correct }), "dict-feedback-line") : "");
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
+  PROD_scrollToFeedback();
 }
 function PROD_openDictation() {
   PROD_show(PROD_t("prodDictation"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_explainBlock(PROD_esc(PROD_t("prodDictationSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodDictStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_explainText(PROD_t("prodDictationSub"), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodDictStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
   PROD_el("prodDictStartBtn").addEventListener("click", () => {
     const items = PROD_shuffle(PROD_dictationPool()).slice(0, 10);
     if (items.length === 0) {
@@ -1760,7 +1790,7 @@ function PROD_renderDictation() {
   host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
     PROD_meaningHtml(it.f, it.e) +
     "<div class=\"dict-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodDictPlayBtn\">" + PROD_esc(PROD_t("prodPlayAudio")) + "</button><button class=\"side-btn\" type=\"button\" id=\"prodDictSlowBtn\">" + PROD_esc(PROD_t("prodSlowAudio")) + "</button></div>" +
-    PROD_explainBlock(PROD_esc(PROD_t("prodListenType")), "dict-note") +
+    PROD_explainText(PROD_t("prodListenType"), "dict-note") +
     "<input type=\"text\" id=\"prodDictInput\" class=\"dict-input\" dir=\"ltr\" lang=\"de\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"go\" placeholder=\"Deutsch…\" aria-label=\"" + PROD_esc(PROD_t("prodListenType")) + "\">" +
     "<div class=\"dict-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodDictCheckBtn\">" + PROD_esc(PROD_t("prodCheck")) + "</button></div>" +
     "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
@@ -1820,7 +1850,7 @@ function PROD_checkDictation() {
     diffHtml = PROD_explainBlock(PROD_esc(PROD_t("prodDiffLabel")), "dict-feedback-line") + PROD_formsBlock(diff.map(p => "<span class=\"" + (p.ok ? "prod-diff-ok" : "prod-diff-bad") + "\">" + PROD_esc(p.word) + "</span>").join(" "), "dict-feedback-word");
   }
   const spellNote = ok ? "" : PROD_spellingNote(typed, it.d);
-  const spellHtml = spellNote ? PROD_explainBlock(PROD_esc(spellNote), "dict-feedback-line") : "";
+  const spellHtml = spellNote ? PROD_explainText(spellNote, "dict-feedback-line") : "";
   if (!ok && !s.retryMode) {
     PROD_recordMistake({
       source: "prod-dictation", key: it.d,
@@ -1837,6 +1867,7 @@ function PROD_checkDictation() {
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
+  PROD_scrollToFeedback();
 }
 function PROD_writingPool(band) {
   const all = (typeof window !== "undefined" && Array.isArray(window.WRITING_QUIZ)) ? window.WRITING_QUIZ : [];
@@ -1890,7 +1921,7 @@ function PROD_renderWriting() {
   host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
     "<div class=\"prod-mean\" dir=\"ltr\" lang=\"en\">" + PROD_esc(it.level) + " · " + PROD_esc(it.topic) + "</div>" +
     PROD_meaningHtml(it.q, it.qe, "write-prompt") +
-    "<div class=\"prod-opt-list\" id=\"prodWritingOpts\">" + it.options.map((o, i) => "<button class=\"quiz-btn prod-opt\" type=\"button\" data-opt=\"" + i + "\" dir=\"ltr\"><span dir=\"ltr\" lang=\"de\">" + PROD_esc(o.de) + "</span><span class=\"prod-opt-sub\" dir=\"ltr\" lang=\"en\">" + PROD_esc(o.en) + "</span></button>").join("") + "</div>" +
+    "<div class=\"prod-opt-list\" id=\"prodWritingOpts\">" + it.options.map((o, i) => "<button class=\"quiz-btn prod-opt\" type=\"button\" data-opt=\"" + i + "\" dir=\"ltr\"><bdi class=\"de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere\">" + PROD_esc(o.de) + "</bdi> <span class=\"prod-opt-sub\" dir=\"ltr\" lang=\"en\">" + PROD_esc(o.en) + "</span></button>").join("") + "</div>" +
     "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
     "<button class=\"quiz-next\" type=\"button\" id=\"prodNextBtn\" hidden>" + PROD_esc(PROD_t("prodNext")) + "</button>";
   host.querySelectorAll("[data-opt]").forEach(btn => {
@@ -1926,11 +1957,12 @@ function PROD_checkWriting(optIdx) {
     });
   }
   fb.innerHTML = ok
-    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(correctOpt.de), "dict-feedback-word") + PROD_explainBlock(PROD_esc(PROD_t("prodExplain")) + ": " + PROD_esc(PROD_lang() === "en" ? (it.explainEn || it.explainFa) : it.explainFa), "dict-feedback-line")
-    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodCorrectAnswer", correctOpt.de) + PROD_explainBlock(PROD_esc(PROD_t("prodYouPicked", { picked: picked.de, meaning: picked.en })), "dict-feedback-line") + PROD_explainBlock(PROD_esc(PROD_t("prodExplain")) + ": " + PROD_esc(PROD_lang() === "en" ? (it.explainEn || it.explainFa) : it.explainFa), "dict-feedback-line");
+    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(correctOpt.de), "dict-feedback-word") + PROD_explainText(PROD_t("prodExplain") + ": " + (PROD_lang() === "en" ? (it.explainEn || it.explainFa) : it.explainFa), "dict-feedback-line")
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodCorrectAnswer", correctOpt.de) + PROD_explainText(PROD_t("prodYouPicked", { picked: picked.de, meaning: picked.en }), "dict-feedback-line") + PROD_explainText(PROD_t("prodExplain") + ": " + (PROD_lang() === "en" ? (it.explainEn || it.explainFa) : it.explainFa), "dict-feedback-line");
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
+  PROD_scrollToFeedback();
 }
 function PROD_next() {
   const s = PROD_session;
@@ -1947,9 +1979,11 @@ function PROD_next() {
       else if (s.kind === "wordorder") PROD_renderWordOrder();
       else if (s.kind === "dictation") PROD_renderDictation();
       else PROD_renderWriting();
+      PROD_scrollToQuestion();
       return;
     }
     PROD_finish();
+    PROD_scrollToQuestion();
     return;
   }
   if (s.kind === "cloze") PROD_renderCloze();
@@ -1957,6 +1991,7 @@ function PROD_next() {
   else if (s.kind === "wordorder") PROD_renderWordOrder();
   else if (s.kind === "dictation") PROD_renderDictation();
   else PROD_renderWriting();
+  PROD_scrollToQuestion();
 }
 function PROD_finish() {
   const s = PROD_session;

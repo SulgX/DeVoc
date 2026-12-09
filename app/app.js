@@ -318,35 +318,12 @@ const ICONS = {
 };
 function svgIcon(name) {
   const dir = name.indexOf("arrow") === 0 || name.indexOf("chevron") === 0 || name === "undo" || name === "redo" || name === "corner-up-left" || name === "corner-up-right";
-  return "<svg data-icon-name=\"" + name + "\" class=\"icon-anim" + (dir ? " icon-dir" : "") + "\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" + (ICONS[name] || ICONS.tag) + "</svg>";
+  const noflip = name === "volume" || name === "play" || name === "gauge" || name === "headphones" || name === "mic";
+  return "<svg data-icon-name=\"" + name + "\" class=\"icon-anim" + (dir ? " icon-dir" : "") + (noflip ? " icon-noflip" : "") + "\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" + (ICONS[name] || ICONS.tag) + "</svg>";
 }
+function setTopbarIcon() {}
 function icon(name, cls) {
   return "<span class=\"icon " + (cls || "nav-icon") + "\">" + svgIcon(name) + "</span>";
-}
-const TOPBAR_SECTION_ICONS = {
-  home: "home",
-  reviewcenter: "review",
-  words: "book",
-  stories: "newspaper",
-  conversation: "chat",
-  placement: "cap",
-  grammar: "type",
-  cases: "scale",
-  swear: "flame",
-  catchphrases: "message",
-  today: "calendar",
-  difficult: "star",
-  speed: "zap",
-  review: "review",
-  exam: "award",
-  sentences: "coffee",
-  casual: "message",
-  quiz: "quiz"
-};
-function setTopbarIcon(section) {
-  const el = document.getElementById("topbarSectionIcon");
-  if (!el) return;
-  el.innerHTML = svgIcon(TOPBAR_SECTION_ICONS[section] || "book");
 }
 const CAT_ICON_RULES = [
   [["رویداد", "عروسی"], "calendar"],
@@ -461,8 +438,19 @@ function typeLabel(tp) {
 }
 function LOCALE() { return settings.lang === "en" ? "en-US" : "fa-IR"; }
 function num(n) { return Number(n || 0).toLocaleString(LOCALE()); }
+function isoLtr(s) { return "\u2066" + String(s == null ? "" : s) + "\u2069"; }
+function isoRtl(s) { return "\u2067" + String(s == null ? "" : s) + "\u2069"; }
+function pctText(p) { return isoLtr(num(p) + (settings.lang === "en" ? "%" : "٪")); }
+function fracText(a, b) { return isoLtr(num(a) + "/" + num(b)); }
+function plusText(n) { return isoLtr("+" + num(n)); }
+function bdiLtr(s, cls) { return '<bdi dir="ltr" class="bidi-inline' + (cls ? " " + cls : "") + '">' + escapeHtml(s) + "</bdi>"; }
+function dateText(s) { return isoLtr(s); }
+function isoLatinRuns(str) {
+  return String(str).split(/(\{[A-Za-z]+\})/g).map(part => /^\{[A-Za-z]+\}$/.test(part) ? part : part.replace(/[A-Za-z][A-Za-z0-9]*(?:[ .\-\/+][A-Za-z0-9]+)*/g, m => "\u2066" + m + "\u2069")).join("");
+}
 function t(k, vars) {
   let s = ((STR[settings.lang] || STR.fa)[k] || STR.fa[k] || k);
+  if (settings.lang !== "en") s = isoLatinRuns(s);
   if (vars) Object.keys(vars).forEach(key => { s = s.split("{" + key + "}").join(vars[key]); });
   return s;
 }
@@ -479,7 +467,7 @@ const STR = {
     sentences: "جملات محاوره‌ای",
     dailyLife: "روزمرگی در آلمان",
     settings: "تنظیمات",
-    searchPh: "جستجو در واژگان آلمانی، فارسی یا انگلیسی…",
+    searchPh: "جستجو در واژگان آلمانی، فارسی یا انگلیسی…\u200F",
     totalWords: "واژه در مجموع",
     audioNote: "این برنامه به‌صورت رایگان برای کاربران ایرانی در سراسر جهان ساخته شده است!",
     reviewViewBtn: "مشاهده کلمات یاد گرفته‌شده",
@@ -509,7 +497,7 @@ const STR = {
     casesGenderRules: "چرا der، die یا das؟ قاعده‌های جنسیت اسم",
     casesExamples: "مثال‌ها: چرا این حالت؟",
     casesBrowse: "همهٔ اسم‌ها بر اساس جنسیت و حالت",
-    casesSearchPh: "جستجوی اسم آلمانی، فارسی یا انگلیسی…",
+    casesSearchPh: "جستجوی اسم آلمانی، فارسی یا انگلیسی…\u200F",
     casesGenderFilter: "جنسیت",
     casesFocusFilter: "تمرکز روی حالت",
     casesCount: "{a} اسم از {b} اسم",
@@ -526,10 +514,10 @@ const STR = {
     casesQuizTitle: "آزمون حالت‌ها",
     casesQuizIntro: "هر آزمون ۱۰ سؤال دارد: انتخاب صورت درست، جملهٔ جای‌خالی با حرف اضافه یا فعل حاکم، و تشخیص حالت. می‌توانی هر دستهٔ صرفی را جدا مرور کنی یا آزمون ترکیبی بدهی.",
     casesQuizMixed: "ترکیبی (همه)",
-    casesQuizProgress: "بهترین نتیجه‌ها: {a} از {b} ({p}٪)",
+    casesQuizProgress: "بهترین نتیجه‌ها: {a} از {b} ({p})",
     casesQuizStart: "شروع آزمون ({n} سؤال)",
     casesQuizAgain: "آزمون دوباره",
-    casesQuizResult: "نتیجه: {a} از {b} ({p}٪)",
+    casesQuizResult: "نتیجه: {a} از {b} ({p})",
     casesQuizStep: "سؤال {a} از {b} — امتیاز {s}",
     casesQuizForm: "صورت {kase} از «{noun}» در {num} کدام است؟",
     casesQuizGapSub: "اسم: {noun} — {num}",
@@ -796,6 +784,7 @@ const STR = {
     skillOf: "{a} از {b}",
     skillCorrectOf: "{a} از {b} درست",
     grammarChaptersDone: "فصل {a} از {b}",
+    grammarDosesDone: "درس {a} از {b}",
     grammarChaptersCount: "{n} فصل",
     profileNamePh: "نام تو",
     saveName: "ذخیره نام",
@@ -861,6 +850,10 @@ const STR = {
     qrRestored: "پشتیبان از QR بازیابی شد",
     resetLearned: "پاک کردن کلمات یاد گرفته‌شده",
     resetScores: "پاک کردن امتیازها",
+    resetAll: "پاک کردن کامل پروفایل و همه پیشرفت",
+    resetAllHint: "نام و عکس و بنر پروفایل، امتیاز و رتبه، استریک، کلمات یاد گرفته‌شده، مرور و اشتباه‌ها، آزمون‌ها و همه پیشرفت پاک می‌شود و برنامه مثل روز اول می‌شود. زبان، تم، رنگ و اندازه فونت می‌ماند. این کار برگشت‌پذیر نیست؛ اگر پشتیبان می‌خواهی اول از بالا پشتیبان بگیر.",
+    resetAllConfirm: "بله، همه را پاک کن",
+    resetCancel: "انصراف",
     resetDone: "پاک شد",
     langTitle: "زبان خود را انتخاب کنید",
     langSub: "زبان برنامه را انتخاب کنید؛ بعدا از تنظیمات می‌توانید آن را عوض کنید.",
@@ -885,7 +878,7 @@ const STR = {
     verdict50: "خوب پیش می‌روی؛ موارد زیر را دوباره بخوان.",
     verdict0: "اشکالی ندارد؛ با مرور موارد زیر و تکرار آزمون، بهتر می‌شوی.",
     scoreOf: "{s} از {t}",
-    pctCorrect: "{p}٪ درست",
+    pctCorrect: "{p} درست",
     bestScoreLine: "بهترین امتیاز شما در این آزمون: {b} از {t}",
     wrongListTitle: "مواردی که غلط جواب دادی ({n} مورد):",
     noWrong: "هیچ مورد غلطی نداشتی؛ آفرین!",
@@ -962,7 +955,7 @@ const STR = {
     shareStatQuizzes: "آزمون‌ها",
     shareStatCorrect: "پاسخ صحیح",
     aboutHtml: `<img class="about-logo" src="assets/devoc-logo.jpg" alt="DeVoc"><h2 class="welcome-title">درباره ما</h2><p class="about-text">این برنامه رایگان برای کاربران ایرانی ساخته شده تا لغات زبان آلمانی را به‌صورت ویژه و مرحله‌به‌مرحله یاد بگیرند؛ از سطح مبتدی تا پیشرفته، همراه با تلفظ فارسی، نوع کلمه، پخش صدای آفلاین و آزمون هر سطح.</p><p class="about-text">برای ارتباط با من، به ایمیل <a class="about-link" href="mailto:d_b_amir98@yahoo.com" dir="ltr">d_b_amir98@yahoo.com</a> پیام بدهید یا به کانال تلگرام مراجعه کنید: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p><div class="about-toast" id="aboutToast" hidden>لینک کانال کپی شد</div>`,
-    helpHtml: `<h2>راهنما</h2><p><strong>لغات:</strong> در هر سطح، کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه و صدای آفلاین را نشان می‌دهد. با دکمه پخش، صدا را بشنو؛ با «آهسته» نسخه آرام‌تر را بشنو؛ با «مرور» کلمه را برای مرور علامت بزن.</p><p><strong>آزمون‌ها:</strong> هر سطح یک آزمون چندگزینه‌ای دارد؛ پاسخ درست و غلط مشخص می‌شود و در صورت اشتباه، پاسخ درست با توضیح نمایش داده می‌شود. «آزمون جامع» همه ۱۰ سطح را می‌پوشاند.</p><p><strong>مرور:</strong> کلمات علامت‌زده‌شده اینجا جمع می‌شوند؛ با تکرار هوشمند، کلمات سررسیدشده امروز را مرور کن.</p><p><strong>دسته‌بندی‌ها:</strong> کلمات را بر اساس موضوع ببین و آزمون هر دسته را بده.</p><p><strong>حالت‌ها:</strong> در منو سه زیربخش جدا دارد: «آموزش کامل» جدول حرف تعریف، چهار حالت و قاعده‌ها را یاد می‌دهد؛ «اسم‌های دسته‌بندی‌شده» همهٔ اسم‌ها را بر اساس نوع صرفشان با توضیح و صدا نشان می‌دهد؛ و «آزمون حالت‌ها» آزمون اختصاصی حالت‌هاست.</p><p><strong>فلش‌کارت:</strong> کارت را برگردان و بگو بلد بودی یا نه.</p><p><strong>دیکته شنیداری:</strong> به صدا گوش کن و کلمه را بنویس؛ «راهنما» هر بار یک حرف بیشتر نشان می‌دهد. نیازی به علائم نگارشی نیست.</p><p><strong>جملات محاوره‌ای:</strong> جمله‌های روزمره با صدا، در ۱۰ دسته.</p><p><strong>آمار و تقویم:</strong> پیشرفت هر سطح، استریک روزهای متوالی و تقویم فعالیت.</p><p><strong>پروفایل:</strong> نام و آواتار خودت، درجه پیشرفت بر اساس کلمات یاد گرفته‌شده و مدال‌هایی که با تمرین به دست می‌آوری.</p><p><strong>تنظیمات:</strong> تم، زبان، صدا، اندازه فونت، تعداد سوال آزمون، هدف روزانه و پشتیبان‌گیری.</p>`,
+    helpHtml: `<h2>راهنما</h2><p><strong>خانه و برنامه امروز:</strong> خانه مسیر کامل دایره‌ای ۸۹ سطح از A1.1 تا C1.2 است و برنامه امروز فقط سطح فعلی تو را قطاری نشان می‌دهد؛ روی هر دایره بزن تا جایزه XP و شروع یا بعداً را ببینی. نمره آلمانی از ۱۰۰ در خانه و پروفایل است. نوار پایین: خانه، برنامه امروز، لغات، گرامر، حالت‌ها، تنظیمات.</p><p><strong>لغات:</strong> در هر سطح، کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه و صدای آفلاین را نشان می‌دهد. با دکمه پخش، صدا را بشنو؛ با «آهسته» نسخه آرام‌تر را بشنو؛ با «مرور» کلمه را برای مرور علامت بزن.</p><p><strong>آزمون‌ها:</strong> هر سطح یک آزمون چندگزینه‌ای دارد؛ پاسخ درست و غلط مشخص می‌شود و در صورت اشتباه، پاسخ درست با توضیح نمایش داده می‌شود. «آزمون جامع» همه ۱۰ سطح را می‌پوشاند.</p><p><strong>مرور:</strong> کلمات علامت‌زده‌شده اینجا جمع می‌شوند؛ با تکرار هوشمند، کلمات سررسیدشده امروز را مرور کن.</p><p><strong>دسته‌بندی‌ها:</strong> کلمات را بر اساس موضوع ببین و آزمون هر دسته را بده.</p><p><strong>حالت‌ها:</strong> در نوار پایین سه زیربخش جدا دارد: «آموزش کامل» جدول حرف تعریف، چهار حالت و قاعده‌ها را یاد می‌دهد؛ «اسم‌های دسته‌بندی‌شده» همهٔ اسم‌ها را بر اساس نوع صرفشان با توضیح و صدا نشان می‌دهد؛ و «آزمون حالت‌ها» آزمون اختصاصی حالت‌هاست.</p><p><strong>فلش‌کارت:</strong> کارت را برگردان و بگو بلد بودی یا نه.</p><p><strong>دیکته شنیداری:</strong> به صدا گوش کن و کلمه را بنویس؛ «راهنما» هر بار یک حرف بیشتر نشان می‌دهد. نیازی به علائم نگارشی نیست.</p><p><strong>جملات محاوره‌ای:</strong> جمله‌های روزمره با صدا، در ۱۰ دسته.</p><p><strong>آمار و تقویم:</strong> پیشرفت هر سطح، استریک روزهای متوالی و تقویم فعالیت.</p><p><strong>پروفایل:</strong> نام و آواتار خودت، درجه پیشرفت بر اساس کلمات یاد گرفته‌شده و مدال‌هایی که با تمرین به دست می‌آوری.</p><p><strong>تنظیمات:</strong> تم، زبان، صدا، اندازه فونت، تعداد سوال آزمون، هدف روزانه و پشتیبان‌گیری.</p>`,
     today: "امروز",
     todayPlan: "برنامه امروز",
     continueLearning: "ادامه یادگیری",
@@ -994,7 +987,7 @@ const STR = {
     freezeRepairTooOld: "آخرین فعالیتت بیش از ۷ روز پیش بوده؛ رشته دیگر قابل ترمیم نیست",
     quests: "مأموریت‌های امروز",
     questDone: "انجام شد",
-    questReward: "+{a} امتیاز و +{b} جم",
+    questReward: "{a} امتیاز و {b} جم",
     difficult: "واژه‌های دشوار",
     difficultSub: "واژه‌هایی که برایت سخت‌اند؛ بیشتر تمرینشان کن",
     difficultEmpty: "واژه دشواری نداری — عالی است!",
@@ -1011,7 +1004,7 @@ const STR = {
     mastery: "تسلط",
     nextLesson: "درس بعدی",
     tomorrowLoad: "فردا {n} کارت مرور داری (حدود {m} دقیقه)",
-    retention: "ماندگاری کلی: {a}٪",
+    retention: "ماندگاری کلی: {a}",
     daysToFinish: "{a} روز تا پایان این سطح",
     again: "یادم نیست",
     hard: "سخت بود",
@@ -1036,7 +1029,7 @@ const STR = {
     todayExamQs: "{a} سؤال",
     todayExamEmpty: "اول یکی از مهارت‌های امروز را تمرین کن؛ آزمون فقط از همان درس‌ها ساخته می‌شود",
     reviewGrade: "چقدر یادت بود؟",
-    searchAllPh: "جستجو در همه واژه‌ها و جملات…",
+    searchAllPh: "جستجو در همه واژه‌ها و جملات…\u200F",
     xpRank: "سطح امتیاز",
     plantProgress: "کلمه {a} از {b}",
     inSentence: "در جمله",
@@ -1113,10 +1106,10 @@ const STR = {
     casesQuizTitle: "Cases quiz",
     casesQuizIntro: "Each quiz has 10 questions: choose the correct form, fill the gap governed by a preposition or verb, and identify the case. Review each declension group separately or take the mixed quiz.",
     casesQuizMixed: "Mixed (all)",
-    casesQuizProgress: "Best scores: {a} of {b} ({p}%)",
+    casesQuizProgress: "Best scores: {a} of {b} ({p})",
     casesQuizStart: "Start quiz ({n} questions)",
     casesQuizAgain: "Quiz again",
-    casesQuizResult: "Result: {a} of {b} ({p}%)",
+    casesQuizResult: "Result: {a} of {b} ({p})",
     casesQuizStep: "Question {a} of {b} — score {s}",
     casesQuizForm: "What is the {kase} of “{noun}” in the {num}?",
     casesQuizGapSub: "Noun: {noun} — {num}",
@@ -1383,6 +1376,7 @@ const STR = {
     skillOf: "{a} of {b}",
     skillCorrectOf: "{a} of {b} correct",
     grammarChaptersDone: "Chapter {a} of {b}",
+    grammarDosesDone: "Lesson {a} of {b}",
     grammarChaptersCount: "{n} chapters",
     profileNamePh: "Your name",
     saveName: "Save name",
@@ -1448,6 +1442,10 @@ const STR = {
     qrRestored: "Backup restored from QR",
     resetLearned: "Clear learned words",
     resetScores: "Clear scores",
+    resetAll: "Erase profile and all progress",
+    resetAllHint: "Your profile name, photo and banner, XP and rank, streak, learned words, review and mistakes, exams and all progress will be erased and the app will start fresh. Language, theme, accent colour and font sizes are kept. This cannot be undone; take a backup above first if you want one.",
+    resetAllConfirm: "Yes, erase everything",
+    resetCancel: "Cancel",
     resetDone: "Cleared",
     langTitle: "Choose your language",
     langSub: "Choose the app language; you can change it later in Settings.",
@@ -1472,7 +1470,7 @@ const STR = {
     verdict50: "You're doing well; re-read the items below.",
     verdict0: "No problem; review the items below and retake the quiz to improve.",
     scoreOf: "{s} of {t}",
-    pctCorrect: "{p}% correct",
+    pctCorrect: "{p} correct",
     bestScoreLine: "Your best score in this quiz: {b} of {t}",
     wrongListTitle: "Items you answered wrong ({n}):",
     noWrong: "No wrong answers; well done!",
@@ -1549,7 +1547,7 @@ const STR = {
     shareStatQuizzes: "Quizzes",
     shareStatCorrect: "Correct",
     aboutHtml: `<img class="about-logo" src="assets/devoc-logo.jpg" alt="DeVoc"><h2 class="welcome-title">About Us</h2><p class="about-text">This free app was made for Iranian users to learn German vocabulary step by step, from beginner to advanced, with Persian pronunciation, word types, offline audio and a quiz for every level.</p><p class="about-text">To contact me, send an email to <a class="about-link" href="mailto:d_b_amir98@yahoo.com" dir="ltr">d_b_amir98@yahoo.com</a> or visit the Telegram channel: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p><div class="about-toast" id="aboutToast" hidden>Channel link copied</div>`,
-    helpHtml: `<h2>Help</h2><p><strong>Words:</strong> In each level, every word card shows the Persian and English meanings, IPA and Persian pronunciation, word type and offline audio. Tap play to listen, “Slow” for the slower version, and “Review” to mark a word for review.</p><p><strong>Quizzes:</strong> Each level has a multiple-choice quiz; correct and wrong answers are marked, and a wrong answer shows the correct one with an explanation. The “Cumulative Quiz” covers all 10 levels.</p><p><strong>Review:</strong> Your marked words gather here; smart repetition brings back the words due today.</p><p><strong>Categories:</strong> Browse words by topic and take a quiz for each category.</p><p><strong>Cases:</strong> The menu has three separate entries: “Complete teaching” covers the article table, the four cases and the rules; “Categorized nouns” lists every noun by declension type with explanations and audio; and “Cases quiz” is the dedicated cases quiz.</p><p><strong>Flashcards:</strong> Flip the card and say whether you knew it.</p><p><strong>Listening Dictation:</strong> Listen and type the word; “Hint” reveals one more letter each time. No punctuation needed.</p><p><strong>Everyday Sentences:</strong> Daily sentences with audio, in 10 categories.</p><p><strong>Statistics & Calendar:</strong> Progress per level, your day streak and the activity calendar.</p><p><strong>Profile:</strong> Your name and avatar, a rank based on words you have learned, and badges you earn by practicing.</p><p><strong>Settings:</strong> Theme, language, sounds, font sizes, quiz length, daily goal and backup.</p>`,
+    helpHtml: `<h2>Help</h2><p><strong>Home and Today's plan:</strong> Home is the full circular path of 89 levels from A1.1 to C1.2 and Today's plan shows only your current level in a train; tap any circle to see its XP reward and choose Start or Later. Your German score out of 100 is on Home and in your profile. Bottom bar: Home, Today's plan, Words, Grammar, Cases, Settings.</p><p><strong>Words:</strong> In each level, every word card shows the Persian and English meanings, IPA and Persian pronunciation, word type and offline audio. Tap play to listen, “Slow” for the slower version, and “Review” to mark a word for review.</p><p><strong>Quizzes:</strong> Each level has a multiple-choice quiz; correct and wrong answers are marked, and a wrong answer shows the correct one with an explanation. The “Cumulative Quiz” covers all 10 levels.</p><p><strong>Review:</strong> Your marked words gather here; smart repetition brings back the words due today.</p><p><strong>Categories:</strong> Browse words by topic and take a quiz for each category.</p><p><strong>Cases:</strong> The bottom bar entry has three separate sub-sections: “Complete teaching” covers the article table, the four cases and the rules; “Categorized nouns” lists every noun by declension type with explanations and audio; and “Cases quiz” is the dedicated cases quiz.</p><p><strong>Flashcards:</strong> Flip the card and say whether you knew it.</p><p><strong>Listening Dictation:</strong> Listen and type the word; “Hint” reveals one more letter each time. No punctuation needed.</p><p><strong>Everyday Sentences:</strong> Daily sentences with audio, in 10 categories.</p><p><strong>Statistics & Calendar:</strong> Progress per level, your day streak and the activity calendar.</p><p><strong>Profile:</strong> Your name and avatar, a rank based on words you have learned, and badges you earn by practicing.</p><p><strong>Settings:</strong> Theme, language, sounds, font sizes, quiz length, daily goal and backup.</p>`,
     today: "Today",
     todayPlan: "Today's plan",
     continueLearning: "Continue learning",
@@ -1581,7 +1579,7 @@ const STR = {
     freezeRepairTooOld: "Your last activity was more than 7 days ago; the streak can no longer be repaired",
     quests: "Today's quests",
     questDone: "Done",
-    questReward: "+{a} XP and +{b} gems",
+    questReward: "{a} XP and {b} gems",
     difficult: "Difficult words",
     difficultSub: "Words that are hard for you — practice them more",
     difficultEmpty: "No difficult words — great!",
@@ -1598,7 +1596,7 @@ const STR = {
     mastery: "Mastery",
     nextLesson: "Next lesson",
     tomorrowLoad: "Tomorrow you have {n} review cards (about {m} minutes)",
-    retention: "Overall retention: {a}%",
+    retention: "Overall retention: {a}",
     daysToFinish: "{a} days to finish this level",
     again: "Again",
     hard: "Hard",
@@ -1645,6 +1643,7 @@ const STR = {
 if (typeof window !== "undefined" && window.TOUR2_STR) { Object.assign(STR.fa, window.TOUR2_STR.fa); Object.assign(STR.en, window.TOUR2_STR.en); }
 Object.assign(STR.fa, {
   homeTitle: "خانه",
+  matchingTitle: "جفت‌های هم‌معنی",
   homeSub: "مسیر یادگیری تو، قدم بعدی و مرورهای امروز در یک نگاه",
   homeContinue: "ادامه بده",
   homeContinueSub: "از آخرین جایی که بودی: {a}",
@@ -1697,7 +1696,7 @@ Object.assign(STR.fa, {
   mistakesStartQuiz: "شروع آزمون",
   mistakesAll: "همه",
   mistakesRetry: "تلاش دوباره",
-  mistakesRetryPh: "پاسخ درست را بنویس…",
+  mistakesRetryPh: "پاسخ درست را بنویس…\u200F",
   mistakesRetryCheck: "بررسی پاسخ",
   mistakesRetryOk: "درست شد؛ این اشتباه تسلط‌یافته و از دفتر حذف شد.",
   mistakesRetryBad: "هنوز درست نیست؛ پاسخ درست را ببین و دوباره تلاش کن.",
@@ -1724,10 +1723,92 @@ Object.assign(STR.fa, {
   primaryNav: "ناوبری اصلی",
   homeYouAreHere: "الان اینجایی: {a}",
   navTheme: "تغییر تم روشن و AMOLED",
-  navCalendar: "تقویم و استریک"
+  navCalendar: "تقویم و استریک",
+  pathTitle: "مسیر یادگیری آلمانی",
+  pathSub: "دایره‌ها را به ترتیب پشت سر بگذار؛ هرچه پایین‌تر بروی، تمرین‌ها پیشرفته‌تر می‌شوند.",
+  pathScore: "نمره آلمانی تو",
+  pathScoreOf: "{a} از {b}",
+  pathScoreLevel: "سطح فعلی مسیر: {a}",
+  pathScoreFormula: "نمره از تمرین‌های کامل‌شده مسیر حساب می‌شود؛ بخش‌های بالاتر وزن بیشتری دارند. اگر هیچ تمرینی انجام نشده باشد، نمره صفر است.",
+  pathNodesDone: "{a} از {b} تمرین مسیر کامل شده",
+  pathSection: "بخش {a}",
+  pathUnit: "سطح {a}",
+  pathUnitOf: "سطح {a} از {b}",
+  pathPosition: "سطح {a} از {b}، تمرین {c} از {d}",
+  pathGoal: "هدف این بخش: {a}",
+  pathStart: "شروع کن",
+  pathLater: "بعداً",
+  pathClose: "بستن",
+  pathReplay: "تمرین دوباره",
+  pathXpReward: "{a} XP جایزه",
+  pathXpEarned: "{a} از {b} XP این بخش گرفته شده",
+  pathLockedTitle: "این تمرین هنوز قفل است",
+  pathLockedBody: "اول تمرین «{a}» را با موفقیت تمام کن تا این دایره باز شود.",
+  pathCurrent: "تمرین فعلی تو",
+  pathDone: "کامل شده",
+  pathLocked: "قفل",
+  pathAvailable: "باز است",
+  pathContinue: "ادامه مسیر",
+  pathExamPass: "برای باز شدن سطح بعد، در آزمون دست‌کم {a} درصد بگیر.",
+  pathTypeWords: "لغات این سطح",
+  pathTypeGrammar: "گرامر این سطح",
+  pathTypeConv: "سؤال گفتگو",
+  pathTypeMatching: "وصل‌کردنی",
+  pathTypeFlash: "فلش‌کارت",
+  pathTypeReading: "ریدینگ",
+  pathTypeDictation: "املا و شنیدن",
+  pathTypeWriting: "نوشتار",
+  pathTypeSpeaking: "گفتار",
+  pathTypeListening: "شنیدن",
+  pathTypeCases: "حالت‌های اسم",
+  pathTypeReview: "مرور سررسیدها و اشتباه‌ها",
+  pathTypeExam: "آزمون نهایی سطح",
+  pathTypeSectionExam: "آزمون پایان بخش",
+  pathTeachWords: "پنج واژه تازه این سطح را با دیدن، شنیدن، انتخاب و تایپ کردن یاد می‌گیری.",
+  pathTeachGrammar: "یک نکته گرامری این سطح، با توضیح کوتاه و یک سؤال و دلیل پاسخ درست: {a}",
+  pathTeachConv: "یک گفتگوی واقعی این سطح را گوش می‌دهی و در نقطه‌های انتخاب، پاسخ درست را پیدا می‌کنی: {a}",
+  pathTeachStory: "یک داستان این سطح را می‌خوانی و به سؤال‌هایش پاسخ می‌دهی: {a}",
+  pathTeachMatching: "واژه‌های آلمانی را به معنی درستشان وصل می‌کنی.",
+  pathTeachFlash: "با فلش‌کارت واژه‌ها را مرور می‌کنی و می‌گویی کدام را بلد بودی.",
+  pathTeachReading: "یک متن این سطح را می‌خوانی و به سؤال‌های درک مطلب پاسخ می‌دهی.",
+  pathTeachDictation: "به تلفظ گوش می‌کنی و واژه را درست می‌نویسی.",
+  pathTeachWriting: "جمله‌های آلمانی را از روی ترجمه می‌نویسی.",
+  pathTeachSpeaking: "با عبارت‌های آماده این سطح، بلند صحبت کردن را تمرین می‌کنی؛ خودت را می‌سنجی.",
+  pathTeachListening: "به صدا گوش می‌کنی و آنچه شنیدی را می‌نویسی.",
+  pathTeachCases: "حالت اسم‌ها را در جای درستشان تمرین می‌کنی: {a}",
+  pathTeachReview: "واژه‌های سررسیدشده و اشتباه‌های دفترت را مرور می‌کنی تا فراموش نشوند.",
+  pathTeachExam: "آزمون نهایی همین سطح از لغات و گرامر همین سطح است؛ با قبولی آن، سطح بعدی باز می‌شود.",
+  pathTeachSectionExam: "آزمون پایان این بخش است؛ با موفقیت در آن، بخش بعدی باز می‌شود.",
+  pathCaseNom: "حالت فاعلی (Nominativ)",
+  pathCaseAkk: "حالت مفعولی مستقیم (Akkusativ)",
+  pathCaseDat: "حالت مفعولی غیرمستقیم (Dativ)",
+  pathCaseGen: "حالت ملکی (Genitiv)",
+  pathCaseDrill: "تمرین چهار حالت روی اسم‌های یادگرفته‌شده",
+  pathTodayTitle: "سطح امروز تو",
+  pathTodaySub: "آموزش و تمرین‌های همین سطح، دایره‌به‌دایره و قطاری زیر هم؛ روی هر دایره بزن تا شروعش کنی.",
+  pathTodayCurrent: "سطح فعلی تو",
+  pathSectionProgress: "{a} از {b} تمرین",
+  pathExpand: "دیدن تمرین‌ها",
+  pathCollapse: "بستن تمرین‌ها",
+  pathGateTitle: "پرش به سطح {a}؟",
+  pathGateBody: "برای شروع از سطح {a} باید اول آزمون نهایی سطح {b} را قبول شوی تا برنامه مطمئن شود این‌ها را بلدی. اگر قبول شوی، از سطح {a} ادامه می‌دهی؛ اگر نه، در مسیر فعلی می‌مانی و همان‌جا ادامه بده تا جاهای خالی پر شود.",
+  pathGateStart: "شروع آزمون نهایی سطح {a}",
+  pathLevelNow: "سطح {a} — {b}",
+  pathLevelDoneCount: "{a} از {b} تمرین این سطح کامل شده",
+  pathGoalA11: "سلام و معرفی، الفبا، عددها و جمله‌های ساده روزمره",
+  pathGoalA12: "گذشته ساده، حالت مفعولی غیرمستقیم و کارهای روزمره در شهر",
+  pathGoalA21: "روتین روزانه، دلیل آوردن و توصیف آدم‌ها و چیزها",
+  pathGoalA22: "سفر، رسانه و جمله‌های وابسته و موصولی ساده",
+  pathGoalB11: "نظر دادن با دلیل، حالت ملکی و برنامه‌های آینده",
+  pathGoalB12: "بحث و استدلال، زندگی‌نامه و موضوع‌های اجتماعی",
+  pathGoalB21: "بحث روان درباره موضوع‌های انتزاعی و محیط کار",
+  pathGoalB22: "استدلال دقیق، متن‌های تخصصی و سخن غیرمستقیم",
+  pathGoalC11: "متن‌های دشوار دانشگاهی و حرفه‌ای با ساختارهای پیشرفته",
+  pathGoalC12: "تسلط انعطاف‌پذیر، سبک رسمی و محاوره‌ای و آمادگی آزمون نهایی"
 });
 Object.assign(STR.en, {
   homeTitle: "Home",
+  matchingTitle: "Matching pairs",
   homeSub: "Your learning path, next step and today's review at a glance",
   homeContinue: "Continue",
   homeContinueSub: "From where you left off: {a}",
@@ -1807,7 +1888,88 @@ Object.assign(STR.en, {
   primaryNav: "Primary navigation",
   homeYouAreHere: "You are here: {a}",
   navTheme: "Toggle light and AMOLED theme",
-  navCalendar: "Calendar and streak"
+  navCalendar: "Calendar and streak",
+  pathTitle: "Your German learning path",
+  pathSub: "Finish the circles in order; the further down you scroll, the more advanced the exercises get.",
+  pathScore: "Your German score",
+  pathScoreOf: "{a} of {b}",
+  pathScoreLevel: "Current path level: {a}",
+  pathScoreFormula: "The score comes from completed path exercises; higher sections weigh more. With no exercise done, the score is zero.",
+  pathNodesDone: "{a} of {b} path exercises completed",
+  pathSection: "Section {a}",
+  pathUnit: "Level {a}",
+  pathUnitOf: "Level {a} of {b}",
+  pathPosition: "Level {a} of {b}, exercise {c} of {d}",
+  pathGoal: "Goal of this section: {a}",
+  pathStart: "Start",
+  pathLater: "Later",
+  pathClose: "Close",
+  pathReplay: "Practise again",
+  pathXpReward: "{a} XP reward",
+  pathXpEarned: "{a} of {b} XP of this section earned",
+  pathLockedTitle: "This exercise is still locked",
+  pathLockedBody: "Finish the exercise “{a}” successfully first to unlock this circle.",
+  pathCurrent: "Your current exercise",
+  pathDone: "Completed",
+  pathLocked: "Locked",
+  pathAvailable: "Unlocked",
+  pathContinue: "Continue the path",
+  pathExamPass: "Score at least {a} percent in the exam to unlock the next level.",
+  pathTypeWords: "Words of this level",
+  pathTypeGrammar: "Grammar of this level",
+  pathTypeConv: "Conversation question",
+  pathTypeMatching: "Matching pairs",
+  pathTypeFlash: "Flashcards",
+  pathTypeReading: "Reading",
+  pathTypeDictation: "Dictation and listening",
+  pathTypeWriting: "Writing",
+  pathTypeSpeaking: "Speaking",
+  pathTypeListening: "Listening",
+  pathTypeCases: "Noun cases",
+  pathTypeReview: "Due review and mistakes",
+  pathTypeExam: "Level final exam",
+  pathTypeSectionExam: "Section final exam",
+  pathTeachWords: "You learn five new words of this level by seeing, hearing, choosing and typing them.",
+  pathTeachGrammar: "One grammar point of this level, with a short explanation, one question and why the answer is correct: {a}",
+  pathTeachConv: "You listen to a real conversation of this level and find the right reply at the choice points: {a}",
+  pathTeachStory: "You read a story of this level and answer its questions: {a}",
+  pathTeachMatching: "You connect German words to their correct meanings.",
+  pathTeachFlash: "You review words with flashcards and say which ones you knew.",
+  pathTeachReading: "You read a text of this level and answer comprehension questions.",
+  pathTeachDictation: "You listen to the pronunciation and write the word correctly.",
+  pathTeachWriting: "You write German sentences from their translation.",
+  pathTeachSpeaking: "You practise speaking out loud with ready phrases of this level; you assess yourself.",
+  pathTeachListening: "You listen and write what you heard.",
+  pathTeachCases: "You practise noun cases in their right place: {a}",
+  pathTeachReview: "You review due words and your mistakes notebook so they are not forgotten.",
+  pathTeachExam: "The final exam of this level covers its words and grammar; passing it unlocks the next level.",
+  pathTeachSectionExam: "This is the final exam of the section; passing it unlocks the next section.",
+  pathCaseNom: "Nominative case (Nominativ)",
+  pathCaseAkk: "Accusative case (Akkusativ)",
+  pathCaseDat: "Dative case (Dativ)",
+  pathCaseGen: "Genitive case (Genitiv)",
+  pathCaseDrill: "Four-case drill on nouns you have learned",
+  pathTodayTitle: "Your level today",
+  pathTodaySub: "The teaching and exercises of this level only, circle by circle in a train; tap a circle to start it.",
+  pathTodayCurrent: "Your current level",
+  pathSectionProgress: "{a} of {b} exercises",
+  pathExpand: "Show exercises",
+  pathCollapse: "Hide exercises",
+  pathGateTitle: "Jump to level {a}?",
+  pathGateBody: "To start at level {a} you must first pass the final exam of level {b}, so the app can be sure you know this material. Pass and you continue from level {a}; fail and you stay on your current path and fill the gaps there.",
+  pathGateStart: "Start the final exam of level {a}",
+  pathLevelNow: "Level {a} — {b}",
+  pathLevelDoneCount: "{a} of {b} exercises of this level completed",
+  pathGoalA11: "Greetings and introductions, the alphabet, numbers and simple everyday sentences",
+  pathGoalA12: "The simple past, the dative case and everyday tasks around town",
+  pathGoalA21: "Daily routines, giving reasons and describing people and things",
+  pathGoalA22: "Travel, media and simple subordinate and relative clauses",
+  pathGoalB11: "Giving opinions with reasons, the genitive case and future plans",
+  pathGoalB12: "Discussion and argument, biographies and social topics",
+  pathGoalB21: "Fluent discussion of abstract topics and the working world",
+  pathGoalB22: "Precise argument, specialist texts and reported speech",
+  pathGoalC11: "Demanding academic and professional texts with advanced structures",
+  pathGoalC12: "Flexible mastery, formal and colloquial register and final exam readiness"
 });
 
 const SETTINGS_KEY = "de-settings-v1";
@@ -2033,7 +2195,7 @@ function levelKnownCount(n) {
 }
 function levelKnownLabel(n) {
   const c = levelKnownCount(n);
-  return t("statWordsOf", { a: num(c.known), b: num(c.total) }) + " (" + num(c.pct) + (settings.lang === "en" ? "%" : "٪") + ")";
+  return t("statWordsOf", { a: num(c.known), b: num(c.total) }) + " (" + pctText(c.pct) + ")";
 }
 function refreshLevelTiles() {
   document.querySelectorAll(".level-tile").forEach(tile => {
@@ -2055,20 +2217,54 @@ function grammarChapterDone(chId) {
   const best = parseInt(st.best, 10) || 0;
   return (best / total) * 100 >= 60;
 }
+function grammarChapterById(chId) {
+  for (let i = 0; i < GRAMMAR.levels.length; i++) {
+    const ch = GRAMMAR.levels[i].chapters.find(c => c.id === chId);
+    if (ch) return { lv: GRAMMAR.levels[i], ch: ch };
+  }
+  return null;
+}
+function curriculumDoseList() {
+  if (window.CURRICULUM && typeof window.CURRICULUM.doses === "function") return window.CURRICULUM.doses();
+  const out = [];
+  GRAMMAR.levels.forEach((lv, li) => lv.chapters.forEach(ch => out.push({ id: ch.id + "-dose1", chapter: ch.id, sublevel: li + 1, dose: 1, doses: 1, index: out.length })));
+  return out;
+}
+function doseDone(dose) {
+  const found = grammarChapterById(dose.chapter);
+  if (!found) return false;
+  if (grammarChapterDone(dose.chapter)) return true;
+  const total = grammarChapterBlockCount(found.ch);
+  if (!total) return false;
+  const step = Math.max(0, Math.min(total, parseInt(loadMicro().grammar[dose.chapter], 10) || 0));
+  return step >= Math.ceil(total * dose.dose / dose.doses);
+}
+function grammarAssignedChapters(sublevel) {
+  const lv = GRAMMAR.levels[sublevel - 1];
+  if (!lv) return [];
+  return lv.chapters.map(ch => ({ lv: lv, ch: ch }));
+}
+function casesGate() {
+  const order = (window.CURRICULUM && window.CURRICULUM.caseOrder) || [];
+  const introduced = order.filter(c => grammarChapterDone(c.chapter) || (nextGrammarMicro() && nextGrammarMicro().ch.id === c.chapter)).map(c => c.kase);
+  if (!introduced.length) introduced.push("nominativ");
+  return { introduced: introduced, fullParadigm: todayLevel() >= 5 || grammarChapterDone("g09"), learnedNounsOnly: true };
+}
 function grammarLevelProgress(lvId) {
-  const lv = GRAMMAR.levels.find(l => l.id === lvId);
-  if (!lv || !lv.chapters.length) return { done: 0, total: 0, pct: 0 };
-  const done = lv.chapters.filter(ch => grammarChapterDone(ch.id)).length;
-  const total = lv.chapters.length;
+  const li = GRAMMAR.levels.findIndex(l => l.id === lvId);
+  if (li < 0) return { done: 0, total: 0, pct: 0 };
+  const doses = curriculumDoseList().filter(d => d.sublevel === li + 1);
+  const total = doses.length;
+  const done = doses.filter(d => doseDone(d)).length;
   return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
 }
 function grammarLevelProgressLabel(lvId) {
   const p = grammarLevelProgress(lvId);
-  return t("grammarChaptersDone", { a: num(p.done), b: num(p.total) }) + " (" + num(p.pct) + (settings.lang === "en" ? "%" : "٪") + ")";
+  return t("grammarDosesDone", { a: num(p.done), b: num(p.total) }) + " (" + pctText(p.pct) + ")";
 }
 function grammarProgressHtml(lvId) {
   const p = grammarLevelProgress(lvId);
-  return "<div class=\"stat-row\" data-grammar-progress=\"" + lvId + "\"><div class=\"stat-row-head\"><span>" + escapeHtml(t("grammarChaptersDone", { a: num(p.done), b: num(p.total) })) + "</span><span>" + num(p.pct) + (settings.lang === "en" ? "%" : "٪") + "</span></div><div class=\"stat-bar\"><div class=\"stat-fill\" style=\"width: " + p.pct + "%\"></div></div></div>";
+  return "<div class=\"stat-row\" data-grammar-progress=\"" + lvId + "\"><div class=\"stat-row-head\"><span>" + escapeHtml(t("grammarDosesDone", { a: num(p.done), b: num(p.total) })) + "</span><span>" + pctText(p.pct) + "</span></div><div class=\"stat-bar\"><div class=\"stat-fill\" style=\"width: " + p.pct + "%\"></div></div></div>";
 }
 function refreshGrammarMenu() {
   document.querySelectorAll("[data-grammar-menu-progress]").forEach(el => {
@@ -2146,8 +2342,8 @@ function skillProgress() {
 }
 function skillProgressHtml() {
   const sp = skillProgress();
-  const rows = sp.skills.map(sk => '<div class="stat-row" data-skill-row="' + sk.key + '"><div class="stat-row-head"><span>' + escapeHtml(sk.label) + '</span><span>' + escapeHtml(sk.text) + ' (' + num(sk.pct) + (settings.lang === 'en' ? '%' : '٪') + ')</span></div><div class="stat-bar"><div class="stat-fill" style="width: ' + sk.pct + '%; background: ' + sk.color + '"></div></div></div>').join('');
-  return '<div class="profile-skills"><div class="profile-skills-title">' + escapeHtml(t("skillHowMuch")) + '</div>' + rows + '<div class="stat-row" data-skill-row="overall"><div class="stat-row-head"><span>' + escapeHtml(t("skillOverall")) + '</span><span>' + num(sp.overall) + (settings.lang === 'en' ? '%' : '٪') + '</span></div><div class="stat-bar"><div class="stat-fill" style="width: ' + sp.overall + '%"></div></div><div class="stat-sub">' + escapeHtml(t("skillOverallFormula")) + '</div></div></div>';
+  const rows = sp.skills.map(sk => '<div class="stat-row" data-skill-row="' + sk.key + '"><div class="stat-row-head"><span>' + escapeHtml(sk.label) + '</span><span>' + escapeHtml(sk.text) + ' (' + pctText(sk.pct) + ')</span></div><div class="stat-bar"><div class="stat-fill" style="width: ' + sk.pct + '%; background: ' + sk.color + '"></div></div></div>').join('');
+  return '<div class="profile-skills"><div class="profile-skills-title">' + escapeHtml(t("skillHowMuch")) + '</div>' + rows + '<div class="stat-row" data-skill-row="overall"><div class="stat-row-head"><span>' + escapeHtml(t("skillOverall")) + '</span><span>' + pctText(sp.overall) + '</span></div><div class="stat-bar"><div class="stat-fill" style="width: ' + sp.overall + '%"></div></div><div class="stat-sub">' + escapeHtml(t("skillOverallFormula")) + '</div></div></div>';
 }
 function migrateFsrs() {
   try {
@@ -2685,8 +2881,33 @@ function playFeedback(kind) {
     feedbackTone(ctx, 1046.5, 0.36, 0.34, "sine", 0.5);
   }
 }
+function scrollDownToFeedback(el, nextEl, force) {
+  if (!el || typeof window === "undefined") return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = reduced ? "auto" : "smooth";
+  const panel = el.closest ? el.closest(".overlay-panel") : null;
+  const run = () => {
+    const target = nextEl && !nextEl.hidden && !nextEl.disabled ? nextEl : el;
+    const rect = target.getBoundingClientRect();
+    const fbRect = el.getBoundingClientRect();
+    if (panel && panel.scrollHeight > panel.clientHeight) {
+      const top = panel.scrollTop + Math.min(fbRect.top, rect.top) - panel.getBoundingClientRect().top - 16;
+      if (force || top > panel.scrollTop) panel.scrollTo({ top: Math.max(0, top), behavior: behavior });
+      return;
+    }
+    const headerH = 88;
+    const navH = 96;
+    const viewH = window.innerHeight || 0;
+    let y = window.scrollY + Math.min(fbRect.top, rect.top) - headerH;
+    const bottomY = window.scrollY + rect.bottom - (viewH - navH);
+    if (bottomY > y) y = bottomY;
+    if (force || y > window.scrollY + 1) window.scrollTo({ top: Math.max(0, y), behavior: behavior });
+  };
+  if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+  else run();
+}
 function audioButton(text, label, article, extra) {
-  return `<span class="audio-group"><button class="audio-btn" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} aria-label="${escapeHtml(label || (t("playPron") + " " + text))}">${svgIcon("volume")}<span>${t("play")}</span></button><button class="audio-btn slow" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} data-rate="0.5" aria-label="${t("slowPron")} ${escapeHtml(text)}">${svgIcon("gauge")}<span>${t("slowPlay")}</span></button></span>`;
+  return `<span class="audio-group"><button class="audio-btn" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} aria-label="${escapeHtml(label || (t("playPron") + " " + text))}">${svgIcon("volume")}<span>${t("play")}</span></button><button class="audio-btn slow" type="button" data-say="${escapeHtml(text)}" data-art="${escapeHtml(article || "")}"${extra || ""} data-rate="0.5" aria-label="${t("slowPron")} ${escapeHtml(text)}">${svgIcon("gauge")}<span class="slow-label">${escapeHtml(t("slowPlay")).replace("۰٫۵×", isoLtr("۰٫۵×")).replace("0.5×", isoLtr("0.5×"))}</span></button></span>`;
 }
 
 function categoryLabel(cat) {
@@ -2767,7 +2988,6 @@ function showCategory(cat) {
     color: "gray",
     words: pool
   };
-  setTopbarIcon("words");
   document.querySelectorAll(".level-tile").forEach(t => t.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) {
@@ -2787,6 +3007,7 @@ function startCategoryQuiz() {
 
 function buildSidebar() {
   const container = $("levels");
+  if (!container) return;
   container.innerHTML = "";
   LEVELS.forEach(level => {
     const colors = LEVEL_COLORS[level.color] || LEVEL_COLORS.gray;
@@ -2934,7 +3155,7 @@ function pickerLtrHtml(text) {
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     if (!p) continue;
-    if (/^[A-Za-z0-9]/.test(p)) out += "<span dir=\"ltr\">" + escapeHtml(p) + "</span>";
+    if (/^[A-Za-z0-9]/.test(p)) out += "<bdi dir=\"ltr\" class=\"bidi-inline\">" + escapeHtml(p) + "</bdi>";
     else out += escapeHtml(p);
   }
   return out;
@@ -2953,7 +3174,6 @@ function openQuizPicker() {
   const pickedDomains = new Set(["vocab"]);
   recordLastView("quizzes");
   syncNavCurrent("quizzes");
-  setTopbarIcon("quiz");
   const pickedLevels = new Set(todayMode ? [todayLevel()] : []);
   const pickedKinds = new Set();
   const pickedGrammarLevels = new Set();
@@ -3111,7 +3331,7 @@ function openQuizPicker() {
   const start = document.createElement("button");
   start.type = "button";
   start.className = "quiz-btn picker-start";
-  start.textContent = t("pickerStart");
+  start.innerHTML = icon("sparkles", "nav-icon btn-icon") + "<span>" + escapeHtml(t("pickerStart")) + "</span>";
   startBtn = start;
   start.addEventListener("click", () => {
     const hasVocab = pickedDomains.has("vocab");
@@ -3457,7 +3677,6 @@ function showStory(id) {
   categoryMode = false;
   activeStory = story;
   activeLevel = { number: 0, title: settings.lang === "en" ? story.title_en : story.title_fa, subtitle: (settings.lang === "en" ? story.topic_en : story.topic_fa) + " — " + story.level, color: "gray", words: [] };
-  setTopbarIcon("stories");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -3649,7 +3868,7 @@ function convChoiceHtml(step, stepIdx) {
 function convResolvedHtml(step, stepIdx, ans) {
   const lineOf = (op) => ({ sp: step.sp, d: op.d, f: op.f, e: op.e, i: op.i, fp: op.fp });
   const exText = settings.lang === "en" ? (step.explain_en || step.explain_fa) : (step.explain_fa || step.explain_en);
-  const exHtml = exText ? `<div class="conv-explain">${escapeHtml(exText)}</div>` : "";
+  const exHtml = exText ? `<div class="conv-explain" dir="${isFaText(exText) ? "rtl" : "ltr"}">${grammarInlineHtml(exText)}</div>` : "";
   if (ans.ok) {
     return convBubbleHtml(lineOf(ans.picked), stepIdx, "correct", null) + exHtml;
   }
@@ -3673,7 +3892,6 @@ function showConversation(id) {
   categoryMode = false;
   activeConv = conv;
   activeLevel = { number: 0, title: convTitle(conv), subtitle: convLevelLabel(conv.level) + " — " + convTopicLabel(conv.topic), color: "gray", words: [] };
-  setTopbarIcon("conversation");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -3761,6 +3979,8 @@ function convAnswerChoice(stepIdx, optIdx) {
   if (block) block.outerHTML = convResolvedHtml(step, stepIdx, st.answers[stepIdx]);
   st.idx = stepIdx + 1;
   convAdvance();
+  const resolved = document.querySelector(".conv-resolved[data-step=\"" + stepIdx + "\"]") || document.querySelector(".conv-choice");
+  if (resolved) scrollDownToFeedback(resolved, document.querySelector(".conv-choice") || $("convResult"));
   if (st.playing && st.playWaiting) {
     st.playWaiting = false;
     convPlayNext();
@@ -4013,7 +4233,6 @@ function openWriting() {
   const body = $("writeBody");
   body.innerHTML = `
     <div class="practice-setup">
-      <label class="practice-label">${t("convWrite")}</label>
       <div class="practice-note">${escapeHtml(t("convWriteIntro"))}</div>
       <div class="write-guide-box">
         <div class="write-guide-title">${escapeHtml(t("convWriteGuideTitle"))}</div>
@@ -4068,8 +4287,7 @@ function renderWriteCard() {
     <div class="flash-progress">${t("convOf", { a: num(writing.index + 1), b: num(writing.items.length) })} · ✓ ${num(writing.correct)}${writing.retryMode ? " · " + escapeHtml(t("convWriteAgain")) : ""}</div>
     <div class="write-meta"><span class="write-badge">${escapeHtml(writeLevelLabel(it))}</span><span class="write-src">${escapeHtml(writeSourceLabel(it))}</span></div>
     <div class="write-tip">${escapeHtml(t("convWriteTip"))}</div>
-    <div class="write-prompt">${escapeHtml(it.f)}</div>
-    <div class="write-prompt-en" dir="ltr">${escapeHtml(it.e)}</div>
+    ${settings.lang === "en" ? `<div class="write-prompt-en" dir="ltr">${escapeHtml(it.e)}</div>` : `<div class="write-prompt">${escapeHtml(it.f)}</div>`}
     <div class="write-hint" id="writeHint" hidden>${it.fp ? escapeHtml(it.fp) : ""}</div>
     <div class="write-hint" id="writeHint2" hidden>${escapeHtml(t("convWriteStart"))} <span dir="ltr">${escapeHtml(writeFirstWords(it.d))}</span></div>
     <div class="dict-note">${t("convWriteType")}</div>
@@ -4123,7 +4341,7 @@ function checkWriting() {
   const next = $("writeNextBtn");
   next.hidden = false;
   next.textContent = writing.index === writing.items.length - 1 ? t("seeResult") : t("nextQuestion");
-  if (fb.scrollIntoView) fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  scrollDownToFeedback(fb, next);
 }
 function nextWriting() {
   writing.index++;
@@ -4134,12 +4352,14 @@ function nextWriting() {
       writing.index = 0;
       writing.retryMode = true;
       renderWriteCard();
+      scrollDownToFeedback($("writeCard"), null, true);
       return;
     }
     finishWriting();
     return;
   }
   renderWriteCard();
+  scrollDownToFeedback($("writeCard"), null, true);
 }
 function finishWriting() {
   recordActivity();
@@ -4212,7 +4432,6 @@ function openPlacement() {
   reviewMode = false;
   categoryMode = false;
   activeLevel = { number: 0, title: t("convPlacement"), subtitle: t("convPlacementIntro"), color: "gray", words: [] };
-  setTopbarIcon("placement");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -4293,10 +4512,11 @@ function placementAnswer(idx) {
   const fb = $("placeFeedback");
   fb.hidden = false;
   fb.className = "quiz-feedback " + (ok ? "ok" : "bad");
-  fb.innerHTML = `<div class="quiz-feedback-title">${ok ? escapeHtml(t("convCorrect")) : escapeHtml(t("convWrong"))}</div><div class="quiz-feedback-text">${escapeHtml(q.explain)}</div>`;
+  fb.innerHTML = `<div class="quiz-feedback-title">${ok ? escapeHtml(t("convCorrect")) : escapeHtml(t("convWrong"))}</div><div class="quiz-feedback-text" dir="${isFaText(q.explain) ? "rtl" : "ltr"}">${grammarInlineHtml(q.explain)}</div>`;
   const nxt = $("placeNextBtn");
   nxt.disabled = false;
   nxt.textContent = placement.asked + 1 >= PLACEMENT_TOTAL ? t("seeResult") : t("nextQuestion");
+  scrollDownToFeedback(fb, nxt);
 }
 function placementAdvance() {
   if (!placement) return;
@@ -4305,6 +4525,8 @@ function placementAdvance() {
   placement.asked++;
   if (placement.asked >= PLACEMENT_TOTAL) { placementFinish(); return; }
   placementNext();
+  const head = document.querySelector("#placePanel .quiz-head") || $("placePanel");
+  scrollDownToFeedback(head, null, true);
 }
 function placementFinish() {
   const pb = placement.perBand;
@@ -4361,7 +4583,7 @@ function buildGrammarMenu() {
     tile.innerHTML = `
       <div class="level-num">${escapeHtml(lv.code)}</div>
       <div class="level-info">
-        <div class="level-title">${icon("book", "tile-icon")}<span class="level-title-text">${escapeHtml(lv.code)} — ${escapeHtml(settings.lang === "en" ? lv.title_en : lv.title_fa)}</span></div>
+        <div class="level-title">${icon("book", "tile-icon")}<span class="level-title-text">${escapeHtml(settings.lang === "en" ? lv.title_en : lv.title_fa)}</span></div>
         <div class="level-subtitle">${escapeHtml(t("grammarChapters"))}</div>
         <div class="level-count">${t("grammarChaptersCount", { n: num(lv.chapters.length) })}</div>
         <div class="level-mastery"><div class="level-mastery-fill" style="width: ${p.pct}%"></div></div>
@@ -4388,8 +4610,8 @@ function openGrammarLevel(id) {
   reviewMode = false;
   categoryMode = false;
   const en = settings.lang === "en";
+  const assigned = grammarAssignedChapters(GRAMMAR.levels.findIndex(l => l.id === id) + 1);
   activeLevel = { number: 0, title: lv.code + " — " + (en ? lv.title_en : lv.title_fa), subtitle: t("grammarChapters"), color: "gray", words: [] };
-  setTopbarIcon("grammar");
   recordLastView("grammar:" + id);
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
@@ -4410,18 +4632,18 @@ function openGrammarLevel(id) {
       ${grammarProgressHtml(lv.id)}
     </div>
     <div class="grammar-chapters">
-      ${lv.chapters.map((ch, idx) => `
+      ${assigned.map((entry, idx) => { const ch = entry.ch; return `
       <button class="grammar-chapter side-subrow" type="button" data-ch="${ch.id}" title="${escapeHtml(en ? ch.title_en : ch.title_fa)}">
         <span class="grammar-chapter-num side-badge">${num(idx + 1)}</span>
         <span class="grammar-chapter-title">${escapeHtml(en ? ch.title_en : ch.title_fa)}</span>
-        <span class="grammar-chapter-meta">${escapeHtml(t("grammarChapterOf", { a: num(idx + 1), b: num(lv.chapters.length) }))}</span>
+        <span class="grammar-chapter-meta">${escapeHtml(t("grammarChapterOf", { a: num(idx + 1), b: num(assigned.length) }))}</span>
         ${grammarChapterDone(ch.id) ? `<span class="grammar-chapter-done" aria-hidden="true">${svgIcon("check")}</span>` : ""}
-      </button>`).join("")}
+      </button>`; }).join("")}
     </div>
     <button class="quiz-btn" type="button" id="grammarReviewBtn">${t("grammarReviewBtn")}</button>
   </div>`;
   grid.querySelectorAll(".grammar-chapter").forEach(b => {
-    b.addEventListener("click", () => openGrammarChapter(lv.id, b.dataset.ch));
+    b.addEventListener("click", () => { const found = grammarChapterById(b.dataset.ch); openGrammarChapter(found ? found.lv.id : lv.id, b.dataset.ch); });
   });
   const rb = $("grammarReviewBtn");
   if (rb) rb.addEventListener("click", () => {
@@ -4475,8 +4697,8 @@ function grammarParenClose(txt, i) {
   return -1;
 }
 function grammarInlineLatin(txt) {
-  return txt.split(/([\-]?[A-Za-zÄÖÜäöüß0-9]+(?:(?:(?:[ '’\-\/\.])|(?: → )|(?: \/ )|(?: \+ )|(?: = )|(?: — )|(?:, )|(?:; ))[A-Za-zÄÖÜäöüß0-9]+)*[\.,;:!\?\-']*)/g).map(seg => {
-    if (/^[\-]?[A-Za-zÄÖÜäöüß0-9]/.test(seg)) return '<span dir="ltr" class="grammar-de">' + escapeHtml(seg) + '</span>';
+  return txt.split(/([?+\-]?[A-Za-zÄÖÜäöüß0-9]+(?:\([A-Za-zÄÖÜäöüß]+\))?[A-Za-zÄÖÜäöüß0-9]*(?:(?:(?:[ '’\-\/\.])|(?: → )|(?: \/ )|(?: \+ )|(?: = )|(?: — )|(?:, )|(?:; ))[?+\-]?[A-Za-zÄÖÜäöüß0-9]+(?:\([A-Za-zÄÖÜäöüß]+\))?[A-Za-zÄÖÜäöüß0-9]*)*[\.,;:!\?\-']*|[-+?]\([A-Za-zÄÖÜäöüß]+\)[A-Za-zÄÖÜäöüß0-9]*)/g).map(seg => {
+    if (/^[?+\-]?[A-Za-zÄÖÜäöüß0-9]/.test(seg) || /^[-+?]\(/.test(seg)) return '<bdi dir="ltr" lang="de" class="bidi-inline grammar-de' + (seg.length > 34 ? " de-block" : "") + '">' + escapeHtml(seg) + '</bdi>';
     return escapeHtml(seg);
   }).join("");
 }
@@ -4488,7 +4710,7 @@ function grammarInlineParts(txt) {
     if (c === "(" && i > 0 && /[A-Za-zÄÖÜäöüß]/.test(txt.charAt(i - 1))) {
       var closeInline = grammarParenClose(txt, i);
       if (closeInline > i && closeInline + 1 < txt.length && /[A-Za-zÄÖÜäöüß]/.test(txt.charAt(closeInline + 1))) {
-        out += '<span dir="ltr" class="grammar-de">' + escapeHtml(txt.slice(i, closeInline + 1)) + "</span>";
+        out += '<bdi dir="ltr" lang="de" class="bidi-inline grammar-de">' + escapeHtml(txt.slice(i, closeInline + 1)) + "</bdi>";
         i = closeInline + 1;
         continue;
       }
@@ -4497,8 +4719,8 @@ function grammarInlineParts(txt) {
       var j = grammarParenClose(txt, i);
       if (j > i) {
         var inner = txt.slice(i + 1, j);
-        if (isFaText(inner)) out += '<span dir="rtl" class="grammar-fa">' + escapeHtml(c) + grammarInlineParts(inner) + escapeHtml(txt.charAt(j)) + "</span>";
-        else out += '<span dir="ltr" class="grammar-de">' + escapeHtml(txt.slice(i, j + 1)) + "</span>";
+        if (isFaText(inner)) out += '<bdi dir="rtl" lang="fa" class="bidi-inline">' + escapeHtml(c) + grammarInlineParts(inner) + escapeHtml(txt.charAt(j)) + "</bdi>";
+        else out += '<bdi dir="ltr" lang="de" class="bidi-inline grammar-de' + (inner.length > 30 ? " de-block" : "") + '">' + escapeHtml(txt.slice(i, j + 1)) + "</bdi>";
         i = j + 1;
         continue;
       }
@@ -4831,7 +5053,6 @@ function openGrammarChapter(lvId, chId) {
   storyMode = false;
   const en = settings.lang === "en";
   activeLevel = { number: 0, title: en ? ch.title_en : ch.title_fa, subtitle: lv.code + " — " + (en ? lv.title_en : lv.title_fa), color: "gray", words: [] };
-  setTopbarIcon("grammar");
   recordLastView("grammar:" + lvId);
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -4848,21 +5069,20 @@ function openGrammarChapter(lvId, chId) {
   const examples = ch.examples.map(ex => `
     <article class="grammar-example grammar-example-card">
       <p class="grammar-example-de grammar-forms" dir="ltr" lang="de">${escapeHtml(ex.d)}</p>
-      <p class="grammar-example-fa grammar-explain" dir="rtl" lang="fa">${grammarInlineHtml(ex.f)}</p>
-      <p class="grammar-example-en grammar-explain" dir="ltr" lang="en">${escapeHtml(ex.e)}</p>
+      ${en ? `<p class="grammar-example-en grammar-explain" dir="ltr" lang="en">${escapeHtml(ex.e)}</p>` : `<p class="grammar-example-fa grammar-explain" dir="rtl" lang="fa">${grammarInlineHtml(ex.f)}</p>`}
       ${audioFileFor(ex.d) ? `<div class="grammar-example-audio">${audioButton(ex.d, undefined, "")}</div>` : ""}
     </article>`).join("");
   grid.innerHTML = `
   <div class="grammar-view">
     <div class="grammar-head">
-      <div class="grammar-head-sub"><span class="grammar-chapter-chip side-badge">${escapeHtml(t("grammarChapterOf", { a: num(chapterIndex + 1), b: num(lv.chapters.length) }))}</span><span>${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)}</span></div>
+      <div class="grammar-head-sub"><span class="grammar-chapter-chip side-badge">${escapeHtml(t("grammarChapterOf", { a: num(chapterIndex + 1), b: num(lv.chapters.length) }))}</span> <span>${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)}</span></div>
       <h2 class="grammar-chapter-heading">${escapeHtml(en ? ch.title_en : ch.title_fa)}</h2>
     </div>
     <div class="grammar-body">${grammarBodyHtml(body)}</div>
     <h2 class="grammar-examples-title">${t("grammarExamples")}</h2>
     <div class="grammar-examples">${examples}</div>
     <div class="grammar-actions">
-      <button class="quiz-btn" type="button" id="grammarChapterQuizBtn">${t("grammarQuizBtn")}</button>
+      <button class="quiz-btn" type="button" id="grammarChapterQuizBtn">${icon("quiz", "nav-icon btn-icon")}<span>${t("grammarQuizBtn")}</span></button>
       <button class="quiz-btn" type="button" id="grammarChapterProdBtn">${window.PROD ? window.PROD.t("prodChapterCloze") : ""}</button>
       <button class="quiz-close" type="button" id="grammarBackBtn">${t("grammarBack")}</button>
     </div>
@@ -4928,7 +5148,6 @@ function showSwear(level) {
   $("searchInput").value = "";
   const list = (level === "all" ? SWEAR_WORDS.slice() : SWEAR_WORDS.filter(w => w.level === level)).map(w => Object.assign({}, w, { c: "swear" }));
   activeLevel = { number: 0, title: t("swearSection"), subtitle: t("wordsCount", { n: num(list.length) }), color: "gray", words: list };
-  setTopbarIcon("swear");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -4953,7 +5172,6 @@ function showCatchphrases() {
   $("searchInput").value = "";
   const list = CATCHPHRASES.slice().map(w => Object.assign({}, w, { c: "catchphrase" }));
   activeLevel = { number: 0, title: t("catchSection"), subtitle: t("wordsCount", { n: num(list.length) }), color: "gray", words: list };
-  setTopbarIcon("catchphrases");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -5183,10 +5401,15 @@ function nextLesson() {
   }
   return { level: start, fromPlacement: fromPlacement };
 }
+function coreOrderedWords(words) {
+  const order = (window.CURRICULUM && window.CURRICULUM.wordCoreOrder) || [];
+  const rank = c => { const i = order.indexOf(c); return i < 0 ? order.length : i; };
+  return words.map((w, i) => ({ w: w, i: i })).sort((a, b) => (rank(a.w.c) - rank(b.w.c)) || (a.i - b.i)).map(x => x.w);
+}
 function nextUnlearnedWord(levelNum) {
   const l = LEVELS.find(x => x.number === levelNum);
   if (!l) return null;
-  return l.words.find(w => !learned.has(w.d)) || null;
+  return coreOrderedWords(l.words).find(w => !learned.has(w.d)) || null;
 }
 function firstUnfinishedConv(levelNum) {
   const band = bandForLevel(levelNum);
@@ -5292,10 +5515,8 @@ function todayLevel() {
   return LEVELS.length;
 }
 function nextTodayGrammar() {
-  const lv = GRAMMAR.levels[todayLevel() - 1];
-  if (!lv) return null;
-  const ch = lv.chapters.find(c => !grammarChapterDone(c.id)) || lv.chapters[0];
-  return ch ? { lv: lv.id, ch: ch.id } : null;
+  const micro = nextGrammarMicro();
+  return micro ? { lv: micro.lv, ch: micro.ch.id } : null;
 }
 function nextTodayWriting() {
   const cefr = bandForLevel(todayLevel()).toUpperCase();
@@ -5341,24 +5562,26 @@ function grammarMicroState(lvId, ch) {
   return { lv: lvId, ch: ch, step: step, total: total, quizPending: step >= total, chapterDone: false };
 }
 function nextGrammarMicro() {
-  const lv = GRAMMAR.levels[todayLevel() - 1];
-  if (!lv) return null;
-  for (let i = 0; i < lv.chapters.length; i++) {
-    const st = grammarMicroState(lv.id, lv.chapters[i]);
-    if (!st.chapterDone) return st;
+  const doses = curriculumDoseList();
+  for (let i = 0; i < doses.length; i++) {
+    if (doseDone(doses[i])) continue;
+    const found = grammarChapterById(doses[i].chapter);
+    if (!found) continue;
+    const st = grammarMicroState(found.lv.id, found.ch);
+    st.dose = doses[i];
+    return st;
   }
-  const last = lv.chapters[lv.chapters.length - 1];
-  return last ? grammarMicroState(lv.id, last) : null;
+  const lastDose = doses[doses.length - 1];
+  const last = lastDose ? grammarChapterById(lastDose.chapter) : null;
+  if (!last) return null;
+  const st = grammarMicroState(last.lv.id, last.ch);
+  st.dose = lastDose;
+  return st;
 }
 function grammarMicroProgress(levelNum) {
-  const lv = GRAMMAR.levels[levelNum - 1];
-  if (!lv) return { done: 0, total: 0, pct: 0 };
-  let done = 0, total = 0;
-  lv.chapters.forEach(ch => {
-    const st = grammarMicroState(lv.id, ch);
-    total += st.total + 1;
-    done += st.chapterDone ? st.total + 1 : st.step;
-  });
+  const doses = curriculumDoseList().filter(d => d.sublevel === levelNum);
+  const total = doses.length;
+  const done = doses.filter(d => doseDone(d)).length;
   return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
 }
 function microQuestionFor(st) {
@@ -5376,8 +5599,16 @@ function microQuestionHtml(st, q) {
     q.options.map((opt, i) => "<button class=\"quiz-option micro-option\" type=\"button\" data-micro-opt=\"" + i + "\" dir=\"" + q.optionsDir + "\"><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + escapeHtml(opt) + "</span></button>").join("") +
     "</div><div class=\"micro-feedback\" id=\"microFeedback\" aria-live=\"polite\" hidden></div></section>";
 }
-function openGrammarMicro() {
-  const st = nextGrammarMicro();
+function openGrammarMicro(doseId) {
+  let st = nextGrammarMicro();
+  if (doseId) {
+    const dose = curriculumDoseList().find(d => d.id === doseId);
+    const found = dose ? grammarChapterById(dose.chapter) : null;
+    if (found) {
+      st = grammarMicroState(found.lv.id, found.ch);
+      st.dose = dose;
+    }
+  }
   if (!st) { openToday(); return; }
   const en = settings.lang === "en";
   const ch = st.ch;
@@ -5389,7 +5620,6 @@ function openGrammarMicro() {
   convMode = false;
   storyMode = false;
   activeGrammar = { lv: st.lv, ch: ch.id };
-  setTopbarIcon("grammar");
   recordLastView("today");
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -5414,14 +5644,14 @@ function openGrammarMicro() {
     bodyHtml = blocks[Math.min(st.step, blocks.length - 1)] || "";
   }
   grid.innerHTML = "<div class=\"grammar-view micro-view\">" +
-    "<div class=\"grammar-head\"><div class=\"grammar-head-sub\"><span class=\"grammar-chapter-chip side-badge\">" + escapeHtml(t("microStepOf", { a: num(Math.min(st.step + 1, st.total + 1)), b: num(st.total + 1) })) + "</span><span>" + escapeHtml(t("homeMicroNote")) + "</span></div>" +
+    "<div class=\"grammar-head\"><div class=\"grammar-head-sub\"><span class=\"grammar-chapter-chip side-badge\">" + escapeHtml(t("microStepOf", { a: num(Math.min(st.step + 1, st.total + 1)), b: num(st.total + 1) })) + "</span> <span>" + escapeHtml(t("homeMicroNote")) + "</span></div>" +
     "<h2 class=\"grammar-chapter-heading\">" + escapeHtml(title) + "</h2>" +
     "<div class=\"today-stat-line\">" + escapeHtml(stepLabel) + "</div></div>" +
     "<div class=\"grammar-body micro-body\">" + bodyHtml + "</div>" +
     (st.quizPending ? "" : microQuestionHtml(st, microQ)) +
     "<div class=\"grammar-actions micro-actions\">" +
     (st.quizPending
-      ? "<button class=\"quiz-btn\" type=\"button\" id=\"microQuizBtn\">" + escapeHtml(t("microQuizStart")) + "</button>"
+      ? "<button class=\"quiz-btn\" type=\"button\" id=\"microQuizBtn\">" + icon("quiz", "nav-icon btn-icon") + "<span>" + escapeHtml(t("microQuizStart")) + "</span></button>"
       : "<button class=\"quiz-btn\" type=\"button\" id=\"microDoneBtn\" disabled>" + escapeHtml(t("microAnswerFirst")) + "</button>") +
     "<button class=\"quiz-close\" type=\"button\" id=\"microFullBtn\">" + escapeHtml(t("microFullChapter")) + "</button>" +
     "<button class=\"quiz-close\" type=\"button\" id=\"microBackBtn\">" + escapeHtml(t("microBackToday")) + "</button>" +
@@ -5456,7 +5686,7 @@ function openGrammarMicro() {
             fb.innerHTML = "<div class=\"grammar-explain-block grammar-explain\" dir=\"" + (en ? "ltr" : "rtl") + "\"><strong>" +
               escapeHtml(t(correct ? "microCorrectWhy" : "microWrongWhy")) + "</strong> " +
               (correct ? "" : escapeHtml(q.options[q.correctIndex]) + " — ") +
-              escapeHtml(explain || "") + "</div>";
+              grammarInlineHtml(explain || "") + "</div>";
           }
           if (correct) {
             if (typeof awardAction === "function") awardAction("quizCorrect");
@@ -5464,6 +5694,7 @@ function openGrammarMicro() {
             recordMistake({ source: "grammar-micro", skill: "grammar", key: ch.id, prompt: q.prompt, chosen: q.options[chosen], correct: q.options[q.correctIndex], explanationFa: q.explain_fa || "", explanationEn: q.explain_en || "", audioKey: q.word && q.word.d ? q.word.d : "" });
           }
           if (doneBtn) { doneBtn.disabled = false; doneBtn.textContent = t("microDoneNext"); }
+          scrollDownToFeedback(fb, doneBtn);
         });
       });
     } else if (doneBtn) {
@@ -5500,12 +5731,13 @@ function openTodaySkill(kind) {
   }
   if (kind === "speaking") {
     recordDayTaught("speaking", "speak");
-    if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer();
+    if (typeof EXAM_openSpeakTopic === "function") EXAM_openSpeakTopic(lvl);
+    else if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer();
     return;
   }
   if (kind === "listening") {
     recordDayTaught("listening", "dict");
-    openDictation();
+    openDictation(lvl);
     return;
   }
   if (kind === "writing") {
@@ -5628,7 +5860,7 @@ function buildDayExamQuestions() {
 function startDayExam() {
   const qs = buildDayExamQuestions();
   if (!qs.length) return;
-  startQuiz({ id: "today-exam", title: t("todayExam"), questions: qs });
+  startQuiz({ id: "today-exam", title: t("todayExam"), questions: qs }, undefined, true);
 }
 const PLAN_DONE_KEY = "de-plan-done-v1";
 let convFromToday = false;
@@ -6006,6 +6238,7 @@ const EXAM_STR = {
 function EXAM_t(k, vars) {
   const lang = (typeof settings !== "undefined" && settings && settings.lang === "en") ? "en" : "fa";
   let s = (EXAM_STR[lang] && EXAM_STR[lang][k]) || (EXAM_STR.fa && EXAM_STR.fa[k]) || k;
+  if (lang !== "en" && typeof isoLatinRuns === "function") s = isoLatinRuns(s);
   if (vars) {
     Object.keys(vars).forEach(key => { s = s.split("{" + key + "}").join(String(vars[key])); });
   }
@@ -6649,7 +6882,6 @@ function EXAM_setView(titleKey, subKey) {
   EXAM_stopSpeakTimer();
   EXAM_resetModes();
   if (typeof closeQuiz === "function") closeQuiz();
-  setTopbarIcon("exam");
   const grid = EXAM_el("grid");
   if (grid) grid.innerHTML = "";
   const empty = EXAM_el("empty");
@@ -6664,11 +6896,12 @@ function EXAM_setView(titleKey, subKey) {
   if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0);
   return grid;
 }
-function EXAM_mkBtn(label, cls, onClick) {
+function EXAM_mkBtn(label, cls, onClick, iconName) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = cls || "quiz-btn";
-  b.textContent = label;
+  if (iconName && typeof icon === "function") b.innerHTML = icon(iconName, "nav-icon btn-icon") + "<span>" + EXAM_esc(label) + "</span>";
+  else b.textContent = label;
   if (onClick) b.addEventListener("click", onClick);
   return b;
 }
@@ -6730,7 +6963,7 @@ function EXAM_runModuleIntro(idx) {
     (mod === "schreiben" ? "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_schreibenNote")) + "</div>" : "") +
     (mod === "sprechen" ? "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_sprechenNote")) + "</div>" : "") +
     "</div>";
-  const startBtn = EXAM_mkBtn(EXAM_t("STR_EXAM_start"), "quiz-btn", () => EXAM_beginModule(idx));
+  const startBtn = EXAM_mkBtn(EXAM_t("STR_EXAM_start"), "quiz-btn", () => EXAM_beginModule(idx), "quiz");
   wrap.appendChild(startBtn);
   const quitBtn = EXAM_mkBtn(EXAM_t("STR_EXAM_quit"), "quiz-btn", () => { EXAM_run = null; EXAM_openExamPicker(); });
   wrap.appendChild(quitBtn);
@@ -6889,6 +7122,7 @@ function EXAM_answerReceptive(chosenIdx) {
   });
   wrap.appendChild(nextBtn);
   grid.appendChild(wrap);
+  if (typeof scrollDownToFeedback === "function") scrollDownToFeedback(wrap.firstChild || wrap, nextBtn, true);
 }
 function EXAM_renderWritingItem() {
   const exam = EXAM_run.exam;
@@ -7029,17 +7263,17 @@ function EXAM_examResult() {
       const td = EXAM_tdn(sc);
       rows += "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t(EXAM_MODULE_KEYS[mod])) + ": " + EXAM_esc(EXAM_t("STR_EXAM_tdn")) + " " + (td === 0 ? EXAM_esc(EXAM_t("STR_EXAM_tdnBelow")) : EXAM_num(td)) + " (" + EXAM_num(sc) + "%)</div>";
     } else {
-      rows += "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t(EXAM_MODULE_KEYS[mod])) + ": " + EXAM_num(sc) + "% — " + EXAM_esc(sc >= 60 ? EXAM_t("STR_EXAM_pass") : EXAM_t("STR_EXAM_fail")) + "</div>";
+      rows += "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t(EXAM_MODULE_KEYS[mod])) + ": " + isoLtr(EXAM_num(sc) + "%") + " — " + EXAM_esc(sc >= 60 ? EXAM_t("STR_EXAM_pass") : EXAM_t("STR_EXAM_fail")) + "</div>";
     }
   });
   wrap.innerHTML =
     "<div class=\"today-section\"><div class=\"today-section-title\">" + EXAM_esc(EXAM_t("STR_EXAM_result")) + "</div>" + rows +
-    "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_total")) + ": " + EXAM_num(total) + "%</div>" +
+    "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_total")) + ": " + isoLtr(EXAM_num(total) + "%") + "</div>" +
     (exam.kind === "testdaf"
       ? "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_tdnNote")) + "</div><div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_tdnTarget")) + "</div>"
       : "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_grade")) + ": " + EXAM_esc(EXAM_grade(total)) + "</div>") +
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_estimateNote")) + "</div></div>";
-  const againBtn = EXAM_mkBtn(EXAM_t("STR_EXAM_tryAgain"), "quiz-btn", () => EXAM_startExam(exam));
+  const againBtn = EXAM_mkBtn(EXAM_t("STR_EXAM_tryAgain"), "quiz-btn", () => EXAM_startExam(exam), "sparkles");
   wrap.appendChild(againBtn);
   const backBtn = EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openExamPicker());
   wrap.appendChild(backBtn);
@@ -7261,7 +7495,6 @@ function EXAM_renderSpeakTalk(item, container, onDone) {
   container.appendChild(doneBtn);
 }
 function EXAM_openExamPicker() {
-  setTopbarIcon("exam");
   navDrop("exam");
   EXAM_stopTimer();
   EXAM_run = null;
@@ -7381,7 +7614,7 @@ function EXAM_openCompletion(n) {
     missBox.innerHTML = mh;
     wrap.appendChild(missBox);
   }
-  wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_mockA"), "quiz-btn", () => EXAM_startExam(EXAM_buildMock(n, 1))));
+  wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_mockA"), "quiz-btn", () => EXAM_startExam(EXAM_buildMock(n, 1)), "sparkles"));
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openExamPicker()));
   grid.appendChild(wrap);
 }
@@ -7700,7 +7933,7 @@ function EXAM_openSprachPicker() {
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_questions")) + ": " + EXAM_num(items.length) + "</div>" +
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_best")) + ": " + EXAM_num(store.sprach.best || 0) + "%</div>" +
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_sprachSub")) + "</div></div>";
-  wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_startRound") + " (20)", "quiz-btn", () => EXAM_runSprachRound(items)));
+  wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_startRound") + " (20)", "quiz-btn", () => EXAM_runSprachRound(items), "quiz"));
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openExamPicker()));
   grid.appendChild(wrap);
 }
@@ -7762,7 +7995,7 @@ function EXAM_runSprachRound(allItems) {
     w2.innerHTML = "<div class=\"today-section\"><div class=\"today-section-title\">" + EXAM_esc(EXAM_t("STR_EXAM_sprachDone")) + "</div>" +
       "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_score")) + ": " + EXAM_num(pct) + "%</div>" +
       (timedOut ? "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_timeUp")) + "</div>" : "") + "</div>";
-    w2.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_tryAgain"), "quiz-btn", () => EXAM_runSprachRound(allItems)));
+    w2.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_tryAgain"), "quiz-btn", () => EXAM_runSprachRound(allItems), "sparkles"));
     w2.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openExamPicker()));
     g2.appendChild(w2);
   };
@@ -7781,7 +8014,6 @@ function openToday() {
   storyMode = false;
   query = "";
   $("searchInput").value = "";
-  setTopbarIcon("today");
   recordLastView("today");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
@@ -7791,7 +8023,7 @@ function openToday() {
   renderToday();
   syncNavCurrent("today");
   closeSidebar();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  positionPathCurrent(false);
 }
 function returnToToday() {
   for (let i = navStack.length - 1; i >= 0; i--) {
@@ -7803,88 +8035,11 @@ function returnToToday() {
   openToday();
 }
 function renderToday() {
-  const grid = $("grid");
-  const empty = $("empty");
-  const countEl = $("count");
-  if (!grid) return;
-  empty.style.display = "none";
-  if (pageObserver) pageObserver.disconnect();
-  grid.innerHTML = "";
-  const today = fsrsDay();
-  const state = loadFsrs();
-  const plan = window.FSRS ? window.FSRS.buildDailyPlan(state, today, { newGoal: settings.dailyGoal || 10, learnedToday: learnedTodayCount(), quizAvailable: true, convAvailable: true }) : { due: 0, hard: 0, newCount: 0, quiz: true, conv: true, minutes: 0 };
-  const fc = window.FSRS ? window.FSRS.forecast(state, today) : { retention: 0, tomorrowCount: 0, tomorrowMinutes: 0 };
-  const streak = getStreak();
-  const todayStr = fmtDate(new Date());
-  const activity = getActivity();
-  const atRisk = streak > 0 && activity.indexOf(todayStr) === -1;
-  const gems = loadGemsSafe();
-  const freezeNote = gems.lastFreezeUsed === todayStr;
-  const quests = dailyQuestsToday();
-  const lvl = todayLevel();
-  const tracks = levelTracks(lvl);
-  const levelObj = LEVELS.find(l => l.number === lvl) || LEVELS[0];
-  const taught = loadDayTaught();
-  const taughtCount = function (kind) { let n = 0; taught.items.forEach(it => { if (it.kind === kind) n++; }); return n; };
-  const examQs = buildDayExamQuestions();
-  const allFourTaught = taughtCount("vocab") > 0 && taughtCount("grammar") > 0 && taughtCount("writing") > 0 && taughtCount("reading") > 0;
-  const week = weekXp();
-  const skillRow = function (cap, iconName, labelKey, track, taughtN, extraSub) {
-    const complete = track.done >= track.total && track.total > 0;
-    const sub = t("skillOf", { a: num(track.done), b: num(track.total) }) + " (" + num(track.pct) + (settings.lang === "en" ? "%" : "٪") + ")" + (complete ? " · " + t("questDone") : "") + (extraSub ? " · " + extraSub : "");
-    return "<button class=\"today-row" + (complete ? " done" : "") + "\" type=\"button\" id=\"todaySkill" + cap + "\">" +
-      "<span class=\"today-row-icon\">" + icon(iconName) + "</span>" +
-      "<span class=\"today-row-text\"><span class=\"today-row-title\">" + t(labelKey) + "</span><span class=\"today-row-sub\">" + sub + "</span><span class=\"today-row-sub\">" + t("todayTaughtToday", { a: num(taughtN) }) + "</span><span class=\"stat-bar\"><span class=\"stat-fill\" style=\"width: " + track.pct + "%\"></span></span></span>" +
-      "</button>";
-  };
-  const wrap = document.createElement("div");
-  wrap.className = "today-wrap";
-  wrap.innerHTML =
-    (atRisk ? "<div class=\"today-risk\">" + icon("flame") + "<span>" + t("streakRisk") + "</span></div>" : "") +
-    (freezeNote ? "<div class=\"today-note\">" + t("freezeUsed") + "</div>" : "") +
-    "<div class=\"today-stats\">" +
-      "<div class=\"today-stat-line\">" + t("dueToday", { n: num(plan.due) }) + "</div>" +
-      "<div class=\"today-stat-line\">" + t("tomorrowLoad", { n: num(fc.tomorrowCount), m: num(fc.tomorrowMinutes) }) + "</div>" +
-      "<div class=\"today-stat-line\">" + t("retention", { a: num(fc.retention) }) + "</div>" +
-      "<div class=\"today-stat-line\">" + t("weekXp", { a: num(week.thisWeek) }) + " · " + t("weekXpVs", { a: num(week.lastWeek) }) + "</div>" +
-    "</div>" +
-    "<div class=\"today-note micro-note\">" + escapeHtml(t("homeMicroNote")) + "</div>" +
-    "<div class=\"today-section\">" +
-      "<div class=\"today-section-title\">" + t("todaySkills") + " — " + t("todayLevelLine", { a: num(lvl) }) + "</div>" +
-      "<div class=\"today-stat-line\">" + escapeHtml(levelTitle(levelObj)) + "</div>" +
-      skillRow("Vocab", "book", "skillVocab", tracks.vocab, taughtCount("vocab"), plan.due > 0 ? t("planReview", { a: num(plan.due) }) : "") +
-      skillRow("Grammar", "type", "skillGrammar", tracks.grammar, taughtCount("grammar"), (function () { const m = nextGrammarMicro(); if (!m) return ""; const ttl = settings.lang === "en" ? m.ch.title_en : m.ch.title_fa; return m.quizPending ? t("microGrammarQuizSub", { a: ttl }) : t("microGrammarSub", { a: ttl, b: num(m.step + 1), c: num(m.total) }); })()) +
-      skillRow("Writing", "file", "skillWriting", tracks.writing, taughtCount("writing"), "") +
-      skillRow("Reading", "chat", "skillReading", tracks.reading, taughtCount("reading"), "") +
-      "<button class=\"today-row\" type=\"button\" id=\"todayExamBtn\"" + (examQs.length ? "" : " disabled") + ">" +
-        "<span class=\"today-row-icon\">" + icon("quiz") + "</span>" +
-        "<span class=\"today-row-text\"><span class=\"today-row-title\">" + t("todayExam") + "</span><span class=\"today-row-sub\">" + (examQs.length ? t("todayExamSub") + " · " + t("todayExamQs", { a: num(examQs.length) }) : t("todayExamEmpty")) + "</span></span>" +
-      "</button>" +
-      (allFourTaught ? "<div class=\"today-note\">" + t("planDone") + "</div>" : "") +
-    "</div>" +
-    "<div class=\"today-section\">" +
-      "<div class=\"today-section-title\">" + t("quests") + "</div>" +
-      quests.map(q => "<div class=\"today-quest" + (q.done ? " done" : "") + "\">" +
-        "<span class=\"today-quest-icon\">" + (q.done ? icon("check") : icon("target")) + "</span>" +
-        "<span class=\"today-quest-text\"><span class=\"today-quest-title\">" + escapeHtml(settings.lang === "en" ? q.en : q.fa) + "</span><span class=\"today-quest-sub\">" + t("questReward", { a: num(q.xp), b: num(q.gems) }) + " · " + num(q.prog) + "/" + num(q.target) + (q.done ? " · " + t("questDone") : "") + "</span></span>" +
-      "</div>").join("") +
-    "</div>";
-  grid.appendChild(wrap);
-  countEl.textContent = t("todayPlan");
-  const vb = $("todaySkillVocab");
-  if (vb) vb.addEventListener("click", () => openTodaySkill("vocab"));
-  const gb = $("todaySkillGrammar");
-  if (gb) gb.addEventListener("click", () => openTodaySkill("grammar"));
-  const wb = $("todaySkillWriting");
-  if (wb) wb.addEventListener("click", () => openTodaySkill("writing"));
-  const rb = $("todaySkillReading");
-  if (rb) rb.addEventListener("click", () => openTodaySkill("reading"));
-  const eb = $("todayExamBtn");
-  if (eb) eb.addEventListener("click", startDayExam);
+  renderTodayLevel();
 }
 function plantWordsForLevel(levelNum) {
   const level = LEVELS.find(l => l.number === levelNum) || LEVELS[0];
-  return level.words.filter(w => !learned.has(w.d)).slice(0, 5);
+  return coreOrderedWords(level.words).filter(w => !learned.has(w.d)).slice(0, 5);
 }
 function openPlanting(levelNum) {
   navPush("plant", navCurrentRestore());
@@ -7988,7 +8143,7 @@ function renderPlant() {
           btn.disabled = true;
           btn.classList.add("wrong");
           recordMistake({ source: "plant", skill: "words", key: w.d, prompt: plant.step === 1 ? wordDisplay(w) : w.f, chosen: btn.textContent.trim(), correct: plant.step === 1 ? w.f : wordDisplay(w), explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "«" + wordDisplay(w) + "» means «" + w.e + "».", audioKey: w.d });
-          if (fb) fb.textContent = t("fbWrong");
+          if (fb) { fb.textContent = t("fbWrong"); scrollDownToFeedback(fb, btn); }
         }
       });
     });
@@ -8010,7 +8165,7 @@ function plantCheckType() {
     plantWordDone(w);
   } else {
     recordMistake({ source: "plant", skill: "writing", key: w.d, prompt: w.f, chosen: input.value, correct: wordDisplay(w), explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "«" + wordDisplay(w) + "» means «" + w.e + "».", audioKey: w.d });
-    if (fb) fb.textContent = t("fbWrong") + " — " + wordDisplay(w);
+    if (fb) { fb.textContent = t("fbWrong") + " — " + wordDisplay(w); scrollDownToFeedback(fb, input); }
     input.select();
   }
 }
@@ -8062,7 +8217,6 @@ function openDifficult() {
   storyMode = false;
   query = "";
   $("searchInput").value = "";
-  setTopbarIcon("difficult");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -8146,7 +8300,6 @@ function openSpeedReview() {
   storyMode = false;
   query = "";
   $("searchInput").value = "";
-  setTopbarIcon("speed");
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -8281,7 +8434,6 @@ function showReview() {
     color: "emerald",
     words
   };
-  setTopbarIcon("review");
   document.querySelectorAll(".level-tile").forEach(t => t.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) {
@@ -8314,11 +8466,10 @@ function switchLevel(n) {
   selectedCats.clear();
   query = "";
   $("searchInput").value = "";
-  setTopbarIcon("words");
   recordLastView("words:" + level.number);
   const qb = $("levelQuizBtn");
   if (qb) {
-    qb.textContent = t("levelQuizBtn");
+    qb.innerHTML = icon("quiz", "nav-icon btn-icon") + "<span>" + escapeHtml(t("levelQuizBtn")) + "</span>";
     qb.style.display = "";
   }
   const mr = document.querySelector(".meta-row");
@@ -8467,7 +8618,6 @@ function openLevelCats() {
   levelCatsMode = true;
   closeQuiz();
   recordLastView("levelcats:" + activeLevel.number);
-  setTopbarIcon("words");
   const toolbar = document.querySelector(".toolbar");
   if (toolbar) toolbar.style.display = "none";
   renderLevelCatsPage();
@@ -8528,7 +8678,7 @@ function showLevelWords() {
   closeQuiz();
   const qb = $("levelQuizBtn");
   if (qb) {
-    qb.textContent = t("levelQuizBtn");
+    qb.innerHTML = icon("quiz", "nav-icon btn-icon") + "<span>" + escapeHtml(t("levelQuizBtn")) + "</span>";
     qb.style.display = "";
   }
   const mr = document.querySelector(".meta-row");
@@ -8955,7 +9105,7 @@ function renderCard(w) {
   const pluralText = caseEntry ? (caseEntry.plural ? "die " + caseEntry.plural : "") : (w.p || "");
   const plural = pluralText ? `<span class="plural" dir="ltr">${t("plural")}: ${escapeHtml(pluralText)}</span>` : "";
   const ipa = w.i ? `<span class="ipa" dir="ltr">${escapeHtml(w.i)}</span>` : "";
-  const fp = w.fp ? `<span class="fp" dir="rtl">${t("fpLabel")}: ${escapeHtml(w.fp)}</span>` : "";
+  const fp = (w.fp && settings.lang !== "en") ? `<span class="fp" dir="rtl">${t("fpLabel")}: ${escapeHtml(w.fp)}</span>` : "";
   const isLearned = learned.has(w.d);
   const isFlagged = flagged.has(w.d);
   const examples = exampleFor(w);
@@ -8989,19 +9139,16 @@ function renderCard(w) {
       ${fp}
     </div>
     <div class="divider"></div>
-    <div class="fa">${escapeHtml(w.f)}</div>
-    <div class="en">${escapeHtml(w.e)}</div>
+    ${settings.lang === "en" ? `<div class="en" dir="ltr">${escapeHtml(w.e)}</div>` : `<div class="fa">${escapeHtml(w.f)}</div><div class="en" dir="ltr">${escapeHtml(w.e)}</div>`}
     ${w.senses && w.senses.length ? `<div class="divider"></div>
     <div class="senses">
       <div class="examples-title">${t("sensesTitle")}</div>
       ${w.senses.map(s => `
       <div class="sense">
-        <div class="sense-fa">${escapeHtml(s.f)}</div>
-        <div class="sense-en" dir="ltr">${escapeHtml(s.g)}</div>
+        ${settings.lang === "en" ? `<div class="sense-en" dir="ltr">${escapeHtml(s.g)}</div>` : `<div class="sense-fa">${escapeHtml(s.f)}</div><div class="sense-en" dir="ltr">${escapeHtml(s.g)}</div>`}
         <div class="example">
-          <div class="example-de" dir="ltr">${highlightExample({ d: s.e, w: s.w }, w)}</div>
-          <div class="example-fa">${escapeHtml(s.fa)}</div>
-          <div class="example-en" dir="ltr">${escapeHtml(s.en)}</div>
+          <div class="example-de" dir="ltr" lang="de">${highlightExample({ d: s.e, w: s.w }, w)}</div>
+          ${settings.lang === "en" ? `<div class="example-en" dir="ltr">${escapeHtml(s.en)}</div>` : `<div class="example-fa">${escapeHtml(s.fa)}</div>`}
           ${audioFileFor(s.e, 1) ? `<div class="example-audio">${audioButton(s.e)}</div>` : ""}
         </div>
       </div>`).join("")}
@@ -9011,9 +9158,8 @@ function renderCard(w) {
       <div class="examples-title">${t("inSentence")}</div>
       ${examples.slice(0, 2).map(ex => `
       <div class="example">
-        <div class="example-de" dir="ltr">${highlightExample(ex, w)}</div>
-        <div class="example-fa">${escapeHtml(ex.f)}</div>
-        <div class="example-en" dir="ltr">${escapeHtml(ex.e)}</div>
+        <div class="example-de" dir="ltr" lang="de">${highlightExample(ex, w)}</div>
+        ${settings.lang === "en" ? `<div class="example-en" dir="ltr">${escapeHtml(ex.e)}</div>` : `<div class="example-fa">${escapeHtml(ex.f)}</div>`}
         ${audioFileFor(ex.d, 1) ? `<div class="example-audio">${audioButton(ex.d)}</div>` : ""}
       </div>`).join("")}
     </div>` : ""}
@@ -9023,15 +9169,14 @@ function renderCard(w) {
       <div class="inflect-body" hidden>
         ${inflectNote(inflect) ? `<div class="inflect-note grammar-explain" dir="${isFaText(inflectNote(inflect)) ? "rtl" : "ltr"}">${grammarInlineHtml(inflectNote(inflect))}</div>` : ""}
         ${inflectRows.length ? `<div class="grammar-forms grammar-table-wrap" dir="ltr"><table class="inflect-table grammar-table"><tbody>${inflectRows.map(r => `<tr><td dir="ltr">${escapeHtml(r[0])}</td><td dir="ltr">${escapeHtml(r[1])}</td><td dir="${isFaText(r[2]) ? "rtl" : "ltr"}">${escapeHtml(r[2])}</td></tr>`).join("")}</tbody></table></div>` : ""}
-        ${(inflect.examples || []).slice(0, 2).map(ex2 => `<div class="example grammar-example"><div class="example-de grammar-forms" dir="ltr">${escapeHtml(ex2.d)}</div><div class="example-fa grammar-explain" dir="rtl">${escapeHtml(ex2.f)}</div><div class="example-en grammar-explain" dir="ltr">${escapeHtml(ex2.e)}</div>${audioFileFor(ex2.d) ? `<div class="example-audio">${audioButton(ex2.d)}</div>` : ""}</div>`).join("")}
+        ${(inflect.examples || []).slice(0, 2).map(ex2 => `<div class="example grammar-example"><div class="example-de grammar-forms" dir="ltr">${escapeHtml(ex2.d)}</div>${settings.lang === "en" ? `<div class="example-en grammar-explain" dir="ltr">${escapeHtml(ex2.e)}</div>` : `<div class="example-fa grammar-explain" dir="rtl">${grammarInlineHtml(ex2.f)}</div>`}${audioFileFor(ex2.d) ? `<div class="example-audio">${audioButton(ex2.d)}</div>` : ""}</div>`).join("")}
     </div>` : ""}
     ${typeof nounCaseBlockHtml === "function" ? nounCaseBlockHtml(w) : ""}
     ${(note || fam.length) ? `<div class="divider"></div>
     <div class="wordnote">
       <button class="wordnote-toggle" type="button" aria-expanded="false">\u25b8 ${note ? escapeHtml(t("wordNoteTitle")) + " \u2014 " + escapeHtml(wordNoteKindLabel(note.k)) : escapeHtml(t("wordFamilyTitle"))}</button>
       <div class="wordnote-body" hidden>
-        ${note ? `<p class="wordnote-fa grammar-explain" dir="rtl">${grammarInlineHtml(note.fa)}</p>
-        <p class="wordnote-en grammar-explain" dir="ltr">${escapeHtml(note.en)}</p>` : ""}
+        ${note ? (settings.lang === "en" ? `<p class="wordnote-en grammar-explain" dir="ltr">${escapeHtml(note.en)}</p>` : `<p class="wordnote-fa grammar-explain" dir="rtl">${grammarInlineHtml(note.fa)}</p>`) : ""}
         ${wordFamilyHtml(w)}
       </div>
     </div>` : ""}
@@ -9122,6 +9267,12 @@ function applyFilters() {
     return;
   }
   empty.style.display = "none";
+  const heading = document.createElement("div");
+  heading.className = "level-heading";
+  const headTitle = activeLevel.number > 0 ? levelTitle(activeLevel) : (activeLevel.title || "");
+  const headSub = activeLevel.number > 0 ? levelSubtitle(activeLevel) : (activeLevel.subtitle || "");
+  heading.innerHTML = "<h2 class=\"level-heading-title\">" + escapeHtml(headTitle) + "</h2>" + (headSub ? " <div class=\"level-heading-sub\">" + escapeHtml(headSub) + "</div>" : "");
+  grid.appendChild(heading);
   const sentinel = document.createElement("div");
   sentinel.id = "gridSentinel";
   sentinel.className = "grid-sentinel";
@@ -9519,7 +9670,7 @@ function answerQuiz(chosenIdx) {
   fb.className = "quiz-feedback " + (correct ? "ok" : "bad");
   fb.innerHTML = `
     <div class="quiz-feedback-title">${correct ? t("fbCorrect") : t("fbWrong")}</div>
-    <div class="quiz-feedback-text">${escapeHtml(explanationFor(q))}</div>
+    <div class="quiz-feedback-text" dir="${isFaText(explanationFor(q)) ? "rtl" : "ltr"}">${grammarInlineHtml(explanationFor(q))}</div>
     ${q.word.d ? `<div class="quiz-feedback-audio">${audioButton(q.word.d, t("hearCorrect"), q.word.a)}</div>` : ""}
   `;
   if (quiz.id === "review" || quiz.id === "review-due") {
@@ -9554,7 +9705,7 @@ function answerQuiz(chosenIdx) {
   next.disabled = false;
   next.textContent = quiz.index === quiz.questions.length - 1 ? t("seeResult") : t("nextQuestion");
   fb.focus({ preventScroll: true });
-  if (fb.scrollIntoView) fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  scrollDownToFeedback(fb, next);
 }
 
 function nextQuizQuestion() {
@@ -9563,8 +9714,11 @@ function nextQuizQuestion() {
   if (quiz.index < quiz.questions.length - 1) {
     quiz.index += 1;
     renderQuiz();
+    const head = document.querySelector("#quizSection .quiz-head") || $("quizSection");
+    scrollDownToFeedback(head, null, true);
   } else {
     renderQuizResults();
+    scrollDownToFeedback($("quizSection"), null, true);
   }
 }
 
@@ -9629,7 +9783,7 @@ function renderQuizResults() {
     const sId = quiz.id.slice(6);
     if (STORIES.some(s => s.id === sId)) recordDayTaught("reading", "story:" + sId);
   }
-  if (quiz.fromToday && quiz.id.indexOf("review") !== 0) markPlanDone("quiz");
+  if (quiz.id === "today-exam" || (quiz.fromToday && quiz.id.indexOf("review") !== 0)) markPlanDone("quiz");
   recordActivity();
   if (typeof flushFsrsSave === "function") flushFsrsSave();
   if (typeof flushXpSave === "function") flushXpSave();
@@ -9649,7 +9803,7 @@ function renderQuizResults() {
       </div>
       <div class="quiz-score">
         <div class="quiz-score-num">${escapeHtml(t("scoreOf", { s: num(score), t: num(total) }))}</div>
-        <div class="quiz-score-pct">${escapeHtml(t("pctCorrect", { p: num(pct) }))}</div>
+        <div class="quiz-score-pct">${escapeHtml(t("pctCorrect", { p: pctText(pct) }))}</div>
         <div class="quiz-score-best">${escapeHtml(t("bestScoreLine", { b: num(best), t: num(total) }))}</div>
       </div>
       ${wrong.length > 0 ? `
@@ -9658,7 +9812,7 @@ function renderQuizResults() {
         ${wrong.map(q => `
           <div class="quiz-review-item">
             <div class="quiz-review-word" dir="ltr">${escapeHtml(wordDisplay(q.word))}</div>
-            <div class="quiz-review-text">${escapeHtml(explanationFor(q))}</div>
+            <div class="quiz-review-text" dir="${isFaText(explanationFor(q)) ? "rtl" : "ltr"}">${grammarInlineHtml(explanationFor(q))}</div>
             ${q.word.d ? `<div class="quiz-review-audio">${audioButton(q.word.d, t("hearCorrect"), q.word.a)}</div>` : ""}
           </div>`).join("")}
       </div>` : `<div class="quiz-review-title">${t("noWrong")}</div>`}
@@ -9727,9 +9881,33 @@ function accentRow() {
   return `<div class="settings-row settings-row-stack">
     <div class="settings-label">${t("accent")}</div>
     <div class="accent-pick" data-setting="accent">
-      ${opts.map(o => `<button type="button" class="accent-swatch${cur === o[0] ? " active" : ""}" data-value="${o[0]}" aria-pressed="${cur === o[0]}"><span class="accent-dot" style="background: ${o[2]}"></span>${o[1]}</button>`).join("")}
+      ${opts.map(o => `<span class="accent-option"><button type="button" class="accent-swatch${cur === o[0] ? " active" : ""}" data-value="${o[0]}" aria-pressed="${cur === o[0]}" aria-label="${o[1]}"><span class="accent-dot" style="background: ${o[2]}"></span></button><span class="accent-label">${o[1]}</span></span>`).join("")}
     </div>
   </div>`;
+}
+const RESET_PROGRESS_KEYS = ["de-profile-v1", "de-learned-v1", "de-learned-dates-v1", "de-flag-review-v1", "de-review-wrong-v1", "de-srs-v1", "de-srs-v1.bak", "de-fsrs-v1", "de-activity-v1", "de-quiz-stats-v1", "de-achievements-v1", "de-xp-v1", "de-gems-v1", "de-quests-v1", "de-badges-rewarded-v1", "de-exam-v1", "de-conv-done-v1", "de-writing-v1", "de-placement-v1", "de-day-taught-v1", "de-micro-v1", "de-plan-done-v1", "de-mistakes-v1", "de-prod-v1", "de-last-view-v1", "de-menu-v1", "de-tour-done-v1", "de-path-v1", "de-path-pending-v1"];
+function resetAllProgress() {
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (RESET_PROGRESS_KEYS.indexOf(k) !== -1 || k.indexOf("de-quiz-best-") === 0) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+  learned = new Set();
+  flagged = new Set();
+  fsrsCache = {};
+  fsrsDirty = false;
+  xpCache = null;
+  gemsCache = null;
+  questsCache = null;
+  xpDirty = false;
+  if (xpSaveTimer) { clearTimeout(xpSaveTimer); xpSaveTimer = null; }
+  quiz = null;
+  updateAvatarDisplays();
+  updateReviewCount();
+  updateStreakBadge();
+  closeSettings();
+  openHome();
+  window.location.reload();
 }
 function renderSettings() {
   const body = $("settingsBody");
@@ -9808,6 +9986,14 @@ function renderSettings() {
       <div class="settings-label">${t("reset")}</div>
       <button type="button" class="danger-btn" id="resetLearnedBtn">${t("resetLearned")}</button>
       <button type="button" class="danger-btn" id="resetScoresBtn">${t("resetScores")}</button>
+      <button type="button" class="danger-btn reset-all-btn" id="resetAllBtn" aria-expanded="false" aria-controls="resetAllConfirmBox">${icon("alert", "nav-icon btn-icon")}<span>${t("resetAll")}</span></button>
+      <div class="reset-confirm" id="resetAllConfirmBox" role="alertdialog" aria-label="${escapeHtml(t("resetAll"))}" hidden>
+        <div class="settings-hint">${t("resetAllHint")}</div>
+        <div class="reset-confirm-actions">
+          <button type="button" class="neutral-btn" id="resetAllCancelBtn">${t("resetCancel")}</button>
+          <button type="button" class="danger-btn reset-all-confirm-btn" id="resetAllConfirmBtn">${t("resetAllConfirm")}</button>
+        </div>
+      </div>
     </div>
   `;
   body.querySelectorAll(".seg-btn").forEach(btn => {
@@ -9871,6 +10057,20 @@ function renderSettings() {
       saveQuizStats({});
     } catch (e) {}
   });
+  const rab = $("resetAllBtn");
+  const rac = $("resetAllConfirmBox");
+  if (rab && rac) rab.addEventListener("click", () => {
+    rac.hidden = !rac.hidden;
+    rab.setAttribute("aria-expanded", rac.hidden ? "false" : "true");
+    if (!rac.hidden) { const cb = $("resetAllCancelBtn"); if (cb) cb.focus(); }
+  });
+  const racancel = $("resetAllCancelBtn");
+  if (racancel && rac) racancel.addEventListener("click", () => {
+    rac.hidden = true;
+    if (rab) { rab.setAttribute("aria-expanded", "false"); rab.focus(); }
+  });
+  const raconfirm = $("resetAllConfirmBtn");
+  if (raconfirm) raconfirm.addEventListener("click", () => { resetAllProgress(); });
   const bt = $("backupText");
   if (bt) bt.value = buildBackup();
   const bc = $("backupCopyBtn");
@@ -10115,9 +10315,8 @@ function applyLanguage() {
   updateAvatarDisplays();
   updateWelcomeStats();
   if (activeLevel && activeLevel.number > 0) {
-    setTopbarIcon("words");
     const qb = $("levelQuizBtn");
-    if (qb) qb.textContent = t("levelQuizBtn");
+    if (qb) qb.innerHTML = icon("quiz", "nav-icon btn-icon") + "<span>" + escapeHtml(t("levelQuizBtn")) + "</span>";
   }
   const tools = $("levelTools");
   syncTopbarLabels();
@@ -10150,7 +10349,6 @@ function applyLanguage() {
       activeLevel.title = convTitle(activeConv);
       activeLevel.subtitle = convLevelLabel(activeConv.level) + " — " + convTopicLabel(activeConv.topic);
     }
-    setTopbarIcon("conversation");
   } else if (placement) {
     if (tools) tools.style.display = "none";
   } else if (typeof EXAM_run !== "undefined" && EXAM_run) {
@@ -10642,9 +10840,8 @@ function renderFlashCard() {
       </div>
       <div class="flash-face flash-back">
         <div class="flash-word" dir="ltr">${escapeHtml(wordDisplay(w))}</div>
-        <div class="flash-fa">${escapeHtml(w.f)}</div>
-        <div class="flash-en">${escapeHtml(w.e)}</div>
-        <div class="flash-fp">${w.fp ? t("fpLabel") + ": " + escapeHtml(w.fp) : ""}${w.i ? ` <span dir="ltr">${escapeHtml(w.i)}</span>` : ""}</div>
+        ${settings.lang === "en" ? `<div class="flash-en" dir="ltr">${escapeHtml(w.e)}</div>` : `<div class="flash-fa">${escapeHtml(w.f)}</div><div class="flash-en" dir="ltr">${escapeHtml(w.e)}</div>`}
+        <div class="flash-fp">${w.fp && settings.lang !== "en" ? t("fpLabel") + ": " + escapeHtml(w.fp) : ""}${w.i ? ` <span dir="ltr">${escapeHtml(w.i)}</span>` : ""}</div>
       </div>
     </div>
     <div class="flash-audio">${audioButton(w.d, undefined, w.a)}</div>
@@ -10663,6 +10860,7 @@ function renderFlashCard() {
     flash.flipped = !flash.flipped;
     $("flashFlip").classList.toggle("flipped", flash.flipped);
     playFeedback("flip");
+    if (flash.flipped) scrollDownToFeedback($("flashFlip"), document.querySelector(".flash-grade-actions"));
   });
   card.querySelectorAll(".flash-grade").forEach(btn => {
     btn.addEventListener("click", () => flashAnswer(parseInt(btn.dataset.grade, 10) || 3));
@@ -10730,7 +10928,7 @@ function dictNorm(s) {
 }
 
 let dict = null;
-function openDictation() {
+function openDictation(levelNum) {
   navPush("dictation", navHide("dictOverlay"));
   const body = $("dictBody");
   body.innerHTML = `
@@ -10743,6 +10941,10 @@ function openDictation() {
   `;
   $("dictStartBtn").addEventListener("click", startDictation);
   initPoolChips("dictPoolSel");
+  if (levelNum) {
+    const sel = $("dictPoolSel");
+    if (sel) sel.querySelectorAll("[data-pool]").forEach(b => b.classList.toggle("active", String(b.dataset.pool) === String(levelNum)));
+  }
   recordLastView("dict");
   $("dictOverlay").hidden = false;
   closeSidebar();
@@ -10827,7 +11029,7 @@ function checkDictation() {
     : t("fbWrong") + "<div class=\"dict-feedback-line\">" + t("yourAnswer") + " «" + escapeHtml(rawTyped || "—") + "»</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + escapeHtml(wordDisplay(w)) + "</div><div class=\"dict-feedback-line\">" + t("correctAnswer") + " «" + escapeHtml(wordDisplay(w)) + "» — " + meanLine + "</div>";
   const next = $("dictNextBtn");
   next.hidden = false;
-  if (fb.scrollIntoView) fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  scrollDownToFeedback(fb, next);
   next.textContent = dict.index === dict.words.length - 1 ? t("seeResult") : t("nextQuestion");
   if (learned.has(w.d)) srsUpdate(w.d, ok);
   if (ok && typeof questCount === "function") questCount("dict");
@@ -10847,6 +11049,7 @@ function nextDictation() {
     return;
   }
   renderDictCard();
+  scrollDownToFeedback($("dictCard"), null, true);
 }
 
 function openStats() {
@@ -10867,7 +11070,7 @@ function openStats() {
     <div class="stat-row">
       <div class="stat-row-head">
         <span>${escapeHtml(levelTitle(l))}</span>
-        <span>${t("statWordsOf", { a: num(learnedInLevel), b: num(l.words.length) })} (${num(pct)}${settings.lang === "en" ? "%" : "٪"})</span>
+        <span>${t("statWordsOf", { a: num(learnedInLevel), b: num(l.words.length) })} (${pctText(pct)})</span>
       </div>
       <div class="stat-bar"><div class="stat-fill" style="width: ${pct}%"></div></div>
       <div class="stat-sub">${st.attempts ? t("statBestLine", { b: num(st.best), t: num(st.total || 20), a: num(st.attempts) }) : t("noQuizYet")}</div>
@@ -11091,7 +11294,6 @@ function showSentences(cat) {
     color: "gray",
     words: list
   };
-  setTopbarIcon("sentences");
   document.querySelectorAll(".level-tile").forEach(t => t.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -11147,7 +11349,6 @@ function showCasualSentences(cat) {
     color: "gray",
     words: list
   };
-  setTopbarIcon("casual");
   document.querySelectorAll(".level-tile").forEach(t => t.classList.remove("active"));
   const qb = $("levelQuizBtn");
   if (qb) qb.style.display = "none";
@@ -11565,7 +11766,7 @@ function openProfile(edit) {
   const freeGrantedDate = (typeof gems.freeFreezeGrantedDate === "string") ? gems.freeFreezeGrantedDate : "";
   let freeInfo = "";
   if (freeGranted > 0) {
-    freeInfo = t("freezeFree", { a: num(freeLeft), b: num(FREEZE_FREE_WEEKLY) }) + " · " + t("freezeFreeDate", { a: freeGrantedDate });
+    freeInfo = t("freezeFree", { a: num(freeLeft), b: num(FREEZE_FREE_WEEKLY) }) + " · " + t("freezeFreeDate", { a: dateText(freeGrantedDate) });
     if (freeLeft <= 0) freeInfo = freeInfo + " · " + t("freezeFreeNone");
   } else {
     freeInfo = t("freezeFreeHeld");
@@ -11582,7 +11783,6 @@ function openProfile(edit) {
   }
   const statsHtml = `
     <div class="profile-rank">
-      <div class="profile-rank-name">${t("rankLabel")} ${rank.name}</div>
       <div class="stat-sub">${rank.next ? t("rankNext", { c: num(rank.nextMin - xp.total), n: rank.next }) : t("rankMax")}</div>
     </div>
     <div class="stat-bar"><div class="stat-fill" style="width: ${rank.pct}%"></div></div>
@@ -11591,19 +11791,17 @@ function openProfile(edit) {
       <div class="stat-bar"><div class="stat-fill" style="width: ${xpInfo.pct}%"></div></div>
       <div class="stat-sub">${xpInfo.next === null ? t("rankMax") : t("xpToNext", { a: num(xpInfo.toNext) })}</div>
       <div class="profile-xp-row">
-        <span>${t("gems")}: ${num(gems.balance)}</span>
-        <span>${t("freeze")}: ${num(gems.freezes)}</span>
+        <span class="profile-gems">${t("gems")}: ${num(gems.balance)}</span> <span class="profile-freeze-count">${t("freeze")}: ${num(gems.freezes)}</span>
         <button class="quiz-btn profile-freeze-btn" type="button" id="profileFreezeBtn"${buyBlocked ? " disabled" : ""}>${t("freezeBuy")}</button>
       </div>
       <div class="profile-xp-row">
-        <span>${t("weekXp", { a: num(week.thisWeek) })}</span>
-        <span>${t("weekXpVs", { a: num(week.lastWeek) })}</span>
-        <span>${t("weekBest", { a: num(week.bestWeek) })}</span>
+        <span>${t("weekXp", { a: num(week.thisWeek) })}</span> <span>${t("weekXpVs", { a: num(week.lastWeek) })}</span> <span>${t("weekBest", { a: num(week.bestWeek) })}</span>
       </div>
       <div class="stat-sub" id="profileFreezeFree">${freeInfo}</div>
       <div class="profile-xp-msg" id="profileFreezeMsg"${buyBlocked ? "" : " hidden"}>${buyBlocked ? (buyBlocked === "max" ? t("freezeMax") : t("freezeNotEnough")) : ""}</div>
       ${repairHtml}
     </div>
+    ${germanScoreHtml()}
     ${skillProgressHtml()}
     <div class="stat-summary">
       <div class="stat-box"><div class="stat-num">${num(n)}</div><div class="stat-cap">${t("statLearned")}</div></div>
@@ -11629,7 +11827,7 @@ function openProfile(edit) {
   `;
   if (!edit) {
     body.innerHTML = `
-    <div class="profile-top profile-view${profileHasBanner(p) ? " has-banner" : ""}">
+    <div class="profile-top profile-view profile-head-center${profileHasBanner(p) ? " has-banner" : ""}">
       ${profileBannerHtml(p)}
       <div class="profile-avatar-big" id="profileAvatarBig" style="background: ${p.photo ? "transparent" : (AVATAR_COLORS[p.color] || AVATAR_COLORS[0])}">${avatarInner(p)}</div>
       <div class="profile-view-name">${escapeHtml(p.name)}</div>
@@ -12287,6 +12485,7 @@ function buildBackup() {
     gems: loadGems(),
     quests: loadQuestState(),
     quizStats: loadQuizStats(),
+    path: loadPathStore(),
     activity: getActivity(),
     reviewWrong: getReviewWrong(),
     convDone: loadConvDone(),
@@ -12368,6 +12567,8 @@ function restoreBackup(data) {
       xpDirty = true;
       flushXpSave();
       if (o.quizStats) saveQuizStats(o.quizStats);
+    if (o.path && typeof o.path === "object") savePathStore(o.path);
+      if (o.path && typeof o.path === "object") savePathStore(o.path);
       if (Array.isArray(o.activity)) {
         try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(o.activity)); } catch (e) {}
       }
@@ -12613,26 +12814,64 @@ let swipeStartX = null;
 let swipeStartY = null;
 function initSidebarSwipe() {
   const sb = $("sidebar");
+  const bd = $("backdrop");
+  const dh = $("drawerHandle");
   if (!sb || sb.dataset.swipeBound) return;
   sb.dataset.swipeBound = "1";
-  sb.addEventListener("touchstart", e => {
-    const t = e.changedTouches && e.changedTouches[0];
-    if (!t) return;
-    swipeStartX = t.clientX;
-    swipeStartY = t.clientY;
-  }, { passive: true });
-  sb.addEventListener("touchend", e => {
-    const t = e.changedTouches && e.changedTouches[0];
-    if (!t || swipeStartX === null || swipeStartY === null) return;
-    const dx = t.clientX - swipeStartX;
-    const dy = t.clientY - swipeStartY;
-    swipeStartX = null;
-    swipeStartY = null;
-    if (Math.abs(dy) > 40) return;
+  const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile = () => (window.innerWidth || 9999) <= 1024;
+  let drag = null;
+  function dragStart(mode, x, y) {
+    if (!mobile()) return;
+    if (mode === "close" && !sb.classList.contains("open")) return;
+    if (mode === "open" && (sb.classList.contains("open") || sidebarOpenBlocked())) return;
+    drag = { mode: mode, x0: x, y0: y, x: x, t0: Date.now(), active: false, w: sb.getBoundingClientRect().width || 300 };
+  }
+  function dragMove(x, y, ev) {
+    if (!drag) return;
+    const dx = x - drag.x0;
+    const dy = y - drag.y0;
+    if (!drag.active) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) { if (Math.abs(dy) > 24) drag = null; return; }
+      drag.active = true;
+      sb.classList.add("dragging");
+      if (bd) bd.classList.add("dragging");
+      if (drag.mode === "open") { sb.classList.add("open"); if (bd) bd.classList.add("open"); }
+    }
+    if (ev && ev.cancelable) ev.preventDefault();
+    drag.x = x;
     const rtl = document.documentElement.dir === "rtl";
-    const closing = rtl ? dx > 60 : dx < -60;
-    if (closing && sb.classList.contains("open")) closeSidebar();
-  }, { passive: true });
+    let shift = drag.mode === "close" ? (rtl ? dx : -dx) : (rtl ? -dx : dx);
+    if (drag.mode === "open") shift = drag.w - shift;
+    shift = Math.max(0, Math.min(drag.w, shift));
+    drag.shift = shift;
+    const sign = rtl ? 1 : -1;
+    sb.style.transform = "translateX(" + (sign * shift) + "px)";
+    if (bd) bd.style.opacity = String(Math.max(0, 1 - shift / drag.w));
+  }
+  function dragEnd() {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.active) return;
+    const dt = Math.max(1, Date.now() - d.t0);
+    const rtl = document.documentElement.dir === "rtl";
+    const moved = d.mode === "close" ? (rtl ? d.x - d.x0 : d.x0 - d.x) : (rtl ? d.x0 - d.x : d.x - d.x0);
+    const velocity = moved / dt;
+    sb.classList.remove("dragging");
+    if (bd) bd.classList.remove("dragging");
+    sb.style.transform = "";
+    if (bd) bd.style.opacity = "";
+    const shouldClose = d.mode === "close" ? (d.shift > d.w * 0.35 || velocity > 0.5) : (d.shift > d.w * 0.65 && velocity <= 0.5);
+    if (shouldClose) closeSidebar();
+    else openSidebar();
+    if (dh && d.mode === "open") { dh.dataset.dragged = "1"; setTimeout(() => { delete dh.dataset.dragged; }, 350); }
+  }
+  sb.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; dragStart("close", e.clientX, e.clientY); });
+  if (dh) dh.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; dragStart("open", e.clientX, e.clientY); });
+  document.addEventListener("pointermove", e => dragMove(e.clientX, e.clientY, e), { passive: false });
+  document.addEventListener("pointerup", dragEnd);
+  document.addEventListener("pointercancel", dragEnd);
 }
 
 let openSwipeStartX = null;
@@ -12703,7 +12942,6 @@ function bindEvents() {
   const bd = $("backdrop");
   const si = $("searchInput");
   const lqb = $("levelQuizBtn");
-  const sob = $("settingsOpenBtn");
   const scb = $("settingsCloseBtn");
   const so = $("settingsOverlay");
   const wo = $("welcomeOverlay");
@@ -12711,8 +12949,6 @@ function bindEvents() {
   const wab = $("welcomeAboutBackBtn");
   const rpb = $("reviewPickerBtn");
   if (rpb) rpb.addEventListener("click", () => openReviewCenter());
-  const hob = $("homeOpenBtn");
-  if (hob) hob.addEventListener("click", openHome);
   const rcb = $("reviewCenterBtn");
   if (rcb) rcb.addEventListener("click", () => openReviewCenter());
   document.querySelectorAll("[data-bottom-go]").forEach(btn => {
@@ -12747,6 +12983,7 @@ function bindEvents() {
   const dh = $("drawerHandle");
   if (dh) dh.addEventListener("click", () => {
     const sb = $("sidebar");
+    if (dh.dataset.dragged) return;
     if (sb && !sb.classList.contains("open") && !sidebarOpenBlocked()) openSidebar();
   });
   if (tb) tb.addEventListener("click", toggleTheme);
@@ -12768,8 +13005,6 @@ function bindEvents() {
       syncNavCurrent("cases:" + b.dataset.casesOpen);
     });
   });
-  const tdb = $("todayOpenBtn");
-  if (tdb) tdb.addEventListener("click", openToday);
   const dfb = $("difficultOpenBtn");
   if (dfb) dfb.addEventListener("click", openDifficult);
   const spd = $("speedOpenBtn");
@@ -12842,7 +13077,6 @@ function bindEvents() {
   if (lfb) lfb.addEventListener("click", () => openLevelFlashcards());
   const qbObs = $("levelQuizBtn");
   if (qbObs && typeof MutationObserver !== "undefined") new MutationObserver(() => syncLevelCatsBtn()).observe(qbObs, { attributes: true, attributeFilter: ["style"] });
-  if (sob) sob.addEventListener("click", openSettings);
   if (scb) scb.addEventListener("click", closeSettings);
   if (so) so.addEventListener("click", e => { if (e.target === so) closeSettings(); });
   if (wo) wo.addEventListener("click", e => { if (e.target === wo) closeWelcome(); });
@@ -13016,6 +13250,7 @@ function recordMistake(entry) {
   return saved;
 }
 window.DeVocRecordMistake = recordMistake;
+window.DeVocCasesGate = casesGate;
 function updateReviewBadge() {
   const n = srsDueWords().length + mistakesCounts().total;
   ["reviewCenterBadge", "bottomReviewBadge"].forEach(id => {
@@ -13045,19 +13280,19 @@ function syncNavCurrent(dest) {
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
-  const sectionFor = { home: "today", today: "today", reviewcenter: "today", difficult: "review", stories: "practice", matching: "practice", stats: "practice", dailylife: "dailylife" };
+  const sectionFor = { difficult: "review", matching: "practice", stats: "practice", dailylife: "dailylife" };
   let section = sectionFor[target] || "";
   if (target.indexOf("words:") === 0) section = "levels";
   if (target.indexOf("grammar:") === 0) section = "grammar";
   if (target.indexOf("cases:") === 0) section = "cases";
   if (section && typeof setSectionOpen === "function") setSectionOpen(section, true);
-  const bottomDests = ["home", "today", "reviewcenter", "words"];
-  const bottomTarget = target.indexOf("words:") === 0 ? "words" : target;
+  const bottomDests = ["home", "today", "words", "grammar", "cases", "settings"];
+  const bottomTarget = target.indexOf("words:") === 0 ? "words" : target.indexOf("grammar:") === 0 || target === "grammar" ? "grammar" : target.indexOf("cases:") === 0 || target === "cases" ? "cases" : target.indexOf("conv:") === 0 || target === "conv" ? "conv" : target;
   const inBottom = bottomDests.indexOf(bottomTarget) !== -1;
   document.querySelectorAll("[data-bottom-go]").forEach(el => {
     const dest = el.dataset.bottomGo;
     const on = inBottom && dest === bottomTarget;
-    el.classList.toggle("active", on || (dest === "menu" && !inBottom && target !== ""));
+    el.classList.toggle("active", on);
     if (on) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
@@ -13114,68 +13349,592 @@ function syncTopbarLabels() {
   document.querySelectorAll(".overlay").forEach(ov => ov.classList.add("dialog-backdrop", "dialog-opaque"));
   document.querySelectorAll(".overlay-panel").forEach(panel => panel.classList.add("dialog-panel"));
 }
-function continueInfo() {
-  const saved = loadLastView();
-  if (saved && saved !== "home" && saved !== "reviewcenter" && lastViewName(saved)) {
-    return { target: saved, label: lastViewName(saved), resumed: true };
-  }
-  const lvl = todayLevel();
-  const levelObj = LEVELS.find(l => l.number === lvl) || LEVELS[0];
-  return { target: "today", label: levelTitle(levelObj), resumed: false };
+const PATH_STORE_KEY = "de-path-v1";
+const PATH_PENDING_KEY = "de-path-pending-v1";
+function loadPathStore() {
+  try {
+    const o = JSON.parse(localStorage.getItem(PATH_STORE_KEY) || "{}");
+    if (o && typeof o === "object") return { done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
+  } catch (e) {}
+  return { done: {}, xpAwarded: {}, baseline: 0, verifiedThrough: -1 };
 }
-function todaySequence() {
-  const due = srsDueWords().length;
-  const goal = settings.dailyGoal || 10;
-  const learnedToday = learnedTodayCount();
-  const lvl = todayLevel();
-  const nextWord = nextUnlearnedWord(lvl);
-  const plan = loadPlanDone();
-  const micro = nextGrammarMicro();
-  const en = settings.lang === "en";
-  const microTitle = micro ? (en ? micro.ch.title_en : micro.ch.title_fa) : "";
-  const grammarSub = micro
-    ? (micro.quizPending
-      ? t("microGrammarQuizSub", { a: microTitle })
-      : t("microGrammarSub", { a: microTitle, b: num(micro.step + 1), c: num(micro.total) }))
-    : t("todayTaughtToday", { a: num(dayTaughtCount("grammar")) });
-  const speakDay = (new Date().getDate() % 2) === 0;
-  const steps = [
-    { id: "review", icon: "review", title: t("homeStepReview"), sub: due ? t("dueToday", { n: num(due) }) : t("noDueToday"), done: due === 0 },
-    { id: "new", icon: "book", title: t("homeStepNew"), sub: t("todayGoalOf", { a: num(learnedToday), g: num(goal) }) + (nextWord ? " — " + wordDisplay(nextWord) : ""), done: learnedToday >= goal || !nextWord },
-    { id: "grammar", icon: "type", title: t("homeStepGrammar"), sub: grammarSub, done: dayTaughtCount("grammar") > 0 },
-    { id: "reading", icon: "chat", title: t("homeStepReading"), sub: t("microReadingSub"), done: dayTaughtCount("reading") > 0 || !!plan.conv },
-    { id: "writing", icon: "pen", title: t("homeStepWriting"), sub: t("microWritingSub"), done: dayTaughtCount("writing") > 0 },
-    { id: speakDay ? "speaking" : "listening", icon: speakDay ? "mic" : "headphones", title: t("homeStepSpeaking"), sub: t(speakDay ? "microSpeakingSub" : "microListeningSub"), done: dayTaughtCount("speaking") > 0 || dayTaughtCount("listening") > 0 },
-    { id: "exam", icon: "quiz", title: t("homeStepExam"), sub: t("todayExamSub"), done: !!plan.quiz }
-  ];
-  let currentFound = false;
-  steps.forEach(step => {
-    if (step.done) step.state = "done";
-    else if (!currentFound) { step.state = "current"; currentFound = true; }
-    else step.state = "upcoming";
+function savePathStore(o) {
+  try { localStorage.setItem(PATH_STORE_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function loadPathPending() {
+  try {
+    const o = JSON.parse(localStorage.getItem(PATH_PENDING_KEY) || "null");
+    if (o && typeof o === "object" && o.nodeId) return o;
+  } catch (e) {}
+  return null;
+}
+function savePathPending(o) {
+  try {
+    if (o) localStorage.setItem(PATH_PENDING_KEY, JSON.stringify(o));
+    else localStorage.removeItem(PATH_PENDING_KEY);
+  } catch (e) {}
+}
+function pathClamp01(x) { return Math.max(0, Math.min(1, x || 0)); }
+function pathScoreText(x) {
+  const v = Math.round((x || 0) * 10) / 10;
+  return num(v);
+}
+function pathGoalKey(section) {
+  const map = { 1: "pathGoalA11", 2: "pathGoalA12", 3: "pathGoalA21", 4: "pathGoalA22", 5: "pathGoalB11", 6: "pathGoalB12", 7: "pathGoalB21", 8: "pathGoalB22", 9: "pathGoalC11", 10: "pathGoalC12" };
+  return map[section] || "pathGoalA11";
+}
+function pathCaseFor(unit) {
+  if (unit.section === 1 && unit.unitInSection === 0) return "nominativ";
+  if (unit.section === 1 && unit.final) return "akkusativ";
+  if (unit.section === 2 && unit.unitInSection === 0) return "dativ";
+  if (unit.section === 5 && unit.unitInSection === 0) return "genitiv";
+  if (unit.section >= 5 && unit.unitInSection % 3 === 2) return "drill";
+  return "";
+}
+function pathContext() {
+  const learnedByVol = {};
+  LEVELS.forEach(l => { learnedByVol[l.number] = l.words.filter(w => learned.has(w.d)).length; });
+  const convDone = loadConvDone();
+  const ach = loadAchievements();
+  const storiesDone = new Set(Array.isArray(ach.storiesDone) ? ach.storiesDone : []);
+  const examStore = EXAM_loadStore();
+  const readingDoneByBand = {};
+  ["A1", "A2", "B1", "B2", "C1"].forEach(band => {
+    const texts = EXAM_readingTexts().filter(tx => tx.level === band);
+    const stories = STORIES.filter(s => s.level === band);
+    let n = 0;
+    texts.forEach(tx => { if (typeof examStore.reading[tx.id] === "number") n++; });
+    stories.forEach(s => { if (storiesDone.has(s.id)) n++; });
+    readingDoneByBand[band.toLowerCase()] = n;
   });
-  return steps;
+  return {
+    learnedByVol: learnedByVol,
+    convDone: convDone,
+    ach: ach,
+    storiesDone: storiesDone,
+    quizStats: loadQuizStats(),
+    readingDoneByBand: readingDoneByBand,
+    due: srsDueWords().length,
+    mistakes: mistakesCounts().total
+  };
 }
-function openTodayStep(id) {
-  if (id === "review") {
+function pathConvPool(band) {
+  const convs = CONVERSATIONS.filter(c => c.level === band).map(c => ({ kind: "conv", id: c.id, title: convTitle(c) }));
+  const stories = STORIES.filter(s => s.level === band.toUpperCase()).map(s => ({ kind: "story", id: s.id, title: settings.lang === "en" ? s.title_en : s.title_fa }));
+  return convs.concat(stories);
+}
+function pathNodes() {
+  const store = loadPathStore();
+  const ctx = pathContext();
+  const units = window.CURRICULUM && window.CURRICULUM.pathUnits ? window.CURRICULUM.pathUnits() : [];
+  const xpTable = (window.CURRICULUM && window.CURRICULUM.pathXp) || {};
+  const bandUnitIdx = {};
+  const bandReadingIdx = {};
+  let dictIdx = 0;
+  const nodes = [];
+  units.forEach(unit => {
+    const bui = bandUnitIdx[unit.band] || 0;
+    bandUnitIdx[unit.band] = bui + 1;
+    const pool = pathConvPool(unit.band);
+    const convItem = pool.length ? pool[Math.min(bui, pool.length - 1)] : null;
+    for (let slot = 0; slot < 10; slot++) {
+      let type = ["words", "grammar", "conv", "matching", "flash", "reading", "writing", "speaking", "review", "exam"][slot];
+      if (slot === 5 && unit.index % 2 === 1) type = "dictation";
+      if (slot === 7) {
+        const kase = pathCaseFor(unit);
+        if (kase) type = "cases";
+        else if (unit.index % 2 === 1) type = "listening";
+      }
+      const id = "u" + unit.index + "-" + slot;
+      let fraction = 0;
+      if (type === "words") {
+        fraction = pathClamp01(((ctx.learnedByVol[unit.section] || 0) - unit.unitInSection * 5) / 5);
+      } else if (type === "grammar") {
+        const dose = unit.dose;
+        if (doseDone(dose)) fraction = 1;
+        else {
+          const found = grammarChapterById(dose.chapter);
+          const total = found ? grammarChapterBlockCount(found.ch) : 0;
+          const step = total ? Math.max(0, Math.min(total, parseInt(loadMicro().grammar[dose.chapter], 10) || 0)) : 0;
+          const f = total ? step / total : 0;
+          fraction = pathClamp01((f - (dose.dose - 1) / dose.doses) * dose.doses);
+        }
+      } else if (type === "conv") {
+        if (convItem) fraction = (convItem.kind === "conv" ? !!ctx.convDone[convItem.id] : ctx.storiesDone.has(convItem.id)) ? 1 : 0;
+      } else if (type === "flash") {
+        fraction = pathClamp01(((ctx.ach.flashKnown || 0) - unit.index * 5) / 5);
+      } else if (type === "reading") {
+        const ri = bandReadingIdx[unit.band] || 0;
+        bandReadingIdx[unit.band] = ri + 1;
+        fraction = (ctx.readingDoneByBand[unit.band] || 0) > ri ? 1 : 0;
+      } else if (type === "dictation" || type === "listening") {
+        fraction = pathClamp01(((ctx.ach.dictCorrect || 0) - dictIdx * 5) / 5);
+        dictIdx++;
+      } else if (type === "writing") {
+        fraction = pathClamp01(((ctx.ach.writingCorrect || 0) - unit.index * 3) / 3);
+      } else if (type === "review") {
+        fraction = ctx.due === 0 && ctx.mistakes === 0 && learned.size > 0 && (ctx.learnedByVol[unit.section] || 0) > unit.unitInSection * 5 ? 1 : 0;
+      } else if (type === "exam") {
+        const st = ctx.quizStats["path-exam-u" + unit.index];
+        if (st && (parseInt(st.total, 10) || 0) > 0) fraction = (parseInt(st.best, 10) || 0) / (parseInt(st.total, 10) || 1) >= 0.6 ? 1 : 0;
+      }
+      if (store.done[id] || unit.index <= store.verifiedThrough) fraction = 1;
+      const xp = type === "exam" && unit.final ? (xpTable.sectionExam || 50) : (xpTable[type] || 10);
+      nodes.push({
+        id: id, unit: unit, slot: slot, type: type, xp: xp, fraction: fraction,
+        done: fraction >= 1, convItem: type === "conv" ? convItem : null,
+        kase: type === "cases" ? pathCaseFor(unit) : "", state: "locked"
+      });
+    }
+  });
+  const pl = loadPlacement();
+  const startSection = pl && pl.level ? pl.level : 1;
+  let current = nodes.find(n => !n.done && n.unit.section >= startSection) || nodes.find(n => !n.done) || null;
+  nodes.forEach(n => {
+    if (n.done) n.state = "done";
+    else if (current && n.id === current.id) n.state = "current";
+    else if (current && nodes.indexOf(n) < nodes.indexOf(current)) n.state = "available";
+    else n.state = "locked";
+  });
+  let storeChanged = false;
+  if (!store.baseline) {
+    nodes.forEach(n => { if (n.done && !store.xpAwarded[n.id]) { store.xpAwarded[n.id] = 1; storeChanged = true; } });
+    store.baseline = 1;
+    storeChanged = true;
+  } else {
+    nodes.forEach(n => {
+      if (n.done && !store.xpAwarded[n.id]) {
+        store.xpAwarded[n.id] = 1;
+        storeChanged = true;
+        awardPathXp(n.xp);
+      }
+    });
+  }
+  if (storeChanged) savePathStore(store);
+  return { nodes: nodes, units: units, current: current, store: store };
+}
+function awardPathXp(amount) {
+  const xp = loadXp();
+  const today = window.FSRS ? window.FSRS.dateStr(fsrsDay()) : fmtDate(new Date());
+  xp.total = (xp.total || 0) + amount;
+  xp.today = (xp.byDay[today] || 0) + amount;
+  xp.byDay[today] = xp.today;
+  const week = weekXp();
+  if (week.thisWeek > (xp.bestWeek || 0)) xp.bestWeek = week.thisWeek;
+  scheduleXpSave();
+  if (typeof recordActivity === "function") recordActivity();
+}
+function germanScore() {
+  const p = pathNodes();
+  let weightedDone = 0;
+  let weightedTotal = 0;
+  let done = 0;
+  p.nodes.forEach(n => {
+    weightedDone += n.unit.weight * n.fraction;
+    weightedTotal += n.unit.weight;
+    if (n.done) done++;
+  });
+  const score = weightedTotal ? Math.round((weightedDone / weightedTotal) * 1000) / 10 : 0;
+  const current = p.current;
+  return {
+    score: Math.min(100, score), done: done, total: p.nodes.length,
+    current: current, level: current ? current.unit.index + 1 : p.units.length,
+    code: current ? current.unit.code : "C1.2", units: p.units, nodes: p.nodes
+  };
+}
+function pathNodeTitle(node) {
+  if (node.type === "exam" && node.unit.final) return t("pathTypeSectionExam");
+  const map = { words: "pathTypeWords", grammar: "pathTypeGrammar", conv: "pathTypeConv", matching: "pathTypeMatching", flash: "pathTypeFlash", reading: "pathTypeReading", dictation: "pathTypeDictation", writing: "pathTypeWriting", speaking: "pathTypeSpeaking", listening: "pathTypeListening", cases: "pathTypeCases", review: "pathTypeReview", exam: "pathTypeExam" };
+  return t(map[node.type] || "pathTypeWords");
+}
+function pathNodeTeach(node) {
+  const en = settings.lang === "en";
+  if (node.type === "grammar") {
+    const found = grammarChapterById(node.unit.dose.chapter);
+    return t("pathTeachGrammar", { a: found ? (en ? found.ch.title_en : found.ch.title_fa) : "" });
+  }
+  if (node.type === "conv" && node.convItem) {
+    return t(node.convItem.kind === "story" ? "pathTeachStory" : "pathTeachConv", { a: node.convItem.title || "" });
+  }
+  if (node.type === "cases") {
+    const map = { nominativ: "pathCaseNom", akkusativ: "pathCaseAkk", dativ: "pathCaseDat", genitiv: "pathCaseGen", drill: "pathCaseDrill" };
+    return t("pathTeachCases", { a: t(map[node.kase] || "pathCaseDrill") });
+  }
+  if (node.type === "exam") return t(node.unit.final ? "pathTeachSectionExam" : "pathTeachExam") + " " + t("pathExamPass", { a: num(60) });
+  const map = { words: "pathTeachWords", matching: "pathTeachMatching", flash: "pathTeachFlash", reading: "pathTeachReading", dictation: "pathTeachDictation", writing: "pathTeachWriting", speaking: "pathTeachSpeaking", listening: "pathTeachListening", review: "pathTeachReview" };
+  return t(map[node.type] || "pathTeachWords");
+}
+function pathNodeIcon(node) {
+  if (node.done) return "check";
+  if (node.state === "locked") return "lock";
+  const map = { words: "book", grammar: "type", conv: "chat", matching: "shuffle", flash: "cards", reading: "bookOpen", dictation: "headphones", writing: "pen", speaking: "mic", listening: "headphones", cases: "scale", review: "review", exam: "trophy" };
+  return map[node.type] || "book";
+}
+function pathSnapshot() {
+  const ach = loadAchievements();
+  return {
+    xp: loadXpSafe().total || 0, learned: learned.size,
+    flashKnown: ach.flashKnown || 0, dictCorrect: ach.dictCorrect || 0,
+    writingCorrect: ach.writingCorrect || 0, correctAnswers: ach.correctAnswers || 0,
+    convDone: Object.keys(loadConvDone()).length,
+    due: srsDueWords().length, mistakes: mistakesCounts().total
+  };
+}
+function pathMarkDone(nodeId) {
+  const store = loadPathStore();
+  if (!store.done[nodeId]) {
+    store.done[nodeId] = Date.now();
+    savePathStore(store);
+  }
+}
+function pathCheckPending() {
+  const pending = loadPathPending();
+  if (!pending) return;
+  const p = pathNodes();
+  const node = p.nodes.find(n => n.id === pending.nodeId);
+  if (!node) { savePathPending(null); return; }
+  if (node.done) {
+    if (pending.gateThrough !== undefined && pending.gateThrough !== null && node.type === "exam") {
+      const store = loadPathStore();
+      if (pending.gateThrough > store.verifiedThrough) {
+        store.verifiedThrough = pending.gateThrough;
+        p.nodes.forEach(n => { if (n.unit.index <= pending.gateThrough) store.xpAwarded[n.id] = 1; });
+        savePathStore(store);
+      }
+    }
+    savePathPending(null);
+    return;
+  }
+  const snap = pending.snapshot || {};
+  const now = pathSnapshot();
+  let complete = false;
+  if (node.type === "matching") complete = now.xp > (snap.xp || 0);
+  else if (node.type === "flash") complete = now.flashKnown - (snap.flashKnown || 0) >= 5;
+  else if (node.type === "dictation" || node.type === "listening") complete = now.dictCorrect - (snap.dictCorrect || 0) >= 5;
+  else if (node.type === "writing") complete = now.writingCorrect - (snap.writingCorrect || 0) >= 3;
+  else if (node.type === "speaking" || node.type === "cases") complete = true;
+  else if (node.type === "review") complete = (now.due + now.mistakes) < ((snap.due || 0) + (snap.mistakes || 0)) || (now.due === 0 && now.mistakes === 0);
+  else if (node.type === "exam") {
+    const st = loadQuizStats()["path-exam-u" + node.unit.index];
+    const attempts = st ? (parseInt(st.attempts, 10) || 0) : 0;
+    if (attempts > (pending.examAttempts || 0)) { savePathPending(null); return; }
+  }
+  if (complete) {
+    pathMarkDone(node.id);
+    savePathPending(null);
+  }
+}
+function buildPathExamQuestions(unit) {
+  const levelObj = LEVELS.find(l => l.number === unit.section) || LEVELS[0];
+  const ordered = coreOrderedWords(levelObj.words);
+  const slice = ordered.slice(unit.unitInSection * 5, unit.unitInSection * 5 + 10);
+  const qs = [];
+  slice.slice(0, 5).forEach((w, idx) => {
+    const ds = pickDistractors(levelObj.words, w, x => x.f, 3, true);
+    if (ds.length < 3) return;
+    const options = shuffle([w].concat(ds)).map(x => x.f);
+    qs.push({ kind: "de2fa", prompt: wordDisplay(w), options: options, correctIndex: options.indexOf(w.f), word: w, chosen: null });
+  });
+  const found = grammarChapterById(unit.dose.chapter);
+  if (found) {
+    grammarQuestionsForChapter(found.lv.id, unit.dose.chapter).slice(0, 5).forEach(q => qs.push(q));
+  }
+  return shuffle(qs);
+}
+function startPathExam(unit, gateThrough) {
+  const qs = buildPathExamQuestions(unit);
+  if (!qs.length) return;
+  const st = loadQuizStats()["path-exam-u" + unit.index];
+  savePathPending({
+    nodeId: "u" + unit.index + "-9", snapshot: pathSnapshot(),
+    examAttempts: st ? (parseInt(st.attempts, 10) || 0) : 0,
+    gateThrough: gateThrough === undefined ? null : gateThrough
+  });
+  startQuiz({ id: "path-exam-u" + unit.index, title: t("pathTypeExam") + " — " + t("pathUnit", { a: num(unit.index + 1) }), questions: qs }, undefined, true);
+}
+function launchPathNode(node) {
+  savePathPending({ nodeId: node.id, snapshot: pathSnapshot(), gateThrough: null });
+  const unit = node.unit;
+  if (node.type === "words") {
+    if (plantWordsForLevel(unit.section).length) openPlanting(unit.section);
+    else switchLevel(unit.section);
+  } else if (node.type === "grammar") {
+    openGrammarMicro(unit.dose.id);
+  } else if (node.type === "conv") {
+    if (node.convItem && node.convItem.kind === "story") showStory(node.convItem.id);
+    else if (node.convItem) showConversation(node.convItem.id);
+    else openConvPicker();
+  } else if (node.type === "matching") {
+    if (window.DeVocMatching) window.DeVocMatching.open({ onBack: function () { openHome(); } });
+  } else if (node.type === "flash") {
+    openFlashcards();
+  } else if (node.type === "reading") {
+    const band = unit.band.toUpperCase();
+    const store = EXAM_loadStore();
+    const tx = EXAM_readingTexts().find(x => x.level === band && typeof store.reading[x.id] !== "number") || EXAM_readingTexts().find(x => x.level === band);
+    if (tx) EXAM_openReadingText(tx.id, true);
+    else openTodaySkill("reading");
+  } else if (node.type === "dictation" || node.type === "listening") {
+    openDictation(unit.section);
+  } else if (node.type === "writing") {
+    openWriting();
+  } else if (node.type === "speaking") {
+    if (typeof EXAM_openSpeakTopic === "function") EXAM_openSpeakTopic(unit.section);
+    else if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer();
+  } else if (node.type === "cases") {
+    if (typeof openCases === "function") openCases(node.kase === "drill" ? "quiz" : "teach");
+    syncNavCurrent("cases:teach");
+  } else if (node.type === "review") {
     if (srsDueWords().length > 0) startDueQuiz();
-    else openReviewCenter();
-    return;
+    else openReviewCenter(mistakesCounts().total > 0 ? "mistakes" : undefined);
+  } else if (node.type === "exam") {
+    startPathExam(unit);
   }
-  if (id === "new") {
-    if (plantWordsForLevel(todayLevel()).length) openPlanting(todayLevel());
-    else switchLevel(todayLevel());
-    return;
+}
+function closePathPopup() {
+  const el = document.getElementById("pathPopup");
+  if (el) el.remove();
+  document.removeEventListener("keydown", pathPopupKey);
+}
+function pathPopupKey(e) {
+  if (e.key === "Escape") closePathPopup();
+}
+function openPathPopup(nodeId) {
+  const p = pathNodes();
+  const node = p.nodes.find(n => n.id === nodeId);
+  if (!node) return;
+  closePathPopup();
+  const locked = node.state === "locked";
+  const currentLevel = p.current ? p.current.unit.index : p.units.length - 1;
+  const gateLevel = node.unit.index - 1;
+  const canGate = locked && node.unit.index > currentLevel && gateLevel >= 0;
+  const prevNode = p.nodes[p.nodes.indexOf(node) - 1];
+  const overlay = document.createElement("div");
+  overlay.className = "path-popup-overlay";
+  overlay.id = "pathPopup";
+  let body = "";
+  if (canGate) {
+    body = "<h2 class=\"path-popup-title\">" + escapeHtml(t("pathGateTitle", { a: num(node.unit.index + 1) })) + "</h2>" +
+      "<p class=\"path-popup-teach\">" + escapeHtml(t("pathGateBody", { a: num(node.unit.index + 1), b: num(gateLevel + 1) })) + "</p>" +
+      "<div class=\"path-popup-xp\">" + icon("trophy") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
+      "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathGateBtn\">" + escapeHtml(t("pathGateStart", { a: num(gateLevel + 1) })) + "</button>" +
+      "<button class=\"quiz-close path-popup-later\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathLater")) + "</button></div>";
+  } else if (locked) {
+    body = "<h2 class=\"path-popup-title\">" + escapeHtml(t("pathLockedTitle")) + "</h2>" +
+      "<p class=\"path-popup-teach\">" + escapeHtml(t("pathLockedBody", { a: prevNode ? pathNodeTitle(prevNode) : "" })) + "</p>" +
+      "<div class=\"path-popup-xp\">" + icon("lock") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
+      "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathClose")) + "</button></div>";
+  } else {
+    body = "<div class=\"path-popup-icon\">" + icon(pathNodeIcon(node)) + "</div>" +
+      "<h2 class=\"path-popup-title\">" + escapeHtml(pathNodeTitle(node)) + "</h2>" +
+      "<div class=\"path-popup-level\">" + escapeHtml(t("pathLevelNow", { a: num(node.unit.index + 1), b: node.unit.code })) + (node.done ? " · " + escapeHtml(t("pathDone")) : node.state === "current" ? " · " + escapeHtml(t("pathCurrent")) : "") + "</div>" +
+      "<p class=\"path-popup-teach\">" + escapeHtml(pathNodeTeach(node)) + "</p>" +
+      "<div class=\"path-popup-xp\">" + icon("zap") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
+      "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathStartBtn\">" + escapeHtml(t(node.done ? "pathReplay" : "pathStart")) + "</button>" +
+      "<button class=\"quiz-close path-popup-later\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathLater")) + "</button></div>";
   }
-  if (id === "grammar") { openGrammarMicro(); return; }
-  if (id === "speaking") { openTodaySkill("speaking"); return; }
-  if (id === "listening") { openTodaySkill("listening"); return; }
-  if (id === "reading") { openTodaySkill("reading"); return; }
-  if (id === "writing") { openTodaySkill("writing"); return; }
-  if (id === "exam") {
-    if (buildDayExamQuestions().length) startDayExam();
-    else openToday();
+  overlay.innerHTML = "<div class=\"path-popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + escapeHtml(pathNodeTitle(node)) + "\">" + body + "</div>";
+  document.body.appendChild(overlay);
+  document.addEventListener("keydown", pathPopupKey);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closePathPopup(); });
+  const later = document.getElementById("pathLaterBtn");
+  if (later) later.addEventListener("click", closePathPopup);
+  const start = document.getElementById("pathStartBtn");
+  if (start) start.addEventListener("click", () => { closePathPopup(); launchPathNode(node); });
+  const gate = document.getElementById("pathGateBtn");
+  if (gate) gate.addEventListener("click", () => {
+    closePathPopup();
+    const gateUnit = p.units[gateLevel];
+    if (gateUnit) startPathExam(gateUnit, gateLevel);
+  });
+  const focusBtn = start || gate || later;
+  if (focusBtn) focusBtn.focus();
+}
+function pathHeaderHtml(gs) {
+  const xp = loadXpSafe();
+  const rank = rankFor(xp.total);
+  const streak = getStreak();
+  return "<section class=\"home-hero path-hero\"><h1>" + escapeHtml(t("pathTitle")) + "</h1>" +
+    "<p class=\"home-hero-sub\">" + escapeHtml(t("pathSub")) + "</p>" +
+    "<div class=\"path-score-card\"><div class=\"path-score-num\" dir=\"ltr\">" + escapeHtml(pathScoreText(gs.score)) + "<span class=\"path-score-max\">/100</span></div>" +
+    "<div class=\"path-score-label\">" + escapeHtml(t("pathScore")) + " · " + escapeHtml(t("pathScoreLevel", { a: gs.code })) + "</div>" +
+    "<div class=\"stat-bar path-score-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + gs.score + "\" aria-label=\"" + escapeHtml(t("pathScore")) + "\"><span class=\"stat-fill\" style=\"width: " + gs.score + "%\"></span></div>" +
+    "<div class=\"today-stat-line\">" + escapeHtml(t("pathNodesDone", { a: num(gs.done), b: num(gs.total) })) + "</div></div>" +
+    "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(streak) })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(pathPositionText(gs)) + "</span></div></section>";
+}
+function pathNodeHtml(node, winding) {
+  const offsets = [0, 36, 60, 36, 0, -36, -60, -36, 0, 36];
+  const off = winding ? offsets[node.slot] : 0;
+  const label = pathNodeTitle(node);
+  const stateLabel = node.done ? t("pathDone") : node.state === "current" ? t("pathCurrent") : node.state === "locked" ? t("pathLocked") : t("pathAvailable");
+  return "<div class=\"path-node-row\" style=\"transform: translateX(" + off + "px)\">" +
+    "<button class=\"path-node " + node.state + (node.type === "exam" ? " exam" : "") + "\" type=\"button\" data-path-node=\"" + node.id + "\" aria-label=\"" + escapeHtml(label + " — " + t("pathUnit", { a: num(node.unit.index + 1) }) + " — " + stateLabel + " — " + t("pathXpReward", { a: num(node.xp) })) + "\"" + (node.state === "current" ? " aria-current=\"step\"" : "") + ">" +
+    "<span class=\"path-node-icon\" aria-hidden=\"true\">" + svgIcon(pathNodeIcon(node)) + "</span>" +
+    (node.state === "current" ? "<span class=\"path-node-start\">" + escapeHtml(t("pathStart")) + "</span>" : "") +
+    "</button><span class=\"path-node-label\">" + escapeHtml(label) + "</span></div>";
+}
+function bindPathNodes(root) {
+  root.querySelectorAll("[data-path-node]").forEach(btn => {
+    btn.addEventListener("click", () => openPathPopup(btn.dataset.pathNode));
+  });
+}
+function renderHomePath() {
+  const grid = $("grid");
+  const empty = $("empty");
+  const countEl = $("count");
+  if (!grid) return;
+  pathCheckPending();
+  if (empty) empty.style.display = "none";
+  if (pageObserver) pageObserver.disconnect();
+  const gs = germanScore();
+  const bySection = {};
+  gs.nodes.forEach(n => {
+    if (!bySection[n.unit.section]) bySection[n.unit.section] = [];
+    bySection[n.unit.section].push(n);
+  });
+  let html = pathHeaderHtml(gs);
+  Object.keys(bySection).map(Number).sort((a, b) => a - b).forEach(section => {
+    const secNodes = bySection[section];
+    const code = secNodes[0].unit.code;
+    const secDone = secNodes.filter(n => n.done).length;
+    const secXpTotal = secNodes.reduce((a, n) => a + n.xp, 0);
+    const secXpEarned = secNodes.filter(n => n.done).reduce((a, n) => a + n.xp, 0);
+    const isCurrentSection = gs.current && gs.current.unit.section === section;
+    html += "<section class=\"path-section" + (isCurrentSection ? " current" : "") + "\" data-path-section=\"" + section + "\">" +
+      "<div class=\"path-section-banner\"><div class=\"path-section-code\" dir=\"ltr\">" + escapeHtml(code) + "</div>" +
+      "<div class=\"path-section-text\"><div class=\"path-section-title\">" + escapeHtml(t("pathSection", { a: code })) + (isCurrentSection ? " · " + escapeHtml(t("pathTodayCurrent")) : "") + "</div>" +
+      "<div class=\"path-section-goal\">" + escapeHtml(t("pathGoal", { a: t(pathGoalKey(section)) })) + "</div>" +
+      "<div class=\"path-section-meta\">" + escapeHtml(t("pathSectionProgress", { a: num(secDone), b: num(secNodes.length) })) + " · " + escapeHtml(t("pathXpEarned", { a: num(secXpEarned), b: num(secXpTotal) })) + "</div></div></div>";
+    let lastUnit = -1;
+    secNodes.forEach(n => {
+      if (n.unit.index !== lastUnit) {
+        lastUnit = n.unit.index;
+        const unitNodes = secNodes.filter(x => x.unit.index === lastUnit);
+        const unitDone = unitNodes.filter(x => x.done).length;
+        html += "<div class=\"path-level-head\" data-path-level=\"" + (lastUnit + 1) + "\"><span class=\"path-level-name\">" + escapeHtml(t("pathLevelNow", { a: num(lastUnit + 1), b: code })) + "</span> <span class=\"side-badge\">" + escapeHtml(fracText(unitDone, unitNodes.length)) + "</span></div>";
+      }
+      html += pathNodeHtml(n, true);
+    });
+    html += "</section>";
+  });
+  const wrap = document.createElement("div");
+  wrap.className = "today-wrap path-wrap";
+  wrap.innerHTML = html;
+  grid.innerHTML = "";
+  grid.appendChild(wrap);
+  if (countEl) countEl.textContent = t("homeTitle");
+  bindPathNodes(wrap);
+}
+function renderTodayLevel() {
+  const grid = $("grid");
+  const empty = $("empty");
+  const countEl = $("count");
+  if (!grid) return;
+  pathCheckPending();
+  if (empty) empty.style.display = "none";
+  if (pageObserver) pageObserver.disconnect();
+  const gs = germanScore();
+  const unit = gs.current ? gs.current.unit : gs.units[gs.units.length - 1];
+  const levelNodes = gs.nodes.filter(n => n.unit.index === unit.index);
+  const levelDone = levelNodes.filter(n => n.done).length;
+  const xp = loadXpSafe();
+  const rank = rankFor(xp.total);
+  const streak = getStreak();
+  const quests = dailyQuestsToday();
+  const due = srsDueWords().length;
+  const mistakes = mistakesCounts().total;
+  const wrap = document.createElement("div");
+  wrap.className = "today-wrap path-today-wrap";
+  wrap.innerHTML =
+    "<section class=\"home-hero today-hero\"><h1>" + escapeHtml(t("todayPlan")) + "</h1>" +
+    "<p class=\"home-hero-sub\">" + escapeHtml(t("pathTodaySub")) + "</p>" +
+    "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(streak) })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("pathScore")) + ": " + escapeHtml(pathScoreText(gs.score)) + "/100</span></div></section>" +
+    "<section class=\"path-section current path-today-level\" data-path-section=\"" + unit.section + "\">" +
+    "<div class=\"path-section-banner\"><div class=\"path-section-code\" dir=\"ltr\">" + escapeHtml(unit.code) + "</div>" +
+    "<div class=\"path-section-text\"><div class=\"path-section-title\">" + escapeHtml(t("pathTodayTitle")) + ": " + escapeHtml(t("pathLevelNow", { a: num(unit.index + 1), b: unit.code })) + "</div>" +
+    "<div class=\"path-section-goal\">" + escapeHtml(t("pathGoal", { a: t(pathGoalKey(unit.section)) })) + "</div>" +
+    "<div class=\"path-section-meta\">" + escapeHtml(t("pathLevelDoneCount", { a: num(levelDone), b: num(levelNodes.length) })) + " · " + escapeHtml(pathPositionText(gs)) + "</div></div></div>" +
+    "<div class=\"path-train\">" + levelNodes.map(n => pathNodeHtml(n, true)).join("") + "</div></section>" +
+    "<div class=\"today-stats\"><div class=\"today-stat-line\">" + escapeHtml(t("dueToday", { n: num(due) })) + (mistakes ? " · " + escapeHtml(t("mistakesCountLine", { a: num(mistakes), b: num(Object.keys(mistakesCounts().bySource).length) })) : "") + "</div></div>" +
+    "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("quests")) + "</div>" +
+    quests.map(q => "<div class=\"today-quest" + (q.done ? " done" : "") + "\"><span class=\"today-quest-icon\">" + (q.done ? icon("check") : icon("target")) + "</span><span class=\"today-quest-text\"><span class=\"today-quest-title\">" + escapeHtml(settings.lang === "en" ? q.en : q.fa) + "</span><span class=\"today-quest-sub\">" + escapeHtml(t("questReward", { a: plusText(q.xp), b: plusText(q.gems) })) + " · " + escapeHtml(fracText(q.prog, q.target)) + (q.done ? " · " + escapeHtml(t("questDone")) : "") + "</span></span></div>").join("") +
+    "</div>";
+  grid.innerHTML = "";
+  grid.appendChild(wrap);
+  if (countEl) countEl.textContent = t("todayPlan");
+  bindPathNodes(wrap);
+}
+function pathPositionText(gs) {
+  const cur = gs.current;
+  return t("pathPosition", { a: num(gs.level), b: num(gs.units.length), c: num(cur ? cur.slot + 1 : 10), d: num(10) });
+}
+function positionPathCurrent(instant) {
+  const el = document.querySelector(".path-node.current");
+  if (!el || !el.scrollIntoView) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = () => { try { el.scrollIntoView({ block: "center", behavior: instant || reduced ? "auto" : "smooth" }); } catch (e) { el.scrollIntoView(); } };
+  if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+  else run();
+}
+function germanScoreHtml() {
+  const gs = germanScore();
+  return "<div class=\"profile-score-card\"><div class=\"path-score-num\" dir=\"ltr\">" + escapeHtml(pathScoreText(gs.score)) + "<span class=\"path-score-max\">/100</span></div>" +
+    "<div class=\"path-score-label\">" + escapeHtml(t("pathScore")) + " · " + escapeHtml(t("pathScoreLevel", { a: gs.code })) + " · " + escapeHtml(pathPositionText(gs)) + "</div>" +
+    "<div class=\"stat-bar path-score-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + gs.score + "\" aria-label=\"" + escapeHtml(t("pathScore")) + "\"><span class=\"stat-fill\" style=\"width: " + gs.score + "%\"></span></div>" +
+    "<div class=\"stat-sub\">" + escapeHtml(t("pathNodesDone", { a: num(gs.done), b: num(gs.total) })) + "</div>" +
+    "<div class=\"stat-sub\">" + escapeHtml(t("pathScoreFormula")) + "</div></div>";
+}
+function openHome(isBoot) {
+  if (!isBoot) navPush("home", navCurrentRestore());
+  resetViewState();
+  closeQuiz();
+  homeMode = true;
+  reviewCenterMode = false;
+  todayMode = false;
+  activeLevel = { number: 0, title: t("homeTitle"), subtitle: t("homeSub"), color: "gray", words: [] };
+  if (!isBoot) recordLastView("home");
+  renderHome();
+  syncNavCurrent("home");
+  closeSidebar();
+  positionPathCurrent(!!isBoot);
+}
+function renderHome() {
+  renderHomePath();
+}
+function openReviewCenter(focus) {
+  navPush("reviewcenter", navCurrentRestore());
+  resetViewState();
+  closeQuiz();
+  reviewCenterMode = true;
+  homeMode = false;
+  todayMode = false;
+  activeLevel = { number: 0, title: t("reviewCenter"), subtitle: t("reviewCenterSub"), color: "gray", words: [] };
+  recordLastView("reviewcenter");
+  renderReviewCenter();
+  syncNavCurrent("reviewcenter");
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (focus) {
+    const el = document.getElementById(focus === "weak" ? "weakSkillsSection" : "mistakesSection");
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
   }
+}
+function mistakeSourceLabel(source) {
+  const labels = {
+    quiz: ["آزمون", "Quiz"], level: ["آزمون سطح", "Level quiz"], category: ["آزمون دسته‌بندی", "Category quiz"],
+    comprehensive: ["آزمون جامع", "Cumulative quiz"], daily: ["آزمون روزمرگی", "Daily-life quiz"],
+    review: ["مرور", "Review"], due: ["مرور سررسید", "Due review"], dictation: ["دیکته", "Dictation"],
+    grammar: ["گرامر", "Grammar"], conversation: ["مکالمه", "Conversation"], story: ["داستان", "Story"],
+    writing: ["نوشتار", "Writing"], cases: ["حالت‌ها", "Cases"], exam: ["آزمون رسمی", "Exam practice"],
+    placement: ["تعیین سطح", "Placement"], plant: ["کاشت واژه", "Planting"], speed: ["مرور سرعتی", "Speed review"],
+    flash: ["فلش‌کارت", "Flashcards"], matching: ["جفت‌های هم‌معنی", "Matching pairs"], prod: ["تولید جمله", "Production"], today: ["آزمون امروز", "Today's exam"]
+  };
+  const pair = labels[source] || [source, source];
+  return settings.lang === "en" ? pair[1] : pair[0];
+}
+function mistakeSkillLabel(skill) {
+  const labels = { words: t("weakWords"), listening: t("weakListening"), speaking: t("weakSpeaking"), grammar: t("weakGrammar"), writing: t("weakWriting"), reading: t("weakReading"), mistakes: t("weakMistakes") };
+  return labels[skill] || skill;
 }
 function weakSkillRows() {
   const counts = mistakesCounts();
@@ -13213,13 +13972,13 @@ function openWeakSkill(id) {
   if (id === "writing") { openWriting(); return; }
   if (id === "reading") { if (typeof EXAM_openReadingPicker === "function") EXAM_openReadingPicker(); else openStoryPicker(); }
 }
-function reviewSummaryHtml() {
+function reviewSummaryHtml(showTitle) {
   const due = srsDueWords().length;
   const mistakes = mistakesCounts().total;
   const difficult = difficultWords().length;
   const weak = weakSkillRows().filter(r => r.mistakes > 0).length;
-  const tile = (action, iconName, title, value) => "<button class=\"review-tile\" type=\"button\" data-review-action=\"" + action + "\"><span class=\"review-tile-icon\">" + icon(iconName) + "</span><span class=\"review-tile-title\">" + escapeHtml(title) + "</span><span class=\"review-tile-count side-badge\">" + num(value) + "</span></button>";
-  return "<section class=\"review-summary home-section\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("reviewCenter")) + "</h2><div class=\"today-stat-line\">" + escapeHtml(t("reviewCenterSub")) + "</div><div class=\"review-grid\">" +
+  const tile = (action, iconName, title, value) => "<button class=\"review-tile\" type=\"button\" data-review-action=\"" + action + "\"><span class=\"review-tile-icon\">" + icon(iconName) + "</span> <span class=\"review-tile-title\">" + escapeHtml(title) + "</span> <span class=\"review-tile-count side-badge\">" + num(value) + "</span></button>";
+  return "<section class=\"review-summary home-section\">" + (showTitle === false ? "" : "<h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("reviewCenter")) + "</h2> ") + "<div class=\"today-stat-line\">" + escapeHtml(t("reviewCenterSub")) + "</div><div class=\"review-grid\">" +
     tile("due", "clock", t("reviewDueTile"), due) +
     tile("mistakes", "target", t("reviewMistakesTile"), mistakes) +
     tile("difficult", "zap", t("reviewDifficultTile"), difficult) +
@@ -13241,109 +14000,6 @@ function bindReviewSummary(root) {
       else openReviewCenter("mistakes");
     });
   });
-}
-function openHome(isBoot) {
-  if (!isBoot) navPush("home", navCurrentRestore());
-  resetViewState();
-  closeQuiz();
-  homeMode = true;
-  reviewCenterMode = false;
-  todayMode = false;
-  activeLevel = { number: 0, title: t("homeTitle"), subtitle: t("homeSub"), color: "gray", words: [] };
-  setTopbarIcon("home");
-  if (!isBoot) recordLastView("home");
-  renderHome();
-  syncNavCurrent("home");
-  closeSidebar();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function renderHome() {
-  const grid = $("grid");
-  const empty = $("empty");
-  const countEl = $("count");
-  if (!grid) return;
-  if (empty) empty.style.display = "none";
-  const toolbar = document.querySelector(".toolbar");
-  if (toolbar) toolbar.style.display = "none";
-  const tools = $("levelTools");
-  if (tools) tools.style.display = "none";
-  const qb = $("levelQuizBtn");
-  if (qb) qb.style.display = "none";
-  if (pageObserver) pageObserver.disconnect();
-  const cont = continueInfo();
-  const steps = todaySequence();
-  const currentStep = steps.find(step => step.state === "current") || null;
-  const lvl = todayLevel();
-  const xp = loadXpSafe();
-  const rank = rankFor(xp.total);
-  const goal = settings.dailyGoal || 10;
-  const path = LEVELS.map(level => {
-    const v = vocabTrack(level.number);
-    const g = grammarTrack(level.number);
-    const glv = GRAMMAR.levels[level.number - 1];
-    const done = v.total > 0 && v.done >= v.total && g.total > 0 && g.done >= g.total;
-    const state = done ? "done" : (level.number === lvl ? "current" : "upcoming");
-    const cefr = (LEVEL_EN[level.number] || {}).cefr || "";
-    const unit = (label, track) => "<span class=\"path-unit\"><span class=\"path-unit-label\">" + escapeHtml(label) + "</span><span class=\"path-unit-count\">" + escapeHtml(t("skillOf", { a: num(track.done), b: num(track.total) })) + " (" + num(track.pct) + (settings.lang === "en" ? "%" : "٪") + ")</span><span class=\"stat-bar path-unit-bar\" role=\"progressbar\" aria-label=\"" + escapeHtml(label) + "\" aria-valuemin=\"0\" aria-valuemax=\"" + track.total + "\" aria-valuenow=\"" + track.done + "\"><span class=\"stat-fill\" style=\"width: " + track.pct + "%\"></span></span></span>";
-    return "<li class=\"path-item " + state + "\"><button class=\"path-level " + state + "\" type=\"button\" data-path-level=\"" + level.number + "\"" + (state === "current" ? " aria-current=\"step\"" : "") + ">" +
-      "<span class=\"path-level-head\"><span class=\"path-level-code\" dir=\"ltr\">" + escapeHtml(cefr) + "</span><span class=\"path-level-title\">" + escapeHtml(t("homeVolume", { a: num(level.number) })) + " — " + escapeHtml(levelTitle(level)) + "</span>" + (done ? "<span class=\"path-check\" aria-hidden=\"true\">" + svgIcon("check") + "</span>" : "") + (state === "current" ? "<span class=\"path-here side-badge\">" + escapeHtml(t("homeYouAreHere", { a: cefr })) + "</span>" : "") + "</span>" +
-      unit(t("homeWordsUnit"), v) +
-      unit(t("homeGrammarUnit", { a: glv ? glv.code : "" }), g) +
-      "</button></li>";
-  }).join("");
-  grid.innerHTML = "<div class=\"home-dashboard\">" +
-    "<section class=\"home-hero\"><h1>" + escapeHtml(t("homeTitle")) + "</h1><p class=\"home-hero-sub\">" + escapeHtml(t("homeSub")) + "</p>" +
-    "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(getStreak()) })) + "</span><span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span><span class=\"home-meta-chip\">" + escapeHtml(t("homeGoalLine", { a: num(learnedTodayCount()), b: num(goal) })) + "</span></div></section>" +
-    "<section class=\"continue-card home-section\" data-continue-target=\"" + escapeHtml(cont.resumed ? cont.target : (currentStep ? currentStep.id : cont.target)) + "\"><div class=\"continue-card-text\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(cont.resumed ? t("continueLearning") : t("homeStartHere")) + "</h2><div class=\"continue-target\">" + escapeHtml(cont.resumed ? cont.label : (currentStep ? currentStep.title : cont.label)) + "</div><div class=\"today-stat-line\">" + escapeHtml(cont.resumed ? t("homeContinueSub", { a: cont.label }) : (currentStep ? currentStep.sub : t("homeNextSub", { a: cont.label }))) + "</div></div>" +
-    "<button class=\"quiz-btn continue-btn\" type=\"button\" id=\"homeContinueBtn\">" + escapeHtml(t("homeContinue")) + "</button></section>" +
-    "<section class=\"today-sequence home-section\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("homeTodaySeq")) + "</h2><div class=\"today-stat-line micro-note\">" + escapeHtml(t("homeMicroNote")) + "</div><ol class=\"today-sequence-list\">" +
-    steps.map((step, idx) => "<li class=\"today-step-item " + step.state + "\"><button class=\"today-step " + step.state + "\" type=\"button\" data-today-step=\"" + step.id + "\"" + (step.state === "current" ? " aria-current=\"step\"" : "") + "><span class=\"today-step-check\" aria-hidden=\"true\">" + (step.state === "done" ? svgIcon("check") : num(idx + 1)) + "</span><span class=\"today-step-icon\" aria-hidden=\"true\">" + icon(step.icon) + "</span><span class=\"today-step-text\"><span class=\"today-step-title\">" + escapeHtml(step.title) + "</span><span class=\"today-step-sub\">" + escapeHtml(step.sub) + "</span></span><span class=\"today-step-state side-badge\">" + escapeHtml(t(step.state === "done" ? "homeStepDone" : step.state === "current" ? "homeStepCurrent" : "homeStepUpcoming")) + "</span></button></li>").join("") +
-    "</ol></section>" +
-    reviewSummaryHtml() +
-    "<section class=\"path-map home-section\"><h2 class=\"today-section-title home-section-title\">" + escapeHtml(t("homePath")) + "</h2><div class=\"today-stat-line\">" + escapeHtml(t("homePathSub")) + "</div><ol class=\"path-list\">" + path + "</ol></section>" +
-    "</div>";
-  if (countEl) countEl.textContent = t("homeTitle");
-  const cb = $("homeContinueBtn");
-  if (cb) cb.addEventListener("click", () => { if (!cont.resumed && currentStep) openTodayStep(currentStep.id); else welcomeGo(cont.target); });
-  grid.querySelectorAll("[data-today-step]").forEach(btn => btn.addEventListener("click", () => openTodayStep(btn.dataset.todayStep)));
-  grid.querySelectorAll("[data-path-level]").forEach(btn => btn.addEventListener("click", () => switchLevel(parseInt(btn.dataset.pathLevel, 10))));
-  bindReviewSummary(grid);
-}
-function openReviewCenter(focus) {
-  navPush("reviewcenter", navCurrentRestore());
-  resetViewState();
-  closeQuiz();
-  reviewCenterMode = true;
-  homeMode = false;
-  todayMode = false;
-  activeLevel = { number: 0, title: t("reviewCenter"), subtitle: t("reviewCenterSub"), color: "gray", words: [] };
-  setTopbarIcon("reviewcenter");
-  recordLastView("reviewcenter");
-  renderReviewCenter();
-  syncNavCurrent("reviewcenter");
-  closeSidebar();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  if (focus) {
-    const el = document.getElementById(focus === "weak" ? "weakSkillsSection" : "mistakesSection");
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
-  }
-}
-function mistakeSourceLabel(source) {
-  const labels = {
-    quiz: ["آزمون", "Quiz"], level: ["آزمون سطح", "Level quiz"], category: ["آزمون دسته‌بندی", "Category quiz"],
-    comprehensive: ["آزمون جامع", "Cumulative quiz"], daily: ["آزمون روزمرگی", "Daily-life quiz"],
-    review: ["مرور", "Review"], due: ["مرور سررسید", "Due review"], dictation: ["دیکته", "Dictation"],
-    grammar: ["گرامر", "Grammar"], conversation: ["مکالمه", "Conversation"], story: ["داستان", "Story"],
-    writing: ["نوشتار", "Writing"], cases: ["حالت‌ها", "Cases"], exam: ["آزمون رسمی", "Exam practice"],
-    placement: ["تعیین سطح", "Placement"], plant: ["کاشت واژه", "Planting"], speed: ["مرور سرعتی", "Speed review"],
-    flash: ["فلش‌کارت", "Flashcards"], matching: ["جفت‌های هم‌معنی", "Matching pairs"], prod: ["تولید جمله", "Production"], today: ["آزمون امروز", "Today's exam"]
-  };
-  const pair = labels[source] || [source, source];
-  return settings.lang === "en" ? pair[1] : pair[0];
-}
-function mistakeSkillLabel(skill) {
-  const labels = { words: t("weakWords"), listening: t("weakListening"), speaking: t("weakSpeaking"), grammar: t("weakGrammar"), writing: t("weakWriting"), reading: t("weakReading"), mistakes: t("weakMistakes") };
-  return labels[skill] || skill;
 }
 function renderReviewCenter() {
   const grid = $("grid");
@@ -13368,7 +14024,7 @@ function renderReviewCenter() {
   const chip = (value, label, count) => "<button class=\"picker-chip" + (reviewFilter === value ? " active" : "") + "\" type=\"button\" data-mistake-filter=\"" + escapeHtml(value) + "\" aria-pressed=\"" + (reviewFilter === value ? "true" : "false") + "\">" + escapeHtml(label) + " <span class=\"side-badge\">" + num(count) + "</span></button>";
   let mistakesHtml = "";
   if (!all.length) {
-    mistakesHtml = "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("mistakesEmpty")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("mistakesEmptySub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"mistakesQuizBtn\">" + escapeHtml(t("mistakesStartQuiz")) + "</button></div>";
+    mistakesHtml = "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("mistakesEmpty")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("mistakesEmptySub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"mistakesQuizBtn\">" + icon("quiz", "nav-icon btn-icon") + "<span>" + escapeHtml(t("mistakesStartQuiz")) + "</span></button></div>";
   } else {
     const groups = {};
     filtered.forEach((m, idx) => {
@@ -13388,7 +14044,7 @@ function renderReviewCenter() {
           (m.prompt ? "<div class=\"mistake-prompt\" dir=\"" + promptDir + "\">" + escapeHtml(m.prompt) + "</div>" : "") +
           (m.chosen ? "<div class=\"mistake-chosen\"><span>" + escapeHtml(t("mistakesChosen")) + ": </span><span dir=\"" + (isFaText(m.chosen) ? "rtl" : "ltr") + "\">" + escapeHtml(m.chosen) + "</span></div>" : "") +
           "<div class=\"mistake-correct\"><span>" + escapeHtml(t("mistakesCorrect")) + ": </span><strong dir=\"" + correctDir + "\">" + escapeHtml(m.correct) + "</strong></div>" +
-          (explain ? "<div class=\"mistake-explain grammar-explain\" dir=\"" + (isFaText(explain) ? "rtl" : "ltr") + "\">" + escapeHtml(explain) + "</div>" : "") +
+          (explain ? "<div class=\"mistake-explain grammar-explain\" dir=\"" + (isFaText(explain) ? "rtl" : "ltr") + "\">" + grammarInlineHtml(explain) + "</div>" : "") +
           audio +
           "<button class=\"quiz-btn mistake-retry-btn\" type=\"button\" data-retry-idx=\"" + item.idx + "\">" + escapeHtml(t("mistakesRetry")) + "</button>" +
           "<div class=\"mistake-retry\" hidden><input type=\"text\" class=\"dict-input mistake-retry-input\" dir=\"auto\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" placeholder=\"" + escapeHtml(t("mistakesRetryPh")) + "\" aria-label=\"" + escapeHtml(t("mistakesRetryPh")) + "\">" +
@@ -13403,7 +14059,7 @@ function renderReviewCenter() {
     const sub = row.mistakes > 0
       ? num(row.mistakes) + " — " + t("reviewMistakesTile")
       : (row.pct == null ? t("weakNoData") : t("skillOf", { a: num(row.pct), b: num(100) }));
-    return "<button class=\"weak-skill-row\" type=\"button\" data-weak-skill=\"" + row.id + "\"><span class=\"weak-skill-icon\">" + icon(row.icon) + "</span><span class=\"weak-skill-text\"><span class=\"weak-skill-title\">" + escapeHtml(row.title) + "</span><span class=\"weak-skill-sub\">" + escapeHtml(sub) + (row.note ? " — " + escapeHtml(row.note) : "") + "</span></span><span class=\"side-badge\">" + num(row.mistakes) + "</span></button>";
+    return "<button class=\"weak-skill-row\" type=\"button\" data-weak-skill=\"" + row.id + "\"><span class=\"weak-skill-icon\">" + icon(row.icon) + "</span><span class=\"weak-skill-text\"><span class=\"weak-skill-title\">" + escapeHtml(row.title) + "</span> <span class=\"weak-skill-sep\" aria-hidden=\"true\">—</span> <span class=\"weak-skill-sub\">" + escapeHtml(sub) + (row.note ? " — " + escapeHtml(row.note) : "") + "</span></span><span class=\"side-badge\">" + num(row.mistakes) + "</span></button>";
   }).join("");
   const diff = difficultWords();
   grid.innerHTML = "<div class=\"review-center\">" +
@@ -13415,7 +14071,7 @@ function renderReviewCenter() {
     mistakesHtml + "</section>" +
     "<section id=\"weakSkillsSection\"><div class=\"today-section-title\">" + escapeHtml(t("weakSkillsTitle")) + "</div><div class=\"weak-skill-list\">" + weakRows + "</div></section>" +
     "<section id=\"difficultSection\"><div class=\"today-section-title\">" + escapeHtml(t("reviewDifficultTile")) + " <span class=\"side-badge\">" + num(diff.length) + "</span></div>" +
-    (diff.length ? "<div class=\"today-stat-line\">" + escapeHtml(t("difficultSub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"reviewDiffOpenBtn\">" + escapeHtml(t("reviewDifficultTile")) + "</button><div class=\"grid review-diff-grid\" id=\"reviewDiffGrid\"></div>" : "<div class=\"today-stat-line\">" + escapeHtml(t("difficultEmpty")) + "</div>") +
+    (diff.length ? "<div class=\"today-stat-line\">" + escapeHtml(t("difficultSub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"reviewDiffOpenBtn\">" + escapeHtml(t("reviewOpenCenter")) + "</button><div class=\"grid review-diff-grid\" id=\"reviewDiffGrid\"></div>" : "<div class=\"today-stat-line\">" + escapeHtml(t("difficultEmpty")) + "</div>") +
     "</section></div>";
   if (countEl) countEl.textContent = t("reviewCenter");
   bindReviewSummary(grid);
@@ -13451,6 +14107,7 @@ function renderReviewCenter() {
     } else if (feedback) {
       feedback.textContent = t("mistakesRetryBad") + " " + t("mistakesCorrect") + ": " + m.correct;
     }
+    if (feedback) scrollDownToFeedback(feedback, null);
   }));
   const diffGrid = $("reviewDiffGrid");
   if (diffGrid) diff.slice(0, 12).forEach(w => diffGrid.appendChild(renderCard(w)));
