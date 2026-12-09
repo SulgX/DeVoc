@@ -3644,3 +3644,17 @@ body.amoled .path-back-floating { border-color: var(--line-2); box-shadow: 0 0 0
 @media (prefers-reduced-motion: reduce) {
   .path-back-floating { transition: none !important; animation: none !important; }
 }
+
+/* v42: dialog head spans the full dialog width flush with the edges; calendar grid compact even rows */
+.overlay-panel > .overlay-head, .dialog-panel > .overlay-head, .settings-panel > .overlay-head, .picker-panel > .overlay-head, .welcome-panel > .overlay-head, .lang-panel > .overlay-head, .tour-panel > .overlay-head { width: calc(100% + 2 * var(--dialog-pad-inline, 16px)); max-width: none; box-sizing: border-box; margin: calc(-1 * var(--dialog-pad-block, 18px)) calc(-1 * var(--dialog-pad-inline, 16px)) 16px; padding: var(--dialog-pad-block, 18px) var(--dialog-pad-inline, 16px) 12px; position: sticky; top: calc(-1 * var(--dialog-pad-block, 18px)); z-index: 40; }
+.overlay-panel > .dialog-head-close-only, .dialog-panel > .dialog-head-close-only { width: calc(100% + 2 * var(--dialog-pad-inline, 16px)); max-width: none; box-sizing: border-box; margin: calc(-1 * var(--dialog-pad-block, 18px)) calc(-1 * var(--dialog-pad-inline, 16px)) 12px; padding: var(--dialog-pad-block, 18px) var(--dialog-pad-inline, 16px) 12px; top: calc(-1 * var(--dialog-pad-block, 18px)); }
+.path-popup > .overlay-head, .path-popup > .dialog-sticky-head, .path-popup > .dialog-head-close-only { width: calc(100% + 44px); max-width: none; box-sizing: border-box; top: -22px; }
+.tour-panel > .tour-actions, .path-popup > .path-popup-actions { max-width: none; box-sizing: border-box; }
+#calBody { display: block; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(40px, auto); gap: 4px; align-content: start; align-items: stretch; text-align: center; }
+.cal-head { display: flex; align-items: center; justify-content: center; min-height: 28px; padding: 2px 0; font-size: 12px; line-height: 1.4; white-space: nowrap; overflow-wrap: normal; }
+.cal-day { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 0; line-height: 1.4; }
+.cal-day.empty { visibility: hidden; min-height: 40px; }
+.cal-day.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 800; }
+.cal-day.active.today { background: var(--accent); color: var(--accent-on); }
+body.amoled .cal-day.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
