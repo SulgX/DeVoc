@@ -1776,9 +1776,9 @@ Object.assign(STR.fa, {
   pathTypeReview: "مرور سررسیدها و اشتباه‌ها",
   pathTypeExam: "آزمون نهایی سطح",
   pathTypeSectionExam: "آزمون پایان بخش",
-  pathTeachWords: "پنج واژه تازه این سطح را با دیدن، شنیدن، انتخاب و تایپ کردن یاد می‌گیری.",
+  pathTeachWords: "واژه‌های تازه این درسنامه را جلسه‌به‌جلسه با دیدن، شنیدن، انتخاب و تایپ کردن یاد می‌گیری تا همه واژه‌های درسنامه تمام شود.",
   pathTeachGrammar: "یک نکته گرامری این سطح، با توضیح کوتاه و یک سؤال و دلیل پاسخ درست: {a}",
-  pathTeachConv: "یک گفتگوی واقعی این سطح را گوش می‌دهی و در نقطه‌های انتخاب، پاسخ درست را پیدا می‌کنی: {a}",
+  pathTeachConv: "گفتگوی همین درسنامه را می‌خوانی و در نقطه‌های انتخاب، پاسخ درست را پیدا می‌کنی؛ ترجمه فارسی و انگلیسی هر جمله زیر آن است: {a}",
   pathTeachStory: "یک داستان این سطح را می‌خوانی و به سؤال‌هایش پاسخ می‌دهی: {a}",
   pathTeachMatching: "واژه‌های آلمانی را به معنی درستشان وصل می‌کنی.",
   pathTeachFlash: "با فلش‌کارت واژه‌ها را مرور می‌کنی و می‌گویی کدام را بلد بودی.",
@@ -1797,8 +1797,11 @@ Object.assign(STR.fa, {
   pathSkillScore: "{a} پاسخ درست از {b} سؤال (حد قبولی: {c})",
   pathSkillRight: "درست است.",
   pathSkillWrong: "نادرست است.",
-  pathReadingIntro: "این متن کوتاه فقط با واژه‌هایی ساخته شده که در همین سطح یاد گرفته‌ای؛ واژه‌های تازه زیرخط‌دار و رنگی‌اند و معنی‌شان زیر متن آمده است.",
+  pathReadingIntro: "این متن کوتاه فقط با واژه‌های همین درسنامه و درس‌های قبل ساخته شده است؛ واژه‌های تازه زیرخط‌دار و رنگی‌اند و معنی فارسی و انگلیسی‌شان زیر متن آمده است.",
   pathReadingQ: "معنی این جمله چیست؟ «{a}»",
+  pathReadingWordQ: "معنی واژه «{a}» چیست؟",
+  pathWritingScope: "فقط با واژه‌هایی که تا این درسنامه یاد گرفته‌ای بنویس؛ معنی فارسی و انگلیسی هر جمله داده شده است و بانک واژه‌ها زیر آن است.",
+  pathSessionInfo: "تا حالا {a} از {b} واژه این درسنامه تمرین شده است؛ این درسنامه {c} جلسه دارد و هر جلسه حدود {d} واژه است.",
   pathNewWords: "واژه‌های تازه این متن",
   pathNewWordUnknown: "واژه تازه",
   pathReviewIntro: "مرور هوشمند اشتباه‌های خودت از لغت، گرامر، گفتار و نوشتار؛ برای هر پاسخ، دلیل درستی‌اش را می‌بینی.",
@@ -1968,9 +1971,9 @@ Object.assign(STR.en, {
   pathTypeReview: "Due review and mistakes",
   pathTypeExam: "Level final exam",
   pathTypeSectionExam: "Section final exam",
-  pathTeachWords: "You learn five new words of this level by seeing, hearing, choosing and typing them.",
+  pathTeachWords: "You learn the new words of this lesson session by session, by seeing, hearing, choosing and typing them, until every word of the lesson is done.",
   pathTeachGrammar: "One grammar point of this level, with a short explanation, one question and why the answer is correct: {a}",
-  pathTeachConv: "You listen to a real conversation of this level and find the right reply at the choice points: {a}",
+  pathTeachConv: "You read the conversation of this lesson and find the right reply at the choice points; the Persian and English translation of every line is below it: {a}",
   pathTeachStory: "You read a story of this level and answer its questions: {a}",
   pathTeachMatching: "You connect German words to their correct meanings.",
   pathTeachFlash: "You review words with flashcards and say which ones you knew.",
@@ -1989,8 +1992,11 @@ Object.assign(STR.en, {
   pathSkillScore: "{a} correct answers out of {b} questions (pass mark: {c})",
   pathSkillRight: "Correct.",
   pathSkillWrong: "Not correct.",
-  pathReadingIntro: "This short text is built only from words you learned in this level; new words are underlined and coloured, with their meanings below the text.",
+  pathReadingIntro: "This short text is built only from words of this lesson and earlier lessons; new words are underlined and coloured, with their Persian and English meanings below the text.",
   pathReadingQ: "What does this sentence mean? “{a}”",
+  pathReadingWordQ: "What does the word “{a}” mean?",
+  pathWritingScope: "Write only with words you have learned up to this lesson; the Persian and English meaning of every sentence is given, with a word bank below.",
+  pathSessionInfo: "So far {a} of {b} words of this lesson are practised; this lesson has {c} sessions of about {d} words each.",
   pathNewWords: "New words in this text",
   pathNewWordUnknown: "New word",
   pathReviewIntro: "A smart review of your own mistakes from vocabulary, grammar, speaking and writing; every answer comes with its explanation.",
@@ -3919,8 +3925,8 @@ function convBubbleHtml(line, stepIdx, mark, correctionLabel) {
     <div class="conv-de grammar-forms" dir="ltr">${masked ? `<span class="conv-masked">• • •</span>` : escapeHtml(line.d)}</div>
     <div class="conv-fa grammar-explain" dir="rtl">${escapeHtml(line.f)}</div>
     <div class="conv-en grammar-explain" dir="ltr">${escapeHtml(line.e)}</div>
-    <div class="conv-ipa"${masked ? " hidden" : ""} dir="ltr">${escapeHtml(line.i)} · ${escapeHtml(line.fp)}</div>
-    ${masked ? `<div class="conv-shadow-actions"><button class="quiz-btn conv-shadow-play" type="button" data-step="${stepIdx}">${t("convShadowListen")}</button></div>` : `<div class="conv-audio">${convAudioButton(line.d, sp)}</div>`}
+    ${line.i || line.fp ? `<div class="conv-ipa"${masked ? " hidden" : ""} dir="ltr">${escapeHtml(line.i || "")}${line.i && line.fp ? " · " : ""}${escapeHtml(line.fp || "")}</div>` : ""}
+    ${masked ? `<div class="conv-shadow-actions"><button class="quiz-btn conv-shadow-play" type="button" data-step="${stepIdx}">${t("convShadowListen")}</button></div>` : (st && st.conv && st.conv.generated && !(typeof audioFileFor === "function" && audioFileFor(convKey(sp, line.d))) ? "" : `<div class="conv-audio">${convAudioButton(line.d, sp)}</div>`)}
     ${masked ? `<div class="conv-rate" data-step="${stepIdx}" hidden>
       <button class="quiz-btn conv-rate-good" type="button" data-step="${stepIdx}">${t("convShadowGood")}</button>
       <button class="quiz-btn conv-rate-hard" type="button" data-step="${stepIdx}">${t("convShadowHard")}</button>
@@ -3959,11 +3965,15 @@ function convResolvedHtml(step, stepIdx, ans) {
     + convBubbleHtml(lineOf(ans.correctOpt), stepIdx, "correct", t("convCorrectIs")) + exHtml;
 }
 
-function showConversation(id) {
-  convFromToday = todayMode;
+function showConversation(id, pathUnit) {
+  convFromToday = todayMode || !!pathUnit;
   navPush("conv:" + id, navCurrentRestore());
   resetViewState();
-  const conv = CONVERSATIONS.find(x => x.id === id);
+  let conv = CONVERSATIONS.find(x => x.id === id);
+  if (!conv && typeof pathConvAssignment === "function") {
+    const assign = pathConvAssignment();
+    Object.keys(assign).forEach(k => { if (assign[k].conv.id === id) conv = assign[k].conv; });
+  }
   if (!conv) return;
   closeQuiz();
   todayMode = false;
@@ -3987,26 +3997,30 @@ function showConversation(id) {
   const grid = $("grid");
   if (grid) grid.style.display = "";
   const saved = loadConvDone()[conv.id];
-  convState = { conv, idx: 0, correct: 0, total: convChoiceCount(conv), answered: 0, answers: {}, optionOrders: {}, shadow: false, revealed: {}, done: false, playing: false, playIdx: 0, playToken: 0, playWaiting: false };
+  convState = { conv, pathUnit: pathUnit || (conv.generated && typeof pathUnitsAll === "function" ? pathUnitsAll()[conv.unitIndex] : null), idx: 0, correct: 0, total: convChoiceCount(conv), answered: 0, answers: {}, optionOrders: {}, shadow: false, revealed: {}, done: false, playing: false, playIdx: 0, playToken: 0, playWaiting: false };
+  const convHasAudio = conv.steps.some(st2 => {
+    const texts = st2.choice ? st2.options.filter(o => o.correct).map(o => o.d) : [st2.d];
+    return texts.some(tx => typeof audioFileFor === "function" && audioFileFor(convKey(st2.sp, tx)));
+  });
   grid.innerHTML = `
   <div class="conv-view">
     <div class="conv-lesson grammar-rule"><div class="grammar-explain" dir="${settings.lang === "en" ? "ltr" : "rtl"}"><span class="conv-lesson-label">${t("convLesson")}:</span> ${grammarInlineHtml(convLessonText(conv))}</div></div>
     ${saved ? `<div class="conv-saved">${escapeHtml(t("convDone", { a: num(saved.correct), b: num(saved.total) }))}</div>` : ""}
     <div class="conv-actions">
-      <button class="quiz-btn" type="button" id="convPlayAllBtn">${t("convPlayAll")}</button>
+      ${convHasAudio ? `<button class="quiz-btn" type="button" id="convPlayAllBtn">${t("convPlayAll")}</button>
       <button class="quiz-btn" type="button" id="convStopBtn" hidden>${t("convPlayStop")}</button>
-      <button class="quiz-btn" type="button" id="convShadowBtn">${t("convShadow")}</button>
+      <button class="quiz-btn" type="button" id="convShadowBtn">${t("convShadow")}</button>` : ""}
       <button class="quiz-btn" type="button" id="convReplayBtn">${t("convReplay")}</button>
     </div>
     <div class="conv-lines" id="convLines"></div>
     <div class="conv-result" id="convResult" hidden></div>
     <button class="quiz-close" type="button" id="convBackBtn">${t("convBack")}</button>
   </div>`;
-  $("convPlayAllBtn").addEventListener("click", convPlayAll);
-  $("convStopBtn").addEventListener("click", convStopPlayAll);
-  $("convShadowBtn").addEventListener("click", convToggleShadow);
-  $("convReplayBtn").addEventListener("click", () => { const keepFromToday = convFromToday; showConversation(conv.id); convFromToday = keepFromToday; });
-  $("convBackBtn").addEventListener("click", () => { if (convState && convState.done && convFromToday) returnToToday(); else openConvPicker(); });
+  if ($("convPlayAllBtn")) $("convPlayAllBtn").addEventListener("click", convPlayAll);
+  if ($("convStopBtn")) $("convStopBtn").addEventListener("click", convStopPlayAll);
+  if ($("convShadowBtn")) $("convShadowBtn").addEventListener("click", convToggleShadow);
+  $("convReplayBtn").addEventListener("click", () => { const keepFromToday = convFromToday; const keepUnit = convState ? convState.pathUnit : null; showConversation(conv.id, keepUnit); convFromToday = keepFromToday; });
+  $("convBackBtn").addEventListener("click", () => { if (convFromToday) returnToToday(); else openConvPicker(); });
   const linesEl = $("convLines");
   linesEl.addEventListener("click", (e) => {
     const opt = e.target.closest ? e.target.closest(".conv-option") : null;
@@ -4078,10 +4092,13 @@ function convFinish() {
   const done = loadConvDone();
   const prev = done[st.conv.id];
   const changed = !prev || prev.correct !== st.correct || prev.total !== st.total;
-  done[st.conv.id] = { correct: st.correct, total: st.total, date: fmtDate(new Date()) };
-  saveConvDone(done);
+  if (!st.conv.generated) {
+    done[st.conv.id] = { correct: st.correct, total: st.total, date: fmtDate(new Date()) };
+    saveConvDone(done);
+  }
+  if (st.pathUnit && typeof pathMarkDone === "function") { pathMarkDone("u" + st.pathUnit.index + "-2"); savePathPending(null); }
   const ach = loadAchievements();
-  ach.convDone = Object.keys(done).length;
+  ach.convDone = Object.keys(done).filter(id => CONVERSATIONS.some(c => c.id === id)).length;
   if (st.total > 0 && st.correct === st.total) ach.convPerfect = true;
   saveAchievements(ach);
   if (typeof awardAction === "function") awardAction("convComplete");
@@ -4100,7 +4117,7 @@ function convFinish() {
       <button class="quiz-close" type="button" id="convBackBtn2">${t("convBack")}</button>
     </div>`;
     const rp = $("convReplayBtn2");
-    if (rp) rp.addEventListener("click", () => { const keepFromToday = convFromToday; showConversation(st.conv.id); convFromToday = keepFromToday; });
+    if (rp) rp.addEventListener("click", () => { const keepFromToday = convFromToday; const keepUnit = st.pathUnit; showConversation(st.conv.id, keepUnit); convFromToday = keepFromToday; });
     const bk = $("convBackBtn2");
     if (bk) bk.addEventListener("click", () => { if (convFromToday) returnToToday(); else openConvPicker(); });
   }
@@ -4229,10 +4246,12 @@ function convShadowRate(stepIdx) {
     if (acts) acts.remove();
     const rate = bubble.querySelector(".conv-rate");
     if (rate) rate.remove();
-    const audio = document.createElement("div");
-    audio.className = "conv-audio";
-    audio.innerHTML = convAudioButton(step.d, step.sp);
-    bubble.appendChild(audio);
+    if (!(st.conv.generated && !(typeof audioFileFor === "function" && audioFileFor(convKey(step.sp, step.d))))) {
+      const audio = document.createElement("div");
+      audio.className = "conv-audio";
+      audio.innerHTML = convAudioButton(step.d, step.sp);
+      bubble.appendChild(audio);
+    }
   }
 }
 
@@ -4313,6 +4332,7 @@ function writeSourceLabel(it) {
   return t("convWriteSrcDaily");
 }
 function openWriting() {
+  writingPathUnit = null;
   navPush("writing", navHide("writeOverlay"));
   syncNavCurrent("writing");
   const body = $("writeBody");
@@ -4357,9 +4377,10 @@ function openWriting() {
 function startWriting() {
   const setup = document.querySelector("#writeBody .practice-setup");
   if (setup) setup.style.display = "none";
-  const items = writingPathUnit ? pathWritingItems(writingPathUnit) : shuffle(writingPool(writingLevel)).slice(0, 15);
+  const pathData = writingPathUnit ? pathWritingData(writingPathUnit) : null;
+  const items = pathData ? pathData.items : shuffle(writingPool(writingLevel)).slice(0, 15);
   if (items.length === 0) return;
-  writing = { items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, hint: 0 };
+  writing = { items, bank: pathData ? pathData.bank : [], total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, hint: 0 };
   renderWriteCard();
 }
 function renderWriteCard() {
@@ -4372,8 +4393,8 @@ function renderWriteCard() {
     <div class="flash-progress">${t("convOf", { a: num(writing.index + 1), b: num(writing.items.length) })} · ✓ ${num(writing.correct)}${writing.retryMode ? " · " + escapeHtml(t("convWriteAgain")) : ""}</div>
     <div class="write-meta"><span class="write-badge">${escapeHtml(writeLevelLabel(it))}</span><span class="write-src">${escapeHtml(writeSourceLabel(it))}</span></div>
     <div class="write-tip">${escapeHtml(t("convWriteTip"))}</div>
-    ${writingPathUnit ? `<div class="path-criteria">${escapeHtml(pathCriteriaText(writing.items.length))}</div><div class="path-word-bank">${pathUnitWords(writingPathUnit, 10).map(w => `<span class="path-bank-word" dir="ltr">${escapeHtml(wordDisplay(w))}</span>`).join("")}</div>` : ""}
-    ${settings.lang === "en" ? `<div class="write-prompt-en" dir="ltr">${escapeHtml(it.e)}</div>` : `<div class="write-prompt">${escapeHtml(it.f)}</div>`}
+    ${writingPathUnit ? `<div class="path-criteria">${escapeHtml(pathCriteriaText(writing.items.length))}</div><div class="practice-note">${escapeHtml(t("pathWritingScope"))}</div><div class="path-word-bank">${(writing.bank && writing.bank.length ? writing.bank : pathUnitWords(writingPathUnit, 10)).map(w => `<span class="path-bank-word" dir="ltr">${escapeHtml(wordDisplay(w))}</span>`).join("")}</div>` : ""}
+    ${writingPathUnit ? `<div class="write-prompt" dir="rtl">${escapeHtml(it.f)}</div><div class="write-prompt-en" dir="ltr">${escapeHtml(it.e)}</div>` : settings.lang === "en" ? `<div class="write-prompt-en" dir="ltr">${escapeHtml(it.e)}</div>` : `<div class="write-prompt">${escapeHtml(it.f)}</div>`}
     <div class="write-hint" id="writeHint" hidden>${it.fp ? escapeHtml(it.fp) : ""}</div>
     <div class="write-hint" id="writeHint2" hidden>${escapeHtml(t("convWriteStart"))} <span dir="ltr">${escapeHtml(writeFirstWords(it.d))}</span></div>
     <div class="dict-note">${t("convWriteType")}</div>
@@ -4478,7 +4499,7 @@ function finishWriting() {
     <button class="quiz-btn" type="button" id="writeAgainBtn">${t("flashAgain")}</button>
     <button class="quiz-close" type="button" data-close="writeOverlay">${t("close")}</button>
   </div>`;
-  $("writeAgainBtn").addEventListener("click", openWriting);
+  $("writeAgainBtn").addEventListener("click", writingPathUnit ? function () { openPathWriting(writingPathUnit); } : openWriting);
 }
 
 const PLACEMENT_BANDS = ["a1", "a2", "b1", "b2", "c1"];
@@ -8374,7 +8395,7 @@ function openPlanting(levelNum, presetWords) {
   resetViewState();
   const fixedLevel = (typeof levelNum === "number" && levelNum >= 1 && levelNum <= LEVELS.length) ? levelNum : 0;
   const next = { level: fixedLevel || todayLevel() };
-  let words = Array.isArray(presetWords) && presetWords.length ? presetWords.slice(0, 5) : plantWordsForLevel(next.level);
+  let words = Array.isArray(presetWords) && presetWords.length ? presetWords.slice(0, 20) : plantWordsForLevel(next.level);
   if (!words.length && !fixedLevel) {
     for (let n = next.level + 1; n <= LEVELS.length; n++) {
       words = plantWordsForLevel(n);
@@ -11267,6 +11288,7 @@ function flashAnswer(grade) {
     fsrsGradeWord(w.d, 1, 1);
   }
   recordActivity();
+  if (flash.pathUnit && typeof pathMarkExercised === "function") pathMarkExercised(flash.pathUnit, 4, [w]);
   flash.index++;
   flash.flipped = false;
   if (flash.index >= flash.words.length) {
@@ -11400,6 +11422,7 @@ function checkDictation() {
   scrollDownToFeedback(fb, next);
   next.textContent = dict.index === dict.words.length - 1 ? t("seeResult") : t("nextQuestion");
   if (learned.has(w.d)) srsUpdate(w.d, ok);
+  if (dict.pathUnit && typeof pathMarkExercised === "function") pathMarkExercised(dict.pathUnit, dict.pathSlot || 5, [w]);
   if (ok && typeof questCount === "function") questCount("dict");
 }
 function nextDictation() {
@@ -11413,7 +11436,8 @@ function nextDictation() {
       <button class="quiz-btn" type="button" id="dictAgainBtn">${t("flashAgain")}</button>
       <button class="quiz-close" type="button" data-close="dictOverlay">${t("close")}</button>
     </div>`;
-    $("dictAgainBtn").addEventListener("click", openDictation);
+    const dictPathUnit = dict.pathUnit;
+    $("dictAgainBtn").addEventListener("click", dictPathUnit ? function () { openPathDictation(dictPathUnit); } : openDictation);
     return;
   }
   renderDictCard();
@@ -13786,11 +13810,15 @@ function pathMigrateUnitIndex(oldIndex) {
   }
   return oldIndex;
 }
+let pathStoreCacheRaw = null;
+let pathStoreCacheObj = null;
 function loadPathStore() {
   try {
-    const o = JSON.parse(localStorage.getItem(PATH_STORE_KEY) || "{}");
+    const raw = localStorage.getItem(PATH_STORE_KEY) || "{}";
+    if (pathStoreCacheObj && raw === pathStoreCacheRaw) return pathStoreCacheObj;
+    const o = JSON.parse(raw);
     if (o && typeof o === "object") {
-      const store = { v: 2, done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
+      const store = { v: 2, done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, ex: o.ex && typeof o.ex === "object" ? o.ex : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
       if (o.v !== 2) {
         const remap = bag => {
           const out = {};
@@ -13804,13 +13832,20 @@ function loadPathStore() {
         store.xpAwarded = remap(store.xpAwarded);
         if (store.verifiedThrough >= 0) store.verifiedThrough = pathMigrateUnitIndex(store.verifiedThrough);
       }
+      pathStoreCacheRaw = raw;
+      pathStoreCacheObj = store;
       return store;
     }
   } catch (e) {}
-  return { v: 2, done: {}, xpAwarded: {}, baseline: 0, verifiedThrough: -1 };
+  return { v: 2, done: {}, xpAwarded: {}, ex: {}, baseline: 0, verifiedThrough: -1 };
 }
 function savePathStore(o) {
-  try { localStorage.setItem(PATH_STORE_KEY, JSON.stringify(o)); } catch (e) {}
+  try {
+    const raw = JSON.stringify(o);
+    localStorage.setItem(PATH_STORE_KEY, raw);
+    pathStoreCacheRaw = raw;
+    pathStoreCacheObj = o;
+  } catch (e) {}
 }
 function loadPathPending() {
   try {
@@ -13887,15 +13922,10 @@ function pathNodes() {
   const ctx = pathContext();
   const units = window.CURRICULUM && window.CURRICULUM.pathUnits ? window.CURRICULUM.pathUnits() : [];
   const xpTable = (window.CURRICULUM && window.CURRICULUM.pathXp) || {};
-  const bandUnitIdx = {};
-  const bandReadingIdx = {};
-  let dictIdx = 0;
   const nodes = [];
   units.forEach(unit => {
-    const bui = bandUnitIdx[unit.band] || 0;
-    bandUnitIdx[unit.band] = bui + 1;
-    const pool = pathConvPool(unit.band);
-    const convItem = pool.length ? pool[Math.min(bui, pool.length - 1)] : null;
+    const convEntry = pathConvAssignment()[unit.index];
+    const convItem = convEntry ? { kind: "conv", id: convEntry.conv.id, title: convTitle(convEntry.conv), generated: !!convEntry.conv.generated } : null;
     for (let slot = 0; slot < 10; slot++) {
       let type = ["words", "grammar", "conv", "matching", "flash", "reading", "writing", "speaking", "review", "exam"][slot];
       if (slot === 5 && unit.index % 2 === 1) type = "dictation";
@@ -13907,7 +13937,7 @@ function pathNodes() {
       const id = "u" + unit.index + "-" + slot;
       let fraction = 0;
       if (type === "words") {
-        fraction = pathClamp01(((ctx.learnedByVol[unit.section] || 0) - unit.unitInSection * 5) / 5);
+        fraction = pathCoverageFraction(unit, 0);
       } else if (type === "grammar") {
         const dose = unit.dose;
         if (doseDone(dose)) fraction = 1;
@@ -13919,20 +13949,19 @@ function pathNodes() {
           fraction = pathClamp01((f - (dose.dose - 1) / dose.doses) * dose.doses);
         }
       } else if (type === "conv") {
-        if (convItem) fraction = (convItem.kind === "conv" ? !!ctx.convDone[convItem.id] : ctx.storiesDone.has(convItem.id)) ? 1 : 0;
+        if (convItem && !convItem.generated) fraction = ctx.convDone[convItem.id] ? 1 : 0;
+      } else if (type === "matching") {
+        fraction = pathCoverageFraction(unit, slot);
       } else if (type === "flash") {
-        fraction = pathClamp01(((ctx.ach.flashKnown || 0) - unit.index * 5) / 5);
+        fraction = Math.max(pathCoverageFraction(unit, slot), Math.min(0.99, pathClamp01(((ctx.ach.flashKnown || 0) - unit.index * 5) / 5)));
       } else if (type === "reading") {
-        const ri = bandReadingIdx[unit.band] || 0;
-        bandReadingIdx[unit.band] = ri + 1;
-        fraction = (ctx.readingDoneByBand[unit.band] || 0) > ri ? 1 : 0;
+        fraction = 0;
       } else if (type === "dictation" || type === "listening") {
-        fraction = pathClamp01(((ctx.ach.dictCorrect || 0) - dictIdx * 5) / 5);
-        dictIdx++;
+        fraction = Math.max(pathCoverageFraction(unit, slot), Math.min(0.99, pathClamp01(((ctx.ach.dictCorrect || 0) - unit.index * 5) / 5)));
       } else if (type === "writing") {
-        fraction = pathClamp01(((ctx.ach.writingCorrect || 0) - unit.index * 3) / 3);
+        fraction = Math.min(0.99, pathClamp01(((ctx.ach.writingCorrect || 0) - unit.index * 3) / 3));
       } else if (type === "review") {
-        fraction = ctx.due === 0 && ctx.mistakes === 0 && learned.size > 0 && (ctx.learnedByVol[unit.section] || 0) > unit.unitInSection * 5 ? 1 : 0;
+        fraction = ctx.due === 0 && ctx.mistakes === 0 && learned.size > 0 && pathCoverageFraction(unit, 0) > 0 ? 1 : 0;
       } else if (type === "exam") {
         const st = ctx.quizStats["path-exam-u" + unit.index];
         if (st && (parseInt(st.total, 10) || 0) > 0) fraction = (parseInt(st.best, 10) || 0) / (parseInt(st.total, 10) || 1) >= 0.6 ? 1 : 0;
@@ -13952,7 +13981,9 @@ function pathNodes() {
   nodes.forEach(n => {
     if (n.done) n.state = "done";
     else if (current && n.id === current.id) n.state = "current";
-    else if (current && nodes.indexOf(n) < nodes.indexOf(current)) n.state = "available";
+    else if (current && n.unit.index < current.unit.index) n.state = "available";
+    else if (current && n.unit.index === current.unit.index && n.type !== "exam") n.state = "available";
+    else if (current && n.unit.index === current.unit.index && n.type === "exam" && nodes.filter(x => x.unit.index === n.unit.index && x.type !== "exam").every(x => x.done)) n.state = "available";
     else n.state = "locked";
   });
   let storeChanged = false;
@@ -14013,7 +14044,14 @@ function pathNodeTeach(node) {
     return t("pathTeachGrammar", { a: found ? (en ? found.ch.title_en : found.ch.title_fa) : "" });
   }
   if (node.type === "conv" && node.convItem) {
-    return t(node.convItem.kind === "story" ? "pathTeachStory" : "pathTeachConv", { a: node.convItem.title || "" });
+    return t("pathTeachConv", { a: node.convItem.title || "" });
+  }
+  if (node.type === "words" || node.type === "flash" || node.type === "matching" || node.type === "dictation" || node.type === "listening") {
+    const slot = node.type === "words" ? 0 : node.slot;
+    const chunk = pathChunkWords(node.unit);
+    const doneCount = Math.round(pathCoverageFraction(node.unit, slot) * chunk.length);
+    const map2 = { words: "pathTeachWords", matching: "pathTeachMatching", flash: "pathTeachFlash", dictation: "pathTeachDictation", listening: "pathTeachListening" };
+    return t(map2[node.type]) + " " + t("pathSessionInfo", { a: num(doneCount), b: num(chunk.length), c: num(pathSessionCount(node.unit)), d: num(pathSessionSize(node.unit)) });
   }
   if (node.type === "cases") {
     const map = { nominativ: "pathCaseNom", akkusativ: "pathCaseAkk", dativ: "pathCaseDat", genitiv: "pathCaseGen", drill: "pathCaseDrill" };
@@ -14071,11 +14109,9 @@ function pathCheckPending() {
   const snap = pending.snapshot || {};
   const now = pathSnapshot();
   let complete = false;
-  if (node.type === "matching") complete = now.xp > (snap.xp || 0);
-  else if (node.type === "flash") complete = now.flashKnown - (snap.flashKnown || 0) >= 5;
-  else if (node.type === "dictation" || node.type === "listening") complete = now.dictCorrect - (snap.dictCorrect || 0) >= 5;
-  else if (node.type === "writing") complete = now.writingCorrect - (snap.writingCorrect || 0) >= 3;
-  else if (node.type === "speaking" || node.type === "cases") complete = true;
+  if (node.type === "matching" || node.type === "flash" || node.type === "dictation" || node.type === "listening") complete = pathCoverageFraction(node.unit, node.slot) >= 1;
+  else if (node.type === "words") complete = pathCoverageFraction(node.unit, 0) >= 1;
+  else if (node.type === "speaking") complete = true;
   else if (node.type === "review") complete = (now.due + now.mistakes) < ((snap.due || 0) + (snap.mistakes || 0)) || (now.due === 0 && now.mistakes === 0);
   else if (node.type === "exam") {
     const st = loadQuizStats()["path-exam-u" + node.unit.index];
@@ -14088,44 +14124,65 @@ function pathCheckPending() {
   }
 }
 function buildPathExamQuestions(unit) {
-  const levelObj = LEVELS.find(l => l.number === unit.section) || LEVELS[0];
-  const slice = pathUnitWords(unit, 10);
+  const chunk = pathChunkWords(unit);
   const qs = [];
-  slice.slice(0, 5).forEach((w, idx) => {
-    const ds = pickDistractors(levelObj.words, w, x => x.f, 3, true);
+  const wordCount = Math.max(3, Math.min(6, Math.round(chunk.length / 18)));
+  pathTargetWords(unit, wordCount).forEach(w => {
+    const ds = [];
+    const seenMeaning = new Set([w.f, w.e]);
+    pathSeededShuffle(chunk.filter(x => x.d !== w.d), unit.index + "-exam-" + w.d).forEach(x => {
+      if (ds.length >= 3 || seenMeaning.has(x.f) || seenMeaning.has(x.e)) return;
+      seenMeaning.add(x.f); seenMeaning.add(x.e); ds.push(x);
+    });
     if (ds.length < 3) return;
-    const options = shuffle([w].concat(ds)).map(x => x.f);
-    qs.push({ kind: "de2fa", prompt: wordDisplay(w), options: options, correctIndex: options.indexOf(w.f), word: w, chosen: null });
+    const options = shuffle([w].concat(ds)).map(x => settings.lang === "en" ? x.e : x.f);
+    const correctText = settings.lang === "en" ? w.e : w.f;
+    qs.push({ kind: "de2fa", prompt: wordDisplay(w), options: options, correctIndex: options.indexOf(correctText), word: w, chosen: null, explain_fa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است. (English: " + w.e + ")", explain_en: "“" + wordDisplay(w) + "” means “" + w.e + "”. (Persian: " + w.f + ")" });
   });
   const found = grammarChapterById(unit.dose.chapter);
   if (found) {
     grammarQuestionsForChapter(found.lv.id, unit.dose.chapter).slice(0, 3).forEach(q => qs.push(q));
   }
-  pathSentenceItems(unit).filter(x => x.unknown.length <= 1).slice(0, 2).forEach(function (x) {
+  const reading = pathReadingData(unit);
+  reading.sentences.slice(0, 2).forEach(function (x, xi) {
     const correctText = settings.lang === "en" ? x.e : x.f;
-    const others = shuffle(pathSentenceItems(unit).filter(y => y !== x)).slice(0, 3);
+    const others = pathSeededShuffle(reading.sentences.filter(y => y !== x), unit.index + "-exam-rd-" + xi).slice(0, 3);
     const options = shuffle([correctText].concat(others.map(y => settings.lang === "en" ? y.e : y.f)));
-    qs.push({ kind: "reading", prompt: t("pathReadingQ", { a: x.d }), options: options, correctIndex: options.indexOf(correctText), word: x.word, chosen: null, explain_fa: "«" + x.d + "» یعنی «" + x.f + "».", explain_en: "“" + x.d + "” means “" + x.e + "”." });
+    const glossHint = x.unknown.map(u => { const g = pathGlossFor(u); return g ? u.raw + " = " + g.fa + " / " + g.en : ""; }).filter(Boolean).join("؛ ");
+    qs.push({ kind: "reading", prompt: t("pathReadingQ", { a: x.d }) + (glossHint ? " (" + glossHint + ")" : ""), options: options, correctIndex: options.indexOf(correctText), word: x.word, chosen: null, explain_fa: "«" + x.d + "» یعنی «" + x.f + "». (English: " + x.e + ")", explain_en: "“" + x.d + "” means “" + x.e + "”. (Persian: " + x.f + ")" });
   });
   const conv = pathConvForUnit(unit);
   if (conv) {
-    const step = conv.steps.find(st => st.choice && st.options && st.options.some(o => o.correct));
-    if (step) {
+    const stepIdx = conv.steps.findIndex(st => st.choice && st.options && st.options.some(o => o.correct));
+    if (stepIdx >= 0) {
+      const step = conv.steps[stepIdx];
       const right = step.options.find(o => o.correct);
+      const prev = stepIdx > 0 && !conv.steps[stepIdx - 1].choice ? conv.steps[stepIdx - 1] : null;
       const options = shuffle(step.options.map(o => o.d));
-      qs.push({ kind: "conv", prompt: t("pathExamConvQ"), options: options, correctIndex: options.indexOf(right.d), chosen: null, explain_fa: step.explain_fa || ("پاسخ درست: «" + right.d + "» — " + right.f), explain_en: step.explain_en || ("Correct answer: “" + right.d + "” — " + right.e) });
+      const context = prev ? " «" + prev.d + "» (" + prev.f + " / " + prev.e + ")" : "";
+      qs.push({ kind: "conv", prompt: t("pathExamConvQ") + context, options: options, correctIndex: options.indexOf(right.d), chosen: null, explain_fa: step.explain_fa || ("پاسخ درست: «" + right.d + "» — " + right.f), explain_en: step.explain_en || ("Correct answer: “" + right.d + "” — " + right.e) });
     }
   }
   if (unit.index > 0) {
-    const prevWords = pathUnitWords({ section: unit.section, unitInSection: Math.max(0, unit.unitInSection - 1), band: unit.band, index: unit.index - 1 }, 10);
-    shuffle(prevWords.slice()).slice(0, 2).forEach(function (w) {
-      const ds = pickDistractors(levelObj.words, w, x => x.f, 3, true);
-      if (ds.length < 3) return;
-      const options = shuffle([w].concat(ds)).map(x => x.f);
-      qs.push({ kind: "review", prompt: wordDisplay(w), options: options, correctIndex: options.indexOf(w.f), word: w, chosen: null });
-    });
+    const prevUnit = pathUnitsAll()[unit.index - 1];
+    if (prevUnit) {
+      pathTargetWords(prevUnit, 2).forEach(function (w) {
+        const prevChunk = pathChunkWords(prevUnit);
+        const ds = [];
+        const seenMeaning2 = new Set([w.f, w.e]);
+        pathSeededShuffle(prevChunk.filter(x => x.d !== w.d), unit.index + "-exam-prev-" + w.d).forEach(x => {
+          if (ds.length >= 3 || seenMeaning2.has(x.f) || seenMeaning2.has(x.e)) return;
+          seenMeaning2.add(x.f); seenMeaning2.add(x.e); ds.push(x);
+        });
+        if (ds.length < 3) return;
+        const correctText = settings.lang === "en" ? w.e : w.f;
+        const options = shuffle([w].concat(ds)).map(x => settings.lang === "en" ? x.e : x.f);
+        qs.push({ kind: "review", prompt: wordDisplay(w), options: options, correctIndex: options.indexOf(correctText), word: w, chosen: null, explain_fa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است. (English: " + w.e + ")", explain_en: "“" + wordDisplay(w) + "” means “" + w.e + "”. (Persian: " + w.f + ")" });
+      });
+    }
   }
-  return shuffle(qs).slice(0, 12);
+  const cap = Math.max(10, Math.min(14, Math.round(chunk.length / 8) + 4));
+  return shuffle(qs).slice(0, cap);
 }
 function startPathExam(unit, gateThrough) {
   const qs = buildPathExamQuestions(unit);
@@ -14138,13 +14195,18 @@ function startPathExam(unit, gateThrough) {
   });
   startQuiz({ id: "path-exam-u" + unit.index, title: t("pathTypeExam") + " — " + t("pathUnit", { a: num(unit.index + 1) }), questions: qs }, undefined, true);
 }
+let pathChunkCache = {};
 function pathLessonWords(unit) {
+  const cacheKey = unit.section + "-" + unit.unitInSection + "-" + (unit.unitsInSection || 1);
+  if (pathChunkCache[cacheKey]) return pathChunkCache[cacheKey];
   const levelObj = LEVELS.find(l => l.number === unit.section) || LEVELS[0];
   const ordered = coreOrderedWords(levelObj.words);
   const unitsInSection = unit.unitsInSection || 1;
   const start = Math.floor(unit.unitInSection * ordered.length / unitsInSection);
   const end = Math.floor((unit.unitInSection + 1) * ordered.length / unitsInSection);
-  return ordered.slice(start, end);
+  const chunk = ordered.slice(start, end);
+  pathChunkCache[cacheKey] = chunk;
+  return chunk;
 }
 function pathUnitWords(unit, count) {
   const chunk = pathLessonWords(unit);
@@ -14162,7 +14224,8 @@ function openPathFlashcards(unit) {
   recordLastView("flash");
   $("flashOverlay").hidden = false;
   closeSidebar();
-  beginFlashcards(pathUnitWords(unit, 10), function () { openPathFlashcards(unit); });
+  beginFlashcards(pathNextSessionWords(unit, 4), function () { openPathFlashcards(unit); });
+  if (typeof flash !== "undefined" && flash) flash.pathUnit = unit;
 }
 function openPathDictation(unit) {
   navPush("dictation", navHide("dictOverlay"));
@@ -14172,7 +14235,8 @@ function openPathDictation(unit) {
   recordLastView("dict");
   $("dictOverlay").hidden = false;
   closeSidebar();
-  dict = { words: shuffle(pathUnitWords(unit, 10).slice()), index: 0, correct: 0, revealed: 0, answered: false };
+  const slot = unit.index % 2 === 1 ? 5 : 7;
+  dict = { words: shuffle(pathNextSessionWords(unit, slot).slice()), index: 0, correct: 0, revealed: 0, answered: false, pathUnit: unit, pathSlot: slot };
   renderDictCard();
 }
 function openPathWriting(unit) {
@@ -14189,58 +14253,664 @@ function openPathWriting(unit) {
   closeSidebar();
   startWriting();
 }
-const PATH_FUNCTION_WORDS = new Set("der die das den dem des ein eine einen einem einer eines ich du er sie es wir ihr mein meine dein deine sein seine ihr ihre unser euer ist sind bin bist seid war waren habe hast hat haben habt wird werden kann kannst können muss musst müssen will willst wollen möchte möchten und oder aber denn weil dass wenn als auch nicht kein keine keinein ja nein bitte danke hallo guten morgen tag abend nacht auf in im am an ans bei mit nach von zu zur zum vor hinter über unter neben zwischen für gegen ohne um durch aus seit bis wie wo was wer wen wem wessen warum wann welche welcher welchem sehr viel wenig mehr noch schon nur immer heute morgen gestern hier dort da jetzt dann so zuhause".split(" "));
-let pathWordLookupCache = null;
-function pathWordLookup() {
-  if (pathWordLookupCache) return pathWordLookupCache;
-  const map = {};
-  LEVELS.forEach(l => l.words.forEach(w => { const k = String(w.d || "").toLowerCase(); if (k && !map[k]) map[k] = w; }));
-  pathWordLookupCache = map;
-  return map;
+const PATH_BAND_ORDER = ["a1", "a2", "b1", "b2", "c1"];
+const PATH_NAMES = new Set("amir lara berlin münchen hamburg köln frankfurt stuttgart düsseldorf leipzig dresden hannover nürnberg wien zürich deutschland österreich schweiz europa iran teheran persien whatsapp instagram google youtube facebook".split(" "));
+const PATH_FRAME_GLOSS = {
+  "wort": ["واژه", "word"], "wörter": ["واژه‌ها", "words"], "verb": ["فعل", "verb"],
+  "lernen": ["یاد گرفتن", "to learn"], "lerne": ["یاد می‌گیرم", "I learn"], "lernst": ["یاد می‌گیری", "you learn"],
+  "lernt": ["یاد می‌گیرد", "learns"], "kennen": ["شناختن", "to know"], "kenne": ["می‌شناسم", "I know"],
+  "kennst": ["می‌شناسی", "you know"], "wichtig": ["مهم", "important"], "wichtiges": ["مهم", "important"],
+  "neu": ["تازه", "new"], "neue": ["تازه", "new"], "gut": ["خوب", "good"], "genau": ["دقیقاً", "exactly"],
+  "bedeutet": ["معنی می‌دهد", "means"], "lektion": ["درسنامه", "lesson"], "heute": ["امروز", "today"],
+  "morgen": ["فردا", "tomorrow"], "weiter": ["ادامه", "further"], "viel": ["زیاد", "a lot"],
+  "kann": ["می‌توانم", "I can"], "kannst": ["می‌توانی", "you can"], "richtig": ["درست", "correct"],
+  "beispiel": ["مثال", "example"], "satz": ["جمله", "sentence"], "frage": ["سؤال", "question"],
+  "antwort": ["پاسخ", "answer"], "zusammen": ["با هم", "together"], "diese": ["این", "this"],
+  "dieser": ["این", "this"], "aus": ["از", "from"], "ist": ["است", "is"], "sind": ["هستند", "are"],
+  "das": ["این/آن", "the/that"], "ein": ["یک", "a"], "eine": ["یک", "a"], "kein": ["هیچ", "no"],
+  "keine": ["هیچ", "no"], "ich": ["من", "I"], "du": ["تو", "you"], "wir": ["ما", "we"],
+  "es": ["آن", "it"], "ja": ["بله", "yes"], "nein": ["نه", "no"], "und": ["و", "and"],
+  "aber": ["اما", "but"], "auch": ["هم", "also"], "sehr": ["خیلی", "very"], "was": ["چه", "what"],
+  "wie": ["چطور", "how"], "hallo": ["سلام", "hello"], "danke": ["ممنون", "thank you"],
+  "weil": ["چون", "because"], "gestern": ["دیروز", "yesterday"], "habe": ["دارم", "I have"],
+  "gelernt": ["یاد گرفته‌ام", "learned"], "oft": ["اغلب", "often"], "gern": ["با میل", "gladly"],
+  "der": ["حرف تعریف مذکر", "the (masculine)"], "die": ["حرف تعریف مؤنث", "the (feminine)"],
+  "den": ["حرف تعریف مفعولی مذکر", "the (masculine accusative)"],
+  "weiß": ["می‌دانم", "I know"], "alltag": ["زندگی روزمره", "everyday life"],
+  "erklären": ["توضیح دادن", "to explain"], "würdest": ["می‌توانستی", "would you"],
+  "geben": ["دادن", "to give"]
+};
+let pathScopeCache = null;
+let pathManifestCache = {};
+let pathConvAssignCache = null;
+function pathNormTok(s) {
+  return String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/[^a-zäöü0-9-]/g, "");
+}
+function pathFoldTok(s) {
+  return pathNormTok(s).replace(/äu/g, "au").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u");
 }
 function pathTokens(s) {
   return String(s || "").toLowerCase().replace(/[.,!?;:„“"»«()\[\]]/g, " ").split(/\s+/).filter(Boolean);
 }
+function pathRawTokens(s) {
+  const out = [];
+  const re = /[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*|\d+(?:[.,]\d+)?/g;
+  let m;
+  let idx = 0;
+  while ((m = re.exec(String(s || ""))) !== null) {
+    out.push({ raw: m[0], norm: pathNormTok(m[0]), initial: idx === 0 });
+    idx++;
+  }
+  return out;
+}
+function pathHash(s) {
+  let h = 2166136261;
+  const str = String(s || "");
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function pathSeededShuffle(arr, seed) {
+  const out = arr.slice();
+  let h = pathHash(seed) || 1;
+  for (let i = out.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+    const j = h % (i + 1);
+    const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+  }
+  return out;
+}
+function pathChapterLesson(chapter) {
+  const doses = (window.CURRICULUM && window.CURRICULUM.doses) ? window.CURRICULUM.doses() : [];
+  const found = doses.find(d => d.chapter === chapter);
+  return found ? found.index : 116;
+}
+function pathUnitsAll() {
+  return (window.CURRICULUM && window.CURRICULUM.pathUnits) ? window.CURRICULUM.pathUnits() : [];
+}
+function pathChunkWords(unit) { return pathLessonWords(unit); }
+function pathSessionSize(unit) {
+  const n = pathChunkWords(unit).length;
+  return Math.max(8, Math.min(16, Math.round(n / 6)));
+}
+function pathSessionCount(unit) {
+  return Math.ceil(pathChunkWords(unit).length / pathSessionSize(unit));
+}
+function pathExercisedSet(unit, slot) {
+  const store = loadPathStore();
+  const list = (store.ex && store.ex["u" + unit.index + "-" + slot]) || [];
+  return new Set(list);
+}
+function pathMarkExercised(unit, slot, words) {
+  if (!unit || !words || !words.length) return;
+  const store = loadPathStore();
+  if (!store.ex) store.ex = {};
+  const key = "u" + unit.index + "-" + slot;
+  const set = new Set(store.ex[key] || []);
+  words.forEach(w => set.add(typeof w === "string" ? w : w.d));
+  store.ex[key] = Array.from(set);
+  savePathStore(store);
+}
+function pathNextSessionWords(unit, slot, count) {
+  const chunk = pathChunkWords(unit);
+  const size = count || pathSessionSize(unit);
+  if (slot === 0) {
+    const fresh = chunk.filter(w => !learned.has(w.d));
+    return (fresh.length ? fresh : chunk).slice(0, size);
+  }
+  const done = pathExercisedSet(unit, slot);
+  const fresh = chunk.filter(w => !done.has(w.d));
+  return (fresh.length ? fresh : chunk).slice(0, size);
+}
+function pathCoverageFraction(unit, slot) {
+  const chunk = pathChunkWords(unit);
+  if (!chunk.length) return 0;
+  if (slot === 0) return pathClamp01(chunk.filter(w => learned.has(w.d)).length / chunk.length);
+  const done = pathExercisedSet(unit, slot);
+  return pathClamp01(chunk.filter(w => done.has(w.d)).length / chunk.length);
+}
+function pathVerbForms(w, lesson, add) {
+  const d = String(w.d || "").trim();
+  const inflect = (typeof window !== "undefined" && window.INFLECT_VERBS) ? window.INFLECT_VERBS[d] : null;
+  const pastLesson = Math.max(lesson, pathChapterLesson("g18"));
+  if (inflect && inflect.forms) {
+    Object.keys(inflect.forms).forEach(k => {
+      const form = inflect.forms[k];
+      if (typeof form !== "string") return;
+      add(form, (k === "prat" || k === "part2") ? pastLesson : lesson, w);
+    });
+    if (inflect.sepPart) add(inflect.sepPart, lesson, w);
+    return;
+  }
+  let base = d;
+  if (base.indexOf("sich ") === 0) { add("sich", Math.max(lesson, pathChapterLesson("g14")), w); base = base.slice(5); }
+  const prefixes = ["zurück", "zusammen", "vorbei", "weiter", "fern", "los", "weg", "ab", "an", "auf", "aus", "bei", "ein", "mit", "nach", "vor", "zu", "um", "über", "unter", "durch", "wieder"];
+  let prefix = "";
+  for (const p of prefixes) {
+    if (base.indexOf(p) === 0 && base.length > p.length + 3 && /(en|n)$/.test(base.slice(p.length))) { prefix = p; base = base.slice(p.length); break; }
+  }
+  const stem = base.replace(/(en|n)$/, "");
+  if (stem.length < 2) return;
+  const eIns = /[td]$/.test(stem) ? "e" : "";
+  const sibil = /[sßxz]$/.test(stem);
+  [stem + "e", stem + (sibil ? "t" : eIns + "st"), stem + eIns + "t", stem + "en", stem + eIns + "t", base].forEach(f => add(f, lesson, w));
+  if (prefix) add(prefix, lesson, w);
+  const part2 = /ieren$/.test(base) ? stem + "t" : (prefix ? prefix + "ge" + stem + eIns + "t" : "ge" + stem + eIns + "t");
+  add(part2, pastLesson, w);
+  add(stem + eIns + "te", pastLesson, w);
+  add(stem + eIns + "ten", pastLesson, w);
+}
+function pathBuildScope() {
+  if (pathScopeCache) return pathScopeCache;
+  const units = pathUnitsAll();
+  const formMap = new Map();
+  const foldMap = new Map();
+  const wordLesson = new Map();
+  const add = (form, lesson, word) => {
+    pathRawTokens(form).forEach(tok => {
+      const key = tok.norm;
+      if (!key || /^\d+$/.test(key)) return;
+      const prev = formMap.get(key);
+      if (!prev || lesson < prev.lesson) formMap.set(key, { lesson: lesson, word: word || null });
+      const fk = pathFoldTok(key);
+      const fprev = foldMap.get(fk);
+      if (!fprev || lesson < fprev.lesson) foldMap.set(fk, { lesson: lesson, word: word || null });
+    });
+  };
+  const gate = (words, lesson) => words.split(" ").forEach(x => add(x, lesson, null));
+  gate("der die das ein eine ich du er sie es wir ihr sie ist bin bist sind und oder aber denn nicht kein keine keinein ja nein bitte danke hallo tschüss in an auf mit von zu aus bei nach vor hinter über unter neben zwischen für gegen ohne um durch seit bis im am ans ins vom zum zur beim wie wo was wer wann warum welche welcher welchem heute morgen gestern jetzt hier dort da sehr auch nur schon noch immer oft viel wenig mehr wieder zusammen allein mein meine meinen meinem meiner meines dein deine deinen deinem deiner deines sein seine seinen seinem seiner seines ihre ihren ihrem ihrer ihres unser unsere unseren unserem euer eure euren eurem dieser diese dieses diesen diesem jeder jede jedes alle alles man etwas nichts nie niemand jemand doch mal so als dann deshalb zuerst danach später früher bald gleich sofort wirklich vielleicht leider gern gerne lieber fast kaum besonders eigentlich natürlich klar genau stimmt man", 0);
+  gate("habe hast hat haben habt", 0);
+  gate("den einen keinen mich dich ihn uns euch", pathChapterLesson("g07"));
+  gate("dem einem keinem mir dir ihm ihnen", pathChapterLesson("g08"));
+  gate("des eines keines dessen deren", pathChapterLesson("g09"));
+  gate("kann kannst können könnt muss musst müssen müsst will willst wollen wollt darf darfst dürfen dürft soll sollst sollen sollt möchte möchtest möchten möchtet mag magst mögen", pathChapterLesson("g12"));
+  gate("sich", pathChapterLesson("g14"));
+  gate("war warst waren wart hatte hattest hatten hattet", pathChapterLesson("g18"));
+  gate("weil dass wenn obwohl damit ob während bevor nachdem seitdem falls sofern", pathChapterLesson("g22"));
+  gate("würde würdest würden wärt wäre wärst wären hätte hättest hätten könnte könntest könnten müsste müsstest müssten wollte wolltest wollten dürfte dürftest dürften sollte solltest sollten", pathChapterLesson("g25"));
+  gate("sei seien wäre", pathChapterLesson("g26"));
+  gate("werde wirst wird werden werdet", pathChapterLesson("g19"));
+  gate("wurde wurdest wurden wurdet worden", pathChapterLesson("g21"));
+  gate("je desto sowohl als auch entweder weder noch zwar", pathChapterLesson("g38"));
+  units.forEach(unit => {
+    pathChunkWords(unit).forEach(w => {
+      const lesson = unit.index;
+      if (!wordLesson.has(w.d)) wordLesson.set(w.d, lesson);
+      add(w.d, lesson, w);
+      const toks = pathRawTokens(w.d);
+      const last = toks.length ? toks[toks.length - 1].raw : w.d;
+      if (w.a) {
+        let plural = "";
+        const p = String(w.p || "").trim();
+        if (p) {
+          if (p.charAt(0) === "-") plural = last + p.slice(1);
+          else plural = p;
+          add(plural, lesson, w);
+          if (!/[ns]$/.test(pathNormTok(plural))) add(plural + "n", lesson, w);
+        }
+        if (w.a === "der" || w.a === "das") { add(last + "s", lesson, w); add(last + "es", lesson, w); }
+        if (w.a === "der" && /e$/.test(last)) add(last + "n", lesson, w);
+        if (w.a === "der" && /(ent|ant|ist|oge|at)$/.test(pathNormTok(last))) { add(last + "en", lesson, w); add(last + "n", lesson, w); }
+      } else if (w.t === "فعل") {
+        pathVerbForms(w, lesson, add);
+      } else if (w.t === "صفت") {
+        const base = pathNormTok(last);
+        ["e", "en", "em", "er", "es"].forEach(end => add(base + end, lesson, w));
+        const compLesson = Math.max(lesson, pathChapterLesson("g29"));
+        add(base + "er", compLesson, w);
+        add(base + "sten", compLesson, w);
+        add(base + "ste", compLesson, w);
+      }
+    });
+  });
+  pathScopeCache = { formMap: formMap, foldMap: foldMap, wordLesson: wordLesson, units: units };
+  return pathScopeCache;
+}
+function pathTokenInfo(tok) {
+  const scope = pathBuildScope();
+  const norm = tok.norm;
+  if (/^\d+$/.test(norm)) return { lesson: 0, word: null, kind: "number" };
+  if (PATH_NAMES.has(norm)) return { lesson: 0, word: null, kind: "name" };
+  const exact = scope.formMap.get(norm);
+  if (exact) return { lesson: exact.lesson, word: exact.word, kind: "form" };
+  const folded = scope.foldMap.get(pathFoldTok(norm));
+  if (folded && pathFoldTok(norm) !== norm) return { lesson: folded.lesson, word: folded.word, kind: "fold" };
+  const endings = ["ernen", "ern", "enen", "en", "em", "er", "es", "est", "et", "st", "e", "n", "s", "t"];
+  for (const end of endings) {
+    if (norm.length > end.length + 2 && norm.slice(-end.length) === end) {
+      const stem = norm.slice(0, -end.length);
+      const hit = scope.formMap.get(stem) || scope.formMap.get(stem + "en") || scope.formMap.get(stem + "e") || scope.foldMap.get(pathFoldTok(stem));
+      if (hit) return { lesson: hit.lesson, word: hit.word, kind: "stem" };
+    }
+  }
+  if (norm.length >= 8) {
+    for (let cut = 3; cut <= norm.length - 4; cut++) {
+      const suffix = norm.slice(cut);
+      const hit = scope.formMap.get(suffix);
+      if (hit && hit.word && hit.word.a) return { lesson: hit.lesson, word: hit.word, kind: "compound" };
+    }
+  }
+  return null;
+}
+function pathAnalyzeText(text) {
+  return pathRawTokens(text).map(tok => {
+    const info = pathTokenInfo(tok);
+    return { raw: tok.raw, norm: tok.norm, initial: tok.initial, lesson: info ? info.lesson : Infinity, word: info ? info.word : null, kind: info ? info.kind : "unknown" };
+  });
+}
+function pathUnknownFor(unit, text) {
+  const seen = new Set();
+  const out = [];
+  pathAnalyzeText(text).forEach(tok => {
+    if (tok.lesson <= unit.index || seen.has(tok.norm)) return;
+    seen.add(tok.norm);
+    out.push({ tok: tok.norm, raw: tok.raw, word: tok.word, lesson: tok.lesson });
+  });
+  return out;
+}
 function pathScopeWords(unit) {
   const out = [];
-  LEVELS.forEach(l => {
-    if (l.number < unit.section) out.push.apply(out, coreOrderedWords(l.words));
-    else if (l.number === unit.section) out.push.apply(out, coreOrderedWords(l.words).slice(0, Math.floor((unit.unitInSection + 1) * l.words.length / (unit.unitsInSection || 1))));
-  });
+  pathUnitsAll().forEach(u => { if (u.index <= unit.index) out.push.apply(out, pathChunkWords(u)); });
   return out;
 }
 function pathScopeSet(unit) {
-  const set = new Set(PATH_FUNCTION_WORDS);
-  pathScopeWords(unit).forEach(w => pathTokens(w.d).forEach(tok => set.add(tok)));
-  learned.forEach(d => pathTokens(d).forEach(tok => set.add(tok)));
+  const set = new Set();
+  pathScopeWords(unit).forEach(w => pathTokens(w.d).forEach(tok => set.add(pathNormTok(tok))));
   return set;
 }
-function pathUnknownTokens(unit, text) {
-  const scope = pathScopeSet(unit);
-  const lookup = pathWordLookup();
-  const seen = new Set();
-  const out = [];
-  pathTokens(text).forEach(tok => {
-    if (scope.has(tok) || seen.has(tok) || /^\d+$/.test(tok)) return;
-    seen.add(tok);
-    out.push({ tok: tok, word: lookup[tok] || null });
-  });
+function pathUnknownTokens(unit, text) { return pathUnknownFor(unit, text); }
+function pathGlossFor(unknown) {
+  if (unknown.word && unknown.word.f && unknown.word.e) {
+    return { tok: unknown.tok, raw: unknown.raw, word: unknown.word, fa: unknown.word.f, en: unknown.word.e };
+  }
+  const frame = PATH_FRAME_GLOSS[unknown.tok];
+  if (frame) return { tok: unknown.tok, raw: unknown.raw, word: null, fa: frame[0], en: frame[1] };
+  return null;
+}
+function pathCleanMeaning(s, lang) {
+  let out = String(s || "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  out = out.split(lang === "en" ? /[;,/]/ : /[؛،\/]/)[0].trim();
+  if (lang === "en") out = out.replace(/^to\s+/i, "").replace(/^(the|a|an)\s+/i, "");
   return out;
+}
+function pathCap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function pathAccArticle(a) { return a === "der" ? "den" : a; }
+function pathTargetWords(unit, count) {
+  const chunk = pathChunkWords(unit).filter(w => w.d && w.d.length <= 24 && !/[()/]/.test(w.d) && pathRawTokens(w.d).length <= 2);
+  const want = count || Math.max(5, Math.min(10, 5 + Math.floor((pathChunkWords(unit).length - 54) / 18) + (unit.section >= 7 ? 1 : 0)));
+  const out = [];
+  const seen = new Set();
+  for (let i = 0; i < want; i++) {
+    let pos = Math.floor((i + 0.5) * chunk.length / want);
+    let guard = 0;
+    while (pos < chunk.length && seen.has(chunk[pos].d) && guard < chunk.length) { pos = (pos + 1) % chunk.length; guard++; }
+    if (chunk[pos] && !seen.has(chunk[pos].d)) { seen.add(chunk[pos].d); out.push(chunk[pos]); }
+  }
+  return out;
+}
+function pathTemplateLine(w, variant, unit) {
+  const fa = pathCleanMeaning(w.f, "fa");
+  const en = pathCleanMeaning(w.e, "en");
+  const v = variant % 4;
+  if (w.a) {
+    const art = w.a;
+    const acc = pathAccArticle(art);
+    if (v === 0) return { q: { d: "Was ist das?", f: "این چیه؟", e: "What is this?" }, a: { d: "Das ist " + art + " " + w.d + ".", f: "این «" + fa + "» است.", e: "This is the " + en + "." } };
+    if (v === 1) return { q: { d: "Kennst du " + acc + " " + w.d + "?", f: "«" + fa + "» را می‌شناسی؟", e: "Do you know the " + en + "?" }, a: { d: "Ja, ich kenne " + acc + " " + w.d + " gut.", f: "بله، «" + fa + "» را خوب می‌شناسم.", e: "Yes, I know the " + en + " well." } };
+    if (v === 2) {
+      if (unit && unit.section >= 5) return { q: { d: "Ist " + art + " " + w.d + " wichtig?", f: "آیا «" + fa + "» مهم است؟", e: "Is the " + en + " important?" }, a: { d: "Ja, weil " + art + " " + w.d + " im Alltag wichtig ist.", f: "بله، چون «" + fa + "» در زندگی روزمره مهم است.", e: "Yes, because the " + en + " is important in everyday life." } };
+      return { q: { d: "Ist " + art + " " + w.d + " wichtig?", f: "آیا «" + fa + "» مهم است؟", e: "Is the " + en + " important?" }, a: { d: "Ja, " + art + " " + w.d + " ist sehr wichtig.", f: "بله، «" + fa + "» خیلی مهم است.", e: "Yes, the " + en + " is very important." } };
+    }
+    if (unit && unit.section >= 9) return { q: { d: "Wie würdest du " + acc + " " + w.d + " erklären?", f: "«" + fa + "» را چطور توضیح می‌دهی؟", e: "How would you explain the " + en + "?" }, a: { d: pathCap(art) + " " + w.d + " ist ein wichtiges Wort dieser Lektion.", f: "«" + fa + "» یک واژه مهم این درسنامه است.", e: "The " + en + " is an important word of this lesson." } };
+    return { q: { d: "Was bedeutet " + art + " " + w.d + " genau?", f: "«" + fa + "» دقیقاً یعنی چه؟", e: "What does the " + en + " mean exactly?" }, a: { d: pathCap(art) + " " + w.d + " ist ein wichtiges Wort. Wir lernen es heute.", f: "«" + fa + "» یک واژه مهم است. امروز آن را یاد می‌گیریم.", e: "The " + en + " is an important word. We are learning it today." } };
+  }
+  if (w.t === "فعل") {
+    if (v === 0 || v === 2) {
+      if (unit && unit.section >= 7) return { q: { d: "Kannst du " + w.d + " und ein Beispiel geben?", f: "فعل «" + fa + "» را بلدی و می‌توانی مثال بزنی؟", e: "Can you " + en + " and give an example?" }, a: { d: "Ja, ich kann " + w.d + ". Das Beispiel ist gut.", f: "بله، فعل «" + fa + "» را بلدم. مثال خوب است.", e: "Yes, I can " + en + ". The example is good." } };
+      return { q: { d: "Kannst du " + w.d + "?", f: "فعل «" + fa + "» را بلدی؟", e: "Can you " + en + "?" }, a: { d: "Ja, ich kann " + w.d + ".", f: "بله، فعل «" + fa + "» را بلدم.", e: "Yes, I can " + en + "." } };
+    }
+    return { q: { d: "Lernst du heute das Verb „" + w.d + "“?", f: "امروز فعل «" + fa + "» را یاد می‌گیری؟", e: "Are you learning the verb “" + en + "” today?" }, a: { d: "Ja, ich lerne es heute. Es ist wichtig.", f: "بله، امروز آن را یاد می‌گیرم. مهم است.", e: "Yes, I am learning it today. It is important." } };
+  }
+  if (w.t === "صفت") {
+    if (v === 0 || v === 2) return { q: { d: "Ist das " + w.d + "?", f: "آیا این «" + fa + "» است؟", e: "Is this " + en + "?" }, a: { d: "Ja, das ist " + w.d + ".", f: "بله، این «" + fa + "» است.", e: "Yes, this is " + en + "." } };
+    return { q: { d: "Kennst du das Wort „" + w.d + "“?", f: "واژه «" + fa + "» را می‌شناسی؟", e: "Do you know the word “" + en + "”?" }, a: { d: "Ja, ich kenne es gut. Es ist wichtig.", f: "بله، آن را خوب می‌شناسم. مهم است.", e: "Yes, I know it well. It is important." } };
+  }
+  return { q: { d: "Kennst du das Wort „" + w.d + "“?", f: "واژه «" + fa + "» را می‌شناسی؟", e: "Do you know the word “" + en + "”?" }, a: { d: "Ja, ich kenne es gut.", f: "بله، آن را خوب می‌شناسم.", e: "Yes, I know it well." } };
+}
+function pathGeneratedSentence(w, variant, unit) {
+  const line = pathTemplateLine(w, variant, unit || null);
+  return { d: line.a.d, f: line.a.f, e: line.a.e, fp: "", word: w, generated: true };
 }
 function pathSentenceItems(unit) {
   const items = [];
   const seen = new Set();
-  pathUnitWords(unit, 40).forEach(w => {
+  pathChunkWords(unit).forEach(w => {
     const list = (typeof EXAMPLES !== "undefined" && EXAMPLES && EXAMPLES[w.d]) || [];
     list.forEach(x => {
       const key = normWrite(x.d);
-      if (!x.d || seen.has(key)) return;
+      if (!x.d || !x.f || !x.e || seen.has(key)) return;
       seen.add(key);
-      const unknown = pathUnknownTokens(unit, x.d);
-      items.push({ d: x.d, f: x.f, e: x.e, fp: x.fp || "", word: w, unknown: unknown, len: pathTokens(x.d).length });
+      const toks = pathAnalyzeText(x.d);
+      const unknown = pathUnknownFor(unit, x.d);
+      const hitsChunk = toks.some(tok => tok.word && tok.word.d === w.d);
+      items.push({ d: x.d, f: x.f, e: x.e, fp: x.fp || "", word: w, unknown: unknown, len: toks.length, hitsChunk: hitsChunk, generated: false });
     });
   });
-  return items.sort((a, b) => (a.unknown.length - b.unknown.length) || (a.len - b.len));
+  return items.sort((a, b) => (a.unknown.length - b.unknown.length) || (a.len - b.len) || (pathHash(unit.index + a.d) - pathHash(unit.index + b.d)));
+}
+function pathConvAnalysis(conv) {
+  if (conv._pathAnalysis) return conv._pathAnalysis;
+  let tokens = 0;
+  const toks = [];
+  conv.steps.forEach(s => {
+    const texts = s.choice ? s.options.map(o => o.d) : [s.d];
+    texts.forEach(tx => {
+      pathAnalyzeText(tx).forEach(tok => { tokens++; toks.push(tok); });
+    });
+  });
+  conv._pathAnalysis = { tokens: tokens, toks: toks };
+  return conv._pathAnalysis;
+}
+function pathConvFit(unit, conv) {
+  const bandIdx = PATH_BAND_ORDER.indexOf(unit.band);
+  const convBandIdx = PATH_BAND_ORDER.indexOf(conv.level);
+  if (convBandIdx < 0 || convBandIdx > bandIdx) return null;
+  const maxSteps = unit.band === "a1" || unit.band === "a2" ? 12 : unit.band === "b1" ? 14 : 16;
+  if (conv.steps.length > maxSteps) return null;
+  const chunkSet = new Set(pathChunkWords(unit).map(w => w.d));
+  const analysis = pathConvAnalysis(conv);
+  const unknownSeen = new Set();
+  const unknown = [];
+  const hits = new Set();
+  analysis.toks.forEach(tok => {
+    if (tok.word && chunkSet.has(tok.word.d)) hits.add(tok.word.d);
+    if (tok.lesson > unit.index && !unknownSeen.has(tok.norm)) {
+      unknownSeen.add(tok.norm);
+      unknown.push({ tok: tok.norm, raw: tok.raw, word: tok.word, lesson: tok.lesson });
+    }
+  });
+  const ratio = analysis.tokens ? unknown.length / analysis.tokens : 1;
+  const glossable = unknown.every(u => !!pathGlossFor(u));
+  if (!glossable || unknown.length > 3 || ratio > 0.03 || hits.size < 3) return null;
+  return { conv: conv, unknown: unknown, ratio: ratio, hits: Array.from(hits), score: hits.size * 10 - unknown.length * 3 - ratio * 100 };
+}
+function pathGeneratedConversation(unit) {
+  const targets = pathTargetWords(unit);
+  const names = (window.CURRICULUM && window.CURRICULUM.lessonNames) || [];
+  const pair = names[unit.index] || ["", ""];
+  const steps = [];
+  const push = (sp, line) => steps.push({ sp: sp, d: line.d, f: line.f, e: line.e, i: "", fp: "" });
+  push("amir", { d: "Hallo, Lara!", f: "سلام لارا!", e: "Hello, Lara!" });
+  push("lara", { d: "Hallo, Amir! Was lernen wir heute?", f: "سلام امیر! امروز چه یاد می‌گیریم؟", e: "Hello, Amir! What are we learning today?" });
+  push("amir", { d: "Heute lernen wir neue Wörter aus dieser Lektion.", f: "امروز واژه‌های تازه‌ای از این درسنامه یاد می‌گیریم.", e: "Today we are learning new words from this lesson." });
+  const choiceAt = new Set([1, Math.min(4, targets.length - 1)]);
+  targets.forEach((w, i) => {
+    const asker = i % 2 === 0 ? "lara" : "amir";
+    const answerer = asker === "lara" ? "amir" : "lara";
+    const line = pathTemplateLine(w, i + unit.index, unit);
+    push(asker, line.q);
+    if (choiceAt.has(i) && targets.length >= 3) {
+      const other = targets[(i + 2) % targets.length];
+      const fa = pathCleanMeaning(w.f, "fa");
+      const en = pathCleanMeaning(w.e, "en");
+      const options = [{ d: line.a.d, f: line.a.f, e: line.a.e, i: "", fp: "", correct: true }];
+      if (w.a) {
+        const wrongArt = ["der", "die", "das"].find(a => a !== w.a && a !== pathAccArticle(w.a)) || "die";
+        options.push({ d: "Das ist " + wrongArt + " " + w.d + ".", f: "این «" + fa + "» است. (حرف تعریف نادرست)", e: "This is the " + en + ". (wrong article)", i: "", fp: "", correct: false });
+        options.push({ d: "Das ist " + (w.a === "die" ? "keine" : "kein") + " " + w.d + ".", f: "این «" + fa + "» نیست.", e: "This is not the " + en + ".", i: "", fp: "", correct: false });
+      } else {
+        const otherLine = pathTemplateLine(other, i + unit.index, unit);
+        options.push({ d: otherLine.a.d, f: otherLine.a.f, e: otherLine.a.e, i: "", fp: "", correct: false });
+        options.push({ d: "Nein, ich kenne es nicht.", f: "نه، آن را نمی‌شناسم.", e: "No, I do not know it.", i: "", fp: "", correct: false });
+      }
+      if (other && other.d !== w.d) {
+        const otherLine = pathTemplateLine(other, i + unit.index + 1, unit);
+        if (!options.some(o => o.d === otherLine.a.d)) options.push({ d: otherLine.a.d, f: otherLine.a.f, e: otherLine.a.e, i: "", fp: "", correct: false });
+      }
+      const seenOpt = new Set();
+      for (let oi = 0; oi < options.length; oi++) {
+        if (seenOpt.has(options[oi].d)) { options.splice(oi, 1); oi--; }
+        else seenOpt.add(options[oi].d);
+      }
+      if (options.length < 3) options.push({ d: "Ich weiß es nicht.", f: "نمی‌دانم.", e: "I do not know.", i: "", fp: "", correct: false });
+      steps.push({
+        sp: answerer, choice: true, options: options,
+        explain_fa: "پاسخ درست «" + line.a.d + "» است؛ یعنی «" + line.a.f + "» واژه این درسنامه «" + wordDisplay(w) + "» به معنای «" + w.f + "» است.",
+        explain_en: "The correct reply is “" + line.a.d + "”, meaning “" + line.a.e + "” The lesson word “" + wordDisplay(w) + "” means “" + w.e + "”."
+      });
+    } else {
+      push(answerer, line.a);
+    }
+  });
+  push("amir", { d: "Gut! Wir lernen heute viel zusammen.", f: "خوب است! امروز با هم زیاد یاد می‌گیریم.", e: "Good! We are learning a lot together today." });
+  push("lara", { d: "Ja, und morgen lernen wir weiter. Danke, Amir!", f: "بله، و فردا ادامه می‌دهیم. ممنون امیر!", e: "Yes, and tomorrow we will continue learning. Thank you, Amir!" });
+  return {
+    id: "pathconv-u" + unit.index,
+    level: unit.band,
+    topic: "path",
+    generated: true,
+    unitIndex: unit.index,
+    targetWords: targets.map(w => w.d),
+    title_fa: "گفتگوی درسنامه " + (unit.index + 1) + " – " + (pair[0] || ""),
+    title_en: "Lesson " + (unit.index + 1) + " conversation – " + (pair[1] || ""),
+    lesson_fa: "این گفتگو فقط با واژه‌های همین درسنامه و درس‌های قبل ساخته شده است؛ ترجمه فارسی و انگلیسی هر جمله زیر آن آمده است.",
+    lesson_en: "This conversation is built only from words of this lesson and earlier lessons; the Persian and English translation of every line is shown below it.",
+    steps: steps
+  };
+}
+function pathConvAssignment() {
+  if (pathConvAssignCache) return pathConvAssignCache;
+  const used = new Set();
+  const assign = {};
+  pathUnitsAll().forEach(unit => {
+    let best = null;
+    CONVERSATIONS.forEach(conv => {
+      if (used.has(conv.id)) return;
+      const fit = pathConvFit(unit, conv);
+      if (fit && (!best || fit.score > best.score)) best = fit;
+    });
+    if (best) {
+      used.add(best.conv.id);
+      assign[unit.index] = { kind: "reused", conv: best.conv, unknown: best.unknown, hits: best.hits, ratio: best.ratio };
+    } else {
+      assign[unit.index] = { kind: "generated", conv: pathGeneratedConversation(unit), unknown: [], hits: pathTargetWords(unit).map(w => w.d), ratio: 0 };
+    }
+  });
+  pathConvAssignCache = assign;
+  return assign;
+}
+function pathConvForUnit(unit) {
+  const entry = pathConvAssignment()[unit.index];
+  return entry ? entry.conv : null;
+}
+function pathBandCaps(unit) {
+  const map = {
+    a1: { readSent: 3, readLen: 8, readUnknown: 1, writeLen: 7 },
+    a2: { readSent: 4, readLen: 10, readUnknown: 2, writeLen: 9 },
+    b1: { readSent: 4, readLen: 12, readUnknown: 2, writeLen: 11 },
+    b2: { readSent: 5, readLen: 14, readUnknown: 3, writeLen: 13 },
+    c1: { readSent: 5, readLen: 16, readUnknown: 3, writeLen: 15 }
+  };
+  return map[unit.band] || map.a1;
+}
+function pathReadingCount(unit) {
+  return pathBandCaps(unit).readSent + (pathChunkWords(unit).length >= 90 ? 1 : 0);
+}
+function pathWritingCount(unit) {
+  return 4 + (pathChunkWords(unit).length >= 70 ? 1 : 0) + (unit.section >= 7 ? 1 : 0);
+}
+function pathReadingData(unit) {
+  const cacheKey = "reading-" + unit.index;
+  if (pathManifestCache[cacheKey]) return pathManifestCache[cacheKey];
+  const caps = pathBandCaps(unit);
+  const want = pathReadingCount(unit);
+  const pool = pathSentenceItems(unit).filter(x =>
+    x.hitsChunk && x.len >= 2 && x.len <= caps.readLen && x.unknown.length <= caps.readUnknown &&
+    x.unknown.every(u => !!pathGlossFor(u)));
+  const sentences = [];
+  const usedWords = new Set();
+  const usedText = new Set();
+  pool.forEach(x => {
+    if (sentences.length >= want || usedText.has(normWrite(x.d))) return;
+    if (usedWords.has(x.word.d) && pool.some(y => !usedWords.has(y.word.d) && !usedText.has(normWrite(y.d)))) return;
+    sentences.push(x);
+    usedWords.add(x.word.d);
+    usedText.add(normWrite(x.d));
+  });
+  const chunkPos = {};
+  pathChunkWords(unit).forEach((w, i) => { if (!(w.d in chunkPos)) chunkPos[w.d] = i; });
+  sentences.sort((a, b) => (chunkPos[a.word.d] || 0) - (chunkPos[b.word.d] || 0));
+  let created = 0;
+  if (sentences.length < want) {
+    pathTargetWords(unit, want + 4).forEach((w, i) => {
+      if (sentences.length >= want) return;
+      const gen = pathGeneratedSentence(w, i + unit.index, unit);
+      if (usedText.has(normWrite(gen.d))) return;
+      const unknown = pathUnknownFor(unit, gen.d);
+      sentences.push({ d: gen.d, f: gen.f, e: gen.e, fp: "", word: w, unknown: unknown, len: pathRawTokens(gen.d).length, hitsChunk: true, generated: true });
+      usedText.add(normWrite(gen.d));
+      created++;
+    });
+  }
+  const newWords = [];
+  const seenTok = new Set();
+  sentences.forEach(s => s.unknown.forEach(u => {
+    if (seenTok.has(u.tok)) return;
+    seenTok.add(u.tok);
+    const gloss = pathGlossFor(u);
+    if (gloss) newWords.push(gloss);
+  }));
+  const distractorPool = pool.concat(sentences);
+  const questions = sentences.map(function (s, si) {
+    const correctFa = s.f;
+    const correctEn = s.e;
+    const others = [];
+    const seenOpt = new Set([correctFa, correctEn]);
+    pathSeededShuffle(distractorPool, unit.index + "-rd-" + si).forEach(x => {
+      if (others.length >= 3 || seenOpt.has(x.f) || seenOpt.has(x.e)) return;
+      seenOpt.add(x.f); seenOpt.add(x.e);
+      others.push(x);
+    });
+    const optionsFa = [correctFa].concat(others.map(x => x.f));
+    const optionsEn = [correctEn].concat(others.map(x => x.e));
+    return {
+      prompt: t("pathReadingQ", { a: s.d }), promptDe: s.d, dir: "auto",
+      options: settings.lang === "en" ? optionsEn : optionsFa,
+      optionsFa: optionsFa, optionsEn: optionsEn, correctIndex: 0,
+      explanationFa: "«" + s.d + "» یعنی «" + s.f + "» (English: " + s.e + ")",
+      explanationEn: "“" + s.d + "” means “" + s.e + "” (Persian: " + s.f + ")"
+    };
+  });
+  const wordQs = Math.min(2, sentences.length);
+  for (let i = 0; i < wordQs; i++) {
+    const w = sentences[i].word;
+    const others = [];
+    const seenMeaning = new Set([w.f, w.e]);
+    pathSeededShuffle(pathChunkWords(unit).filter(x => x.d !== w.d), unit.index + "-rw-" + i).forEach(x => {
+      if (others.length >= 3 || seenMeaning.has(x.f) || seenMeaning.has(x.e)) return;
+      seenMeaning.add(x.f); seenMeaning.add(x.e); others.push(x);
+    });
+    if (others.length < 3) continue;
+    const optionsFa = [w.f].concat(others.map(x => x.f));
+    const optionsEn = [w.e].concat(others.map(x => x.e));
+    questions.push({
+      prompt: t("pathReadingWordQ", { a: wordDisplay(w) }), promptWord: wordDisplay(w), dir: "auto",
+      options: settings.lang === "en" ? optionsEn : optionsFa,
+      optionsFa: optionsFa, optionsEn: optionsEn, correctIndex: 0,
+      explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است. (English: " + w.e + ")",
+      explanationEn: "“" + wordDisplay(w) + "” means “" + w.e + "”. (Persian: " + w.f + ")"
+    });
+  }
+  const data = { sentences: sentences, newWords: newWords, questions: questions, created: created, reused: sentences.length - created };
+  pathManifestCache[cacheKey] = data;
+  return data;
+}
+function pathReadingTextHtml(data) {
+  const newSet = new Set(data.newWords.map(u => u.tok));
+  const text = data.sentences.map(function (s) {
+    const html = s.d.split(/(\s+)/).map(function (part) {
+      const tok = pathNormTok(part);
+      if (newSet.has(tok)) return "<span class=\"path-new-word\" dir=\"ltr\">" + escapeHtml(part) + "</span>";
+      return escapeHtml(part);
+    }).join("");
+    const audio = (typeof audioFileFor === "function" && audioFileFor(s.d)) ? " " + audioButton(s.d) : "";
+    return "<span class=\"path-reading-sentence\">" + html + audio + "</span>";
+  }).join(" ");
+  let gloss = "";
+  if (data.newWords.length) {
+    gloss = "<div class=\"path-new-words\"><div class=\"today-section-title\">" + escapeHtml(t("pathNewWords")) + "</div>" +
+      data.newWords.map(function (u) {
+        return "<div class=\"path-new-word-row\"><span class=\"path-new-word\" dir=\"ltr\">" + escapeHtml(u.word ? wordDisplay(u.word) : u.raw) + "</span><span dir=\"rtl\">" + escapeHtml(u.fa) + "</span><span dir=\"ltr\">" + escapeHtml(u.en) + "</span></div>";
+      }).join("") + "</div>";
+  }
+  return "<div class=\"path-reading-text\" dir=\"ltr\" lang=\"de\">" + text + "</div>" + gloss;
+}
+function openPathReading(unit) {
+  const data = pathReadingData(unit);
+  if (!data.questions.length) { openTodaySkill("reading"); return; }
+  const questions = data.questions.map(q => Object.assign({}, q, {
+    prompt: q.promptWord ? t("pathReadingWordQ", { a: q.promptWord }) : t("pathReadingQ", { a: q.promptDe }),
+    options: settings.lang === "en" ? q.optionsEn : q.optionsFa
+  }));
+  pathSkillQuiz(unit, "reading", t("pathTypeReading"),
+    "<p class=\"practice-note\">" + escapeHtml(t("pathReadingIntro")) + "</p>" + pathReadingTextHtml(data),
+    questions);
+}
+function pathWritingData(unit) {
+  const cacheKey = "writing-" + unit.index;
+  if (pathManifestCache[cacheKey]) return pathManifestCache[cacheKey];
+  const caps = pathBandCaps(unit);
+  const want = pathWritingCount(unit);
+  const readingTexts = new Set(pathReadingData(unit).sentences.map(s => normWrite(s.d)));
+  let pool = pathSentenceItems(unit).filter(x => x.hitsChunk && x.unknown.length === 0 && x.len >= 2 && x.len <= caps.writeLen);
+  const freshPool = pool.filter(x => !readingTexts.has(normWrite(x.d)));
+  if (freshPool.length >= want) pool = freshPool;
+  const items = [];
+  const usedWords = new Set();
+  const usedText = new Set();
+  pool.forEach(x => {
+    if (items.length >= want || usedText.has(normWrite(x.d))) return;
+    if (usedWords.has(x.word.d) && pool.some(y => !usedWords.has(y.word.d) && !usedText.has(normWrite(y.d)))) return;
+    items.push({ d: x.d, f: x.f, e: x.e, fp: x.fp, level: unit.band, source: "ex", word: x.word, generated: false, unknown: [] });
+    usedWords.add(x.word.d);
+    usedText.add(normWrite(x.d));
+  });
+  let created = 0;
+  if (items.length < want) {
+    pathTargetWords(unit, want + 6).forEach((w, i) => {
+      if (items.length >= want) return;
+      const gen = pathGeneratedSentence(w, i + unit.index + 1, unit);
+      if (usedText.has(normWrite(gen.d))) return;
+      items.push({ d: gen.d, f: gen.f, e: gen.e, fp: "", level: unit.band, source: "ex", word: w, generated: true, unknown: pathUnknownFor(unit, gen.d) });
+      usedText.add(normWrite(gen.d));
+      created++;
+    });
+  }
+  const bankWords = [];
+  const bankSeen = new Set();
+  items.forEach(it => { if (it.word && !bankSeen.has(it.word.d)) { bankSeen.add(it.word.d); bankWords.push(it.word); } });
+  pathSeededShuffle(pathChunkWords(unit), unit.index + "-bank").forEach(w => {
+    if (bankWords.length >= want + 4 || bankSeen.has(w.d)) return;
+    bankSeen.add(w.d);
+    bankWords.push(w);
+  });
+  const data = { items: items, bank: pathSeededShuffle(bankWords, unit.index + "-bank-order"), created: created, reused: items.length - created };
+  pathManifestCache[cacheKey] = data;
+  return data;
+}
+function pathWritingItems(unit) { return pathWritingData(unit).items; }
+function pathLessonManifest(unit) {
+  const convEntry = pathConvAssignment()[unit.index];
+  const reading = pathReadingData(unit);
+  const writing = pathWritingData(unit);
+  return {
+    unit: unit,
+    chunkSize: pathChunkWords(unit).length,
+    sessionSize: pathSessionSize(unit),
+    sessionCount: pathSessionCount(unit),
+    conversation: convEntry,
+    reading: reading,
+    writing: writing
+  };
 }
 function pathPassNeed(total) { return Math.max(1, Math.ceil(total * 0.6)); }
 function pathCriteriaText(total) {
@@ -14283,7 +14953,9 @@ function pathSkillQuiz(unit, nodeType, title, introHtml, questions) {
       });
       return;
     }
-    const q = questions[index];
+    const q0 = questions[index];
+    const order = shuffle(q0.options.map((opt, i) => i));
+    const q = Object.assign({}, q0, { options: order.map(i => q0.options[i]), correctIndex: order.indexOf(q0.correctIndex) });
     body.innerHTML = introHtml +
       "<div class=\"flash-progress\">" + escapeHtml(pathCriteriaText(total)) + " · " + escapeHtml(t("pathSkillProgress", { a: num(index + 1), b: num(total), c: num(correct), d: num(need) })) + "</div>" +
       "<p class=\"path-skill-prompt\" dir=\"" + (q.dir || "auto") + "\">" + escapeHtml(q.prompt) + "</p>" +
@@ -14320,55 +14992,6 @@ function pathSkillQuiz(unit, nodeType, title, introHtml, questions) {
     document.getElementById("pathSkillNext").addEventListener("click", function () { index++; render(); });
   }
   render();
-}
-function pathReadingData(unit) {
-  const band = unit.band;
-  const maxSentences = band === "a1" ? 3 : band === "a2" ? 4 : 5;
-  const maxLen = band === "a1" ? 8 : band === "a2" ? 11 : 16;
-  let items = pathSentenceItems(unit).filter(x => x.len <= maxLen && x.unknown.length <= 2);
-  if (items.length < 2) items = pathSentenceItems(unit).slice(0, maxSentences);
-  const sentences = items.slice(0, maxSentences);
-  const newWords = [];
-  const seen = new Set();
-  sentences.forEach(s => s.unknown.forEach(u => { if (!seen.has(u.tok)) { seen.add(u.tok); newWords.push(u); } }));
-  const questions = sentences.map(function (s) {
-    const others = shuffle(pathSentenceItems(unit).filter(x => x !== s)).slice(0, 3);
-    const correctText = settings.lang === "en" ? s.e : s.f;
-    const options = shuffle([correctText].concat(others.map(x => settings.lang === "en" ? x.e : x.f)));
-    return {
-      prompt: t("pathReadingQ", { a: s.d }), dir: "auto", options: options,
-      correctIndex: options.indexOf(correctText),
-      explanationFa: "«" + s.d + "» یعنی «" + s.f + "».",
-      explanationEn: "“" + s.d + "” means “" + s.e + "”."
-    };
-  });
-  return { sentences: sentences, newWords: newWords, questions: questions };
-}
-function pathReadingTextHtml(data) {
-  const newSet = new Set(data.newWords.map(u => u.tok));
-  const text = data.sentences.map(function (s) {
-    return s.d.split(/(\s+)/).map(function (part) {
-      const tok = part.toLowerCase().replace(/[.,!?;:„“"»«()\[\]]/g, "");
-      if (newSet.has(tok)) return "<span class=\"path-new-word\" dir=\"ltr\">" + escapeHtml(part) + "</span>";
-      return escapeHtml(part);
-    }).join("");
-  }).join(" ");
-  let gloss = "";
-  if (data.newWords.length) {
-    gloss = "<div class=\"path-new-words\"><div class=\"today-section-title\">" + escapeHtml(t("pathNewWords")) + "</div>" +
-      data.newWords.map(function (u) {
-        const meaning = u.word ? (settings.lang === "en" ? u.word.e : u.word.f) : t("pathNewWordUnknown");
-        return "<div class=\"path-new-word-row\"><span class=\"path-new-word\" dir=\"ltr\">" + escapeHtml(u.word ? wordDisplay(u.word) : u.tok) + "</span><span>" + escapeHtml(meaning) + "</span></div>";
-      }).join("") + "</div>";
-  }
-  return "<div class=\"path-reading-text\" dir=\"ltr\" lang=\"de\">" + text + "</div>" + gloss;
-}
-function openPathReading(unit) {
-  const data = pathReadingData(unit);
-  if (!data.questions.length) { openTodaySkill("reading"); return; }
-  pathSkillQuiz(unit, "reading", t("pathTypeReading"),
-    "<p class=\"practice-note\">" + escapeHtml(t("pathReadingIntro")) + "</p>" + pathReadingTextHtml(data),
-    data.questions);
 }
 function pathMistakeQuestions(unit) {
   const list = mistakesList().filter(m => m.correct && m.prompt);
@@ -14411,61 +15034,23 @@ function openPathMistakes(unit) {
     "<p class=\"practice-note\">" + escapeHtml(t(has ? "pathReviewIntro" : "pathReviewFallback")) + "</p>",
     pathMistakeQuestions(unit));
 }
-function pathConvForUnit(unit) {
-  const band = unit.band;
-  const convs = CONVERSATIONS.filter(c => c.level === band);
-  if (!convs.length) return null;
-  const scored = convs.map(function (c) {
-    let tokens = 0;
-    let unknown = 0;
-    c.steps.forEach(function (s) {
-      const texts = s.choice ? s.options.map(o => o.d) : [s.d];
-      texts.forEach(function (tx) {
-        const toks = pathTokens(tx);
-        tokens += toks.length;
-        unknown += pathUnknownTokens(unit, tx).length;
-      });
-    });
-    return { conv: c, ratio: tokens ? unknown / tokens : 1, steps: c.steps.length };
-  }).sort((a, b) => (a.ratio - b.ratio) || (a.steps - b.steps));
-  const pick = scored[Math.min(unit.unitInSection, scored.length - 1)] || scored[0];
-  return pick ? pick.conv : null;
-}
-function pathWritingItems(unit) {
-  let items = pathSentenceItems(unit).filter(x => x.unknown.length === 0 && x.len <= (unit.band === "a1" ? 7 : unit.band === "a2" ? 10 : 14));
-  if (items.length < 5) {
-    const extra = pathSentenceItems(unit).filter(x => x.unknown.length <= 1 && items.indexOf(x) === -1);
-    items = items.concat(extra).slice(0, 5);
-  }
-  const out = items.slice(0, 5).map(function (x) {
-    return { d: x.d, f: x.f, e: x.e, fp: x.fp, level: unit.band, source: "ex" };
-  });
-  pathUnitWords(unit, 10).forEach(function (w) {
-    if (out.length >= 5) return;
-    const d = wordDisplay(w);
-    if (out.some(x => normWrite(x.d) === normWrite(d))) return;
-    out.push({ d: d, f: w.f, e: w.e, fp: w.fp || "", level: unit.band, source: "ex" });
-  });
-  return out;
-}
 let writingPathUnit = null;
 function launchPathNode(node) {
   savePathPending({ nodeId: node.id, snapshot: pathSnapshot(), gateThrough: null });
   const unit = node.unit;
   if (node.type === "words") {
-    const fresh = pathUnitWords(unit, 10).filter(w => !learned.has(w.d)).slice(0, 5);
-    if (fresh.length) openPlanting(unit.section, fresh);
+    const fresh = pathNextSessionWords(unit, 0);
+    if (fresh.some(w => !learned.has(w.d))) openPlanting(unit.section, fresh);
     else openPathFlashcards(unit);
   } else if (node.type === "grammar") {
     openGrammarMicro(unit.dose.id);
   } else if (node.type === "conv") {
     const alignedConv = pathConvForUnit(unit);
-    if (alignedConv) showConversation(alignedConv.id);
-    else if (node.convItem && node.convItem.kind === "story") showStory(node.convItem.id);
-    else if (node.convItem) showConversation(node.convItem.id);
+    if (alignedConv) showConversation(alignedConv.id, unit);
     else openConvPicker();
   } else if (node.type === "matching") {
-    if (window.DeVocMatching) window.DeVocMatching.open({ mode: "custom", level: unit.section, categories: [], hidePool: true, words: pathUnitWords(unit, 20), onBack: function () { openHome(); } });
+    const batch = pathNextSessionWords(unit, node.slot, Math.min(20, pathSessionSize(unit) + 4));
+    if (window.DeVocMatching) window.DeVocMatching.open({ mode: "custom", level: unit.section, categories: [], hidePool: true, words: batch, target: batch.length, onDone: function (result) { if (result && result.completed >= result.total) pathMarkExercised(unit, node.slot, batch); }, onBack: function () { openHome(); } });
   } else if (node.type === "flash") {
     openPathFlashcards(unit);
   } else if (node.type === "reading") {
@@ -14478,17 +15063,7 @@ function launchPathNode(node) {
     if (typeof EXAM_openSpeakTopic === "function") EXAM_openSpeakTopic(unit.section);
     else if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer();
   } else if (node.type === "cases") {
-    if (typeof openCases === "function") {
-      if (node.kase === "drill") {
-        openCases("quiz");
-        if (typeof startCasesQuiz === "function") startCasesQuiz();
-      } else {
-        openCases("teach");
-        const anchor = $("casesTeach-case-" + node.kase);
-        if (anchor && anchor.scrollIntoView) setTimeout(function () { anchor.scrollIntoView({ block: "start" }); }, 60);
-      }
-    }
-    syncNavCurrent(node.kase === "drill" ? "cases:quiz" : "cases:teach");
+    if (typeof openPathCases === "function") openPathCases(unit, node);
   } else if (node.type === "review") {
     openPathMistakes(unit);
   } else if (node.type === "exam") {

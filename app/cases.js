@@ -1177,3 +1177,481 @@ function bindCasesQuiz() {
   const next = $("casesQuizNext");
   if (next) next.addEventListener("click", nextCasesQuiz);
 }
+
+function casesPathQuestionCount(unit) {
+  if (!unit || typeof LEVELS === "undefined") return 8;
+  const level = LEVELS.find(l => l.number === unit.section);
+  if (!level) return 8;
+  const unitsInSection = unit.unitsInSection || 1;
+  const start = Math.floor(unit.unitInSection * level.words.length / unitsInSection);
+  const end = Math.floor((unit.unitInSection + 1) * level.words.length / unitsInSection);
+  const chunkWords = Math.max(1, end - start);
+  return Math.max(6, Math.min(12, Math.round(chunkWords / 9)));
+}
+const CASES_PATH_STR = {
+  fa: {
+    title: "حالت‌های اسم در مسیر",
+    intro: "این تمرین داخل همین درسنامه ({code}) انجام می‌شود و به بخش حالت‌ها نمی‌رود. اسم‌ها فقط از واژه‌هایی هستند که تا پایان این درسنامه یاد گرفته‌ای: {n} اسم در دسترس است.",
+    focus: "تمرکز این درسنامه",
+    teach: "اول یاد بگیر، بعد تمرین کن",
+    question: "با چه سؤالی پیدایش می‌کنم؟",
+    triggers: "کِی می‌آید؟",
+    articles: "حرف‌های تعریف در این حالت",
+    examples: "نمونه با اسم‌های همین مسیر",
+    start: "شروع تمرین ({n} سؤال)",
+    again: "تمرین دوباره",
+    back: "بازگشت به برنامه امروز",
+    scope: "فقط اسم‌های یادگرفته‌شده تا این درسنامه",
+    nomQ: "Wer? Was? — چه کسی؟ چه چیزی؟",
+    nomRule: "حالت فاعلی برای فاعل جمله است؛ یعنی کسی یا چیزی که کار را انجام می‌دهد یا بعد از ist و sein می‌آید. حرف تعریف‌ها همان صورت پایه‌اند: der برای مذکر، die برای مؤنث و جمع، das برای خنثی. خود اسم در این حالت عوض نمی‌شود.",
+    nomTrig: "فاعل جمله؛ بعد از sein و werden؛ در جملهٔ Das ist …",
+    akkQ: "Wen? Was? — چه کسی را؟ چه چیزی را؟",
+    akkRule: "حالت مفعولی مستقیم برای مفعولی است که کار مستقیم روی آن انجام می‌شود. فقط مذکر مفرد عوض می‌شود: der می‌شود den و اسم مذکر ضعیف -en یا -n می‌گیرد. مؤنث، خنثی و جمع همان die و das و die می‌مانند.",
+    akkTrig: "مفعول مستقیم فعل؛ همیشه بعد از für و ohne و durch و gegen و um",
+    datQ: "Wem? — به چه کسی؟ برای چه کسی؟",
+    datRule: "حالت مفعولی غیرمستقیم برای گیرنده یا طرف مقابل است. حرف تعریف‌ها: مذکر و خنثی dem، مؤنث der و جمع den. در جمع، اگر اسم به -n یا -s ختم نشود، یک -n به آخرش اضافه می‌شود؛ جمع‌های بیگانه با پایان -a یا -i این -n را نمی‌گیرند.",
+    datTrig: "گیرندهٔ جمله؛ همیشه بعد از mit و bei و von و aus و zu و nach و seit و gegenüber؛ با فعل‌هایی مثل helfen و danken و gehören",
+    genQ: "Wessen? — مال چه کسی؟ مال چه چیزی؟",
+    genRule: "حالت ملکی مالکیت و وابستگی را نشان می‌دهد. مذکر و خنثی مفرد des می‌گیرند و خود اسم بیشتر وقت‌ها -s یا -es می‌گیرد؛ مؤنث و جمع der می‌گیرند و خود اسم عوض نمی‌شود. اسم مذکر ضعیف در ملکی هم -en یا -n دارد.",
+    genTrig: "مالکیت و وابستگی؛ در آلمانی معیار بعد از wegen و während و trotz و statt",
+    drillRule: "در این تمرین هر چهار حالت با هم می‌آیند. اول بپرس: فاعل است یا مفعول مستقیم یا گیرنده یا مالک؟ بعد حرف اضافه یا فعل حاکم را چک کن؛ همان‌ها حالت را تعیین می‌کنند، نه حدس و نه ترجمهٔ کلمه‌به‌کلمه.",
+    drillTrig: "Wer برای فاعلی، Wen برای مفعولی مستقیم، Wem برای غیرمستقیم و Wessen برای ملکی؛ حرف اضافه و فعل حاکم حرف آخر را می‌زنند",
+    passedNote: "این دایره کامل شد و XP آن در مسیر ثبت می‌شود.",
+    failedNote: "این دایره هنوز کامل نشده است؛ آموزش بالا را دوباره بخوان و تمرین را تکرار کن.",
+    empty: "برای این درسنامه هنوز اسم کافی یاد گرفته نشده است؛ اول دایرهٔ لغات همین درسنامه را کامل کن و بعد برگرد."
+  },
+  en: {
+    title: "Noun cases on the path",
+    intro: "This exercise stays inside this lesson ({code}) and does not go to the Cases section. The nouns come only from words taught up to the end of this lesson: {n} nouns are available.",
+    focus: "Focus of this lesson",
+    teach: "Learn first, then practise",
+    question: "Which question finds it?",
+    triggers: "When is it used?",
+    articles: "Articles in this case",
+    examples: "Examples with nouns from this path",
+    start: "Start the exercise ({n} questions)",
+    again: "Practise again",
+    back: "Back to Today's plan",
+    scope: "Only nouns taught up to this lesson",
+    nomQ: "Wer? Was? — who? what?",
+    nomRule: "The nominative is for the subject of the sentence: the person or thing doing the action, or the complement after ist and sein. The articles are the base forms: der for masculine, die for feminine and plural, das for neuter. The noun itself does not change.",
+    nomTrig: "Subject of the sentence; after sein and werden; in Das ist …",
+    akkQ: "Wen? Was? — whom? what?",
+    akkRule: "The accusative is for the direct object: the person or thing the action directly affects. Only the masculine singular changes: der becomes den, and a weak masculine noun adds -en or -n. Feminine, neuter and plural keep die, das and die.",
+    akkTrig: "Direct object of the verb; always after für, ohne, durch, gegen and um",
+    datQ: "Wem? — to whom? for whom?",
+    datRule: "The dative is for the receiver or the other party. The articles are dem for masculine and neuter, der for feminine and den for plural. In the plural, add -n unless the noun already ends in -n or -s; retained foreign plurals in -a or -i take no -n.",
+    datTrig: "Receiver in the sentence; always after mit, bei, von, aus, zu, nach, seit and gegenüber; with verbs such as helfen, danken and gehören",
+    genQ: "Wessen? — whose?",
+    genRule: "The genitive shows possession and belonging. Masculine and neuter singular take des and the noun usually adds -s or -es; feminine and plural take der and the noun stays unchanged. A weak masculine noun keeps -en or -n in the genitive too.",
+    genTrig: "Possession and belonging; in standard German after wegen, während, trotz and statt",
+    drillRule: "All four cases come together in this exercise. Ask first: is it the subject, the direct object, the receiver or the owner? Then check the governing preposition or verb; those decide the case, not guessing and not word-for-word translation.",
+    drillTrig: "Wer for nominative, Wen for accusative, Wem for dative and Wessen for genitive; the governing preposition or verb has the final word",
+    passedNote: "This circle is complete and its XP is recorded on the path.",
+    failedNote: "This circle is not complete yet; read the teaching above again and repeat the exercise.",
+    empty: "Not enough nouns have been taught for this lesson yet; complete this lesson's words circle first and then come back."
+  }
+};
+function casesPathTx(k, vars) {
+  const pack = CASES_PATH_STR[casesLang()] || CASES_PATH_STR.fa;
+  let text = pack[k] || CASES_PATH_STR.fa[k] || k;
+  if (vars) Object.keys(vars).forEach(key => { text = text.split("{" + key + "}").join(vars[key]); });
+  return text;
+}
+const CASES_PATH_FRAMES = {
+  nom: [
+    { de: "___ ist hier.", fa: "اینجا فاعل جمله لازم است، پس حالت فاعلی (Nominativ) می‌آید.", en: "The subject of the sentence is needed here, so the nominative is used." },
+    { de: "Das ist ___.", fa: "بعد از ist صورت فاعلی (Nominativ) می‌آید.", en: "After ist, the nominative form is used." }
+  ],
+  akk: [
+    { de: "Ich sehe ___.", fa: "فعل sehen مفعول مستقیم می‌خواهد، پس حالت مفعولی مستقیم (Akkusativ) می‌آید.", en: "The verb sehen takes a direct object, so the accusative is used." },
+    { de: "Das ist für ___.", fa: "حرف اضافهٔ für همیشه مفعولی مستقیم (Akkusativ) می‌خواهد.", en: "The preposition für always takes the accusative." },
+    { de: "Ich komme ohne ___.", fa: "حرف اضافهٔ ohne همیشه مفعولی مستقیم (Akkusativ) می‌خواهد.", en: "The preposition ohne always takes the accusative." }
+  ],
+  dat: [
+    { de: "Das gehört zu ___.", fa: "حرف اضافهٔ zu همیشه مفعولی غیرمستقیم (Dativ) می‌خواهد.", en: "The preposition zu always takes the dative." },
+    { de: "Ich gehe mit ___.", fa: "حرف اضافهٔ mit همیشه مفعولی غیرمستقیم (Dativ) می‌خواهد.", en: "The preposition mit always takes the dative." },
+    { de: "Das kommt von ___.", fa: "حرف اضافهٔ von همیشه مفعولی غیرمستقیم (Dativ) می‌خواهد.", en: "The preposition von always takes the dative." }
+  ],
+  gen: [
+    { de: "Wegen ___ bleiben wir zu Hause.", fa: "حرف اضافهٔ wegen در آلمانی معیار ملکی (Genitiv) می‌خواهد.", en: "The preposition wegen takes the genitive in standard German." },
+    { de: "Trotz ___ gehen wir weiter.", fa: "حرف اضافهٔ trotz در آلمانی معیار ملکی (Genitiv) می‌خواهد.", en: "The preposition trotz takes the genitive in standard German." },
+    { de: "Während ___ war es still.", fa: "حرف اضافهٔ während در آلمانی معیار ملکی (Genitiv) می‌خواهد.", en: "The preposition während takes the genitive in standard German." }
+  ]
+};
+function casesPathStage(unit, kase) {
+  const key = String(kase || "");
+  if (key === "nominativ" || key === "nom") return { kase: "nominativ", focus: ["nom"], introduced: ["nom"] };
+  if (key === "akkusativ" || key === "akk") return { kase: "akkusativ", focus: ["akk"], introduced: ["nom", "akk"] };
+  if (key === "dativ" || key === "dat") return { kase: "dativ", focus: ["dat"], introduced: ["nom", "akk", "dat"] };
+  if (key === "genitiv" || key === "gen") return { kase: "genitiv", focus: ["gen"], introduced: CASE_IDS.slice() };
+  if (key === "drill") return { kase: "drill", focus: CASE_IDS.slice(), introduced: CASE_IDS.slice() };
+  const section = unit && unit.section ? unit.section : 1;
+  if (section === 1 && unit && unit.final) return { kase: "akkusativ", focus: ["akk"], introduced: ["nom", "akk"] };
+  if (section === 1) return { kase: "nominativ", focus: ["nom"], introduced: ["nom"] };
+  if (section === 2) return { kase: "dativ", focus: ["dat"], introduced: ["nom", "akk", "dat"] };
+  if (section <= 4) return { kase: "drill", focus: ["akk", "dat"], introduced: ["nom", "akk", "dat"] };
+  return { kase: "drill", focus: CASE_IDS.slice(), introduced: CASE_IDS.slice() };
+}
+function casesPathScopeNouns(unit) {
+  if (!unit || typeof LEVELS === "undefined") return [];
+  const byKey = {};
+  const out = [];
+  LEVELS.forEach(l => {
+    if (l.number > unit.section) return;
+    const ordered = typeof coreOrderedWords === "function" ? coreOrderedWords(l.words) : l.words;
+    const unitsInSection = unit.unitsInSection || 1;
+    const start = l.number === unit.section ? Math.floor(unit.unitInSection * ordered.length / unitsInSection) : 0;
+    const end = l.number === unit.section ? Math.floor((unit.unitInSection + 1) * ordered.length / unitsInSection) : ordered.length;
+    ordered.slice(0, end).forEach((w, idx) => {
+      if (w.a !== "der" && w.a !== "die" && w.a !== "das") return;
+      const entry = nounCaseEntryFor(w, l.number);
+      if (!entry || (!entry.sg && !entry.pl)) return;
+      const key = w.a + "|" + w.d;
+      const current = l.number === unit.section && idx >= start;
+      if (byKey[key]) {
+        if (current) byKey[key].current = true;
+        return;
+      }
+      const item = { w: w, level: l.number, idx: idx, entry: entry, current: current };
+      byKey[key] = item;
+      out.push(item);
+    });
+  });
+  return out;
+}
+function casesPathPickNouns(scope, count, unit) {
+  const rotate = group => {
+    const sorted = group.slice().sort((a, b) => a.level - b.level || a.idx - b.idx);
+    if (!sorted.length) return sorted;
+    const offset = ((unit && unit.index ? unit.index : 0) * count) % sorted.length;
+    return sorted.slice(offset).concat(sorted.slice(0, offset));
+  };
+  const groups = [rotate(scope.filter(x => x.current)), rotate(scope.filter(x => !x.current))];
+  const picked = [];
+  const seen = {};
+  groups.forEach(group => {
+    const byGender = { der: [], die: [], das: [] };
+    group.forEach(item => { if (byGender[item.w.a]) byGender[item.w.a].push(item); });
+    let added = true;
+    while (added && picked.length < count) {
+      added = false;
+      ["der", "die", "das"].forEach(g => {
+        if (picked.length >= count || !byGender[g].length) return;
+        const item = byGender[g].shift();
+        const key = item.w.a + "|" + item.w.d;
+        if (seen[key]) return;
+        seen[key] = true;
+        picked.push(item);
+        added = true;
+      });
+    }
+  });
+  return picked;
+}
+function casesPathDistractors(entry, block, caseId, correct, introduced) {
+  const out = [];
+  const seen = {};
+  seen[correct] = true;
+  const push = v => { if (v && !seen[v]) { seen[v] = true; out.push(v); } };
+  introduced.forEach(id => { if (id !== caseId) push(block[id]); });
+  const parts = correct.split(" ");
+  if (parts.length > 1) {
+    const rest = parts.slice(1).join(" ");
+    ["der", "die", "das", "den", "dem", "des"].forEach(art => push(art + " " + rest));
+    push(parts[0] + " " + entry.d);
+  }
+  return shuffle(out).slice(0, 3);
+}
+function buildCasesPathQuestions(unit, stage, scope) {
+  const count = casesPathQuestionCount(unit);
+  const nouns = casesPathPickNouns(scope, count, unit);
+  if (!nouns.length) return [];
+  const caseCycle = shuffle(Array.from({ length: count }, (_, i) => stage.focus[i % stage.focus.length]));
+  const typeCycle = stage.introduced.length >= 2
+    ? ["form", "gap", "identify", "form", "gap", "form", "identify", "gap"]
+    : ["form", "gap", "form", "gap", "form", "gap", "form", "gap"];
+  const questions = [];
+  for (let i = 0; i < count; i++) {
+    const item = nouns[i % nouns.length];
+    const entry = item.entry;
+    const caseId = caseCycle[i % caseCycle.length];
+    let blockId = "sg";
+    let block = entry.sg || null;
+    if ((i === 2 || i === 5) && entry.pl) { blockId = "pl"; block = entry.pl; }
+    if (!block && entry.pl) { blockId = "pl"; block = entry.pl; }
+    if (!block || !block[caseId]) continue;
+    const correct = block[caseId];
+    const nounLabel = entry.a + " " + entry.d;
+    const blockLabelFa = casesT("fa", blockId === "pl" ? "casePlural" : "caseSingular");
+    const blockLabelEn = casesT("en", blockId === "pl" ? "casePlural" : "caseSingular");
+    let type = typeCycle[i % typeCycle.length];
+    if (type === "identify") {
+      const samePhrase = stage.introduced.filter(id => block[id] === correct);
+      if (samePhrase.length !== 1) type = "form";
+    }
+    const reasonFa = stage.introduced.length === 4 ? (entry.decl_fa || "") : (entry.gender_fa || "");
+    const reasonEn = stage.introduced.length === 4 ? (entry.decl_en || entry.decl_fa || "") : (entry.gender_en || entry.gender_fa || "");
+    if (type === "identify") {
+      const options = shuffle(stage.introduced.map(id => CASE_DE[id] + " — " + caseLabel(id)));
+      const correctOpt = CASE_DE[caseId] + " — " + caseLabel(caseId);
+      const promptFa = casesT("fa", "casesQuizIdentify", { phrase: correct, noun: nounLabel, num: blockLabelFa });
+      const promptEn = casesT("en", "casesQuizIdentify", { phrase: correct, noun: nounLabel, num: blockLabelEn });
+      const whyFa = "«" + correct + "» صورت " + CASE_DE[caseId] + " (" + caseLabelIn("fa", caseId) + ") از «" + nounLabel + "» در " + blockLabelFa + " است. " + reasonFa;
+      const whyEn = "“" + correct + "” is the " + CASE_DE[caseId] + " (" + caseLabelIn("en", caseId) + ") of “" + nounLabel + "” in the " + blockLabelEn.toLowerCase() + ". " + reasonEn;
+      questions.push({ type: type, item: item, entry: entry, blockId: blockId, caseId: caseId, phrase: correct, nounLabel: nounLabel, prompt: casesFa() ? promptFa : promptEn, promptFa: promptFa, promptEn: promptEn, options: options, correctIndex: options.indexOf(correctOpt), explain: casesFa() ? whyFa : whyEn, explainFa: whyFa, explainEn: whyEn, chosen: null });
+      continue;
+    }
+    const ds = casesPathDistractors(entry, block, caseId, correct, stage.introduced);
+    if (ds.length < 3) continue;
+    const options = shuffle([correct].concat(ds));
+    if (type === "gap") {
+      const frames = CASES_PATH_FRAMES[caseId];
+      const frame = frames[i % frames.length];
+      const subFa = casesT("fa", "casesQuizGapSub", { noun: nounLabel, num: blockLabelFa });
+      const subEn = casesT("en", "casesQuizGapSub", { noun: nounLabel, num: blockLabelEn });
+      const whyFa = frame.fa + " پاسخ درست «" + correct + "» است. " + reasonFa;
+      const whyEn = frame.en + " The correct answer is “" + correct + "”. " + reasonEn;
+      questions.push({ type: type, item: item, entry: entry, blockId: blockId, caseId: caseId, phrase: correct, nounLabel: nounLabel, prompt: frame.de, promptFa: frame.de, promptEn: frame.de, sub: casesFa() ? subFa : subEn, subFa: subFa, subEn: subEn, options: options, correctIndex: options.indexOf(correct), explain: casesFa() ? whyFa : whyEn, explainFa: whyFa, explainEn: whyEn, chosen: null });
+    } else {
+      const promptFa = casesT("fa", "casesQuizForm", { noun: nounLabel, kase: CASE_DE[caseId] + " (" + caseLabelIn("fa", caseId) + ")", num: blockLabelFa });
+      const promptEn = casesT("en", "casesQuizForm", { noun: nounLabel, kase: CASE_DE[caseId] + " (" + caseLabelIn("en", caseId) + ")", num: blockLabelEn });
+      const whyFa = "صورت " + CASE_DE[caseId] + " از «" + nounLabel + "» در " + blockLabelFa + " می‌شود «" + correct + "». " + reasonFa;
+      const whyEn = "The " + CASE_DE[caseId] + " of “" + nounLabel + "” in the " + blockLabelEn.toLowerCase() + " is “" + correct + "”. " + reasonEn;
+      questions.push({ type: type, item: item, entry: entry, blockId: blockId, caseId: caseId, phrase: correct, nounLabel: nounLabel, prompt: casesFa() ? promptFa : promptEn, promptFa: promptFa, promptEn: promptEn, sub: casesFa() ? (item.w.f || "") : (item.w.e || ""), subFa: item.w.f || "", subEn: item.w.e || "", options: options, correctIndex: options.indexOf(correct), explain: casesFa() ? whyFa : whyEn, explainFa: whyFa, explainEn: whyEn, chosen: null });
+    }
+  }
+  return questions;
+}
+let casesPath = null;
+function casesPathNeed(total) { return Math.max(1, Math.ceil(total * 0.6)); }
+function casesPathCriteriaText(total) {
+  if (typeof pathCriteriaText === "function") return pathCriteriaText(total);
+  return casesFa()
+    ? "از " + num(total) + " سؤال، دست‌کم " + num(casesPathNeed(total)) + " پاسخ درست برای قبولی لازم است."
+    : "You need at least " + num(casesPathNeed(total)) + " correct answers out of " + num(total) + " questions to pass.";
+}
+function casesPathFocusLabel(stage) {
+  if (stage.kase === "drill" && stage.focus.length === 4) return casesFa() ? "تمرین چهار حالت" : "Four-case drill";
+  return stage.focus.map(id => CASE_DE[id] + " — " + caseLabel(id)).join(" · ");
+}
+function casesPathMiniTableHtml(item, introduced) {
+  const entry = item.entry;
+  const cols = [];
+  if (entry.sg) cols.push({ label: t("caseSingular"), block: entry.sg });
+  if (entry.pl) cols.push({ label: t("casePlural"), block: entry.pl });
+  if (!cols.length) return "";
+  const head = "<thead><tr><th scope=\"col\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("cases")) + "</th>"
+    + cols.map(col => "<th scope=\"col\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(col.label) + "</th>").join("") + "</tr></thead>";
+  const rows = introduced.map(id =>
+    "<tr class=\"case-row-focus\"><th scope=\"row\" class=\"case-name\"><span class=\"case-name-de\" style=\"display:block;white-space:nowrap\">" + casesDeSpan(CASE_DE[id]) + "</span>"
+    + "<span class=\"case-name-fa-wrap\" style=\"display:block\">" + casesLocSpan(caseLabel(id), "case-name-fa") + "</span></th>"
+    + cols.map(col => "<td dir=\"ltr\" lang=\"de\">" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>").join("");
+  return casesFormsBlock("<div class=\"grammar-table-wrap case-table-wrap case-table-wrap-fit\"><table class=\"grammar-table case-table case-table-fit\" dir=\"ltr\" lang=\"de\">" + head + "<tbody>" + rows + "</tbody></table></div>");
+}
+function casesPathTeachHtml(state) {
+  const stage = state.stage;
+  let html = casesP(casesPathTx("intro", { code: state.unit.code || "", n: num(state.scope.length) }))
+    + "<div class=\"path-criteria cases-path-criteria\">" + escapeHtml(casesPathCriteriaText(state.questions.length)) + "</div>"
+    + casesTeachSub(casesPathTx("focus") + ": " + casesPathFocusLabel(stage));
+  if (stage.kase === "drill" && stage.focus.length === 4) {
+    html += casesP(casesPathTx("drillRule")) + casesTeachSub(casesPathTx("triggers")) + casesP(casesPathTx("drillTrig"));
+  }
+  stage.focus.forEach(id => {
+    html += "<div class=\"cases-path-case-teach\" data-cases-path-case=\"" + id + "\">"
+      + casesTeachSub(CASE_DE[id] + " — " + caseLabel(id))
+      + casesTeachSub(casesPathTx("question")) + casesP(casesPathTx(id + "Q"))
+      + casesP(casesPathTx(id + "Rule"))
+      + casesTeachSub(casesPathTx("triggers")) + casesP(casesPathTx(id + "Trig"))
+      + casesTeachSub(casesPathTx("articles")) + casesCaseArticleHtml(id)
+      + "</div>";
+  });
+  const examples = [];
+  ["der", "die", "das"].forEach(g => {
+    const found = state.scope.find(x => x.current && x.w.a === g) || state.scope.find(x => x.w.a === g);
+    if (found && examples.indexOf(found) === -1) examples.push(found);
+  });
+  if (examples.length) {
+    html += casesTeachSub(casesPathTx("examples") + " — " + casesPathTx("scope"));
+    html += examples.map(item =>
+      "<article class=\"cases-noun-card card cases-path-example\" style=\"min-width:0\">"
+      + "<div class=\"card-head\"><bdi class=\"word de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere\">" + escapeHtml(item.entry.a) + " " + escapeHtml(item.entry.d) + "</bdi></div>"
+      + "<div class=\"card-actions cases-card-actions\">" + caseAudioButtons(casesBasePhrase(item.w, item.entry)) + "</div>"
+      + casesExplainBlock(casesRichText(casesFa() ? (item.w.f || "") : (item.w.e || "")), casesFa() ? "fa" : "en")
+      + casesPathMiniTableHtml(item, stage.introduced)
+      + "</article>").join("");
+  }
+  return html;
+}
+function casesPathClose() {
+  const ov = document.getElementById("casesPathOverlay");
+  if (ov) ov.remove();
+  document.removeEventListener("keydown", casesPathKey);
+  casesPath = null;
+  if (typeof openToday === "function") openToday();
+}
+function casesPathKey(e) {
+  if (e.key === "Escape") casesPathClose();
+}
+function renderCasesPath() {
+  const state = casesPath;
+  if (!state) return;
+  let ov = document.getElementById("casesPathOverlay");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "casesPathOverlay";
+    ov.className = "overlay dialog-backdrop dialog-opaque path-skill-overlay cases-path-overlay";
+    document.body.appendChild(ov);
+    document.addEventListener("keydown", casesPathKey);
+  }
+  const total = state.questions.length;
+  const need = casesPathNeed(total);
+  let body = "";
+  if (!total) {
+    body = casesP(casesPathTx("empty"))
+      + "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-close\" id=\"casesPathBack\">" + escapeHtml(casesPathTx("back")) + "</button></div>";
+  } else if (state.phase === "teach") {
+    body = casesTeachSub(casesPathTx("teach")) + casesPathTeachHtml(state)
+      + "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-next\" id=\"casesPathStart\">" + escapeHtml(casesPathTx("start", { n: num(total) })) + "</button></div>";
+  } else if (state.phase === "result") {
+    const passed = state.score >= need;
+    body = "<div class=\"path-criteria cases-path-criteria\">" + escapeHtml(casesPathCriteriaText(total)) + "</div>"
+      + "<div class=\"practice-done cases-path-result\" role=\"status\">"
+      + "<div class=\"practice-done-title\">" + escapeHtml(t(passed ? "pathSkillPass" : "pathSkillFail")) + "</div>"
+      + "<div>" + escapeHtml(t("pathSkillScore", { a: num(state.score), b: num(total), c: num(need) })) + "</div>"
+      + casesP(casesPathTx(passed ? "passedNote" : "failedNote"))
+      + "<button type=\"button\" class=\"quiz-btn\" id=\"casesPathAgain\">" + escapeHtml(casesPathTx("again")) + "</button>"
+      + "<button type=\"button\" class=\"quiz-close\" id=\"casesPathBack\">" + escapeHtml(casesPathTx("back")) + "</button></div>";
+  } else {
+    const q = state.questions[state.index];
+    body = "<div class=\"flash-progress cases-path-progress\">" + escapeHtml(casesPathCriteriaText(total)) + " · "
+      + escapeHtml(t("pathSkillProgress", { a: num(state.index + 1), b: num(total), c: num(state.score), d: num(need) })) + "</div>"
+      + "<div class=\"quiz-progress cases-path-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + Math.round((state.index / total) * 100) + "\"><div class=\"quiz-progress-fill\" style=\"width: " + Math.round((state.index / total) * 100) + "%\"></div></div>"
+      + (q.type === "gap"
+        ? casesFormsBlock(escapeHtml(q.prompt), "cases-quiz-prompt")
+        : casesExplainBlock(casesRichText(q.prompt), "cases-quiz-prompt") + casesFormsBlock(escapeHtml(q.type === "identify" ? q.phrase : (q.nounLabel || "")), "cases-quiz-forms"))
+      + (q.sub ? casesExplainBlock(casesRichText(q.sub), "cases-quiz-sub") : "")
+      + "<div class=\"quiz-options cases-quiz-options cases-path-options\">"
+      + q.options.map((opt, i) => {
+        let cls = "quiz-option";
+        let dis = "";
+        if (q.chosen !== null && q.chosen !== undefined) {
+          dis = " disabled";
+          if (i === q.correctIndex) cls += " correct";
+          else if (i === q.chosen) cls += " wrong";
+        }
+        const optHtml = q.type === "identify"
+          ? casesDeSpan(opt.split(" — ")[0]) + (opt.indexOf(" — ") !== -1 ? " — " + casesLocSpan(opt.split(" — ").slice(1).join(" — ")) : "")
+          : casesDeSpan(opt);
+        return "<button type=\"button\" class=\"" + cls + " cases-quiz-opt\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\" data-cases-path-opt=\"" + i + "\" dir=\"ltr\" lang=\"de\"" + dis + "><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + optHtml + "</span></button>";
+      }).join("")
+      + "</div>";
+    if (q.chosen !== null && q.chosen !== undefined) {
+      const ok = q.chosen === q.correctIndex;
+      body += "<div class=\"quiz-feedback " + (ok ? "ok" : "bad") + " cases-quiz-feedback\" role=\"status\" aria-live=\"polite\">"
+        + casesExplainBlock(escapeHtml(ok ? t("fbCorrect") : t("fbWrong")), "quiz-feedback-title")
+        + casesExplainBlock(casesRichText(q.explain), "quiz-feedback-text")
+        + casesFormsBlock(casesDeSpan(q.phrase) + caseAudioButtons(q.phrase), "cases-quiz-audio")
+        + "</div>"
+        + "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-next\" id=\"casesPathNext\">" + escapeHtml(state.index === total - 1 ? t("seeResult") : t("nextQuestion")) + "</button></div>";
+    }
+  }
+  ov.innerHTML = "<div class=\"overlay-panel dialog-panel path-skill-panel cases-path-panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + escapeHtml(casesPathTx("title")) + "\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">"
+    + "<div class=\"dialog-head path-skill-head\"><h2 class=\"dialog-title\">" + escapeHtml(casesPathTx("title")) + " — " + escapeHtml(casesPathFocusLabel(state.stage)) + "</h2>"
+    + "<button class=\"dialog-close\" type=\"button\" id=\"casesPathClose\" aria-label=\"" + escapeHtml(t("close")) + "\">×</button></div>"
+    + "<div class=\"path-skill-body cases-path-body\" id=\"casesPathBody\" style=\"display:grid;gap:12px;min-width:0\">" + body + "</div></div>";
+  const closeBtn = document.getElementById("casesPathClose");
+  if (closeBtn) closeBtn.addEventListener("click", casesPathClose);
+  const backBtn = document.getElementById("casesPathBack");
+  if (backBtn) backBtn.addEventListener("click", casesPathClose);
+  const startBtn = document.getElementById("casesPathStart");
+  if (startBtn) startBtn.addEventListener("click", () => { state.phase = "drill"; renderCasesPath(); });
+  const againBtn = document.getElementById("casesPathAgain");
+  if (againBtn) againBtn.addEventListener("click", () => openPathCases(state.unit, state.node));
+  ov.querySelectorAll("[data-cases-path-opt]").forEach(btn => {
+    btn.addEventListener("click", () => answerCasesPath(parseInt(btn.dataset.casesPathOpt, 10)));
+  });
+  const nextBtn = document.getElementById("casesPathNext");
+  if (nextBtn) nextBtn.addEventListener("click", nextCasesPath);
+  const panel = ov.querySelector(".cases-path-panel");
+  if (panel) panel.scrollTop = 0;
+}
+function answerCasesPath(idx) {
+  const state = casesPath;
+  if (!state || state.phase !== "drill") return;
+  const q = state.questions[state.index];
+  if (!q || (q.chosen !== null && q.chosen !== undefined)) return;
+  q.chosen = idx;
+  if (idx === q.correctIndex) {
+    state.score += 1;
+    if (typeof playFeedback === "function") playFeedback("correct");
+  } else {
+    recordCasesMistake(q, idx);
+    if (typeof playFeedback === "function") playFeedback("wrong");
+  }
+  renderCasesPath();
+}
+function nextCasesPath() {
+  const state = casesPath;
+  if (!state || state.phase !== "drill") return;
+  if (state.index < state.questions.length - 1) {
+    state.index += 1;
+  } else {
+    state.phase = "result";
+    state.passed = state.score >= casesPathNeed(state.questions.length);
+    if (typeof saveBestScore === "function") saveBestScore("cases-path-u" + state.unit.index, state.score, state.questions.length);
+    if (state.passed) {
+      if (typeof pathMarkDone === "function") pathMarkDone(state.nodeId);
+      if (typeof savePathPending === "function") savePathPending(null);
+      if (typeof playFeedback === "function") playFeedback(state.score === state.questions.length ? "perfect" : "complete");
+    }
+  }
+  renderCasesPath();
+}
+function openPathCases(unit, node) {
+  if (!unit) return null;
+  const nodeObj = node && typeof node === "object" ? node : null;
+  const kase = nodeObj ? nodeObj.kase : (typeof node === "string" ? node : "");
+  const stage = casesPathStage(unit, kase);
+  const scope = casesPathScopeNouns(unit);
+  const questions = buildCasesPathQuestions(unit, stage, scope);
+  const nodeId = nodeObj && nodeObj.id ? nodeObj.id : "u" + unit.index + "-7";
+  if (typeof loadPathPending === "function" && typeof savePathPending === "function") {
+    const pending = loadPathPending();
+    if (pending && pending.nodeId === nodeId) savePathPending(null);
+  }
+  if (typeof closeSidebar === "function") closeSidebar();
+  casesPath = { unit: unit, node: nodeObj || { id: nodeId, type: "cases", kase: stage.kase, unit: unit }, nodeId: nodeId, stage: stage, scope: scope, questions: questions, index: 0, score: 0, phase: "teach", passed: false };
+  renderCasesPath();
+  return casesPath;
+}
+function installCasesPathLaunch() {
+  if (typeof launchPathNode !== "function" || launchPathNode.__casesPathWrapped) return false;
+  const original = launchPathNode;
+  const wrapped = function (node) {
+    if (node && node.type === "cases" && node.unit) {
+      if (typeof savePathPending === "function" && typeof pathSnapshot === "function") {
+        savePathPending({ nodeId: node.id, snapshot: pathSnapshot(), gateThrough: null });
+      }
+      return openPathCases(node.unit, node);
+    }
+    return original.apply(this, arguments);
+  };
+  wrapped.__casesPathWrapped = true;
+  launchPathNode = wrapped;
+  return true;
+}
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("DOMContentLoaded", installCasesPathLaunch);
+}
+[0, 50, 250, 1000].forEach(ms => { setTimeout(installCasesPathLaunch, ms); });
+window.DeVocCasesPath = {
+  open: openPathCases,
+  stageFor: casesPathStage,
+  scopeNouns: casesPathScopeNouns,
+  buildQuestions: buildCasesPathQuestions,
+  questionCount: casesPathQuestionCount,
+  installLaunch: installCasesPathLaunch,
+  state: function () { return casesPath; },
+  strings: CASES_PATH_STR
+};
