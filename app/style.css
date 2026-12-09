@@ -3667,3 +3667,19 @@ body .path-node { padding: 0; }
 body .path-node .path-node-icon { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
 body .path-node .path-node-done-badge { position: absolute; top: -5px; inset-inline-end: -5px; z-index: 3; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 2px solid #c98a04; border-radius: 50%; background: #f7c948; color: #422c02; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22); pointer-events: none; box-sizing: border-box; }
 body .path-node .path-node-done-badge svg { display: block; width: 14px; height: 14px; }
+
+/* v44: fix round 8 - pedagogical alignment, keyboard-safe writing */
+.path-skill-overlay { align-items: flex-start; }
+.path-skill-panel { margin-top: max(12px, env(safe-area-inset-top)); max-height: calc(100dvh - 24px); overflow-y: auto; }
+.path-skill-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: inherit; z-index: 2; }
+.path-reading-text { font-size: 1.15rem; line-height: 2; padding: 14px; border: 1px solid var(--line, rgba(127,127,127,.35)); border-radius: 14px; }
+.path-new-word { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 700; }
+.path-new-words { margin-top: 12px; display: grid; gap: 6px; }
+.path-new-word-row { display: flex; gap: 12px; align-items: baseline; }
+.path-criteria { font-weight: 700; margin: 8px 0; }
+.path-word-bank { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.path-bank-word { border: 1px solid var(--line, rgba(127,127,127,.35)); border-radius: 999px; padding: 2px 10px; font-size: .9rem; }
+.path-skill-prompt { font-size: 1.1rem; line-height: 1.9; }
+#writeOverlay { align-items: flex-start; }
+#writeOverlay .overlay-panel { margin-top: max(8px, env(safe-area-inset-top)); max-height: var(--write-vh, calc(100dvh - 16px)); overflow-y: auto; }
+body.amoled .path-reading-text { border-color: var(--line-2, rgba(255,255,255,.22)); }

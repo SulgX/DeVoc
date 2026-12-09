@@ -469,7 +469,7 @@ const STR = {
     sentences: "جملات محاوره‌ای",
     dailyLife: "روزمرگی در آلمان",
     settings: "تنظیمات",
-    searchPh: "جستجو در واژگان آلمانی، فارسی یا انگلیسی…\u200F",
+    searchPh: "جستجو",
     totalWords: "واژه در مجموع",
     audioNote: "این برنامه به‌صورت رایگان برای کاربران ایرانی در سراسر جهان ساخته شده است!",
     reviewViewBtn: "مشاهده کلمات یاد گرفته‌شده",
@@ -498,7 +498,7 @@ const STR = {
     casesGenderRules: "چرا der، die یا das؟ قاعده‌های جنسیت اسم",
     casesExamples: "مثال‌ها: چرا این حالت؟",
     casesBrowse: "همهٔ اسم‌ها بر اساس جنسیت و حالت",
-    casesSearchPh: "جستجوی اسم آلمانی، فارسی یا انگلیسی…\u200F",
+    casesSearchPh: "جستجو",
     casesGenderFilter: "جنسیت",
     casesFocusFilter: "تمرکز روی حالت",
     casesCount: "{a} اسم از {b} اسم",
@@ -697,7 +697,7 @@ const STR = {
     pickerKindMixed: "مختلط (همه نوع‌ها)",
     pickerStart: "شروع آزمون",
     pickerCatTitle: "انتخاب دسته‌بندی",
-    pickerCatSearch: "جستجوی دسته‌بندی…",
+    pickerCatSearch: "جستجو",
     pickerReviewTitle: "مرور",
     pickerSentTitle: "انتخاب دسته جملات",
     casualSentences: "جملات خودمونی",
@@ -1030,7 +1030,7 @@ const STR = {
     todayExamQs: "{a} سؤال",
     todayExamEmpty: "اول یکی از مهارت‌های امروز را تمرین کن؛ آزمون فقط از همان درس‌ها ساخته می‌شود",
     reviewGrade: "چقدر یادت بود؟",
-    searchAllPh: "جستجو در همه واژه‌ها و جملات…\u200F",
+    searchAllPh: "جستجو",
     xpRank: "سطح امتیاز",
     plantProgress: "کلمه {a} از {b}",
     inSentence: "در جمله",
@@ -1061,7 +1061,7 @@ const STR = {
     sentences: "Everyday Sentences",
     dailyLife: "Daily life in Germany",
     settings: "Settings",
-    searchPh: "Search German, Persian or English words…",
+    searchPh: "Search",
     totalWords: "words in total",
     audioNote: "This app is made free for Iranian users all around the world!",
     reviewViewBtn: "View learned words",
@@ -1090,7 +1090,7 @@ const STR = {
     casesGenderRules: "Why der, die or das? Gender rules",
     casesExamples: "Examples: why this case?",
     casesBrowse: "All nouns by gender and case",
-    casesSearchPh: "Search a German, Persian or English noun…",
+    casesSearchPh: "Search",
     casesGenderFilter: "Gender",
     casesFocusFilter: "Focus on a case",
     casesCount: "{a} of {b} nouns",
@@ -1289,7 +1289,7 @@ const STR = {
     pickerKindMixed: "Mixed (all types)",
     pickerStart: "Start Quiz",
     pickerCatTitle: "Choose a Category",
-    pickerCatSearch: "Search categories…",
+    pickerCatSearch: "Search",
     pickerReviewTitle: "Review",
     pickerSentTitle: "Choose a Sentence Category",
     casualSentences: "Casual sentences",
@@ -1622,7 +1622,7 @@ const STR = {
     todayExamQs: "{a} questions",
     todayExamEmpty: "Practise one of today's skills first; the exam is built only from those lessons",
     reviewGrade: "How well did you remember it?",
-    searchAllPh: "Search all words and sentences…",
+    searchAllPh: "Search",
     xpRank: "XP level",
     plantProgress: "Word {a} of {b}",
     inSentence: "In a sentence",
@@ -1781,14 +1781,30 @@ Object.assign(STR.fa, {
   pathTeachStory: "یک داستان این سطح را می‌خوانی و به سؤال‌هایش پاسخ می‌دهی: {a}",
   pathTeachMatching: "واژه‌های آلمانی را به معنی درستشان وصل می‌کنی.",
   pathTeachFlash: "با فلش‌کارت واژه‌ها را مرور می‌کنی و می‌گویی کدام را بلد بودی.",
-  pathTeachReading: "یک متن این سطح را می‌خوانی و به سؤال‌های درک مطلب پاسخ می‌دهی.",
+  pathTeachReading: "یک متن کوتاه با همان واژه‌هایی که در این سطح یاد گرفته‌ای می‌خوانی؛ واژه‌های تازه زیرخط‌دارند و معنی‌شان زیر متن است.",
   pathTeachDictation: "به تلفظ گوش می‌کنی و واژه را درست می‌نویسی.",
-  pathTeachWriting: "جمله‌های آلمانی را از روی ترجمه می‌نویسی.",
+  pathTeachWriting: "با همان واژه‌های یادگرفته‌شده این سطح، جمله‌های آسان آلمانی می‌سازی.",
   pathTeachSpeaking: "با عبارت‌های آماده این سطح، بلند صحبت کردن را تمرین می‌کنی؛ خودت را می‌سنجی.",
   pathTeachListening: "به صدا گوش می‌کنی و آنچه شنیدی را می‌نویسی.",
   pathTeachCases: "حالت اسم‌ها را در جای درستشان تمرین می‌کنی: {a}",
-  pathTeachReview: "واژه‌های سررسیدشده و اشتباه‌های دفترت را مرور می‌کنی تا فراموش نشوند.",
+  pathTeachReview: "اشتباه‌های خودت را با آزمون چهارگزینه‌ای هوشمند و توضیح پاسخ مرور می‌کنی.",
   pathTeachExam: "آزمون نهایی همین سطح از لغات و گرامر همین سطح است؛ با قبولی آن، سطح بعدی باز می‌شود.",
+  pathCriteria: "از {a} سؤال، دست‌کم {b} پاسخ درست برای قبولی لازم است.",
+  pathSkillProgress: "سؤال {a} از {b} · پاسخ درست تا حالا: {c} از {d} لازم",
+  pathSkillPass: "قبول شدی!",
+  pathSkillFail: "این بار قبول نشدی؛ دوباره تلاش کن.",
+  pathSkillScore: "{a} پاسخ درست از {b} سؤال (حد قبولی: {c})",
+  pathSkillRight: "درست است.",
+  pathSkillWrong: "نادرست است.",
+  pathReadingIntro: "این متن کوتاه فقط با واژه‌هایی ساخته شده که در همین سطح یاد گرفته‌ای؛ واژه‌های تازه زیرخط‌دار و رنگی‌اند و معنی‌شان زیر متن آمده است.",
+  pathReadingQ: "معنی این جمله چیست؟ «{a}»",
+  pathNewWords: "واژه‌های تازه این متن",
+  pathNewWordUnknown: "واژه تازه",
+  pathReviewIntro: "مرور هوشمند اشتباه‌های خودت از لغت، گرامر، گفتار و نوشتار؛ برای هر پاسخ، دلیل درستی‌اش را می‌بینی.",
+  pathReviewFallback: "هنوز اشتباهی ثبت نشده است؛ پس واژه‌های همین سطح را مرور می‌کنی.",
+  pathReviewFallbackQ: "معنی «{a}» چیست؟",
+  pathExamConvQ: "در گفتگوی این سطح، پاسخ درست کدام است؟",
+  pathQuestLevel: "سطح {b} ({a})",
   pathTeachSectionExam: "آزمون پایان این بخش است؛ با موفقیت در آن، بخش بعدی باز می‌شود.",
   pathCaseNom: "حالت فاعلی (Nominativ)",
   pathCaseAkk: "حالت مفعولی مستقیم (Akkusativ)",
@@ -1956,14 +1972,30 @@ Object.assign(STR.en, {
   pathTeachStory: "You read a story of this level and answer its questions: {a}",
   pathTeachMatching: "You connect German words to their correct meanings.",
   pathTeachFlash: "You review words with flashcards and say which ones you knew.",
-  pathTeachReading: "You read a text of this level and answer comprehension questions.",
+  pathTeachReading: "You read a short text made of the words you learned in this level; new words are underlined with meanings below.",
   pathTeachDictation: "You listen to the pronunciation and write the word correctly.",
-  pathTeachWriting: "You write German sentences from their translation.",
+  pathTeachWriting: "You build easy German sentences with the words learned in this level.",
   pathTeachSpeaking: "You practise speaking out loud with ready phrases of this level; you assess yourself.",
   pathTeachListening: "You listen and write what you heard.",
   pathTeachCases: "You practise noun cases in their right place: {a}",
-  pathTeachReview: "You review due words and your mistakes notebook so they are not forgotten.",
+  pathTeachReview: "You review your own mistakes in a smart four-choice quiz with explanations.",
   pathTeachExam: "The final exam of this level covers its words and grammar; passing it unlocks the next level.",
+  pathCriteria: "You need at least {b} correct answers out of {a} questions to pass.",
+  pathSkillProgress: "Question {a} of {b} · correct so far: {c} of {d} needed",
+  pathSkillPass: "You passed!",
+  pathSkillFail: "Not passed this time; try again.",
+  pathSkillScore: "{a} correct answers out of {b} questions (pass mark: {c})",
+  pathSkillRight: "Correct.",
+  pathSkillWrong: "Not correct.",
+  pathReadingIntro: "This short text is built only from words you learned in this level; new words are underlined and coloured, with their meanings below the text.",
+  pathReadingQ: "What does this sentence mean? “{a}”",
+  pathNewWords: "New words in this text",
+  pathNewWordUnknown: "New word",
+  pathReviewIntro: "A smart review of your own mistakes from vocabulary, grammar, speaking and writing; every answer comes with its explanation.",
+  pathReviewFallback: "No mistakes recorded yet, so you review the words of this level.",
+  pathReviewFallbackQ: "What does “{a}” mean?",
+  pathExamConvQ: "In this level's conversation, which reply is correct?",
+  pathQuestLevel: "Level {b} ({a})",
   pathTeachSectionExam: "This is the final exam of the section; passing it unlocks the next section.",
   pathCaseNom: "Nominative case (Nominativ)",
   pathCaseAkk: "Accusative case (Akkusativ)",
@@ -4323,7 +4355,7 @@ function openWriting() {
 function startWriting() {
   const setup = document.querySelector("#writeBody .practice-setup");
   if (setup) setup.style.display = "none";
-  const items = shuffle(writingPool(writingLevel)).slice(0, 15);
+  const items = writingPathUnit ? pathWritingItems(writingPathUnit) : shuffle(writingPool(writingLevel)).slice(0, 15);
   if (items.length === 0) return;
   writing = { items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, hint: 0 };
   renderWriteCard();
@@ -4338,6 +4370,7 @@ function renderWriteCard() {
     <div class="flash-progress">${t("convOf", { a: num(writing.index + 1), b: num(writing.items.length) })} · ✓ ${num(writing.correct)}${writing.retryMode ? " · " + escapeHtml(t("convWriteAgain")) : ""}</div>
     <div class="write-meta"><span class="write-badge">${escapeHtml(writeLevelLabel(it))}</span><span class="write-src">${escapeHtml(writeSourceLabel(it))}</span></div>
     <div class="write-tip">${escapeHtml(t("convWriteTip"))}</div>
+    ${writingPathUnit ? `<div class="path-criteria">${escapeHtml(pathCriteriaText(writing.items.length))}</div><div class="path-word-bank">${pathUnitWords(writingPathUnit, 10).map(w => `<span class="path-bank-word" dir="ltr">${escapeHtml(wordDisplay(w))}</span>`).join("")}</div>` : ""}
     ${settings.lang === "en" ? `<div class="write-prompt-en" dir="ltr">${escapeHtml(it.e)}</div>` : `<div class="write-prompt">${escapeHtml(it.f)}</div>`}
     <div class="write-hint" id="writeHint" hidden>${it.fp ? escapeHtml(it.fp) : ""}</div>
     <div class="write-hint" id="writeHint2" hidden>${escapeHtml(t("convWriteStart"))} <span dir="ltr">${escapeHtml(writeFirstWords(it.d))}</span></div>
@@ -4361,7 +4394,16 @@ function renderWriteCard() {
   $("writeInput").addEventListener("keydown", e => { if (e.key === "Enter") checkWriting(); });
   $("writeNextBtn").addEventListener("click", nextWriting);
   const inp = $("writeInput");
-  if (inp) { inp.focus({ preventScroll: true }); if (inp.scrollIntoView) inp.scrollIntoView({ block: "center" }); }
+  if (window.visualViewport && !window.__writeVvBound) {
+    window.__writeVvBound = true;
+    const syncVv = function () {
+      document.documentElement.style.setProperty("--write-vh", Math.max(280, window.visualViewport.height - 16) + "px");
+    };
+    window.visualViewport.addEventListener("resize", syncVv);
+    window.visualViewport.addEventListener("scroll", syncVv);
+    syncVv();
+  }
+  if (inp) { inp.focus({ preventScroll: true }); if (inp.scrollIntoView) inp.scrollIntoView({ block: "start" }); }
 }
 function checkWriting() {
   if (!writing || writing.answered) return;
@@ -4424,9 +4466,12 @@ function finishWriting() {
   ach.writingAttempts = w.attempts;
   ach.writingCorrect = w.correct;
   saveAchievements(ach);
+  const pathPassed = writingPathUnit ? writing.correct >= pathPassNeed(writing.total) : null;
+  if (writingPathUnit && pathPassed) { pathMarkDone("u" + writingPathUnit.index + "-6"); savePathPending(null); }
   const body = $("writeBody");
   body.innerHTML = `<div class="practice-done">
-    <div class="practice-done-title">${t("convWriteDone")}</div>
+    <div class="practice-done-title">${writingPathUnit ? escapeHtml(t(pathPassed ? "pathSkillPass" : "pathSkillFail")) : t("convWriteDone")}</div>
+    ${writingPathUnit ? `<div>${escapeHtml(pathCriteriaText(writing.total))}</div>` : ""}
     <div>${t("convWriteScore", { a: num(writing.correct), b: num(writing.total) })}</div>
     <button class="quiz-btn" type="button" id="writeAgainBtn">${t("flashAgain")}</button>
     <button class="quiz-close" type="button" data-close="writeOverlay">${t("close")}</button>
@@ -5633,12 +5678,17 @@ function firstUnfinishedConv(levelNum) {
 }
 function dailyQuestsToday() {
   if (!window.FSRS) return [];
-  const qs = window.FSRS.dailyQuests(fmtDate(new Date()));
+  let qs = window.FSRS.dailyQuests(fmtDate(new Date()));
+  try {
+    const gs = germanScore();
+    const unit = gs.current ? gs.current.unit : null;
+    if (unit) qs = qs.map(q => Object.assign({}, q, { levelCode: unit.code, levelNum: unit.index + 1 }));
+  } catch (e) {}
   const st = loadQuestState();
   return qs.map(q => {
     const done = st.done.indexOf(q.id) !== -1;
     const prog = st.counts[q.id] || 0;
-    return { id: q.id, fa: q.fa, en: q.en, target: q.target, xp: q.xp, gems: q.gems, done: done, prog: Math.min(prog, q.target) };
+    return { id: q.id, fa: q.fa, en: q.en, target: q.target, xp: q.xp, gems: q.gems, done: done, prog: Math.min(prog, q.target), levelCode: q.levelCode || "", levelNum: q.levelNum || 0 };
   });
 }
 const DAY_TAUGHT_KEY = "de-day-taught-v1";
@@ -14003,9 +14053,33 @@ function buildPathExamQuestions(unit) {
   });
   const found = grammarChapterById(unit.dose.chapter);
   if (found) {
-    grammarQuestionsForChapter(found.lv.id, unit.dose.chapter).slice(0, 5).forEach(q => qs.push(q));
+    grammarQuestionsForChapter(found.lv.id, unit.dose.chapter).slice(0, 3).forEach(q => qs.push(q));
   }
-  return shuffle(qs);
+  pathSentenceItems(unit).filter(x => x.unknown.length <= 1).slice(0, 2).forEach(function (x) {
+    const correctText = settings.lang === "en" ? x.e : x.f;
+    const others = shuffle(pathSentenceItems(unit).filter(y => y !== x)).slice(0, 3);
+    const options = shuffle([correctText].concat(others.map(y => settings.lang === "en" ? y.e : y.f)));
+    qs.push({ kind: "reading", prompt: t("pathReadingQ", { a: x.d }), options: options, correctIndex: options.indexOf(correctText), word: x.word, chosen: null, explain_fa: "«" + x.d + "» یعنی «" + x.f + "».", explain_en: "“" + x.d + "” means “" + x.e + "”." });
+  });
+  const conv = pathConvForUnit(unit);
+  if (conv) {
+    const step = conv.steps.find(st => st.choice && st.options && st.options.some(o => o.correct));
+    if (step) {
+      const right = step.options.find(o => o.correct);
+      const options = shuffle(step.options.map(o => o.d));
+      qs.push({ kind: "conv", prompt: t("pathExamConvQ"), options: options, correctIndex: options.indexOf(right.d), chosen: null, explain_fa: step.explain_fa || ("پاسخ درست: «" + right.d + "» — " + right.f), explain_en: step.explain_en || ("Correct answer: “" + right.d + "” — " + right.e) });
+    }
+  }
+  if (unit.index > 0) {
+    const prevWords = pathUnitWords({ section: unit.section, unitInSection: Math.max(0, unit.unitInSection - 1), band: unit.band, index: unit.index - 1 }, 10);
+    shuffle(prevWords.slice()).slice(0, 2).forEach(function (w) {
+      const ds = pickDistractors(levelObj.words, w, x => x.f, 3, true);
+      if (ds.length < 3) return;
+      const options = shuffle([w].concat(ds)).map(x => x.f);
+      qs.push({ kind: "review", prompt: wordDisplay(w), options: options, correctIndex: options.indexOf(w.f), word: w, chosen: null });
+    });
+  }
+  return shuffle(qs).slice(0, 12);
 }
 function startPathExam(unit, gateThrough) {
   const qs = buildPathExamQuestions(unit);
@@ -14048,6 +14122,7 @@ function openPathDictation(unit) {
   renderDictCard();
 }
 function openPathWriting(unit) {
+  writingPathUnit = unit;
   navPush("writing", navHide("writeOverlay"));
   syncNavCurrent("writing");
   writingLevel = unit.section <= 2 ? "a1" : unit.section <= 4 ? "a2" : unit.section <= 6 ? "b1" : unit.section <= 8 ? "b2" : "c1";
@@ -14060,6 +14135,266 @@ function openPathWriting(unit) {
   closeSidebar();
   startWriting();
 }
+const PATH_FUNCTION_WORDS = new Set("der die das den dem des ein eine einen einem einer eines ich du er sie es wir ihr mein meine dein deine sein seine ihr ihre unser euer ist sind bin bist seid war waren habe hast hat haben habt wird werden kann kannst können muss musst müssen will willst wollen möchte möchten und oder aber denn weil dass wenn als auch nicht kein keine keinein ja nein bitte danke hallo guten morgen tag abend nacht auf in im am an ans bei mit nach von zu zur zum vor hinter über unter neben zwischen für gegen ohne um durch aus seit bis wie wo was wer wen wem wessen warum wann welche welcher welchem sehr viel wenig mehr noch schon nur immer heute morgen gestern hier dort da jetzt dann so zuhause".split(" "));
+let pathWordLookupCache = null;
+function pathWordLookup() {
+  if (pathWordLookupCache) return pathWordLookupCache;
+  const map = {};
+  LEVELS.forEach(l => l.words.forEach(w => { const k = String(w.d || "").toLowerCase(); if (k && !map[k]) map[k] = w; }));
+  pathWordLookupCache = map;
+  return map;
+}
+function pathTokens(s) {
+  return String(s || "").toLowerCase().replace(/[.,!?;:„“"»«()\[\]]/g, " ").split(/\s+/).filter(Boolean);
+}
+function pathScopeWords(unit) {
+  const out = [];
+  LEVELS.forEach(l => {
+    if (l.number < unit.section) out.push.apply(out, coreOrderedWords(l.words));
+    else if (l.number === unit.section) out.push.apply(out, coreOrderedWords(l.words).slice(0, unit.unitInSection * 5 + 10));
+  });
+  return out;
+}
+function pathScopeSet(unit) {
+  const set = new Set(PATH_FUNCTION_WORDS);
+  pathScopeWords(unit).forEach(w => pathTokens(w.d).forEach(tok => set.add(tok)));
+  learned.forEach(d => pathTokens(d).forEach(tok => set.add(tok)));
+  return set;
+}
+function pathUnknownTokens(unit, text) {
+  const scope = pathScopeSet(unit);
+  const lookup = pathWordLookup();
+  const seen = new Set();
+  const out = [];
+  pathTokens(text).forEach(tok => {
+    if (scope.has(tok) || seen.has(tok) || /^\d+$/.test(tok)) return;
+    seen.add(tok);
+    out.push({ tok: tok, word: lookup[tok] || null });
+  });
+  return out;
+}
+function pathSentenceItems(unit) {
+  const items = [];
+  const seen = new Set();
+  pathUnitWords(unit, 10).forEach(w => {
+    const list = (typeof EXAMPLES !== "undefined" && EXAMPLES && EXAMPLES[w.d]) || [];
+    list.forEach(x => {
+      const key = normWrite(x.d);
+      if (!x.d || seen.has(key)) return;
+      seen.add(key);
+      const unknown = pathUnknownTokens(unit, x.d);
+      items.push({ d: x.d, f: x.f, e: x.e, fp: x.fp || "", word: w, unknown: unknown, len: pathTokens(x.d).length });
+    });
+  });
+  return items.sort((a, b) => (a.unknown.length - b.unknown.length) || (a.len - b.len));
+}
+function pathPassNeed(total) { return Math.max(1, Math.ceil(total * 0.6)); }
+function pathCriteriaText(total) {
+  return t("pathCriteria", { a: num(total), b: num(pathPassNeed(total)) });
+}
+function openPathSkill(title, nodeType) {
+  let ov = document.getElementById("pathSkillOverlay");
+  if (ov) ov.remove();
+  ov = document.createElement("div");
+  ov.id = "pathSkillOverlay";
+  ov.className = "overlay dialog-backdrop dialog-opaque path-skill-overlay";
+  ov.innerHTML = "<div class=\"overlay-panel dialog-panel path-skill-panel\" role=\"dialog\" aria-modal=\"true\">" +
+    "<div class=\"dialog-head path-skill-head\"><h2 class=\"dialog-title\">" + escapeHtml(title) + "</h2>" +
+    "<button class=\"dialog-close\" type=\"button\" id=\"pathSkillClose\" aria-label=\"" + escapeHtml(t("close")) + "\">×</button></div>" +
+    "<div class=\"path-skill-body\" id=\"pathSkillBody\"></div></div>";
+  document.body.appendChild(ov);
+  document.getElementById("pathSkillClose").addEventListener("click", function () { ov.remove(); openToday(); });
+  return document.getElementById("pathSkillBody");
+}
+function pathSkillQuiz(unit, nodeType, title, introHtml, questions) {
+  const body = openPathSkill(title, nodeType);
+  const total = questions.length;
+  const need = pathPassNeed(total);
+  let index = 0;
+  let correct = 0;
+  function render() {
+    if (index >= total) {
+      const passed = correct >= need;
+      if (passed) { pathMarkDone("u" + unit.index + "-" + (nodeType === "reading" ? 5 : 8)); savePathPending(null); }
+      body.innerHTML = introHtml +
+        "<div class=\"practice-done\"><div class=\"practice-done-title\">" + escapeHtml(t(passed ? "pathSkillPass" : "pathSkillFail")) + "</div>" +
+        "<div>" + escapeHtml(t("pathSkillScore", { a: num(correct), b: num(total), c: num(need) })) + "</div>" +
+        "<button class=\"quiz-btn\" type=\"button\" id=\"pathSkillAgain\">" + escapeHtml(t("flashAgain")) + "</button>" +
+        "<button class=\"quiz-close\" type=\"button\" id=\"pathSkillDone\">" + escapeHtml(t("close")) + "</button></div>";
+      document.getElementById("pathSkillAgain").addEventListener("click", function () {
+        if (nodeType === "reading") openPathReading(unit); else openPathMistakes(unit);
+      });
+      document.getElementById("pathSkillDone").addEventListener("click", function () {
+        const ov = document.getElementById("pathSkillOverlay"); if (ov) ov.remove(); openToday();
+      });
+      return;
+    }
+    const q = questions[index];
+    body.innerHTML = introHtml +
+      "<div class=\"flash-progress\">" + escapeHtml(pathCriteriaText(total)) + " · " + escapeHtml(t("pathSkillProgress", { a: num(index + 1), b: num(total), c: num(correct), d: num(need) })) + "</div>" +
+      "<p class=\"path-skill-prompt\" dir=\"" + (q.dir || "auto") + "\">" + escapeHtml(q.prompt) + "</p>" +
+      "<div class=\"quiz-options\">" + q.options.map(function (opt, i) {
+        return "<button class=\"quiz-option\" type=\"button\" data-path-opt=\"" + i + "\" dir=\"auto\"><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + escapeHtml(opt) + "</span></button>";
+      }).join("") + "</div>" +
+      "<div class=\"micro-feedback\" id=\"pathSkillFeedback\" aria-live=\"polite\" hidden></div>" +
+      "<button class=\"quiz-next\" type=\"button\" id=\"pathSkillNext\" hidden>" + escapeHtml(t("nextQuestion")) + "</button>";
+    let answered = false;
+    body.querySelectorAll("[data-path-opt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (answered) return;
+        answered = true;
+        const chosen = parseInt(btn.dataset.pathOpt, 10);
+        const ok = chosen === q.correctIndex;
+        if (ok) correct++;
+        playFeedback(ok ? "correct" : "wrong");
+        body.querySelectorAll("[data-path-opt]").forEach(function (b, i) {
+          b.classList.toggle("correct", i === q.correctIndex);
+          b.classList.toggle("wrong", i === chosen && !ok);
+          b.disabled = true;
+        });
+        const fb = document.getElementById("pathSkillFeedback");
+        fb.hidden = false;
+        fb.className = "micro-feedback " + (ok ? "ok" : "bad");
+        fb.innerHTML = "<strong>" + escapeHtml(t(ok ? "pathSkillRight" : "pathSkillWrong")) + "</strong> " +
+          escapeHtml(settings.lang === "en" ? (q.explanationEn || q.explanationFa || "") : (q.explanationFa || q.explanationEn || ""));
+        const next = document.getElementById("pathSkillNext");
+        next.hidden = false;
+        next.textContent = index === total - 1 ? t("seeResult") : t("nextQuestion");
+        if (next.scrollIntoView) next.scrollIntoView({ block: "nearest" });
+      });
+    });
+    document.getElementById("pathSkillNext").addEventListener("click", function () { index++; render(); });
+  }
+  render();
+}
+function pathReadingData(unit) {
+  const band = unit.band;
+  const maxSentences = band === "a1" ? 3 : band === "a2" ? 4 : 5;
+  const maxLen = band === "a1" ? 8 : band === "a2" ? 11 : 16;
+  let items = pathSentenceItems(unit).filter(x => x.len <= maxLen && x.unknown.length <= 2);
+  if (items.length < 2) items = pathSentenceItems(unit).slice(0, maxSentences);
+  const sentences = items.slice(0, maxSentences);
+  const newWords = [];
+  const seen = new Set();
+  sentences.forEach(s => s.unknown.forEach(u => { if (!seen.has(u.tok)) { seen.add(u.tok); newWords.push(u); } }));
+  const questions = sentences.map(function (s) {
+    const others = shuffle(pathSentenceItems(unit).filter(x => x !== s)).slice(0, 3);
+    const correctText = settings.lang === "en" ? s.e : s.f;
+    const options = shuffle([correctText].concat(others.map(x => settings.lang === "en" ? x.e : x.f)));
+    return {
+      prompt: t("pathReadingQ", { a: s.d }), dir: "auto", options: options,
+      correctIndex: options.indexOf(correctText),
+      explanationFa: "«" + s.d + "» یعنی «" + s.f + "».",
+      explanationEn: "“" + s.d + "” means “" + s.e + "”."
+    };
+  });
+  return { sentences: sentences, newWords: newWords, questions: questions };
+}
+function pathReadingTextHtml(data) {
+  const newSet = new Set(data.newWords.map(u => u.tok));
+  const text = data.sentences.map(function (s) {
+    return s.d.split(/(\s+)/).map(function (part) {
+      const tok = part.toLowerCase().replace(/[.,!?;:„“"»«()\[\]]/g, "");
+      if (newSet.has(tok)) return "<span class=\"path-new-word\" dir=\"ltr\">" + escapeHtml(part) + "</span>";
+      return escapeHtml(part);
+    }).join("");
+  }).join(" ");
+  let gloss = "";
+  if (data.newWords.length) {
+    gloss = "<div class=\"path-new-words\"><div class=\"today-section-title\">" + escapeHtml(t("pathNewWords")) + "</div>" +
+      data.newWords.map(function (u) {
+        const meaning = u.word ? (settings.lang === "en" ? u.word.e : u.word.f) : t("pathNewWordUnknown");
+        return "<div class=\"path-new-word-row\"><span class=\"path-new-word\" dir=\"ltr\">" + escapeHtml(u.word ? wordDisplay(u.word) : u.tok) + "</span><span>" + escapeHtml(meaning) + "</span></div>";
+      }).join("") + "</div>";
+  }
+  return "<div class=\"path-reading-text\" dir=\"ltr\" lang=\"de\">" + text + "</div>" + gloss;
+}
+function openPathReading(unit) {
+  const data = pathReadingData(unit);
+  if (!data.questions.length) { openTodaySkill("reading"); return; }
+  pathSkillQuiz(unit, "reading", t("pathTypeReading"),
+    "<p class=\"practice-note\">" + escapeHtml(t("pathReadingIntro")) + "</p>" + pathReadingTextHtml(data),
+    data.questions);
+}
+function pathMistakeQuestions(unit) {
+  const list = mistakesList().filter(m => m.correct && m.prompt);
+  const questions = [];
+  shuffle(list.slice()).slice(0, 8).forEach(function (m) {
+    const distractors = [];
+    if (m.chosen && m.chosen !== m.correct) distractors.push(m.chosen);
+    shuffle(list.filter(x => x.correct && x.correct !== m.correct)).forEach(function (x) {
+      if (distractors.length < 3 && distractors.indexOf(x.correct) === -1) distractors.push(x.correct);
+    });
+    pathUnitWords(unit, 10).forEach(function (w) {
+      const v = settings.lang === "en" ? w.e : w.f;
+      if (distractors.length < 3 && v !== m.correct && distractors.indexOf(v) === -1) distractors.push(v);
+    });
+    const options = shuffle([m.correct].concat(distractors.slice(0, 3)));
+    questions.push({
+      prompt: m.prompt, options: options, correctIndex: options.indexOf(m.correct),
+      explanationFa: m.explanationFa || ("پاسخ درست «" + m.correct + "» است."),
+      explanationEn: m.explanationEn || ("The correct answer is “" + m.correct + "”.")
+    });
+  });
+  if (!questions.length) {
+    pathUnitWords(unit, 5).forEach(function (w) {
+      const correctText = settings.lang === "en" ? w.e : w.f;
+      const ds = pickDistractors(LEVELS[unit.section - 1].words, w, x => settings.lang === "en" ? x.e : x.f, 3, true);
+      const options = shuffle([correctText].concat(ds.map(x => settings.lang === "en" ? x.e : x.f)));
+      questions.push({
+        prompt: t("pathReviewFallbackQ", { a: wordDisplay(w) }), options: options,
+        correctIndex: options.indexOf(correctText),
+        explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.",
+        explanationEn: "“" + wordDisplay(w) + "” means “" + w.e + "”."
+      });
+    });
+  }
+  return questions;
+}
+function openPathMistakes(unit) {
+  const has = mistakesList().length > 0;
+  pathSkillQuiz(unit, "review", t("pathTypeReview"),
+    "<p class=\"practice-note\">" + escapeHtml(t(has ? "pathReviewIntro" : "pathReviewFallback")) + "</p>",
+    pathMistakeQuestions(unit));
+}
+function pathConvForUnit(unit) {
+  const band = unit.band;
+  const convs = CONVERSATIONS.filter(c => c.level === band);
+  if (!convs.length) return null;
+  const scored = convs.map(function (c) {
+    let tokens = 0;
+    let unknown = 0;
+    c.steps.forEach(function (s) {
+      const texts = s.choice ? s.options.map(o => o.d) : [s.d];
+      texts.forEach(function (tx) {
+        const toks = pathTokens(tx);
+        tokens += toks.length;
+        unknown += pathUnknownTokens(unit, tx).length;
+      });
+    });
+    return { conv: c, ratio: tokens ? unknown / tokens : 1, steps: c.steps.length };
+  }).sort((a, b) => (a.ratio - b.ratio) || (a.steps - b.steps));
+  const pick = scored[Math.min(unit.unitInSection, scored.length - 1)] || scored[0];
+  return pick ? pick.conv : null;
+}
+function pathWritingItems(unit) {
+  let items = pathSentenceItems(unit).filter(x => x.unknown.length === 0 && x.len <= (unit.band === "a1" ? 7 : unit.band === "a2" ? 10 : 14));
+  if (items.length < 5) {
+    const extra = pathSentenceItems(unit).filter(x => x.unknown.length <= 1 && items.indexOf(x) === -1);
+    items = items.concat(extra).slice(0, 5);
+  }
+  const out = items.slice(0, 5).map(function (x) {
+    return { d: x.d, f: x.f, e: x.e, fp: x.fp, level: unit.band, source: "ex" };
+  });
+  pathUnitWords(unit, 10).forEach(function (w) {
+    if (out.length >= 5) return;
+    const d = wordDisplay(w);
+    if (out.some(x => normWrite(x.d) === normWrite(d))) return;
+    out.push({ d: d, f: w.f, e: w.e, fp: w.fp || "", level: unit.band, source: "ex" });
+  });
+  return out;
+}
+let writingPathUnit = null;
 function launchPathNode(node) {
   savePathPending({ nodeId: node.id, snapshot: pathSnapshot(), gateThrough: null });
   const unit = node.unit;
@@ -14070,7 +14405,9 @@ function launchPathNode(node) {
   } else if (node.type === "grammar") {
     openGrammarMicro(unit.dose.id);
   } else if (node.type === "conv") {
-    if (node.convItem && node.convItem.kind === "story") showStory(node.convItem.id);
+    const alignedConv = pathConvForUnit(unit);
+    if (alignedConv) showConversation(alignedConv.id);
+    else if (node.convItem && node.convItem.kind === "story") showStory(node.convItem.id);
     else if (node.convItem) showConversation(node.convItem.id);
     else openConvPicker();
   } else if (node.type === "matching") {
@@ -14078,11 +14415,7 @@ function launchPathNode(node) {
   } else if (node.type === "flash") {
     openPathFlashcards(unit);
   } else if (node.type === "reading") {
-    const band = unit.band.toUpperCase();
-    const store = EXAM_loadStore();
-    const tx = EXAM_readingTexts().find(x => x.level === band && typeof store.reading[x.id] !== "number") || EXAM_readingTexts().find(x => x.level === band);
-    if (tx) EXAM_openReadingText(tx.id, true);
-    else openTodaySkill("reading");
+    openPathReading(unit);
   } else if (node.type === "dictation" || node.type === "listening") {
     openPathDictation(unit);
   } else if (node.type === "writing") {
@@ -14103,8 +14436,7 @@ function launchPathNode(node) {
     }
     syncNavCurrent(node.kase === "drill" ? "cases:quiz" : "cases:teach");
   } else if (node.type === "review") {
-    if (srsDueWords().length > 0) startDueQuiz();
-    else openReviewCenter(mistakesCounts().total > 0 ? "mistakes" : undefined);
+    openPathMistakes(unit);
   } else if (node.type === "exam") {
     startPathExam(unit);
   }
@@ -14329,7 +14661,7 @@ function renderTodayLevel() {
     "<div class=\"path-train\">" + levelNodes.map(n => pathNodeHtml(n, true)).join("") + "</div></section>" +
     "<div class=\"today-stats\"><div class=\"today-stat-line\">" + escapeHtml(t("dueToday", { n: num(due) })) + (mistakes ? " · " + escapeHtml(t("mistakesCountLine", { a: num(mistakes), b: num(Object.keys(mistakesCounts().bySource).length) })) : "") + "</div></div>" +
     "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("quests")) + "</div>" +
-    quests.map(q => "<div class=\"today-quest" + (q.done ? " done" : "") + "\"><span class=\"today-quest-icon\">" + (q.done ? icon("check") : icon("target")) + "</span><span class=\"today-quest-text\"><span class=\"today-quest-title\">" + escapeHtml(settings.lang === "en" ? q.en : q.fa) + "</span><span class=\"today-quest-sub\">" + escapeHtml(t("questReward", { a: plusText(q.xp), b: plusText(q.gems) })) + " · " + escapeHtml(fracText(q.prog, q.target)) + (q.done ? " · " + escapeHtml(t("questDone")) : "") + "</span></span></div>").join("") +
+    quests.map(q => "<div class=\"today-quest" + (q.done ? " done" : "") + "\"><span class=\"today-quest-icon\">" + (q.done ? icon("check") : icon("target")) + "</span><span class=\"today-quest-text\"><span class=\"today-quest-title\">" + escapeHtml(settings.lang === "en" ? q.en : q.fa) + "</span><span class=\"today-quest-sub\">" + escapeHtml((q.levelCode ? t("pathQuestLevel", { a: q.levelCode, b: num(q.levelNum) }) + " · " : "") + t("questReward", { a: plusText(q.xp), b: plusText(q.gems) })) + " · " + escapeHtml(fracText(q.prog, q.target)) + (q.done ? " · " + escapeHtml(t("questDone")) : "") + "</span></span></div>").join("") +
     "</div>";
   grid.innerHTML = "";
   grid.appendChild(wrap);
