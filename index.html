@@ -14,10 +14,25 @@
 <meta name="application-name" content="DeVoc">
 <meta name="referrer" content="no-referrer">
 <title>DeVoc — واژه‌نامه آلمانی</title>
-<script>try{var a=localStorage.getItem("devoc-accent");if(["blue","violet","teal","rose","green","indigo","amber","cyan"].indexOf(a)!==-1){document.documentElement.setAttribute("data-accent",a);}var d=localStorage.getItem("devoc-density");if(d){document.documentElement.setAttribute("data-density",d);}var r=localStorage.getItem("devoc-rail");if(r==="1"){document.documentElement.classList.add("rail");}var st=JSON.parse(localStorage.getItem("de-settings-v1")||"{}");var th=st.theme||"amoled";if(th==="dark"){th="amoled";}else if(th==="system"){th=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"amoled":"light";}if(th!=="light"&&th!=="amoled"){th="amoled";}if(th==="amoled"){document.documentElement.classList.add("pre-amoled");}}catch(e){}</script>
+<script>try{var a=localStorage.getItem("devoc-accent");if(["blue","violet","teal","rose","green","indigo","amber","cyan"].indexOf(a)!==-1){document.documentElement.setAttribute("data-accent",a);}var d=localStorage.getItem("devoc-density");if(d){document.documentElement.setAttribute("data-density",d);}var r=localStorage.getItem("devoc-rail");if(r==="1"){document.documentElement.classList.add("rail");}var st=JSON.parse(localStorage.getItem("de-settings-v1")||"{}");var th=st.theme;if(th==null){var oldTh=localStorage.getItem("theme");if(oldTh==="dark"||oldTh==="amoled"){th="amoled";}else if(oldTh==="light"){th="light";}}if(th==="dark"){th="amoled";}else if(th==="system"){th=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"amoled":"light";}if(th!=="light"&&th!=="amoled"){th="amoled";}document.documentElement.setAttribute("data-boot-theme",th);document.documentElement.classList.add("booting");document.documentElement.classList.add(th==="amoled"?"pre-amoled":"pre-light");if(st.lang==="en"||st.lang==="fa"){document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==="en"?"ltr":"rtl";document.documentElement.setAttribute("data-boot-lang",st.lang);}}catch(e){document.documentElement.setAttribute("data-boot-theme","amoled");document.documentElement.classList.add("booting");document.documentElement.classList.add("pre-amoled");}</script>
 <link rel="stylesheet" href="app/style.css">
+<style id="boot-style">
+html.pre-light{background:#f2efe6;color-scheme:light}
+html.booting #empty{display:none!important}
+#bootLoading{display:grid;gap:14px;justify-items:center;padding:40px 16px;text-align:center;color:var(--text-2,#554d40)}
+.boot-spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--line-2,#bab097);border-top-color:var(--accent,#3560a8);animation:bootSpin .8s linear infinite}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-loading-text{font-weight:700;color:var(--text-1,#211c15)}
+html[lang="en"] .boot-fa{display:none}
+html:not([lang="en"]) .boot-en{display:none}
+html:not([data-boot-lang]) .boot-fa,html:not([data-boot-lang]) .boot-en{display:block}
+.boot-skel{width:min(520px,100%);display:grid;gap:10px}
+.boot-skel span{display:block;height:64px;border-radius:14px;background:var(--surface-2,#eae5d9);border:1px solid var(--line,#dbd4c3);opacity:.65}
+@media (prefers-reduced-motion:reduce){.boot-spinner{animation:none}}
+</style>
 </head>
 <body>
+<script>try{var bt=document.documentElement.getAttribute("data-boot-theme");var bl=document.documentElement.getAttribute("data-boot-lang");document.body.className=(bt==="light"?"booting theme-light":"booting dark amoled theme-amoled")+(bl==="en"?" lang-en":bl==="fa"?" lang-fa":"");}catch(e){document.body.className="booting dark amoled theme-amoled";}</script>
 
 <aside class="sidebar" id="sidebar" role="navigation" aria-label="انتخاب سطح">
   <div class="brand">
@@ -172,7 +187,7 @@
 
 <button class="drawer-handle" id="drawerHandle" type="button" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="2.6" height="14" rx="1.3"/><rect x="10.7" y="5" width="2.6" height="14" rx="1.3"/><rect x="14.9" y="5" width="2.6" height="14" rx="1.3"/></svg></button>
 
-<main class="main" role="main">
+<main class="main" role="main" aria-busy="true">
   <header class="topbar app-header">
     <button class="hamburger topbar-icon-btn" id="hamburgerBtn" type="button" aria-label="باز و بسته کردن منو" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -231,9 +246,14 @@
       </div>
     </div>
     <div class="level-tools" id="levelTools"></div>
+    <div id="bootLoading" role="status" aria-live="polite">
+      <div class="boot-spinner" aria-hidden="true"></div>
+      <div class="boot-loading-text"><span class="boot-fa">در حال بارگذاری واژه‌ها…</span><span class="boot-en" dir="ltr">Loading words…</span></div>
+      <div class="boot-skel" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
     <div class="grid" id="grid"></div>
     <section class="quiz-section" id="quizSection" hidden aria-label="آزمون"></section>
-    <div class="empty" id="empty">
+    <div class="empty" id="empty" hidden style="display:none">
       <div class="empty-title" data-i18n="emptyTitle">واژه‌ای یافت نشد</div>
       <div class="empty-sub" data-i18n="emptySub">عبارت جستجو یا فیلتر دسته را تغییر دهید.</div>
     </div>

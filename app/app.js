@@ -681,6 +681,7 @@ const STR = {
     close: "بستن",
     levelQuizBtn: "آزمون این سطح",
     emptyTitle: "واژه‌ای یافت نشد",
+    bootLoading: "در حال بارگذاری واژه‌ها…",
     emptySub: "عبارت جستجو یا فیلتر دسته را تغییر دهید.",
     linkCopied: "لینک کانال کپی شد",
     levelWord: "سطح",
@@ -784,8 +785,8 @@ const STR = {
     skillOf: "{a} از {b}",
     skillCorrectOf: "{a} از {b} درست",
     grammarChaptersDone: "فصل {a} از {b}",
-    grammarDosesDone: "درس {a} از {b}",
-    grammarChaptersCount: "{n} فصل",
+    grammarDosesDone: "سطح تور {a} از {b}",
+    grammarChaptersCount: "{n} فصل گرامر",
     profileNamePh: "نام تو",
     saveName: "ذخیره نام",
     editProfile: "ویرایش پروفایل",
@@ -1272,6 +1273,7 @@ const STR = {
     close: "Close",
     levelQuizBtn: "Quiz this level",
     emptyTitle: "No words found",
+    bootLoading: "Loading words…",
     emptySub: "Change the search text or category filter.",
     linkCopied: "Channel link copied",
     levelWord: "Level",
@@ -1375,8 +1377,8 @@ const STR = {
     skillOf: "{a} of {b}",
     skillCorrectOf: "{a} of {b} correct",
     grammarChaptersDone: "Chapter {a} of {b}",
-    grammarDosesDone: "Lesson {a} of {b}",
-    grammarChaptersCount: "{n} chapters",
+    grammarDosesDone: "Tour level {a} of {b}",
+    grammarChaptersCount: "{n} grammar chapters",
     profileNamePh: "Your name",
     saveName: "Save name",
     editProfile: "Edit profile",
@@ -4890,13 +4892,37 @@ function grammarTableRow(txt) {
   var parts = txt.split(" — ");
   return parts.length === 4 && parts.every(function (p) { var t = p.trim(); return t.length > 0 && t.length <= 60; });
 }
+function grammarAudioKey(text) {
+  var raw = String(text || "").trim();
+  var candidates = [raw, raw.replace(/[,;]+$/, ""), raw.replace(/[,;.!?]+$/, "")];
+  for (var i = 0; i < candidates.length; i++) {
+    if (candidates[i] && audioFileFor(candidates[i])) return candidates[i];
+  }
+  return "";
+}
+function grammarAudioHtml(text, cls) {
+  var key = grammarAudioKey(text);
+  if (!key) return "";
+  return '<div class="' + cls + '">' + audioButton(key, undefined, "") + "</div>";
+}
+function grammarAlphabetLetters(item) {
+  var txt = String(item || "").trim();
+  if (/^[ÄÖÜß](\s|=)/.test(txt)) return [txt.charAt(0)];
+  if (txt.length > 42 || !/^[A-Z]\s/.test(txt)) return [];
+  if (!isFaText(txt) && !/^[A-Z]\s[a-z\/]+[,.]?$/.test(txt) && !/(foreign|short|vowel-like|always)/.test(txt)) return [];
+  var letters = [];
+  var re = /(?:^|,\s)([A-Z])(?=\s)/g;
+  var m;
+  while ((m = re.exec(txt)) !== null) letters.push(m[1]);
+  return letters;
+}
 function grammarTableHtml(rows) {
   var rowHtml = rows.map(function (r, ri) {
     var cells = r.split(" — ").map(function (p) {
       var cell = p.trim();
       var inner = grammarInlineHtml(cell);
       var cellDir = isFaText(cell) ? "rtl" : "ltr";
-      return ri === 0 ? '<th dir="' + cellDir + '">' + inner + "</th>" : '<td dir="' + cellDir + '">' + inner + "</td>";
+      return ri === 0 ? '<th dir="' + cellDir + '">' + inner + "</th>" : '<td dir="' + cellDir + '"><span class="grammar-cell-text">' + inner + "</span>" + grammarAudioHtml(cell, "grammar-cell-audio") + "</td>";
     }).join("");
     return "<tr>" + cells + "</tr>";
   });
@@ -5082,7 +5108,17 @@ function grammarItemHtml(item) {
   }
   if (parts.forms.length) {
     html += '<p class="grammar-forms-block grammar-forms" dir="ltr" lang="de" aria-label="' + escapeHtml(t("grammarFormsLabel")) + '">' +
-      parts.forms.map(function (f) { return '<span class="grammar-form-chip" dir="ltr" lang="de">' + grammarInlineHtml(f) + "</span>"; }).join("") + "</p>";
+      parts.forms.map(function (f) {
+        var key = grammarAudioKey(f);
+        if (!key) return '<span class="grammar-form-chip" dir="ltr" lang="de">' + grammarInlineHtml(f) + "</span>";
+        return '<span class="grammar-form-chip grammar-form-chip-audio" dir="ltr" lang="de"><span class="grammar-chip-text">' + grammarInlineHtml(f) + '</span><span class="grammar-chip-audio">' + audioButton(key, undefined, "") + "</span></span>";
+      }).join("") + "</p>";
+  }
+  var letters = grammarAlphabetLetters(item);
+  if (letters.length) {
+    html += '<div class="grammar-alpha-audio" dir="ltr">' + letters.map(function (letter) {
+      return audioFileFor(letter) ? '<span class="grammar-alpha-item"><span class="grammar-alpha-letter" lang="de">' + escapeHtml(letter) + "</span>" + audioButton(letter, undefined, "") + "</span>" : "";
+    }).join("") + "</div>";
   }
   return html;
 }
@@ -8864,6 +8900,7 @@ function showLevelWords() {
 
 let GLOBAL_WORDS = [];
 let GLOBAL_SENTENCES = [];
+let searchIndexReady = false;
 function buildGlobalSearchIndex() {
   GLOBAL_WORDS = [];
   GLOBAL_SENTENCES = [];
@@ -8874,8 +8911,16 @@ function buildGlobalSearchIndex() {
   }));
   SENTENCES.forEach(x => GLOBAL_SENTENCES.push({ d: x.d, f: x.f, e: x.e, i: x.i, fp: x.fp, c: x.c, _isSentence: true }));
   CASUAL_SENTENCES.forEach(x => GLOBAL_SENTENCES.push({ d: x.d, f: x.f, e: x.e, i: x.i, fp: x.fp, c: x.c, _isSentence: true }));
+  searchIndexReady = true;
+}
+function scheduleGlobalSearchIndex() {
+  if (searchIndexReady) return;
+  const build = () => { if (!searchIndexReady) buildGlobalSearchIndex(); };
+  if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") window.requestIdleCallback(build, { timeout: 2000 });
+  else setTimeout(build, 0);
 }
 function globalSearch(q) {
+  if (!searchIndexReady) buildGlobalSearchIndex();
   const needle = q.trim().toLowerCase();
   if (!needle) return [];
   const out = [];
@@ -9412,6 +9457,7 @@ function applyFilters() {
   grid.innerHTML = "";
   if (pageObserver) pageObserver.disconnect();
   if (!activeLevel || activeLevel.words.length === 0) {
+    empty.hidden = false;
     empty.style.display = "block";
     if (reviewMode) {
       empty.querySelector(".empty-title").textContent = t("reviewEmptyTitle");
@@ -9427,6 +9473,7 @@ function applyFilters() {
     return;
   }
   if (pageList.length === 0) {
+    empty.hidden = false;
     empty.style.display = "block";
     empty.querySelector(".empty-title").textContent = t("emptyTitle");
     empty.querySelector(".empty-sub").textContent = t("emptySub");
@@ -9486,6 +9533,7 @@ function startReviewQuiz() {
     showReview();
     const empty = $("empty");
     if (empty) {
+      empty.hidden = false;
       empty.style.display = "block";
       empty.querySelector(".empty-title").textContent = t("need4Title");
       empty.querySelector(".empty-sub").textContent = t("need4Sub", { n: num(words.length) });
@@ -10005,7 +10053,7 @@ function applySettings() {
   document.body.classList.toggle("amoled", amoled);
   document.body.classList.toggle("theme-light", !amoled);
   document.body.classList.toggle("theme-amoled", amoled);
-  document.documentElement.classList.remove("pre-dark", "pre-amoled");
+  document.documentElement.classList.remove("pre-dark", "pre-amoled", "pre-light");
   document.documentElement.style.colorScheme = amoled ? "dark" : "light";
   const metaTheme = document.querySelector("meta[name=\"theme-color\"]");
   if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : "#f7f4ee");
@@ -10477,6 +10525,8 @@ function applyLanguage() {
   document.body.classList.toggle("lang-en", lang === "en");
   document.body.classList.toggle("lang-fa", lang !== "en");
   applyI18n();
+  const bootText = document.querySelector("#bootLoading .boot-loading-text");
+  if (bootText) bootText.textContent = t("bootLoading");
   buildSidebar();
   if (window.PROD) PROD_init();
   normalizeProdRow();
@@ -13347,11 +13397,19 @@ function bindEvents() {
   }
 }
 
+function finishBoot() {
+  const loading = $("bootLoading");
+  if (loading) loading.remove();
+  document.documentElement.classList.remove("booting", "pre-dark", "pre-amoled", "pre-light");
+  document.body.classList.remove("booting");
+  const main = document.querySelector("main.main");
+  if (main) main.removeAttribute("aria-busy");
+}
 function init() {
   applySettings();
   buildSidebar();
   migrateFsrs();
-  buildGlobalSearchIndex();
+  scheduleGlobalSearchIndex();
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushFsrsSave(); });
   window.addEventListener("pagehide", flushFsrsSave);
   updateStreakBadge();
@@ -13371,10 +13429,12 @@ function init() {
   if (!settings.lang) {
     const ov = $("langOverlay");
     if (ov) ov.hidden = false;
+    finishBoot();
     return;
   }
   applyLanguage();
   openHome(true);
+  finishBoot();
 }
 
 let homeMode = false;

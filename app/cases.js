@@ -129,6 +129,9 @@ function caseAudioState(phrase) {
   if (typeof e === "string") return { normal: !!e, slow: false };
   return { normal: !!e.n, slow: !!e["50"] };
 }
+function casesSlowLabel() {
+  return escapeHtml(t("slowPlay")).replace("۰٫۵×", "\u2066۰٫۵×\u2069").replace("0.5×", "\u20660.5×\u2069");
+}
 function caseAudioButtons(phrase) {
   if (!phrase) return "";
   const st = caseAudioState(phrase);
@@ -136,7 +139,7 @@ function caseAudioButtons(phrase) {
   const icon = "<svg class=\"case-audio-icon no-mirror\" style=\"transform:none;width:16px;height:16px;flex:0 0 16px\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\" fill=\"currentColor\" stroke=\"none\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M18.5 5.5a9 9 0 0 1 0 13\"></path></svg>";
   let html = "<span class=\"audio-group case-audio-group\" dir=\"ltr\" style=\"display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0\">";
   if (st.normal) html += "<button class=\"audio-btn case-audio-btn case-audio-btn-compact\" style=\"min-height:36px;height:36px;padding:4px 10px;font-size:0.8rem;flex:0 0 auto;width:auto;white-space:nowrap\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" aria-label=\"" + escapeHtml(t("playPron") + " " + phrase) + "\">" + icon + "<span>" + escapeHtml(t("play")) + "</span></button>";
-  if (st.slow) html += "<button class=\"audio-btn slow case-audio-btn case-audio-btn-compact\" style=\"min-height:36px;height:36px;padding:4px 10px;font-size:0.8rem;flex:0 0 auto;width:auto;white-space:nowrap\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" data-rate=\"0.5\" aria-label=\"" + escapeHtml(t("slowPron") + " " + phrase) + "\">" + icon + "<span>" + escapeHtml(t("slowPlay")) + "</span></button>";
+  if (st.slow) html += "<button class=\"audio-btn slow case-audio-btn case-audio-btn-compact\" style=\"min-height:36px;height:36px;padding:4px 10px;font-size:0.8rem;flex:0 0 auto;width:auto;white-space:nowrap\" type=\"button\" data-say=\"" + escapeHtml(phrase) + "\" data-rate=\"0.5\" aria-label=\"" + escapeHtml(t("slowPron") + " " + phrase) + "\">" + icon + "<span class=\"slow-label\">" + casesSlowLabel() + "</span></button>";
   return html + "</span>";
 }
 function caseEntryHasAudio(entry) {
@@ -170,7 +173,7 @@ function casesBasePhrase(w, entry) {
 }
 function casePhraseCell(phrase) {
   if (!phrase) return "<span class=\"case-none\">—</span>";
-  return "<div class=\"case-cell\"><bdi class=\"case-phrase de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + escapeHtml(phrase) + "</bdi>" + caseAudioButtons(phrase) + "</div>";
+  return "<div class=\"case-cell\"><bdi class=\"case-phrase de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:break-word;word-break:normal\">" + escapeHtml(phrase) + "</bdi></div>";
 }
 function nounCaseTableHtml(entry, focus) {
   if (!entry || (!entry.sg && !entry.sg_m && !entry.pl)) return "";
@@ -185,7 +188,7 @@ function nounCaseTableHtml(entry, focus) {
   const head = "<thead><tr><th scope=\"col\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("cases")) + "</th>" + usable.map(col => "<th scope=\"col\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(col.label) + "</th>").join("") + "</tr></thead>";
   const rows = CASE_IDS.map(id => {
     const cls = focus && focus !== "all" ? (focus === id ? " class=\"case-row-focus\"" : " class=\"case-row-dim\"") : "";
-    return "<tr" + cls + "><th scope=\"row\" class=\"case-name\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\"><span class=\"case-name-de\" style=\"display:block;white-space:normal;overflow-wrap:break-word;word-break:normal;hyphens:none\">" + casesDeSpan(CASE_DE[id]) + "</span> <span class=\"case-name-fa-wrap\" style=\"display:block;white-space:normal;overflow-wrap:break-word;word-break:normal\">" + casesLocSpan(caseLabel(id), "case-name-fa") + "</span></th>" + usable.map(col => "<td dir=\"ltr\" lang=\"de\">" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>";
+    return "<tr" + cls + "><th scope=\"row\" class=\"case-name\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\"><span class=\"case-name-de\" style=\"display:block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;hyphens:none\"><bdi class=\"de-inline case-name-de-text\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;white-space:nowrap;overflow-wrap:normal;word-break:keep-all\">" + escapeHtml(CASE_DE[id]) + "</bdi></span> <span class=\"case-name-fa-wrap\" style=\"display:block;white-space:normal;overflow-wrap:break-word;word-break:normal\">" + casesLocSpan(caseLabel(id), "case-name-fa") + "</span></th>" + usable.map(col => "<td dir=\"ltr\" lang=\"de\">" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>";
   }).join("");
   return casesFormsBlock("<div class=\"grammar-table-wrap case-table-wrap case-table-wrap-fit\"><table class=\"grammar-table case-table case-table-fit case-table-cols-" + usable.length + "\" dir=\"ltr\" lang=\"de\">" + colgroup + head + "<tbody>" + rows + "</tbody></table></div>");
 }
@@ -262,7 +265,7 @@ function casesContent() {
 function casesArticleTableHtml() {
   const rows = (casesContent().article_table || []).map(r => {
     const focusCls = casesState.focus !== "all" && CASE_DE[casesState.focus] === r.case ? " class=\"case-row-focus\"" : "";
-    return "<tr" + focusCls + "><td class=\"case-name\" dir=\"ltr\" lang=\"de\">" + escapeHtml(r.case) + "</td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--der)\">" + escapeHtml(r.der) + "</span></td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--die)\">" + escapeHtml(r.die) + "</span></td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--das)\">" + escapeHtml(r.das) + "</span></td><td dir=\"ltr\" lang=\"de\">" + escapeHtml(r.plural) + "</td></tr>";
+    return "<tr" + focusCls + "><td class=\"case-name case-name-de-text\" dir=\"ltr\" lang=\"de\" style=\"white-space:nowrap;overflow-wrap:normal;word-break:keep-all\">" + escapeHtml(r.case) + "</td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--der)\">" + escapeHtml(r.der) + "</span></td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--die)\">" + escapeHtml(r.die) + "</span></td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--das)\">" + escapeHtml(r.das) + "</span></td><td dir=\"ltr\" lang=\"de\">" + escapeHtml(r.plural) + "</td></tr>";
   }).join("");
   return casesFormsBlock("<div class=\"grammar-table-wrap case-table-wrap case-table-wrap-fit\"><table class=\"grammar-table case-table case-table-fit case-article-table case-table-cols-4\" dir=\"ltr\" lang=\"de\"><colgroup><col class=\"case-col-name\"><col class=\"case-col-data\"><col class=\"case-col-data\"><col class=\"case-col-data\"><col class=\"case-col-data\"></colgroup><thead><tr><th dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("cases")) + "</th><th dir=\"ltr\" lang=\"de\">der</th><th dir=\"ltr\" lang=\"de\">die</th><th dir=\"ltr\" lang=\"de\">das</th><th dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("casePlural")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>");
 }
@@ -416,7 +419,7 @@ function casesExplainHtml() {
     .concat((c.cases || []).map(cs => ["case-" + cs.id, cs.de]))
     .concat([["examples", casesTeachLabel("navSummary")], ["gender", casesTeachLabel("navGender")], ["patterns", casesTeachLabel("navPatterns")]]);
   let html = "<div class=\"cases-section cases-teach-nav-section cases-plain-section\" style=\"border:none;background:transparent;box-shadow:none;padding:0;min-width:0\"><div class=\"cases-chips cases-teach-nav\" role=\"group\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;min-width:0\">"
-    + nav.map(pair => "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-teach-jump=\"" + escapeHtml(pair[0]) + "\"" + (String(pair[0]).indexOf("case-") === 0 ? " dir=\"ltr\" lang=\"de\"" : " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"") + ">" + escapeHtml(pair[1]) + "</button>").join("")
+    + nav.map(pair => "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid" + (String(pair[0]).indexOf("case-") === 0 ? " cases-case-chip" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;" + (String(pair[0]).indexOf("case-") === 0 ? "white-space:nowrap;overflow-wrap:normal;word-break:keep-all;padding-inline:6px" : "white-space:normal;overflow-wrap:break-word;word-break:normal") + "\" data-cases-teach-jump=\"" + escapeHtml(pair[0]) + "\"" + (String(pair[0]).indexOf("case-") === 0 ? " dir=\"ltr\" lang=\"de\"" : " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"") + ">" + escapeHtml(pair[1]) + "</button>").join("")
     + "</div></div>";
   const whyParas = fa ? (td.why_fa || []) : (td.why_en || []);
   const genderLinkParas = fa ? (td.gender_link_fa || []) : (td.gender_link_en || []);
@@ -543,7 +546,7 @@ function casesBrowseHtml() {
   const genderChips = [["all", t("catAll")], ["der", "der"], ["die", "die"], ["das", "das"]].map(pair =>
     "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid" + (casesState.gender === pair[0] ? " active" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-gender=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
   const focusChips = [["all", t("catAll")], ["nom", "Nominativ"], ["akk", "Akkusativ"], ["dat", "Dativ"], ["gen", "Genitiv"]].map(pair =>
-    "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid" + (casesState.focus === pair[0] ? " active" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-cases-focus=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
+    "<button type=\"button\" class=\"picker-chip cases-chip cases-chip-grid cases-case-chip" + (casesState.focus === pair[0] ? " active" : "") + "\" style=\"min-width:0;width:100%;justify-content:center;text-align:center;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;padding-inline:6px\" data-cases-focus=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
   const levelOptions = "<option value=\"all\"" + (casesState.level === "all" ? " selected" : "") + ">" + escapeHtml(t("allLevels")) + "</option>"
     + LEVELS.map(l => "<option value=\"" + l.number + "\"" + (String(l.number) === String(casesState.level) ? " selected" : "") + ">" + escapeHtml(t("levelWord") + " " + num(l.number)) + "</option>").join("");
   const catsSummary = casesState.cats.length

@@ -12,7 +12,12 @@
       matchingPoolDifficult: "دشوار",
       matchingPoolMistakes: "اشتباه‌ها",
       matchingPoolLevel: "سطح",
-      matchingPoolCategory: "دسته‌بندی",
+      matchingPoolCategory: "دسته‌بندی‌ها",
+      matchingLevelPlaceholder: "انتخاب سطح",
+      matchingCatsAll: "همهٔ دسته‌بندی‌ها",
+      matchingCatsHint: "یک یا چند دسته را انتخاب کن؛ اگر هیچ دسته‌ای انتخاب نشود، همهٔ دسته‌های این سطح استفاده می‌شوند.",
+      matchingCatsSelected: "{n} دسته انتخاب شده",
+      matchingCatsWords: "{n} واژه",
       matchingRound: "دور {a} از {b}",
       matchingProgress: "{a} از {b} جفت",
       matchingPick: "یک واژه آلمانی و معادلش را انتخاب کن.",
@@ -45,7 +50,12 @@
       matchingPoolDifficult: "Difficult",
       matchingPoolMistakes: "Mistakes",
       matchingPoolLevel: "Level",
-      matchingPoolCategory: "Category",
+      matchingPoolCategory: "Categories",
+      matchingLevelPlaceholder: "Choose a level",
+      matchingCatsAll: "All categories",
+      matchingCatsHint: "Pick one or several categories; with none selected, all categories in this level are used.",
+      matchingCatsSelected: "{n} categories selected",
+      matchingCatsWords: "{n} words",
       matchingRound: "Round {a} of {b}",
       matchingProgress: "{a} of {b} pairs",
       matchingPick: "Choose a German word and its equivalent.",
@@ -343,12 +353,21 @@
     return pool;
   }
 
+  function levelCategoryPool(state) {
+    var words = levelPool(state.level);
+    var selected = Array.isArray(state.categories) ? state.categories : [];
+    if (!selected.length) return words;
+    return words.filter(function (word) {
+      return selected.indexOf(String(word && word.c || "")) !== -1;
+    });
+  }
+
   function poolFor(state) {
     if (state.mode === "learned") return shuffle(learnedPool());
     if (state.mode === "due") return duePool().slice();
     if (state.mode === "difficult") return shuffle(difficultPool());
     if (state.mode === "mistakes") return shuffle(mistakesPool());
-    if (state.mode === "level") return shuffle(levelPool(state.level));
+    if (state.mode === "level") return shuffle(levelCategoryPool(state));
     if (state.mode === "category") return shuffle(categoryPool(state.category));
     if (state.mode === "custom") return shuffle(state.customWords || []);
     return smartPool();
@@ -364,14 +383,25 @@
     };
   }
 
-  function categoryOptions(lang) {
+  function categoryOptions(lang, levelNumber) {
     var counts = {};
-    allLevels().forEach(function (level) {
-      (level.words || []).forEach(function (word) {
+    var levels = levelNumber == null
+      ? allLevels()
+      : allLevels().filter(function (level) { return level.number === levelNumber; });
+    var sourceWords = levelNumber == null ? null : levelPool(levelNumber);
+    if (sourceWords) {
+      sourceWords.forEach(function (word) {
         var cat = word && word.c ? String(word.c) : "";
         if (cat) counts[cat] = (counts[cat] || 0) + 1;
       });
-    });
+    } else {
+      levels.forEach(function (level) {
+        (level.words || []).forEach(function (word) {
+          var cat = word && word.c ? String(word.c) : "";
+          if (cat) counts[cat] = (counts[cat] || 0) + 1;
+        });
+      });
+    }
     return Object.keys(counts).map(function (cat) {
       var label = cat;
       if (typeof categoryLabel === "function") {
@@ -474,14 +504,29 @@
     var opts = options || {};
     var lang = currentLang();
     var firstLevel = allLevels().filter(function (level) { return (level.words || []).length > 0; })[0];
-    var categories = categoryOptions(lang);
+    var initialCategories = Array.isArray(opts.categories)
+      ? opts.categories.map(function (cat) { return String(cat); })
+      : (opts.category ? [String(opts.category)] : []);
+    var initialLevel = parseInt(opts.level, 10) || 0;
+    if (!initialLevel && initialCategories.length) {
+      var hostLevel = allLevels().filter(function (level) {
+        return (level.words || []).some(function (word) {
+          return initialCategories.indexOf(String(word && word.c || "")) !== -1;
+        });
+      })[0];
+      initialLevel = hostLevel ? hostLevel.number : 0;
+    }
+    if (!initialLevel) initialLevel = firstLevel ? firstLevel.number : 1;
+    var categories = categoryOptions(lang, initialLevel);
     var state = {
       el: el,
       options: opts,
       lang: lang,
       mode: opts.mode || opts.pool || (Array.isArray(opts.words) && opts.words.length ? "custom" : "smart"),
-      level: parseInt(opts.level, 10) || (firstLevel ? firstLevel.number : 1),
-      category: opts.category || (categories.length ? categories[0].value : ""),
+      level: initialLevel,
+      categories: initialCategories,
+      category: initialCategories.length ? initialCategories[0] : "",
+      catOpen: opts.catOpen === true,
       customWords: Array.isArray(opts.words) ? opts.words.slice() : null,
       target: Math.max(2, Math.min(SESSION_TARGET, parseInt(opts.target || opts.pairs || opts.count, 10) || SESSION_TARGET)),
       rounds: [],
@@ -501,6 +546,7 @@
       standalone: opts.standalone === true
     };
     if (["smart", "learned", "due", "difficult", "mistakes", "level", "category", "custom"].indexOf(state.mode) === -1) state.mode = "smart";
+    if (state.mode === "category") state.mode = "level";
     if (state.mode === "custom" && !state.customWords) state.mode = "smart";
 
     el.innerHTML =
@@ -546,23 +592,44 @@
         return "<button type=\"button\" class=\"picker-chip matching-pool-chip" + (active ? " active" : "") + "\" style=\"flex:1 1 30%;min-width:0;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-matching-pool=\"" + chip[0] + "\" aria-pressed=\"" + (active ? "true" : "false") + "\">" +
           "<span class=\"matching-pool-chip-label\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(chip[1]) + "</span> <span class=\"side-badge matching-count-badge\" style=\"display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:30px;min-height:24px;padding:2px 9px;border-radius:999px;margin-inline-start:0\">" + esc(fmtNum(chip[2])) + "</span></button>";
       }).join("");
-      var levelOptions = allLevels().map(function (level) {
-        var selected = state.mode === "level" && state.level === level.number ? " selected" : "";
-        return "<option value=\"" + esc(level.number) + "\"" + selected + ">" + esc(levelLabel(level, state.lang)) + " (" + esc(fmtNum((level.words || []).length)) + ")</option>";
+      var levelOptions = "<option value=\"\"" + (state.mode === "level" ? "" : " selected") + ">" + esc(tr("matchingLevelPlaceholder")) + "</option>" +
+        allLevels().map(function (level) {
+          var selected = state.mode === "level" && state.level === level.number ? " selected" : "";
+          return "<option value=\"" + esc(level.number) + "\"" + selected + ">" + esc(levelLabel(level, state.lang)) + " (" + esc(fmtNum((level.words || []).length)) + ")</option>";
+        }).join("");
+      var catsSummary = state.categories.length
+        ? tr("matchingCatsSelected", { n: fmtNum(state.categories.length) })
+        : tr("matchingCatsAll");
+      var catsWordCount = levelCategoryPool(state).length;
+      var catChips = categories.map(function (item) {
+        var on = state.categories.indexOf(item.value) !== -1;
+        return "<button type=\"button\" class=\"picker-chip matching-cat-chip" + (on ? " active" : "") + "\" style=\"flex:1 1 42%;min-width:0;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-matching-cat=\"" + esc(item.value) + "\" aria-pressed=\"" + (on ? "true" : "false") + "\">" +
+          "<span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(item.label) + "</span> <span class=\"side-badge matching-count-badge\" style=\"display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:30px;min-height:24px;padding:2px 9px;border-radius:999px;margin-inline-start:0\">" + esc(fmtNum(item.count)) + "</span></button>";
       }).join("");
-      var categoryOpts = categories.map(function (item) {
-        var selected = state.mode === "category" && state.category === item.value ? " selected" : "";
-        return "<option value=\"" + esc(item.value) + "\"" + selected + ">" + esc(item.label) + " (" + esc(fmtNum(item.count)) + ")</option>";
-      }).join("");
+      var allActive = state.categories.length === 0;
+      var catsPanel = state.catOpen
+        ? "<div class=\"matching-cats-panel\" id=\"matchingCatsPanel\" style=\"display:grid;gap:8px;min-width:0;max-width:100%\">" +
+            "<div class=\"matching-cats-hint\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal;line-height:1.8\">" + esc(tr("matchingCatsHint")) + "</div>" +
+            "<div class=\"matching-cats-summary\" aria-live=\"polite\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal;font-weight:700\">" + esc(catsSummary) + " · " + esc(tr("matchingCatsWords", { n: fmtNum(catsWordCount) })) + "</div>" +
+            "<div class=\"matching-cat-chips pool-chip-row\" style=\"display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;max-height:264px;overflow-y:auto;padding:2px\">" +
+              "<button type=\"button\" class=\"picker-chip matching-cat-chip matching-cat-all" + (allActive ? " active" : "") + "\" style=\"flex:1 1 42%;min-width:0;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal\" data-matching-cat-all=\"1\" aria-pressed=\"" + (allActive ? "true" : "false") + "\">" +
+                "<span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingCatsAll")) + "</span> <span class=\"side-badge matching-count-badge\" style=\"display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:30px;min-height:24px;padding:2px 9px;border-radius:999px;margin-inline-start:0\">" + esc(fmtNum(levelPool(state.level).length)) + "</span></button>" +
+              catChips +
+            "</div>" +
+          "</div>"
+        : "";
       poolEl.innerHTML =
         "<div class=\"matching-pool-label practice-label\">" + esc(tr("matchingPoolLabel")) + "</div>" +
         "<div class=\"matching-pool-chips pool-chip-row\" style=\"display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%\">" + chipHtml + "</div>" +
         "<div class=\"matching-pool-selects\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;min-width:0;max-width:100%\">" +
           "<label class=\"matching-select-wrap\" style=\"display:grid;gap:6px;min-width:0;max-width:100%\"><span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingPoolLevel")) + "</span>" +
             "<select class=\"matching-select matching-level-select\" style=\"width:100%;min-width:0;max-width:100%;box-sizing:border-box\" aria-label=\"" + esc(tr("matchingPoolLevel")) + "\">" + levelOptions + "</select></label>" +
-          "<label class=\"matching-select-wrap\" style=\"display:grid;gap:6px;min-width:0;max-width:100%\"><span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingPoolCategory")) + "</span>" +
-            "<select class=\"matching-select matching-category-select\" style=\"width:100%;min-width:0;max-width:100%;box-sizing:border-box\" aria-label=\"" + esc(tr("matchingPoolCategory")) + "\">" + categoryOpts + "</select></label>" +
-        "</div>";
+          "<div class=\"matching-select-wrap matching-cats-wrap\" style=\"display:grid;gap:6px;min-width:0;max-width:100%\"><span style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingPoolCategory")) + "</span>" +
+            "<button type=\"button\" class=\"matching-select matching-cats-toggle\" style=\"font:inherit;display:grid;gap:2px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-align:start;white-space:normal;overflow-wrap:break-word;word-break:normal;cursor:pointer\" aria-expanded=\"" + (state.catOpen ? "true" : "false") + "\" aria-controls=\"matchingCatsPanel\">" +
+              "<span class=\"matching-cats-toggle-summary\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal;font-weight:700\">" + esc(catsSummary) + "</span>" +
+              "<span class=\"matching-cats-toggle-count\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingCatsWords", { n: fmtNum(catsWordCount) })) + "</span>" +
+            "</button></div>" +
+        "</div>" + catsPanel;
       poolEl.querySelectorAll("[data-matching-pool]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.mode = btn.getAttribute("data-matching-pool");
@@ -571,22 +638,44 @@
       });
       var levelSelect = poolEl.querySelector(".matching-level-select");
       if (levelSelect) {
-        levelSelect.value = String(state.level);
+        levelSelect.value = state.mode === "level" ? String(state.level) : "";
         levelSelect.addEventListener("change", function () {
-          state.level = parseInt(levelSelect.value, 10) || state.level;
+          var nextLevel = parseInt(levelSelect.value, 10);
+          if (!nextLevel) return;
+          state.level = nextLevel;
+          state.categories = [];
+          state.category = "";
           state.mode = "level";
           startSession();
         });
       }
-      var categorySelect = poolEl.querySelector(".matching-category-select");
-      if (categorySelect) {
-        if (state.category) categorySelect.value = state.category;
-        categorySelect.addEventListener("change", function () {
-          state.category = categorySelect.value;
-          state.mode = "category";
+      var catsToggle = poolEl.querySelector(".matching-cats-toggle");
+      if (catsToggle) {
+        catsToggle.addEventListener("click", function () {
+          state.catOpen = !state.catOpen;
+          renderPool();
+        });
+      }
+      var catAllBtn = poolEl.querySelector("[data-matching-cat-all]");
+      if (catAllBtn) {
+        catAllBtn.addEventListener("click", function () {
+          state.categories = [];
+          state.category = "";
+          state.mode = "level";
           startSession();
         });
       }
+      poolEl.querySelectorAll("[data-matching-cat]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var value = btn.getAttribute("data-matching-cat");
+          var at = state.categories.indexOf(value);
+          if (at === -1) state.categories.push(value);
+          else state.categories.splice(at, 1);
+          state.category = state.categories.length ? state.categories[0] : "";
+          state.mode = "level";
+          startSession();
+        });
+      });
     }
 
     function updateProgress() {
@@ -634,12 +723,26 @@
       feedbackEl.className = "matching-feedback correct";
     }
 
+    function slowLabelHtml() {
+      var label = esc(tr("matchingSlow"));
+      var rateFa = "۰٫۵×";
+      var rateEn = "0.5×";
+      if (label.indexOf(rateFa) !== -1) {
+        return label.split(rateFa).join("<bdi dir=\"ltr\" style=\"unicode-bidi:isolate\">" + rateFa + "</bdi>");
+      }
+      if (label.indexOf(rateEn) !== -1) {
+        return label.split(rateEn).join("<bdi dir=\"ltr\" style=\"unicode-bidi:isolate\">" + rateEn + "</bdi>");
+      }
+      return label;
+    }
+
     function deButton(pair, idx) {
+      var slowDir = state.lang === "en" ? "ltr" : "rtl";
       var slow = hasRealClip(pair.word, 0.5)
-        ? "<button type=\"button\" class=\"matching-slow\" data-matching-slow=\"" + idx + "\" hidden aria-label=\"" + esc(tr("matchingSlowPlay") + " " + pair.display) + "\">" + esc(tr("matchingSlow")) + "</button>"
+        ? "<button type=\"button\" class=\"matching-slow\" data-matching-slow=\"" + idx + "\" dir=\"" + slowDir + "\" lang=\"" + state.lang + "\" style=\"position:static;inset:auto;display:block;width:100%;min-width:0;max-width:100%;min-height:40px;box-sizing:border-box;margin:0;white-space:normal;overflow-wrap:break-word;word-break:normal\" aria-label=\"" + esc(tr("matchingSlowPlay") + " " + pair.display) + "\">" + slowLabelHtml() + "</button>"
         : "";
-      return "<div class=\"matching-cell\">" +
-        "<button type=\"button\" class=\"matching-item matching-de\" data-matching-de=\"" + idx + "\" dir=\"ltr\" lang=\"de\" aria-pressed=\"false\" aria-label=\"" + esc(tr("matchingPlay") + " " + pair.display) + "\">" +
+      return "<div class=\"matching-cell matching-cell-de\" dir=\"ltr\" lang=\"de\" style=\"display:grid;gap:6px;align-content:start;min-width:0;max-width:100%\">" +
+        "<button type=\"button\" class=\"matching-item matching-de\" data-matching-de=\"" + idx + "\" dir=\"ltr\" lang=\"de\" style=\"min-width:0;max-width:100%;box-sizing:border-box\" aria-pressed=\"false\" aria-label=\"" + esc(tr("matchingPlay") + " " + pair.display) + "\">" +
           "<bdi class=\"matching-item-text de-inline\" dir=\"ltr\" lang=\"de\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere;min-width:0\">" + esc(pair.display) + "</bdi>" +
         "</button>" + slow + "</div>";
     }
@@ -647,8 +750,8 @@
     function eqButton(pair, idx) {
       var dir = state.lang === "en" ? "ltr" : "rtl";
       var eqLang = state.lang === "en" ? "en" : "fa";
-      return "<div class=\"matching-cell\">" +
-        "<button type=\"button\" class=\"matching-item matching-eq\" data-matching-eq=\"" + idx + "\" dir=\"" + dir + "\" lang=\"" + eqLang + "\" aria-pressed=\"false\">" +
+      return "<div class=\"matching-cell matching-cell-eq\" dir=\"" + dir + "\" lang=\"" + eqLang + "\" style=\"display:grid;min-width:0;max-width:100%\">" +
+        "<button type=\"button\" class=\"matching-item matching-eq\" data-matching-eq=\"" + idx + "\" dir=\"" + dir + "\" lang=\"" + eqLang + "\" style=\"height:100%;min-width:0;max-width:100%;box-sizing:border-box\" aria-pressed=\"false\">" +
           "<bdi class=\"matching-item-text\" dir=\"" + dir + "\" lang=\"" + eqLang + "\" style=\"unicode-bidi:isolate;overflow-wrap:anywhere;min-width:0\">" + esc(pair.equivalent) + "</bdi>" +
         "</button></div>";
     }
@@ -659,9 +762,6 @@
         var on = state.selectedDe === idx;
         btn.classList.toggle("selected", on);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
-        var cell = btn.parentElement;
-        var slow = cell ? cell.querySelector(".matching-slow") : null;
-        if (slow) slow.hidden = !on || btn.disabled;
       });
       boardEl.querySelectorAll("[data-matching-eq]").forEach(function (btn) {
         var idx = parseInt(btn.getAttribute("data-matching-eq"), 10);
@@ -686,15 +786,13 @@
       var eqDir = state.lang === "en" ? "ltr" : "rtl";
       var eqLang = state.lang === "en" ? "en" : "fa";
       var eqTitle = state.lang === "en" ? tr("matchingColEn") : tr("matchingColFa");
+      var boardRows = state.round.pairs.map(function (pair, idx) {
+        return deButton(pair, idx) + eqButton(state.round.equivalents[idx], idx);
+      }).join("");
       boardEl.innerHTML =
-        "<div class=\"matching-col matching-col-de\" dir=\"ltr\" lang=\"de\">" +
-          "<div class=\"matching-col-title\">" + esc(tr("matchingColGerman")) + "</div>" +
-          state.round.pairs.map(deButton).join("") +
-        "</div>" +
-        "<div class=\"matching-col matching-col-eq\" dir=\"" + eqDir + "\" lang=\"" + eqLang + "\">" +
-          "<div class=\"matching-col-title\">" + esc(eqTitle) + "</div>" +
-          state.round.equivalents.map(eqButton).join("") +
-        "</div>";
+        "<div class=\"matching-col-title matching-col-title-de\" dir=\"ltr\" lang=\"de\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(tr("matchingColGerman")) + "</div>" +
+        "<div class=\"matching-col-title matching-col-title-eq\" dir=\"" + eqDir + "\" lang=\"" + eqLang + "\" style=\"min-width:0;overflow-wrap:break-word;word-break:normal\">" + esc(eqTitle) + "</div>" +
+        boardRows;
       boardEl.querySelectorAll("[data-matching-de]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           onGermanTap(parseInt(btn.getAttribute("data-matching-de"), 10), btn);
@@ -758,7 +856,12 @@
             btn.tabIndex = -1;
             var cell = btn.parentElement;
             var slow = cell ? cell.querySelector(".matching-slow") : null;
-            if (slow) slow.hidden = true;
+            if (slow) {
+              slow.disabled = true;
+              slow.style.visibility = "hidden";
+              slow.setAttribute("aria-hidden", "true");
+              slow.tabIndex = -1;
+            }
           });
           state.locked = false;
           var roundDone = state.round.pairs.every(pairResolved);
@@ -868,7 +971,12 @@
 
     function startSession() {
       state.lang = currentLang();
-      categories = categoryOptions(state.lang);
+      categories = categoryOptions(state.lang, state.level);
+      var availableCats = categories.map(function (item) { return item.value; });
+      state.categories = state.categories.filter(function (cat) {
+        return availableCats.indexOf(cat) !== -1;
+      });
+      state.category = state.categories.length ? state.categories[0] : "";
       renderPool();
       var pool = poolFor(state);
       var selected = pool.slice(0, state.target);
@@ -974,6 +1082,8 @@
     renderInto: renderInto,
     buildRounds: buildRounds,
     equivalentFor: equivalentFor,
+    categoryOptions: categoryOptions,
+    levelCategoryPool: levelCategoryPool,
     registerStrings: registerStrings,
     STR: MATCHING_STR
   };
