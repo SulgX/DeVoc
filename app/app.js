@@ -1,15 +1,15 @@
 const LEVEL_COLORS = {
-  indigo:  { solid: "rgb(129, 140, 248)",  soft: "rgba(129, 140, 248, 0.18)", deep: "rgb(67, 56, 202)" },
-  emerald:  { solid: "rgb(52, 211, 153)",  soft: "rgba(52, 211, 153, 0.18)", deep: "rgb(4, 120, 87)" },
-  sky:  { solid: "rgb(56, 189, 248)",  soft: "rgba(56, 189, 248, 0.18)", deep: "rgb(3, 105, 161)" },
-  violet:  { solid: "rgb(167, 139, 250)",  soft: "rgba(167, 139, 250, 0.18)", deep: "rgb(109, 40, 217)" },
-  amber:  { solid: "rgb(251, 191, 36)",  soft: "rgba(251, 191, 36, 0.18)", deep: "rgb(180, 83, 9)" },
-  rose:  { solid: "rgb(251, 113, 133)",  soft: "rgba(251, 113, 133, 0.18)", deep: "rgb(190, 18, 60)" },
-  teal:  { solid: "rgb(45, 212, 191)",  soft: "rgba(45, 212, 191, 0.18)", deep: "rgb(15, 118, 110)" },
-  orange:  { solid: "rgb(251, 146, 60)",  soft: "rgba(251, 146, 60, 0.18)", deep: "rgb(194, 65, 12)" },
-  cyan:  { solid: "rgb(34, 211, 238)",  soft: "rgba(34, 211, 238, 0.18)", deep: "rgb(14, 116, 144)" },
-  fuchsia:  { solid: "rgb(232, 121, 249)",  soft: "rgba(232, 121, 249, 0.18)", deep: "rgb(162, 28, 175)" },
-  gray:  { solid: "rgb(148, 163, 184)",  soft: "rgba(148, 163, 184, 0.18)", deep: "rgb(71, 85, 105)" }
+  indigo:  { solid: "rgb(134, 140, 203)",  soft: "rgba(134, 140, 203, 0.18)", deep: "rgb(72, 63, 177)" },
+  emerald:  { solid: "rgb(89, 181, 148)",  soft: "rgba(89, 181, 148, 0.18)", deep: "rgb(23, 113, 88)" },
+  sky:  { solid: "rgb(91, 168, 203)",  soft: "rgba(91, 168, 203, 0.18)", deep: "rgb(22, 102, 145)" },
+  violet:  { solid: "rgb(156, 139, 204)",  soft: "rgba(156, 139, 204, 0.18)", deep: "rgb(105, 51, 189)" },
+  amber:  { solid: "rgb(204, 170, 80)",  soft: "rgba(204, 170, 80, 0.18)", deep: "rgb(160, 85, 27)" },
+  rose:  { solid: "rgb(204, 124, 136)",  soft: "rgba(204, 124, 136, 0.18)", deep: "rgb(168, 34, 67)" },
+  teal:  { solid: "rgb(85, 182, 170)",  soft: "rgba(85, 182, 170, 0.18)", deep: "rgb(32, 112, 106)" },
+  orange:  { solid: "rgb(204, 143, 94)",  soft: "rgba(204, 143, 94, 0.18)", deep: "rgb(171, 70, 29)" },
+  cyan:  { solid: "rgb(79, 181, 197)",  soft: "rgba(79, 181, 197, 0.18)", deep: "rgb(31, 110, 132)" },
+  fuchsia:  { solid: "rgb(193, 129, 203)",  soft: "rgba(193, 129, 203, 0.18)", deep: "rgb(146, 42, 156)" },
+  gray:  { solid: "rgb(145, 153, 166)",  soft: "rgba(145, 153, 166, 0.18)", deep: "rgb(75, 86, 102)" }
 };
 
 const CATEGORY_LABELS = {
@@ -932,7 +932,7 @@ const STR = {
     shareStatQuizzes: "آزمون‌ها",
     shareStatCorrect: "پاسخ صحیح",
     aboutHtml: `<img class="about-logo" src="assets/devoc-logo.jpg" alt="DeVoc"><h2 class="welcome-title">درباره ما</h2><p class="about-text">این برنامه رایگان برای کاربران ایرانی ساخته شده تا لغات زبان آلمانی را به‌صورت ویژه و مرحله‌به‌مرحله یاد بگیرند؛ از سطح مبتدی تا پیشرفته، همراه با تلفظ فارسی، نوع کلمه، پخش صدای آفلاین و آزمون هر سطح.</p><p class="about-text">برای ارتباط با من، به ایمیل <a class="about-link" href="mailto:d_b_amir98@yahoo.com" dir="ltr">d_b_amir98@yahoo.com</a> پیام بدهید یا به کانال تلگرام مراجعه کنید: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p><div class="about-toast" id="aboutToast" hidden>لینک کانال کپی شد</div>`,
-    helpHtml: `<h2>راهنما</h2><p><strong>لغات:</strong> در هر سطح، کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه و صدای آفلاین را نشان می‌دهد. با دکمه پخش، صدا را بشنو؛ با «آهسته» نسخه آرام‌تر را بشنو؛ با «مرور» کلمه را برای مرور علامت بزن.</p><p><strong>آزمون‌ها:</strong> هر سطح یک آزمون چندگزینه‌ای دارد؛ پاسخ درست و غلط مشخص می‌شود و در صورت اشتباه، پاسخ درست با توضیح نمایش داده می‌شود. «آزمون جامع» همه ۱۰ سطح را می‌پوشاند.</p><p><strong>مرور:</strong> کلمات علامت‌زده‌شده اینجا جمع می‌شوند؛ با تکرار هوشمند، کلمات سررسیدشده امروز را مرور کن.</p><p><strong>دسته‌بندی‌ها:</strong> کلمات را بر اساس موضوع ببین و آزمون هر دسته را بده.</p><p><strong>فلش‌کارت:</strong> کارت را برگردان و بگو بلد بودی یا نه.</p><p><strong>دیکته شنیداری:</strong> به صدا گوش کن و کلمه را بنویس؛ «راهنما» هر بار یک حرف بیشتر نشان می‌دهد. نیازی به علائم نگارشی نیست.</p><p><strong>جملات محاوره‌ای:</strong> جمله‌های روزمره با صدا، در ۱۰ دسته.</p><p><strong>آمار و تقویم:</strong> پیشرفت هر سطح، استریک روزهای متوالی و تقویم فعالیت.</p><p><strong>پروفایل:</strong> نام و آواتار خودت، درجه پیشرفت بر اساس کلمات یاد گرفته‌شده و مدال‌هایی که با تمرین به دست می‌آوری.</p><p><strong>تنظیمات:</strong> تم، زبان، صدا، اندازه فونت، تعداد سوال آزمون، هدف روزانه و پشتیبان‌گیری.</p>`,
+    helpHtml: `<h2>راهنما</h2><p><strong>لغات:</strong> در هر سطح، کارت هر کلمه معنی فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه و صدای آفلاین را نشان می‌دهد. با دکمه پخش، صدا را بشنو؛ با «آهسته» نسخه آرام‌تر را بشنو؛ با «مرور» کلمه را برای مرور علامت بزن.</p><p><strong>آزمون‌ها:</strong> هر سطح یک آزمون چندگزینه‌ای دارد؛ پاسخ درست و غلط مشخص می‌شود و در صورت اشتباه، پاسخ درست با توضیح نمایش داده می‌شود. «آزمون جامع» همه ۱۰ سطح را می‌پوشاند.</p><p><strong>مرور:</strong> کلمات علامت‌زده‌شده اینجا جمع می‌شوند؛ با تکرار هوشمند، کلمات سررسیدشده امروز را مرور کن.</p><p><strong>دسته‌بندی‌ها:</strong> کلمات را بر اساس موضوع ببین و آزمون هر دسته را بده.</p><p><strong>حالت‌ها:</strong> در منو سه زیربخش جدا دارد: «آموزش کامل» جدول حرف تعریف، چهار حالت و قاعده‌ها را یاد می‌دهد؛ «اسم‌های دسته‌بندی‌شده» همهٔ اسم‌ها را بر اساس نوع صرفشان با توضیح و صدا نشان می‌دهد؛ و «آزمون حالت‌ها» آزمون اختصاصی حالت‌هاست.</p><p><strong>فلش‌کارت:</strong> کارت را برگردان و بگو بلد بودی یا نه.</p><p><strong>دیکته شنیداری:</strong> به صدا گوش کن و کلمه را بنویس؛ «راهنما» هر بار یک حرف بیشتر نشان می‌دهد. نیازی به علائم نگارشی نیست.</p><p><strong>جملات محاوره‌ای:</strong> جمله‌های روزمره با صدا، در ۱۰ دسته.</p><p><strong>آمار و تقویم:</strong> پیشرفت هر سطح، استریک روزهای متوالی و تقویم فعالیت.</p><p><strong>پروفایل:</strong> نام و آواتار خودت، درجه پیشرفت بر اساس کلمات یاد گرفته‌شده و مدال‌هایی که با تمرین به دست می‌آوری.</p><p><strong>تنظیمات:</strong> تم، زبان، صدا، اندازه فونت، تعداد سوال آزمون، هدف روزانه و پشتیبان‌گیری.</p>`,
     today: "امروز",
     todayPlan: "برنامه امروز",
     continueLearning: "ادامه یادگیری",
@@ -1521,7 +1521,7 @@ const STR = {
     shareStatQuizzes: "Quizzes",
     shareStatCorrect: "Correct",
     aboutHtml: `<img class="about-logo" src="assets/devoc-logo.jpg" alt="DeVoc"><h2 class="welcome-title">About Us</h2><p class="about-text">This free app was made for Iranian users to learn German vocabulary step by step, from beginner to advanced, with Persian pronunciation, word types, offline audio and a quiz for every level.</p><p class="about-text">To contact me, send an email to <a class="about-link" href="mailto:d_b_amir98@yahoo.com" dir="ltr">d_b_amir98@yahoo.com</a> or visit the Telegram channel: <button class="about-link" type="button" id="telegramCopyBtn" dir="ltr">@DeVocab</button></p><div class="about-toast" id="aboutToast" hidden>Channel link copied</div>`,
-    helpHtml: `<h2>Help</h2><p><strong>Words:</strong> In each level, every word card shows the Persian and English meanings, IPA and Persian pronunciation, word type and offline audio. Tap play to listen, “Slow” for the slower version, and “Review” to mark a word for review.</p><p><strong>Quizzes:</strong> Each level has a multiple-choice quiz; correct and wrong answers are marked, and a wrong answer shows the correct one with an explanation. The “Cumulative Quiz” covers all 10 levels.</p><p><strong>Review:</strong> Your marked words gather here; smart repetition brings back the words due today.</p><p><strong>Categories:</strong> Browse words by topic and take a quiz for each category.</p><p><strong>Flashcards:</strong> Flip the card and say whether you knew it.</p><p><strong>Listening Dictation:</strong> Listen and type the word; “Hint” reveals one more letter each time. No punctuation needed.</p><p><strong>Everyday Sentences:</strong> Daily sentences with audio, in 10 categories.</p><p><strong>Statistics & Calendar:</strong> Progress per level, your day streak and the activity calendar.</p><p><strong>Profile:</strong> Your name and avatar, a rank based on words you have learned, and badges you earn by practicing.</p><p><strong>Settings:</strong> Theme, language, sounds, font sizes, quiz length, daily goal and backup.</p>`,
+    helpHtml: `<h2>Help</h2><p><strong>Words:</strong> In each level, every word card shows the Persian and English meanings, IPA and Persian pronunciation, word type and offline audio. Tap play to listen, “Slow” for the slower version, and “Review” to mark a word for review.</p><p><strong>Quizzes:</strong> Each level has a multiple-choice quiz; correct and wrong answers are marked, and a wrong answer shows the correct one with an explanation. The “Cumulative Quiz” covers all 10 levels.</p><p><strong>Review:</strong> Your marked words gather here; smart repetition brings back the words due today.</p><p><strong>Categories:</strong> Browse words by topic and take a quiz for each category.</p><p><strong>Cases:</strong> The menu has three separate entries: “Complete teaching” covers the article table, the four cases and the rules; “Categorized nouns” lists every noun by declension type with explanations and audio; and “Cases quiz” is the dedicated cases quiz.</p><p><strong>Flashcards:</strong> Flip the card and say whether you knew it.</p><p><strong>Listening Dictation:</strong> Listen and type the word; “Hint” reveals one more letter each time. No punctuation needed.</p><p><strong>Everyday Sentences:</strong> Daily sentences with audio, in 10 categories.</p><p><strong>Statistics & Calendar:</strong> Progress per level, your day streak and the activity calendar.</p><p><strong>Profile:</strong> Your name and avatar, a rank based on words you have learned, and badges you earn by practicing.</p><p><strong>Settings:</strong> Theme, language, sounds, font sizes, quiz length, daily goal and backup.</p>`,
     today: "Today",
     todayPlan: "Today's plan",
     continueLearning: "Continue learning",
@@ -2679,7 +2679,10 @@ function navBackToConv(id) {
   return function () { showConversation(id); };
 }
 function navCurrentRestore() {
-  if (typeof casesMode !== "undefined" && casesMode && typeof openCases === "function") return function () { openCases(); };
+  if (typeof casesMode !== "undefined" && casesMode && typeof openCases === "function") {
+    const casesPart = typeof casesPartId === "function" ? casesPartId() : "teach";
+    return function () { openCases(casesPart); };
+  }
   if (grammarMode && activeGrammar && activeGrammar.ch) return navBackToGrammarChapter(activeGrammar.lv, activeGrammar.ch);
   if (grammarMode && activeGrammar) return navBackToGrammarLevel(activeGrammar.lv);
   if (storyMode && activeStory) return navBackToStory(activeStory.id);
@@ -4608,11 +4611,11 @@ const MENU_STATE_KEY = "de-menu-v1";
 function loadMenuState() {
   try {
     const s = JSON.parse(localStorage.getItem(MENU_STATE_KEY) || "{}");
-    const merged = { levels: true, grammar: false, quizzes: false, review: false, categories: false, practice: false, conversation: false, dailylife: false, ...(s || {}) };
+    const merged = { levels: true, grammar: false, cases: false, quizzes: false, review: false, categories: false, practice: false, conversation: false, dailylife: false, ...(s || {}) };
     if (merged.dailylife === false && (s.sentences === true || s.casual === true)) merged.dailylife = true;
     delete merged.sentences; delete merged.casual;
     return merged;
-  } catch (e) { return { levels: true, grammar: false, quizzes: false, review: false, categories: false, practice: false, conversation: false, dailylife: false }; }
+  } catch (e) { return { levels: true, grammar: false, cases: false, quizzes: false, review: false, categories: false, practice: false, conversation: false, dailylife: false }; }
 }
 function saveMenuState(state) {
   try { localStorage.setItem(MENU_STATE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -7534,6 +7537,7 @@ function renderDifficult() {
 let speed = null;
 function resetViewState() {
   if (typeof casesMode !== "undefined") casesMode = false;
+  if (typeof syncCasesMenuActive === "function") syncCasesMenuActive();
   todayMode = false;
   convMode = false;
   reviewMode = false;
@@ -9074,9 +9078,10 @@ function applySettings() {
   const dark = amoled || settings.theme === "dark" || (settings.theme === "system" && prefersDark);
   document.body.classList.toggle("dark", dark);
   document.body.classList.toggle("amoled", amoled);
+  document.documentElement.classList.remove("pre-dark", "pre-amoled");
   document.documentElement.style.colorScheme = dark ? "dark" : "light";
   const metaTheme = document.querySelector("meta[name=\"theme-color\"]");
-  if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : (dark ? "#0e1218" : "#f8f4ec"));
+  if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : (dark ? "#101318" : "#f7f4ee"));
   const tb = $("themeBtn");
   if (tb) tb.innerHTML = svgIcon(amoled ? "sun" : (dark ? "sparkles" : "moon"));
   document.documentElement.style.setProperty("--fa-scale", settings.faSize);
@@ -9580,8 +9585,8 @@ function welcomeGo(target) {
     openHelp();
   } else if (target === "grammar") {
     if (GRAMMAR.levels.length) openGrammarLevel(GRAMMAR.levels[0].id);
-  } else if (target === "cases") {
-    if (typeof openCases === "function") openCases();
+  } else if (resumeParts[0] === "cases") {
+    if (typeof openCases === "function") openCases(resumeParts[1] || "teach");
   } else if (target === "stories") {
     openStoryPicker();
   } else if (target === "conv") {
@@ -9640,7 +9645,12 @@ function lastViewName(target) {
   if (base === "profile") return t("goProfile");
   if (base === "settings") return t("settings");
   if (base === "help") return t("goHelp");
-  if (base === "cases") return t("cases");
+  if (base === "cases") {
+    if (parts[1] === "words") return t("cases") + " — " + t("casesPartWords");
+    if (parts[1] === "quiz") return t("cases") + " — " + t("casesQuizTitle");
+    if (parts[1] === "teach") return t("cases") + " — " + t("casesPartTeach");
+    return t("cases");
+  }
   if (base === "stories") return t("stories");
   if (base === "conv") return t("conv");
   if (base === "sentences") return t("colloquialSection");
@@ -10523,9 +10533,9 @@ function openHelp() {
 
 const PROFILE_KEY = "de-profile-v1";
 const ACH_KEY = "de-achievements-v1";
-const AVATAR_COLORS = ["#7c3aed", "#4f46e5", "#06b6d4", "#16a34a", "#ea580c", "#db2777", "#eab308", "#64748b"];
-const PROFILE_BANNERS = ["", "radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.30), transparent 45%), linear-gradient(120deg, #1e3a5f, #2d6a4f)", "repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 18px), linear-gradient(120deg, #4c1d95, #7c3aed 55%, #db2777)", "radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.32), transparent 42%), linear-gradient(120deg, #7f1d1d, #b45309 60%, #f59e0b)", "repeating-linear-gradient(35deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 20px), linear-gradient(120deg, #0f766e, #06b6d4 60%, #0ea5e9)", "radial-gradient(circle at 80% 85%, rgba(255, 255, 255, 0.26), transparent 48%), linear-gradient(120deg, #1f2937, #4b5563 55%, #9ca3af)", "repeating-linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 16px), linear-gradient(120deg, #14532d, #166534 50%, #65a30d)"];
-const PROFILE_BANNER_STOPS = [null, ["#1e3a5f", "#2d6a4f"], ["#4c1d95", "#db2777"], ["#7f1d1d", "#f59e0b"], ["#0f766e", "#0ea5e9"], ["#1f2937", "#9ca3af"], ["#14532d", "#65a30d"]];
+const AVATAR_COLORS = ["#7c3aed", "#4f46e5", "#0e7490", "#15803d", "#c2410c", "#db2777", "#a16207", "#64748b"];
+const PROFILE_BANNERS = ["", "radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.30), transparent 45%), linear-gradient(120deg, #3a4c64, #446b5a)", "repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 18px), linear-gradient(120deg, #583987, #774cc1 55%, #b54074)", "radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.32), transparent 42%), linear-gradient(120deg, #793939, #9c5c2c 60%, #c68d2e)", "repeating-linear-gradient(35deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 20px), linear-gradient(120deg, #30736e, #2a9db0 60%, #3092be)", "radial-gradient(circle at 80% 85%, rgba(255, 255, 255, 0.26), transparent 48%), linear-gradient(120deg, #3b414a, #575e67 55%, #8c9098)", "repeating-linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 16px), linear-gradient(120deg, #345c44, #356848 50%, #68902f)"];
+const PROFILE_BANNER_STOPS = [null, ["#3a4c64", "#446b5a"], ["#583987", "#b54074"], ["#793939", "#c68d2e"], ["#30736e", "#3092be"], ["#3b414a", "#8c9098"], ["#345c44", "#68902f"]];
 function profileHasBanner(p) { return !!(p && (p.bannerPhoto || (p.banner > 0 && PROFILE_BANNERS[p.banner]))); }
 function profileBannerStyle(p) {
   if (p && p.bannerPhoto) return "background-image: url(" + p.bannerPhoto + ")";
@@ -12081,8 +12091,9 @@ function bindEvents() {
   if (csb) csb.addEventListener("click", openCategoryPicker);
   const cvb = $("convSideBtn");
   if (cvb) cvb.addEventListener("click", openConvPicker);
-  const csb2 = $("casesSideBtn");
-  if (csb2 && typeof openCases === "function") csb2.addEventListener("click", openCases);
+  document.querySelectorAll("[data-cases-open]").forEach(b => {
+    b.addEventListener("click", () => { if (typeof openCases === "function") openCases(b.dataset.casesOpen); });
+  });
   const tdb = $("todayOpenBtn");
   if (tdb) tdb.addEventListener("click", openToday);
   const dfb = $("difficultOpenBtn");

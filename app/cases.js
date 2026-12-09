@@ -200,19 +200,33 @@ function casesTeachOpenId() {
 function casesOpenCatId() {
   return casesState.openCat === undefined ? "all" : casesState.openCat;
 }
-function casesPartNavHtml() {
-  const part = casesPartId();
-  const prog = casesQuizProgress();
-  const items = [
-    { id: "teach", title: t("casesPartTeach"), sub: t("casesPartTeachSub") },
-    { id: "words", title: t("casesPartWords"), sub: t("casesPartWordsSub", { n: num(casesAllNouns().length), g: num(CASE_PATTERNS.length) }) },
-    { id: "quiz", title: t("casesQuizTitle"), sub: t("casesPartQuizSub", { a: num(prog.done), b: num(prog.total) }) }
-  ];
-  return "<nav class=\"cases-part-nav\" id=\"casesTop\">" + items.map((item, i) =>
-    "<button type=\"button\" class=\"cases-part-btn" + (part === item.id ? " active" : "") + "\" data-cases-part=\"" + item.id + "\" aria-pressed=\"" + (part === item.id) + "\">"
-    + "<span class=\"cases-part-num\">" + escapeHtml(num(i + 1)) + "</span>"
-    + "<span class=\"cases-part-text\"><span class=\"cases-part-title\">" + escapeHtml(item.title) + "</span>"
-    + "<span class=\"cases-part-sub\">" + escapeHtml(item.sub) + "</span></span></button>").join("") + "</nav>";
+function casesViewTitle(part) {
+  const p = part === "words" || part === "quiz" ? part : "teach";
+  const label = p === "words" ? t("casesPartWords") : p === "quiz" ? t("casesQuizTitle") : t("casesPartTeach");
+  return t("cases") + " — " + label;
+}
+function casesViewSub(part) {
+  if (part === "words") return t("casesPartWordsSub", { n: num(casesAllNouns().length), g: num(CASE_PATTERNS.length) });
+  if (part === "quiz") {
+    const prog = casesQuizProgress();
+    return t("casesPartQuizSub", { a: num(prog.done), b: num(prog.total) });
+  }
+  return t("casesPartTeachSub");
+}
+function casesViewHeaderHtml(part) {
+  return "<div class=\"today-section cases-section\" id=\"casesTop\"><div class=\"today-section-title\">"
+    + escapeHtml(casesViewTitle(part)) + "</div>"
+    + "<p class=\"cases-p\">" + escapeHtml(casesViewSub(part)) + "</p></div>";
+}
+function syncCasesMenuActive() {
+  const part = casesMode ? casesPartId() : "";
+  document.querySelectorAll("[data-cases-open]").forEach(b => {
+    const on = b.dataset.casesOpen === part;
+    b.classList.toggle("active", on);
+    b.classList.toggle("side-btn-accent", on);
+    if (on) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
 }
 function casesAccSectionHtml(id, titleHtml, bodyHtml) {
   const open = casesTeachOpenId() === id;
@@ -338,25 +352,14 @@ function renderCasesView() {
   grid.style.display = "";
   const part = casesPartId();
   const body = part === "words" ? casesBrowseHtml() : part === "quiz" ? casesQuizHtml() : casesExplainHtml();
-  grid.innerHTML = "<div class=\"today-wrap cases-wrap\">" + casesPartNavHtml() + body + "</div>";
+  grid.innerHTML = "<div class=\"today-wrap cases-wrap\">" + casesViewHeaderHtml(part) + body + "</div>";
   const countEl = $("count");
-  if (countEl) countEl.textContent = t("cases");
-  bindCasesNav();
+  if (countEl) countEl.textContent = casesViewTitle(part);
+  if (activeLevel && activeLevel.number === 0) activeLevel.title = casesViewTitle(part);
+  syncCasesMenuActive();
   bindCasesTeach();
   bindCasesBrowse();
   bindCasesQuiz();
-}
-function bindCasesNav() {
-  const grid = $("grid");
-  if (!grid) return;
-  grid.querySelectorAll("[data-cases-part]").forEach(b => {
-    b.addEventListener("click", () => {
-      if (casesPartId() === b.dataset.casesPart) return;
-      casesState.part = b.dataset.casesPart;
-      renderCasesView();
-      scrollToCasesTop();
-    });
-  });
 }
 function bindCasesTeach() {
   const grid = $("grid");
@@ -435,14 +438,16 @@ function scrollToCasesTop() {
   const el = $("casesTop");
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function openCases() {
-  navPush("cases", navCurrentRestore());
+function openCases(part) {
+  const target = part === "words" || part === "quiz" ? part : "teach";
+  navPush("cases:" + target, navCurrentRestore());
   resetViewState();
   closeQuiz();
   casesMode = true;
-  recordLastView("cases");
+  casesState.part = target;
+  recordLastView("cases:" + target);
   setTopbarIcon("cases");
-  activeLevel = { number: 0, title: t("cases"), subtitle: "", color: "gray", words: [] };
+  activeLevel = { number: 0, title: casesViewTitle(target), subtitle: casesViewSub(target), color: "gray", words: [] };
   document.querySelectorAll(".level-tile").forEach(x => x.classList.remove("active"));
   const toolbar = document.querySelector(".toolbar");
   if (toolbar) toolbar.style.display = "none";
@@ -452,6 +457,7 @@ function openCases() {
   if (qb) qb.style.display = "none";
   const mr = document.querySelector(".meta-row");
   if (mr) mr.style.display = "none";
+  if (typeof setSectionOpen === "function") setSectionOpen("cases", true);
   renderCasesView();
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
