@@ -3625,3 +3625,22 @@ body.amoled .cases-teach-nav { border-color: var(--line-2); }
 .grammar-chip-audio .audio-group, .grammar-cell-audio .audio-group, .grammar-alpha-item .audio-group { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
 .grammar-cell-text { display: block; min-width: 0; overflow-wrap: anywhere; }
 body.amoled .grammar-alpha-item { background: var(--surface); border-color: var(--line-2); }
+
+/* v41: dialog close in its own sticky head row, never overlapping the title */
+.overlay-panel > .dialog-head-close-only, .dialog-panel > .dialog-head-close-only, .path-popup > .dialog-head-close-only { justify-content: flex-end; margin-bottom: 12px; background: var(--dialog-bg); border-bottom: 1px solid var(--line); box-shadow: 0 6px 14px -10px rgba(2, 6, 23, 0.35); pointer-events: auto; }
+.path-popup > .dialog-head-close-only { background: var(--surface); }
+body.amoled .overlay-panel > .dialog-head-close-only, body.amoled .dialog-panel > .dialog-head-close-only { background: var(--dialog-bg); border-color: var(--line-2); }
+body.amoled .path-popup > .dialog-head-close-only { background: var(--surface); border-color: var(--line-2); }
+.overlay-head > h2, .dialog-head > h2 { flex: 1 1 auto; min-width: 0; }
+.overlay-head > .overlay-close, .dialog-head > .overlay-close { flex: 0 0 auto; margin-inline-start: auto; width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+.share-full-close { margin-bottom: 8px; }
+
+/* v41: floating up-arrow back to current level, icon only, follows scroll */
+.path-back-floating { position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 75; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; margin: 0; padding: 0; border: 2px solid var(--accent-strong); border-radius: 50%; background: var(--accent); color: var(--accent-on); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); cursor: pointer; box-sizing: border-box; }
+.path-back-floating[hidden] { display: none !important; }
+.path-back-floating svg { width: 26px; height: 26px; flex: 0 0 auto; display: block; }
+.path-back-floating:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+body.amoled .path-back-floating { border-color: var(--line-2); box-shadow: 0 0 0 1px var(--line-2), 0 8px 24px rgba(0, 0, 0, 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .path-back-floating { transition: none !important; animation: none !important; }
+}

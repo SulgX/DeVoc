@@ -303,6 +303,7 @@ const ICONS = {
   chevronRight: '<polyline points="9 18 15 12 9 6"/>',
   arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
   arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  arrowUp: '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>',
   filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   glasses: '<circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15a2 2 0 0 1 4 0"/><path d="M2 15 4 7h2"/><path d="M22 15 20 7h-2"/>',
@@ -14047,7 +14048,8 @@ function openPathPopup(nodeId) {
 }
 
 function pathBackToLevelButtonHtml(id, extraClass) {
-  return "<button class=\"quiz-btn path-back-to-level " + (extraClass || "") + "\" type=\"button\" id=\"" + id + "\"" + (extraClass && extraClass.indexOf("floating") !== -1 ? " hidden" : "") + ">" + icon("target", "nav-icon btn-icon") + "<span>" + escapeHtml(t("pathBackToLevel")) + "</span></button>";
+  const label = escapeHtml(t("pathBackToLevel"));
+  return "<button class=\"quiz-btn path-back-to-level " + (extraClass || "") + "\" type=\"button\" id=\"" + id + "\" hidden aria-label=\"" + label + "\" title=\"" + label + "\">" + icon("arrowUp", "nav-icon btn-icon") + "</button>";
 }
 function scrollToCurrentPathNode() {
   const el = document.querySelector(".path-node.current");
@@ -14091,7 +14093,7 @@ function pathHeaderHtml(gs) {
     "<div class=\"stat-bar path-score-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + gs.score + "\" aria-label=\"" + escapeHtml(t("pathScore")) + "\"><span class=\"stat-fill\" style=\"width: " + gs.score + "%\"></span></div>" +
     "<div class=\"today-stat-line\">" + escapeHtml(t("pathNodesDone", { a: num(gs.done), b: num(gs.total) })) + "</div></div>" +
     "<div class=\"home-hero-meta\"><span class=\"home-meta-chip\">" + escapeHtml(t("homeStreakLine", { a: num(streak) })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span> <span class=\"home-meta-chip\">" + escapeHtml(pathPositionText(gs)) + "</span></div>" +
-    "<div class=\"path-back-row\">" + pathBackToLevelButtonHtml("pathBackHeaderBtn", "path-back-header") + "</div></section>";
+    "</section>";
 }
 function pathNodeHtml(node, winding) {
   const offsets = [0, 36, 60, 36, 0, -36, -60, -36, 0, 36];
@@ -14207,7 +14209,7 @@ function positionPathCurrent(instant) {
   const el = document.querySelector(".path-node.current");
   if (!el || !el.scrollIntoView) return;
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const run = () => { try { el.scrollIntoView({ block: "center", behavior: instant || reduced ? "auto" : "smooth" }); } catch (e) { el.scrollIntoView(); } };
+  const run = () => { try { el.scrollIntoView({ block: "center", behavior: instant || reduced ? "auto" : "smooth" }); } catch (e) { el.scrollIntoView(); } updatePathBackButton(); setTimeout(updatePathBackButton, instant || reduced ? 60 : 700); };
   if (window.requestAnimationFrame) window.requestAnimationFrame(run);
   else run();
 }
