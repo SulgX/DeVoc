@@ -502,6 +502,13 @@ const STR = {
     casesQuizForm: "صورت {kase} از «{noun}» در {num} کدام است؟",
     casesQuizGapSub: "اسم: {noun} — {num}",
     casesQuizIdentify: "«{phrase}» کدام حالت از «{noun}» در {num} است؟",
+    casesPartTeach: "آموزش کامل",
+    casesPartTeachSub: "جدول حرف تعریف، چهار حالت، قاعده‌ها و مثال‌ها",
+    casesPartWords: "اسم‌های دسته‌بندی‌شده",
+    casesPartWordsSub: "{n} اسم در {g} دستهٔ صرفی",
+    casesPartQuizSub: "بهترین نتیجه‌ها: {a} از {b}",
+    casesAllNouns: "همهٔ اسم‌ها",
+    casesPatternRules: "قاعده‌های نوع صرف (دسته‌بندی صرفی)",
     stories: "داستان‌ها",
     goContact: "تماس با ما",
     playAll: "پخش کل داستان",
@@ -548,6 +555,16 @@ const STR = {
     levelCatsBtn: "دسته‌بندی‌های این سطح",
     levelCatsHint: "می‌توانی چند دسته را با هم انتخاب کنی؛ اگر هیچ دسته‌ای انتخاب نکنی، همه کلمات سطح نشان داده می‌شود.",
     levelCatsShow: "نمایش {n} کلمه",
+    levelFlashBtn: "فلش‌کارت این سطح",
+    flashCatsLabel: "دسته‌بندی‌ها",
+    flashCatsHint: "یک یا چند دسته را انتخاب کن؛ فلش‌کارت فقط از کلمات همان دسته‌ها ساخته می‌شود.",
+    flashCatSelectAll: "انتخاب همه",
+    flashCatClear: "پاک کردن انتخاب",
+    flashCatNone: "برای شروع، دست‌کم یک دسته را انتخاب کن.",
+    flashCatSummary: "{a} از {b} دسته انتخاب شده — {w} کلمه",
+    flashCatEmptyPool: "در این مجموعه کلمه‌ای نیست؛ سطح یا مجموعه دیگری را انتخاب کن.",
+    flashCatOther: "سایر",
+    flashCatStart: "شروع فلش‌کارت",
     filterAll: "همه کلمات سطح",
     filterUnlearned: "مرور نشده",
     filterLearned: "مرور شده",
@@ -755,6 +772,7 @@ const STR = {
     choosePhoto: "انتخاب عکس آواتار",
     bannerTitle: "بنر پروفایل",
     bannerNone: "بدون بنر",
+    bannerCustom: "بنر دلخواه",
     removePhoto: "حذف عکس",
     statQuizzes: "آزمون کامل",
     statCorrect: "پاسخ صحیح",
@@ -768,7 +786,8 @@ const STR = {
     themeLight: "روشن",
     themeDark: "تاریک",
     accent: "رنگ اصلی",
-    themeSystem: "سیستم",
+    themeSystem: "خودکار",
+    themeAmoled: "AMOLED",
     sound: "صدا",
     soundOn: "روشن",
     soundOff: "خاموش",
@@ -1072,6 +1091,13 @@ const STR = {
     casesQuizForm: "What is the {kase} of “{noun}” in the {num}?",
     casesQuizGapSub: "Noun: {noun} — {num}",
     casesQuizIdentify: "Which case of “{noun}” in the {num} is “{phrase}”?",
+    casesPartTeach: "Complete teaching",
+    casesPartTeachSub: "Article table, four cases, rules and examples",
+    casesPartWords: "Categorized nouns",
+    casesPartWordsSub: "{n} nouns in {g} declension groups",
+    casesPartQuizSub: "Best scores: {a} of {b}",
+    casesAllNouns: "All nouns",
+    casesPatternRules: "Declension-type rules (pattern groups)",
     stories: "Stories",
     goContact: "Contact Us",
     playAll: "Play the whole story",
@@ -1118,6 +1144,16 @@ const STR = {
     levelCatsBtn: "Categories of this level",
     levelCatsHint: "You can select several categories together; with none selected, all words of the level are shown.",
     levelCatsShow: "Show {n} words",
+    levelFlashBtn: "Flashcards for this level",
+    flashCatsLabel: "Categories",
+    flashCatsHint: "Pick one or more categories; flashcards are built only from words in those categories.",
+    flashCatSelectAll: "Select all",
+    flashCatClear: "Clear selection",
+    flashCatNone: "Select at least one category to start.",
+    flashCatSummary: "{a} of {b} categories selected — {w} words",
+    flashCatEmptyPool: "There are no words in this set; choose another level or set.",
+    flashCatOther: "Other",
+    flashCatStart: "Start flashcards",
     filterAll: "All words of the level",
     filterUnlearned: "Not reviewed",
     filterLearned: "Reviewed",
@@ -1325,6 +1361,7 @@ const STR = {
     choosePhoto: "Choose avatar photo",
     bannerTitle: "Profile banner",
     bannerNone: "No banner",
+    bannerCustom: "Custom banner",
     removePhoto: "Remove photo",
     statQuizzes: "Quizzes done",
     statCorrect: "Correct answers",
@@ -1338,7 +1375,8 @@ const STR = {
     themeLight: "Light",
     themeDark: "Dark",
     accent: "Accent",
-    themeSystem: "System",
+    themeSystem: "Auto",
+    themeAmoled: "AMOLED",
     sound: "Sound",
     soundOn: "On",
     soundOff: "Off",
@@ -1604,7 +1642,7 @@ function loadSettings() {
   }
   const out = Object.assign({}, DEFAULT_SETTINGS, s);
   if (["fa", "en"].indexOf(out.lang) === -1) out.lang = null;
-  if (["dark", "light", "system"].indexOf(out.theme) === -1) out.theme = DEFAULT_SETTINGS.theme;
+  if (["dark", "light", "system", "amoled"].indexOf(out.theme) === -1) out.theme = DEFAULT_SETTINGS.theme;
   if (typeof out.sound !== "boolean") out.sound = DEFAULT_SETTINGS.sound;
   if ([0.9, 1, 1.15].indexOf(out.faSize) === -1) out.faSize = DEFAULT_SETTINGS.faSize;
   if ([0.9, 1, 1.15].indexOf(out.deSize) === -1) out.deSize = DEFAULT_SETTINGS.deSize;
@@ -1889,10 +1927,10 @@ function skillProgress() {
   const writingTotal = workshopTasks * 100;
   const writingPct = ratioPct(writingDone, writingTotal);
   const skills = [
-    { key: "vocab", label: t("skillVocab"), done: vocabDone, total: vocabTotal, pct: vocabPct, text: t("skillOf", { a: num(vocabDone), b: num(vocabTotal) }), color: "#dc2626" },
-    { key: "grammar", label: t("skillGrammar"), done: grammarDone, total: grammarTotal, pct: grammarPct, text: t("skillOf", { a: num(grammarDone), b: num(grammarTotal) }), color: "#16a34a" },
-    { key: "reading", label: t("skillReading"), done: readingDone, total: readingTotal, pct: readingPct, text: t("skillOf", { a: num(readingDone), b: num(readingTotal) }), color: "#ea580c" },
-    { key: "writing", label: t("skillWriting"), done: writingDone, total: writingTotal, pct: writingPct, text: t("skillOf", { a: num(writingDone), b: num(writingTotal) }), color: "#2563eb" }
+    { key: "vocab", label: t("skillVocab"), done: vocabDone, total: vocabTotal, pct: vocabPct, text: t("skillOf", { a: num(vocabDone), b: num(vocabTotal) }), color: "var(--skill-vocab)" },
+    { key: "grammar", label: t("skillGrammar"), done: grammarDone, total: grammarTotal, pct: grammarPct, text: t("skillOf", { a: num(grammarDone), b: num(grammarTotal) }), color: "var(--skill-grammar)" },
+    { key: "reading", label: t("skillReading"), done: readingDone, total: readingTotal, pct: readingPct, text: t("skillOf", { a: num(readingDone), b: num(readingTotal) }), color: "var(--skill-reading)" },
+    { key: "writing", label: t("skillWriting"), done: writingDone, total: writingTotal, pct: writingPct, text: t("skillOf", { a: num(writingDone), b: num(writingTotal) }), color: "var(--skill-writing)" }
   ];
   const overall = Math.round(skills.reduce((s, sk) => s + sk.pct, 0) / skills.length);
   return { skills: skills, overall: overall };
@@ -3029,6 +3067,7 @@ function grammarQuestion(q, lv, ch) {
   const en = settings.lang === "en";
   const prompt = en ? (q.qe || q.q) : q.q;
   const opts = en ? (q.oe || q.o) : q.o;
+  const order = shuffle(opts.map((_, i) => i));
   const dir = isFaText(opts[0]) ? "rtl" : "ltr";
   const faCorrect = q.o[q.a];
   const germanAns = isFaText(faCorrect) ? grammarAudioText(q, lv, ch) : faCorrect;
@@ -3041,9 +3080,9 @@ function grammarQuestion(q, lv, ch) {
     prompt: prompt,
     promptDir: en ? "ltr" : "rtl",
     sub: sub,
-    options: opts.slice(),
+    options: order.map(i => opts[i]),
     optionsDir: dir,
-    correctIndex: q.a,
+    correctIndex: order.indexOf(q.a),
     explain: explain,
     explain_fa: q.explain_fa,
     explain_en: q.explain_en,
@@ -3080,14 +3119,15 @@ function storyQuestion(q, story) {
   const explain = en
     ? "Correct answer: «" + correct + "» — «" + q.oe[q.a] + "»"
     : "پاسخ صحیح: «" + correct + "» — «" + q.oe[q.a] + "»";
+  const order = shuffle(q.o.map((_, i) => i));
   return {
     kind: "story",
     prompt: prompt,
     promptDir: en ? "ltr" : "rtl",
     sub: en ? story.title_en : story.title_fa,
-    options: q.o.slice(),
+    options: order.map(i => q.o[i]),
     optionsDir: "ltr",
-    correctIndex: q.a,
+    correctIndex: order.indexOf(q.a),
     explain: explain,
     explain_fa: q.explain_fa,
     explain_en: q.explain_en,
@@ -5688,6 +5728,7 @@ function EXAM_locPrompt(item) {
 }
 function EXAM_readingQ(q, text) {
   const en = (typeof settings !== "undefined" && settings && settings.lang === "en");
+  const order = shuffle(q.o.map((_, i) => i));
   return {
     kind: "reading",
     textId: text.id,
@@ -5695,9 +5736,9 @@ function EXAM_readingQ(q, text) {
     textParas: text.paragraphs.slice(),
     prompt: en ? (q.qe || q.q) : q.q,
     promptDe: q.q,
-    options: (en ? (q.oe || q.o) : q.o).slice(),
-    optionsDe: q.o.slice(),
-    correctIndex: q.a,
+    options: order.map(i => (en ? (q.oe || q.o) : q.o)[i]),
+    optionsDe: order.map(i => q.o[i]),
+    correctIndex: order.indexOf(q.a),
     explain: q.o[q.a],
     explain_fa: q.explain_fa,
     explain_en: q.explain_en
@@ -5705,6 +5746,7 @@ function EXAM_readingQ(q, text) {
 }
 function EXAM_storyQ(q, story) {
   const en = (typeof settings !== "undefined" && settings && settings.lang === "en");
+  const order = shuffle(q.o.map((_, i) => i));
   return {
     kind: "reading",
     textId: "story-" + story.id,
@@ -5712,9 +5754,9 @@ function EXAM_storyQ(q, story) {
     textParas: story.lines.map(l => l.d),
     prompt: en ? (q.qe || q.q) : q.q,
     promptDe: q.q,
-    options: (en ? (q.oe || q.o) : q.o).slice(),
-    optionsDe: q.o.slice(),
-    correctIndex: q.a,
+    options: order.map(i => (en ? (q.oe || q.o) : q.o)[i]),
+    optionsDe: order.map(i => q.o[i]),
+    correctIndex: order.indexOf(q.a),
     explain: q.o[q.a],
     explain_fa: q.explain_fa,
     explain_en: q.explain_en
@@ -5815,7 +5857,8 @@ function EXAM_buildTestDaf() {
   const horen = [];
   EXAM_LISTEN.slice(6, 9).forEach(li => {
     li.questions.forEach(q => {
-      horen.push({ kind: "listenItem", listenId: li.id, audioText: li.script, sub: EXAM_locText(li), prompt: q.q, promptEn: q.qe, options: q.o.slice(), optionsEn: q.oe.slice(), correctIndex: q.a, explain: q.o[q.a], explain_fa: q.explain_fa, explain_en: q.explain_en });
+      const order = shuffle(q.o.map((_, i) => i));
+      horen.push({ kind: "listenItem", listenId: li.id, audioText: li.script, sub: EXAM_locText(li), prompt: q.q, promptEn: q.qe, options: order.map(i => q.o[i]), optionsEn: order.map(i => q.oe[i]), correctIndex: order.indexOf(q.a), explain: q.o[q.a], explain_fa: q.explain_fa, explain_en: q.explain_en });
     });
   });
   const allLines = [];
@@ -6872,7 +6915,8 @@ function EXAM_runReadingQuestions(tx, wrap) {
     box.innerHTML = "<div class=\"today-section-title\">" + EXAM_esc(EXAM_t(EXAM_readingQKind(q))) + " — " + EXAM_esc(EXAM_t("STR_EXAM_questionOf")) + " " + EXAM_num(qIdx + 1) + " " + EXAM_esc(EXAM_t("STR_EXAM_of")) + " " + EXAM_num(tx.questions.length) + "</div>" +
       "<p class=\"grammar-p\" dir=\"ltr\">" + EXAM_esc(q.q) + "</p>";
     const opts = en ? (q.oe || q.o) : q.o;
-    opts.forEach((opt, oi) => {
+    shuffle(opts.map((_, i) => i)).forEach(oi => {
+      const opt = opts[oi];
       const b = EXAM_mkBtn(opt, "quiz-btn", () => {
         const ok = oi === q.a;
         if (ok) correct++;
@@ -7021,7 +7065,8 @@ function EXAM_openListenItem(id) {
     box.innerHTML = "<div class=\"today-section-title\">" + EXAM_esc(EXAM_t("STR_EXAM_questionOf")) + " " + EXAM_num(qIdx + 1) + " " + EXAM_esc(EXAM_t("STR_EXAM_of")) + " " + EXAM_num(li.questions.length) + "</div>" +
       "<p class=\"grammar-p\" dir=\"ltr\">" + EXAM_esc(q.q) + "</p>";
     const opts = en ? (q.oe || q.o) : q.o;
-    opts.forEach((opt, oi) => {
+    shuffle(opts.map((_, i) => i)).forEach(oi => {
+      const opt = opts[oi];
       const b = EXAM_mkBtn(opt, "quiz-btn", () => {
         const ok = oi === q.a;
         if (ok) correct++;
@@ -7791,11 +7836,14 @@ function buildChips() {
 }
 function syncLevelCatsBtn() {
   const btn = $("levelCatsBtn");
-  if (!btn) return;
   const qb = $("levelQuizBtn");
   const show = !!activeLevel && activeLevel.number > 0 && !categoryMode && !sentenceMode && !reviewMode && !grammarMode && !storyMode && !todayMode && !convMode && !levelCatsMode && (typeof casesMode === "undefined" || !casesMode) && (!qb || qb.style.display !== "none");
-  btn.style.display = show ? "" : "none";
-  btn.classList.toggle("active", selectedCats.size > 0);
+  if (btn) {
+    btn.style.display = show ? "" : "none";
+    btn.classList.toggle("active", selectedCats.size > 0);
+  }
+  const fb = $("levelFlashBtn");
+  if (fb) fb.style.display = show ? "" : "none";
 }
 function toggleLevelCat(cat) {
   if (selectedCats.has(cat)) selectedCats.delete(cat);
@@ -9019,12 +9067,18 @@ function renderQuizResults() {
   });
 }
 
+const ACCENT_NAMES = ["blue", "violet", "teal", "rose", "green", "indigo", "amber", "cyan"];
 function applySettings() {
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const dark = settings.theme === "dark" || (settings.theme === "system" && prefersDark);
+  const amoled = settings.theme === "amoled";
+  const dark = amoled || settings.theme === "dark" || (settings.theme === "system" && prefersDark);
   document.body.classList.toggle("dark", dark);
+  document.body.classList.toggle("amoled", amoled);
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  const metaTheme = document.querySelector("meta[name=\"theme-color\"]");
+  if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : (dark ? "#0e1218" : "#f8f4ec"));
   const tb = $("themeBtn");
-  if (tb) tb.innerHTML = svgIcon(dark ? "sun" : "moon");
+  if (tb) tb.innerHTML = svgIcon(amoled ? "sun" : (dark ? "sparkles" : "moon"));
   document.documentElement.style.setProperty("--fa-scale", settings.faSize);
   document.documentElement.style.setProperty("--de-scale", settings.deSize);
   document.body.classList.toggle("hide-ipa", !settings.showIpa);
@@ -9032,11 +9086,11 @@ function applySettings() {
   document.body.classList.toggle("hide-en", !settings.showEn);
   try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
   applyRail();
-  try { const acc = localStorage.getItem("devoc-accent"); if (acc) document.documentElement.setAttribute("data-accent", acc); } catch (e) {}
+  try { const acc = localStorage.getItem("devoc-accent"); document.documentElement.setAttribute("data-accent", ACCENT_NAMES.indexOf(acc) !== -1 ? acc : "blue"); } catch (e) {}
 }
 
-function segRow(label, name, options) {
-  return `<div class="settings-row">
+function segRow(label, name, options, cls) {
+  return `<div class="settings-row${cls ? " " + cls : ""}">
     <div class="settings-label">${label}</div>
     <div class="seg" data-setting="${name}">
       ${options.map(o => `<button type="button" class="seg-btn${String(settings[name]) === String(o.value) ? " active" : ""}" data-value="${o.value}">${o.text}</button>`).join("")}
@@ -9052,11 +9106,12 @@ function toggleRow(label, name, hint) {
 
 function accentRow() {
   const cur = document.documentElement.getAttribute("data-accent") || "blue";
-  const opts = [["blue", "Blue"], ["violet", "Violet"], ["teal", "Teal"], ["rose", "Rose"], ["green", "Green"]];
-  return `<div class="settings-row">
+  const fa = settings.lang !== "en";
+  const opts = [["blue", fa ? "آبی" : "Blue", "#1d4ed8"], ["violet", fa ? "بنفش" : "Violet", "#6d28d9"], ["teal", fa ? "سبزآبی" : "Teal", "#0f766e"], ["rose", fa ? "صورتی" : "Rose", "#be123c"], ["green", fa ? "سبز" : "Green", "#15803d"], ["indigo", fa ? "نیلی" : "Indigo", "#4338ca"], ["amber", fa ? "کهربایی" : "Amber", "#b45309"], ["cyan", fa ? "فیروزه‌ای" : "Cyan", "#0e7490"]];
+  return `<div class="settings-row settings-row-stack">
     <div class="settings-label">${t("accent")}</div>
-    <div class="seg" data-setting="accent">
-      ${opts.map(o => `<button type="button" class="seg-btn${cur === o[0] ? " active" : ""}" data-value="${o[0]}">${o[1]}</button>`).join("")}
+    <div class="accent-pick" data-setting="accent">
+      ${opts.map(o => `<button type="button" class="accent-swatch${cur === o[0] ? " active" : ""}" data-value="${o[0]}" aria-pressed="${cur === o[0]}"><span class="accent-dot" style="background: ${o[2]}"></span>${o[1]}</button>`).join("")}
     </div>
   </div>`;
 }
@@ -9071,8 +9126,9 @@ function renderSettings() {
     ${segRow(t("theme"), "theme", [
       { value: "light", text: t("themeLight") },
       { value: "dark", text: t("themeDark") },
+      { value: "amoled", text: t("themeAmoled") },
       { value: "system", text: t("themeSystem") }
-    ])}
+    ], "settings-row-stack")}
     ${accentRow()}
     ${segRow(t("sound"), "sound", [
       { value: true, text: t("soundOn") },
@@ -9158,6 +9214,13 @@ function renderSettings() {
       saveSettings();
       applySettings();
       if (name === "lang") applyLanguage();
+      renderSettings();
+    });
+  });
+  body.querySelectorAll(".accent-swatch").forEach(btn => {
+    btn.addEventListener("click", () => {
+      try { localStorage.setItem("devoc-accent", btn.dataset.value); } catch (e) {}
+      document.documentElement.setAttribute("data-accent", btn.dataset.value);
       renderSettings();
     });
   });
@@ -9599,7 +9662,7 @@ function updateContinueBtn() {
 }
 function toggleTheme() {
   document.body.classList.add("theme-switching");
-  settings.theme = document.body.classList.contains("dark") ? "light" : "dark";
+  settings.theme = settings.theme === "light" ? "dark" : (settings.theme === "dark" ? "amoled" : (settings.theme === "amoled" ? "light" : (document.body.classList.contains("dark") ? "light" : "dark")));
   saveSettings();
   applySettings();
   requestAnimationFrame(() => {
@@ -9709,7 +9772,7 @@ function poolSelection(id) {
   const mode = act.length ? act[0].getAttribute("data-pool") : "current";
   return mode;
 }
-function initPoolChips(id) {
+function initPoolChips(id, onChange) {
   const wrap = $(id);
   if (!wrap) return;
   wrap.querySelectorAll(".picker-chip").forEach(b => {
@@ -9726,11 +9789,113 @@ function initPoolChips(id) {
         wrap.querySelectorAll(".picker-chip").forEach(c => c.classList.remove("active"));
         b.classList.add("active");
       }
+      if (typeof onChange === "function") onChange();
     });
   });
 }
+function flashCatOf(w) { return (w && w.c) ? String(w.c) : ""; }
+function flashCatsOf(words) {
+  const counts = new Map();
+  (words || []).forEach(w => {
+    const cat = flashCatOf(w);
+    counts.set(cat, (counts.get(cat) || 0) + 1);
+  });
+  return Array.from(counts.entries())
+    .map(([cat, count]) => ({ cat, count }))
+    .sort((a, b) => flashCatLabel(a.cat).localeCompare(flashCatLabel(b.cat), LOCALE()));
+}
+function flashCatLabel(cat) { return cat ? categoryLabel(cat) : t("flashCatOther"); }
+function flashCatPool(words, sel) {
+  return (words || []).filter(w => sel.has(flashCatOf(w)));
+}
+function renderFlashCatPicker(wrap, words, sel, onChange) {
+  if (!wrap) return;
+  const cats = flashCatsOf(words);
+  wrap.innerHTML = "";
+  wrap.classList.add("flash-cat-picker");
+  if (cats.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "flash-cat-msg flash-cat-empty";
+    empty.textContent = t("flashCatEmptyPool");
+    wrap.appendChild(empty);
+    if (typeof onChange === "function") onChange(sel, cats);
+    return;
+  }
+  const actions = document.createElement("div");
+  actions.className = "flash-cat-actions";
+  const summary = document.createElement("div");
+  summary.className = "flash-cat-summary";
+  summary.setAttribute("aria-live", "polite");
+  const msg = document.createElement("div");
+  msg.className = "flash-cat-msg";
+  msg.setAttribute("aria-live", "polite");
+  const grid = document.createElement("div");
+  grid.className = "flash-cat-grid";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", t("flashCatsLabel"));
+  const sync = () => {
+    let wordCount = 0;
+    cats.forEach(({ cat, count }) => { if (sel.has(cat)) wordCount += count; });
+    grid.querySelectorAll(".flash-cat-chip").forEach(chip => {
+      const on = sel.has(chip.getAttribute("data-cat"));
+      chip.classList.toggle("active", on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    summary.textContent = t("flashCatSummary", { a: num(sel.size), b: num(cats.length), w: num(wordCount) });
+    msg.textContent = sel.size === 0 ? t("flashCatNone") : "";
+    msg.hidden = sel.size !== 0;
+    if (typeof onChange === "function") onChange(sel, cats);
+  };
+  const mkAction = (label, fn) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "flash-cat-action";
+    b.textContent = label;
+    b.addEventListener("click", () => { fn(); sync(); });
+    actions.appendChild(b);
+    return b;
+  };
+  mkAction(t("flashCatSelectAll"), () => cats.forEach(({ cat }) => sel.add(cat)));
+  mkAction(t("flashCatClear"), () => sel.clear());
+  cats.forEach(({ cat, count }) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "picker-chip flash-cat-chip";
+    chip.setAttribute("data-cat", cat);
+    chip.innerHTML = icon(categoryIcon(cat), "cat-icon") + `<span class="flash-cat-name">${escapeHtml(flashCatLabel(cat))}</span><span class="flash-cat-count">${num(count)}</span>`;
+    chip.addEventListener("click", () => {
+      if (sel.has(cat)) sel.delete(cat);
+      else sel.add(cat);
+      sync();
+    });
+    grid.appendChild(chip);
+  });
+  wrap.appendChild(actions);
+  wrap.appendChild(grid);
+  wrap.appendChild(summary);
+  wrap.appendChild(msg);
+  sync();
+}
 
 let flash = null;
+let flashCatSel = new Set();
+let flashCatAll = true;
+function syncFlashStartBtn(sel, cats) {
+  flashCatAll = cats.length > 0 && sel.size === cats.length;
+  const btn = $("flashStartBtn");
+  if (btn) btn.disabled = sel.size === 0 || cats.length === 0;
+}
+function refreshFlashCats() {
+  const words = flashPool(poolSelection("flashPoolSel"));
+  const cats = flashCatsOf(words);
+  if (flashCatAll) {
+    flashCatSel = new Set(cats.map(x => x.cat));
+  } else {
+    const available = new Set(cats.map(x => x.cat));
+    flashCatSel = new Set(Array.from(flashCatSel).filter(cat => available.has(cat)));
+  }
+  renderFlashCatPicker($("flashCatPicker"), words, flashCatSel, syncFlashStartBtn);
+}
 function openFlashcards() {
   navPush("flashcards", navHide("flashOverlay"));
   const body = $("flashBody");
@@ -9738,29 +9903,80 @@ function openFlashcards() {
     <div class="practice-setup">
       <label class="practice-label">${t("poolLabel")}</label>
       ${poolSelectHtml("flashPoolSel")}
-      <button class="quiz-btn" type="button" id="flashStartBtn">${t("start")}</button>
+      <label class="practice-label">${t("flashCatsLabel")}</label>
+      <div class="flash-cat-hint">${t("flashCatsHint")}</div>
+      <div id="flashCatPicker"></div>
+      <button class="quiz-btn" type="button" id="flashStartBtn">${t("flashCatStart")}</button>
     </div>
     <div id="flashCard" hidden></div>
   `;
+  flashCatAll = true;
+  flashCatSel = new Set();
   $("flashStartBtn").addEventListener("click", startFlashcards);
-  initPoolChips("flashPoolSel");
+  initPoolChips("flashPoolSel", refreshFlashCats);
+  refreshFlashCats();
   recordLastView("flash");
   $("flashOverlay").hidden = false;
   closeSidebar();
 }
-function startFlashcards() {
+function beginFlashcards(pool, restart) {
   const setup = document.querySelector("#flashBody .practice-setup");
-  if (setup) setup.style.display = "none";
-  const words = shuffle(flashPool(poolSelection("flashPoolSel"))).slice(0, settings.practiceCount || 20);
+  const words = shuffle((pool || []).slice()).slice(0, settings.practiceCount || 20);
   if (words.length === 0) {
     if (setup) setup.style.display = "";
     const card = $("flashCard");
     card.hidden = false;
     card.innerHTML = `<div class="practice-done"><div class="practice-done-title">${t("reviewEmptyTitle")}</div><div>${t("reviewEmptySub")}</div></div>`;
+    return false;
+  }
+  if (setup) setup.style.display = "none";
+  flash = { words, index: 0, known: 0, flipped: false, restart: restart || openFlashcards };
+  renderFlashCard();
+  return true;
+}
+function startFlashcards() {
+  const base = flashPool(poolSelection("flashPoolSel"));
+  if (flashCatSel.size === 0) {
+    refreshFlashCats();
+    const card = $("flashCard");
+    if (card && base.length > 0) card.hidden = true;
     return;
   }
-  flash = { words, index: 0, known: 0, flipped: false };
-  renderFlashCard();
+  beginFlashcards(flashCatPool(base, flashCatSel), openFlashcards);
+}
+let levelFlashCatSel = new Set();
+function openLevelFlashcards(levelNumber, keepSelection) {
+  const n = levelNumber || (activeLevel ? activeLevel.number : 0);
+  const level = LEVELS.find(l => l.number === n);
+  if (!level || level.number <= 0) return;
+  navPush("flashcards", navHide("flashOverlay"));
+  if (!keepSelection) levelFlashCatSel = new Set();
+  const body = $("flashBody");
+  body.innerHTML = `
+    <div class="practice-setup">
+      <div class="flash-setup-title">${escapeHtml(levelTitle(level))} — ${escapeHtml(t("levelFlashBtn"))}</div>
+      <label class="practice-label">${t("flashCatsLabel")}</label>
+      <div class="flash-cat-hint">${t("flashCatsHint")}</div>
+      <div id="levelFlashCatPicker"></div>
+      <button class="quiz-btn" type="button" id="levelFlashStartBtn">${t("flashCatStart")}</button>
+    </div>
+    <div id="flashCard" hidden></div>
+  `;
+  const startBtn = $("levelFlashStartBtn");
+  renderFlashCatPicker($("levelFlashCatPicker"), level.words, levelFlashCatSel, (sel, cats) => {
+    startBtn.disabled = sel.size === 0 || cats.length === 0;
+  });
+  startBtn.addEventListener("click", () => {
+    if (levelFlashCatSel.size === 0) {
+      renderFlashCatPicker($("levelFlashCatPicker"), level.words, levelFlashCatSel, (sel, cats) => {
+        startBtn.disabled = sel.size === 0 || cats.length === 0;
+      });
+      return;
+    }
+    beginFlashcards(flashCatPool(level.words, levelFlashCatSel), () => openLevelFlashcards(level.number, true));
+  });
+  $("flashOverlay").hidden = false;
+  closeSidebar();
 }
 function renderFlashCard() {
   const w = flash.words[flash.index];
@@ -9845,7 +10061,8 @@ function flashAnswer(grade) {
       <button class="quiz-btn" type="button" id="flashAgainBtn">${t("flashAgain")}</button>
       <button class="quiz-close" type="button" data-close="flashOverlay">${t("close")}</button>
     </div>`;
-    $("flashAgainBtn").addEventListener("click", openFlashcards);
+    const restart = flash.restart || openFlashcards;
+    $("flashAgainBtn").addEventListener("click", restart);
     return;
   }
   renderFlashCard();
@@ -10307,7 +10524,18 @@ function openHelp() {
 const PROFILE_KEY = "de-profile-v1";
 const ACH_KEY = "de-achievements-v1";
 const AVATAR_COLORS = ["#7c3aed", "#4f46e5", "#06b6d4", "#16a34a", "#ea580c", "#db2777", "#eab308", "#64748b"];
-const PROFILE_BANNERS = ["", "linear-gradient(120deg, #1e3a5f, #2d6a4f)", "linear-gradient(120deg, #4c1d95, #7c3aed 55%, #db2777)", "linear-gradient(120deg, #7f1d1d, #b45309 60%, #f59e0b)", "linear-gradient(120deg, #0f766e, #06b6d4 60%, #0ea5e9)", "linear-gradient(120deg, #1f2937, #4b5563 55%, #9ca3af)", "linear-gradient(120deg, #14532d, #166534 50%, #65a30d)"];
+const PROFILE_BANNERS = ["", "radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.30), transparent 45%), linear-gradient(120deg, #1e3a5f, #2d6a4f)", "repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 18px), linear-gradient(120deg, #4c1d95, #7c3aed 55%, #db2777)", "radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.32), transparent 42%), linear-gradient(120deg, #7f1d1d, #b45309 60%, #f59e0b)", "repeating-linear-gradient(35deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 20px), linear-gradient(120deg, #0f766e, #06b6d4 60%, #0ea5e9)", "radial-gradient(circle at 80% 85%, rgba(255, 255, 255, 0.26), transparent 48%), linear-gradient(120deg, #1f2937, #4b5563 55%, #9ca3af)", "repeating-linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 16px), linear-gradient(120deg, #14532d, #166534 50%, #65a30d)"];
+const PROFILE_BANNER_STOPS = [null, ["#1e3a5f", "#2d6a4f"], ["#4c1d95", "#db2777"], ["#7f1d1d", "#f59e0b"], ["#0f766e", "#0ea5e9"], ["#1f2937", "#9ca3af"], ["#14532d", "#65a30d"]];
+function profileHasBanner(p) { return !!(p && (p.bannerPhoto || (p.banner > 0 && PROFILE_BANNERS[p.banner]))); }
+function profileBannerStyle(p) {
+  if (p && p.bannerPhoto) return "background-image: url(" + p.bannerPhoto + ")";
+  if (p && p.banner > 0 && PROFILE_BANNERS[p.banner]) return "background: " + PROFILE_BANNERS[p.banner];
+  return "";
+}
+function profileBannerHtml(p, id) {
+  if (!profileHasBanner(p)) return "";
+  return `<div class="profile-banner${p.bannerPhoto ? " profile-banner-photo" : ""}"${id ? ` id="${id}"` : ""} style="${profileBannerStyle(p)}"></div>`;
+}
 const RANKS = [
   { min: 0, fa: "تازه‌کار", en: "Beginner" },
   { min: 100, fa: "زبان‌آموز", en: "Learner" },
@@ -10324,9 +10552,10 @@ function loadProfile() {
       name: typeof o.name === "string" && o.name.trim() ? o.name.trim().slice(0, 30) : t("defaultName"),
       color: (typeof o.color === "number" && o.color >= 0 && o.color < AVATAR_COLORS.length) ? o.color : (AVATAR_COLORS.indexOf(o.color) !== -1 ? AVATAR_COLORS.indexOf(o.color) : 0),
       photo: typeof o.photo === "string" && o.photo.indexOf("data:image/") === 0 ? o.photo : null,
-      banner: (typeof o.banner === "number" && o.banner >= 0 && o.banner < PROFILE_BANNERS.length) ? o.banner : 0
+      banner: (typeof o.banner === "number" && o.banner >= 0 && o.banner < PROFILE_BANNERS.length) ? o.banner : 0,
+      bannerPhoto: typeof o.bannerPhoto === "string" && o.bannerPhoto.indexOf("data:image/") === 0 ? o.bannerPhoto : null
     };
-  } catch (e) { return { name: t("defaultName"), color: 0, photo: null }; }
+  } catch (e) { return { name: t("defaultName"), color: 0, photo: null, banner: 0, bannerPhoto: null }; }
 }
 function saveProfile(p) {
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {}
@@ -10648,8 +10877,16 @@ function updateAvatarDisplays() {
   if (rk) rk.textContent = rankFor(loadXpSafe().total).name;
   const spb = $("sidebarProfileBtn");
   if (spb) {
-    spb.style.background = (p.banner > 0 && PROFILE_BANNERS[p.banner]) ? PROFILE_BANNERS[p.banner] : "";
-    spb.style.color = (p.banner > 0 && PROFILE_BANNERS[p.banner]) ? "#fff" : "";
+    spb.style.removeProperty("background-size");
+    spb.style.removeProperty("background-position");
+    spb.style.backgroundImage = "";
+    spb.style.background = (!p.bannerPhoto && p.banner > 0 && PROFILE_BANNERS[p.banner]) ? PROFILE_BANNERS[p.banner] : "";
+    if (p.bannerPhoto) {
+      spb.style.backgroundImage = "url(" + p.bannerPhoto + ")";
+      spb.style.backgroundSize = "cover";
+      spb.style.backgroundPosition = "center";
+    }
+    spb.style.color = profileHasBanner(p) ? "#fff" : "";
   }
 }
 function openProfile(edit) {
@@ -10739,8 +10976,8 @@ function openProfile(edit) {
   `;
   if (!edit) {
     body.innerHTML = `
-    <div class="profile-top profile-view${p.banner > 0 ? " has-banner" : ""}">
-      ${p.banner > 0 ? `<div class="profile-banner" style="background: ${PROFILE_BANNERS[p.banner]}"></div>` : ""}
+    <div class="profile-top profile-view${profileHasBanner(p) ? " has-banner" : ""}">
+      ${profileBannerHtml(p)}
       <div class="profile-avatar-big" id="profileAvatarBig" style="background: ${p.photo ? "transparent" : (AVATAR_COLORS[p.color] || AVATAR_COLORS[0])}">${avatarInner(p)}</div>
       <div class="profile-view-name">${escapeHtml(p.name)}</div>
       <div class="profile-view-rank">${t("rankLabel")} ${rank.name}</div>
@@ -10749,12 +10986,15 @@ function openProfile(edit) {
     <div class="profile-actions">
       <button class="quiz-btn profile-share-btn" type="button" id="profileShareBtn">${t("shareTitle")}</button>
       <button class="quiz-btn profile-edit-btn" type="button" id="profileEditBtn">${t("editProfile")}</button>
+      <button class="quiz-btn profile-edit-btn" type="button" id="profileSettingsBtn">${t("settings")}</button>
     </div>
     `;
     const psb = $("profileShareBtn");
     if (psb) psb.addEventListener("click", openShareProfile);
     const eb = $("profileEditBtn");
     if (eb) eb.addEventListener("click", () => openProfile(true));
+    const stb = $("profileSettingsBtn");
+    if (stb) stb.addEventListener("click", () => openSettings());
     const fzb = $("profileFreezeBtn");
     if (fzb) fzb.addEventListener("click", () => {
       const r = buyFreeze();
@@ -10790,6 +11030,7 @@ function openProfile(edit) {
     let draftColor = p.color;
     let draftPhoto = p.photo;
     let draftBanner = p.banner;
+    let draftBannerPhoto = p.bannerPhoto || null;
     const renderDraftAvatar = () => {
       const av = $("profileAvatarBig");
       if (!av) return;
@@ -10798,8 +11039,8 @@ function openProfile(edit) {
       av.innerHTML = avatarInner({ name: nm, color: draftColor, photo: draftPhoto });
     };
     body.innerHTML = `
-    <div class="profile-top${draftBanner > 0 ? " has-banner" : ""}" id="profileTopEdit">
-      <div class="profile-banner" id="profileBannerPreview" style="background: ${PROFILE_BANNERS[draftBanner] || PROFILE_BANNERS[1]}"${draftBanner > 0 ? "" : " hidden"}></div>
+    <div class="profile-top${(draftBanner > 0 || draftBannerPhoto) ? " has-banner" : ""}" id="profileTopEdit">
+      <div class="profile-banner${draftBannerPhoto ? " profile-banner-photo" : ""}" id="profileBannerPreview" style="${profileBannerStyle({ banner: draftBanner, bannerPhoto: draftBannerPhoto }) || "background: " + PROFILE_BANNERS[1]}"${(draftBanner > 0 || draftBannerPhoto) ? "" : " hidden"}></div>
       <div class="profile-avatar-big" id="profileAvatarBig" style="background: ${draftPhoto ? "transparent" : (AVATAR_COLORS[draftColor] || AVATAR_COLORS[0])}">${avatarInner(p)}</div>
       <div class="profile-name-row">
         <input type="text" id="profileNameInput" class="profile-name-input" maxlength="30" value="${escapeHtml(p.name)}" placeholder="${escapeHtml(t("profileNamePh"))}">
@@ -10815,8 +11056,10 @@ function openProfile(edit) {
       <div class="profile-banner-pick">
         <div class="profile-banner-label">${t("bannerTitle")}</div>
         <div class="banner-pick" id="profileBannerPick">
-          <button type="button" class="banner-swatch banner-none${draftBanner === 0 ? " selected" : ""}" data-banner="0">${t("bannerNone")}</button>
-          ${[1, 2, 3, 4, 5, 6].map(i => `<button type="button" class="banner-swatch${draftBanner === i ? " selected" : ""}" data-banner="${i}" style="background: ${PROFILE_BANNERS[i]}" aria-label="${t("bannerTitle")} ${num(i)}"></button>`).join("")}
+          <button type="button" class="banner-swatch banner-none${draftBanner === 0 && !draftBannerPhoto ? " selected" : ""}" data-banner="0">${t("bannerNone")}</button>
+          ${[1, 2, 3, 4, 5, 6].map(i => `<button type="button" class="banner-swatch${draftBanner === i && !draftBannerPhoto ? " selected" : ""}" data-banner="${i}" style="background: ${PROFILE_BANNERS[i]}" aria-label="${t("bannerTitle")} ${num(i)}"></button>`).join("")}
+          <button type="button" class="banner-swatch banner-custom${draftBannerPhoto ? " selected banner-custom-preview" : ""}" data-banner="custom"${draftBannerPhoto ? ` style="background-image: url(${draftBannerPhoto})"` : ""}>${t("bannerCustom")}</button>
+          <input type="file" id="profileBannerInput" accept="image/*" hidden>
         </div>
       </div>
     </div>
@@ -10865,18 +11108,65 @@ function openProfile(edit) {
       draftPhoto = null;
       renderDraftAvatar();
     });
+    const refreshBannerPreview = () => {
+      const pv = $("profileBannerPreview");
+      const pt = $("profileTopEdit");
+      const has = draftBanner > 0 || !!draftBannerPhoto;
+      if (pv) {
+        pv.hidden = !has;
+        pv.classList.toggle("profile-banner-photo", !!draftBannerPhoto);
+        pv.style.backgroundImage = "";
+        pv.style.background = draftBannerPhoto ? "" : (draftBanner > 0 ? PROFILE_BANNERS[draftBanner] : "");
+        if (draftBannerPhoto) pv.style.backgroundImage = "url(" + draftBannerPhoto + ")";
+      }
+      if (pt) pt.classList.toggle("has-banner", has);
+      body.querySelectorAll("#profileBannerPick .banner-swatch").forEach(b => {
+        const sel = b.dataset.banner === "custom" ? !!draftBannerPhoto : (!draftBannerPhoto && parseInt(b.dataset.banner, 10) === draftBanner);
+        b.classList.toggle("selected", sel);
+        if (b.dataset.banner === "custom") {
+          b.classList.toggle("banner-custom-preview", !!draftBannerPhoto);
+          b.style.backgroundImage = draftBannerPhoto ? "url(" + draftBannerPhoto + ")" : "";
+        }
+      });
+    };
     body.querySelectorAll("#profileBannerPick .banner-swatch").forEach(btn => {
       btn.addEventListener("click", () => {
-        draftBanner = parseInt(btn.dataset.banner, 10);
-        body.querySelectorAll("#profileBannerPick .banner-swatch").forEach(b => b.classList.toggle("selected", b === btn));
-        const pv = $("profileBannerPreview");
-        const pt = $("profileTopEdit");
-        if (pv) {
-          if (draftBanner > 0) { pv.hidden = false; pv.style.background = PROFILE_BANNERS[draftBanner]; }
-          else pv.hidden = true;
+        if (btn.dataset.banner === "custom") {
+          const bi = $("profileBannerInput");
+          if (bi) bi.click();
+          return;
         }
-        if (pt) pt.classList.toggle("has-banner", draftBanner > 0);
+        draftBanner = parseInt(btn.dataset.banner, 10);
+        draftBannerPhoto = null;
+        refreshBannerPreview();
       });
+    });
+    const bannerInput = $("profileBannerInput");
+    if (bannerInput) bannerInput.addEventListener("change", () => {
+      const file = bannerInput.files && bannerInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement("canvas");
+              canvas.width = 900;
+              canvas.height = 300;
+              const ctx = canvas.getContext("2d");
+              const scale = Math.max(900 / img.width, 300 / img.height);
+              const w = img.width * scale;
+              const h = img.height * scale;
+              ctx.drawImage(img, (900 - w) / 2, (300 - h) / 2, w, h);
+              draftBannerPhoto = canvas.toDataURL("image/jpeg", 0.82);
+              refreshBannerPreview();
+            } catch (e) {}
+          };
+          img.src = reader.result;
+        } catch (e) {}
+      };
+      reader.readAsDataURL(file);
     });
     const sv = $("profileSaveBtn");
     if (sv) sv.addEventListener("click", () => {
@@ -10886,6 +11176,7 @@ function openProfile(edit) {
       prof.color = draftColor;
       prof.photo = draftPhoto;
       prof.banner = draftBanner;
+      prof.bannerPhoto = draftBannerPhoto;
       saveProfile(prof);
       updateAvatarDisplays();
       openProfile(false);
@@ -10918,14 +11209,14 @@ function shareFont() {
   return settings.lang === "en" ? "Inter" : "Vazirmatn";
 }
 function cf(w, s) {
-  return w + " " + s + "px " + shareFont() + ", Tahoma, sans-serif";
+  return w + " " + s + "px " + shareFont() + (settings.lang === "en" ? ", Segoe UI, sans-serif" : ", Tahoma, sans-serif");
 }
-let shareFontsLoaded = false;
+const shareFontsLoaded = {};
 async function ensureShareFonts() {
-  if (shareFontsLoaded) return;
-  shareFontsLoaded = true;
+  const fam = shareFont();
+  if (shareFontsLoaded[fam]) return;
+  shareFontsLoaded[fam] = true;
   try {
-    const fam = shareFont();
     const file = fam === "Vazirmatn" ? "vazirmatn-arabic" : "inter-latin";
     await Promise.all([400, 700, 800].map(async (w) => {
       const face = new FontFace(fam, "url(fonts/" + file + "-" + w + ".woff2)", { weight: String(w) });
@@ -10934,7 +11225,7 @@ async function ensureShareFonts() {
     }));
   } catch (e) {}
 }
-function drawShareCard(img, logoImg) {
+function drawShareCard(img, logoImg, bannerImg) {
   const p = loadProfile();
   const ach = loadAchievements();
   const rank = rankFor(loadXpSafe().total);
@@ -10989,6 +11280,37 @@ function drawShareCard(img, logoImg) {
   ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
   ctx.font = cf(700, 30);
   ctx.fillText(en ? "German Vocabulary" : "واژه‌نامه آلمانی", cx, 172);
+  const bannerStops = PROFILE_BANNER_STOPS[p.banner];
+  if (bannerImg || bannerStops) {
+    ctx.save();
+    roundRectPath(ctx, 70, 196, W - 140, 196, 28);
+    ctx.clip();
+    if (bannerImg) {
+      const bScale = Math.max((W - 140) / bannerImg.width, 196 / bannerImg.height);
+      const bw2 = bannerImg.width * bScale;
+      const bh2 = bannerImg.height * bScale;
+      ctx.drawImage(bannerImg, cx - bw2 / 2, 196 + (196 - bh2) / 2, bw2, bh2);
+    } else {
+      const bGrad = ctx.createLinearGradient(70, 196, W - 70, 392);
+      bGrad.addColorStop(0, bannerStops[0]);
+      bGrad.addColorStop(1, bannerStops[1]);
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(70, 196, W - 140, 196);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      for (let dx = 96; dx < W - 80; dx += 34) {
+        for (let dy = 220; dy < 384; dy += 34) {
+          ctx.beginPath();
+          ctx.arc(dx, dy, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+    ctx.strokeStyle = "rgba(212, 175, 55, 0.65)";
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, 70, 196, W - 140, 196, 28);
+    ctx.stroke();
+  }
   const ay = 310, ar = 130;
   ctx.save();
   ctx.beginPath();
@@ -11208,18 +11530,18 @@ function openShareProfile() {
       setTimeout(() => fin(null), 2500);
     } catch (e) { resolve(null); }
   });
-  const draw = async (img) => {
+  const draw = async (img, bannerImg) => {
     await ensureShareFonts();
     const logoImg = await loadLogoImage();
     let url = "";
     let canvas = null;
     try {
-      canvas = drawShareCard(img, logoImg);
+      canvas = drawShareCard(img, logoImg, bannerImg);
       url = canvas.toDataURL("image/png");
     } catch (e) {}
     if ((!url || !canvas) && logoImg) {
       try {
-        canvas = drawShareCard(img, null);
+        canvas = drawShareCard(img, null, bannerImg);
         url = canvas.toDataURL("image/png");
       } catch (e) {}
     }
@@ -11275,14 +11597,14 @@ function openShareProfile() {
       });
     }
   };
-  if (p.photo) {
-    const img = new Image();
-    img.onload = () => draw(img);
-    img.onerror = () => draw(null);
-    img.src = p.photo;
-  } else {
-    draw(null);
-  }
+  const loadDataImage = (src) => new Promise(resolve => {
+    if (!src) { resolve(null); return; }
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+  Promise.all([loadDataImage(p.photo), loadDataImage(p.bannerPhoto)]).then(imgs => draw(imgs[0], imgs[1]));
 }
 function buildBackup() {
   const perLevel = {};
@@ -11829,6 +12151,8 @@ function bindEvents() {
   });
   const lcb = $("levelCatsBtn");
   if (lcb) lcb.addEventListener("click", openLevelCats);
+  const lfb = $("levelFlashBtn");
+  if (lfb) lfb.addEventListener("click", () => openLevelFlashcards());
   const qbObs = $("levelQuizBtn");
   if (qbObs && typeof MutationObserver !== "undefined") new MutationObserver(() => syncLevelCatsBtn()).observe(qbObs, { attributes: true, attributeFilter: ["style"] });
   if (sob) sob.addEventListener("click", openSettings);
@@ -11907,6 +12231,12 @@ function bindEvents() {
 
 function init() {
   applySettings();
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onScheme = () => { if (settings.theme === "system") applySettings(); };
+    if (mq.addEventListener) mq.addEventListener("change", onScheme);
+    else if (mq.addListener) mq.addListener(onScheme);
+  } catch (e) {}
   buildSidebar();
   migrateFsrs();
   buildGlobalSearchIndex();

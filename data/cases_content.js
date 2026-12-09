@@ -49,14 +49,14 @@ window.CASES_CONTENT = {
       question_en: "To whom? For whom? (Wem?)",
       body_fa: [
         "Dativ حالتِ مفعول غیرمستقیم است؛ یعنی گیرنده یا بهره‌مندِ کار. در جملهٔ Der Lehrer gibt dem Schüler das Buch. — معلم کتاب را به دانش‌آموز می‌دهد، کتاب مفعول مستقیم است (das Buch، Akkusativ) و دانش‌آموز گیرنده است (dem Schüler، Dativ). ترتیب معمول در جمله: اول Dativ، بعد Akkusativ.",
-        "حرف‌های تعریف در Dativ این‌ها هستند: dem (مذکر)، der (مؤنث)، dem (خنثی) و den (جمع). در جمع، اگر اسم به -n یا -s ختم نشود، خودش هم یک -n می‌گیرد: den Kindern، den Lehrern. این -n جمعِ Dativ را فراموش نکنید.",
+        "حرف‌های تعریف در Dativ این‌ها هستند: dem (مذکر)، der (مؤنث)، dem (خنثی) و den (جمع). در جمع، اگر اسم به -n یا -s ختم نشود، خودش هم یک -n می‌گیرد: den Kindern، den Lehrern. جمع‌های بیگانه با پایان -a یا -i استثنا هستند و -n نمی‌گیرند: den Praktika، den Tempi. این -n جمعِ Dativ را فراموش نکنید.",
         "بعضی حرف‌های اضافه همیشه Dativ می‌خواهند: mit (با)، bei (نزد/پیش)، nach (بعد از/به سمت)، von (از)، zu (به)، aus (از داخل/اهل) و gegenüber (روبه‌روی). gegenüber معمولاً بعد از اسم می‌آید: dem Park gegenüber.",
         "بعضی فعل‌ها هم به‌جای مفعول مستقیم، Dativ می‌گیرند و این را باید با خودِ فعل حفظ کرد: helfen (کمک کردن)، danken (تشکر کردن)، gefallen (پسندیده بودن)، gratulieren (تبریک گفتن)، antworten (پاسخ دادن) و gehören (متعلق بودن). Ich helfe dem Mann. — به مرد کمک می‌کنم، نه «مرد را کمک می‌کنم».",
         "حرف‌های اضافهٔ دوحالته وقتی مکانِ ثابت را نشان می‌دهند Dativ می‌گیرند: Ich bin in der Schule. — در مدرسه هستم (بدون حرکت)."
       ],
       body_en: [
         "The dative marks the indirect object, the receiver: Der Lehrer gibt dem Schüler das Buch.",
-        "Articles: dem, der, dem, den. Plural nouns also add -n unless they already end in -n or -s: den Kindern.",
+        "Articles: dem, der, dem, den. Plural nouns also add -n unless they already end in -n or -s: den Kindern. Retained foreign plurals in -a or -i take no -n: den Praktika, den Tempi.",
         "mit, bei, nach, von, zu, aus and gegenüber always take the dative.",
         "Some verbs govern the dative: helfen, danken, gefallen, gratulieren, antworten, gehören. Ich helfe dem Mann.",
         "Two-way prepositions take the dative for a fixed location: Ich bin in der Schule."

@@ -1161,7 +1161,7 @@ window.WORD_FAMILIES = {
  ],
  "Abgeordnete": [
   {
-   "w": "Abgeordneter",
+   "w": "Abgeordnete",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -1169,7 +1169,7 @@ window.WORD_FAMILIES = {
    "en": "member of parliament"
   }
  ],
- "Abgeordneter": [
+ "Abgeordnete": [
   {
    "w": "Abgeordnete",
    "pos": "اسم",
@@ -5897,7 +5897,7 @@ window.WORD_FAMILIES = {
    "en": "civil servant, official"
   },
   {
-   "w": "Beamter",
+   "w": "Beamte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -7479,7 +7479,7 @@ window.WORD_FAMILIES = {
  ],
  "Angestellte": [
   {
-   "w": "Angestellter",
+   "w": "Angestellte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -7487,7 +7487,7 @@ window.WORD_FAMILIES = {
    "en": "employee"
   }
  ],
- "Angestellter": [
+ "Angestellte": [
   {
    "w": "Angestellte",
    "pos": "اسم",
@@ -12813,7 +12813,7 @@ window.WORD_FAMILIES = {
  ],
  "arbeitslos": [
   {
-   "w": "Arbeitsloser",
+   "w": "Arbeitslose",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -12897,7 +12897,7 @@ window.WORD_FAMILIES = {
    "en": "unemployed"
   }
  ],
- "Arbeitsloser": [
+ "Arbeitslose": [
   {
    "w": "arbeitslos",
    "pos": "صفت",
@@ -12925,7 +12925,7 @@ window.WORD_FAMILIES = {
    "en": "unemployed"
   },
   {
-   "w": "Arbeitsloser",
+   "w": "Arbeitslose",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -23923,7 +23923,7 @@ window.WORD_FAMILIES = {
  ],
  "Auszubildende": [
   {
-   "w": "Auszubildender",
+   "w": "Auszubildende",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -23931,7 +23931,7 @@ window.WORD_FAMILIES = {
    "en": "apprentice"
   }
  ],
- "Auszubildender": [
+ "Auszubildende": [
   {
    "w": "Auszubildende",
    "pos": "اسم",
@@ -25917,7 +25917,7 @@ window.WORD_FAMILIES = {
    "en": "office, authority"
   },
   {
-   "w": "Beamter",
+   "w": "Beamte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -25925,7 +25925,7 @@ window.WORD_FAMILIES = {
    "en": "civil servant"
   }
  ],
- "Beamter": [
+ "Beamte": [
   {
    "w": "Amt",
    "pos": "اسم",
@@ -27379,7 +27379,7 @@ window.WORD_FAMILIES = {
    "en": "stranger (woman); foreign parts"
   },
   {
-   "w": "Fremder",
+   "w": "Fremde",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -28957,7 +28957,7 @@ window.WORD_FAMILIES = {
  ],
  "bekannt": [
   {
-   "w": "Bekannter",
+   "w": "Bekannte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -28981,7 +28981,7 @@ window.WORD_FAMILIES = {
    "en": "acquaintance"
   }
  ],
- "Bekannter": [
+ "Bekannte": [
   {
    "w": "bekannt",
    "pos": "صفت",
@@ -29017,7 +29017,7 @@ window.WORD_FAMILIES = {
    "en": "well-known"
   },
   {
-   "w": "Bekannter",
+   "w": "Bekannte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -29043,7 +29043,7 @@ window.WORD_FAMILIES = {
    "en": "well-known"
   },
   {
-   "w": "Bekannter",
+   "w": "Bekannte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -42987,7 +42987,7 @@ window.WORD_FAMILIES = {
    "en": "German (person)"
   },
   {
-   "w": "Deutscher",
+   "w": "Deutsche",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -43013,7 +43013,7 @@ window.WORD_FAMILIES = {
    "en": "German"
   },
   {
-   "w": "Deutscher",
+   "w": "Deutsche",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -43021,7 +43021,7 @@ window.WORD_FAMILIES = {
    "en": "German (person)"
   }
  ],
- "Deutscher": [
+ "Deutsche": [
   {
    "w": "Deutsch",
    "pos": "اسم",
@@ -65629,7 +65629,7 @@ window.WORD_FAMILIES = {
    "en": "stranger (woman); foreign parts"
   },
   {
-   "w": "Fremder",
+   "w": "Fremde",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -65679,7 +65679,7 @@ window.WORD_FAMILIES = {
    "en": "foreign, strange"
   },
   {
-   "w": "Fremder",
+   "w": "Fremde",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -65729,7 +65729,7 @@ window.WORD_FAMILIES = {
    "en": "leader, guide"
   }
  ],
- "Fremder": [
+ "Fremde": [
   {
    "w": "fremd",
    "pos": "صفت",
@@ -78181,7 +78181,7 @@ window.WORD_FAMILIES = {
    "en": "healing / recovery"
   },
   {
-   "w": "Heiliger",
+   "w": "Heilige",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -78207,7 +78207,7 @@ window.WORD_FAMILIES = {
    "en": "healing / recovery"
   },
   {
-   "w": "Heiliger",
+   "w": "Heilige",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -78215,7 +78215,7 @@ window.WORD_FAMILIES = {
    "en": "saint"
   }
  ],
- "Heiliger": [
+ "Heilige": [
   {
    "w": "heilen",
    "pos": "فعل",
@@ -78287,7 +78287,7 @@ window.WORD_FAMILIES = {
    "en": "holy, sacred"
   },
   {
-   "w": "Heiliger",
+   "w": "Heilige",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -84377,7 +84377,7 @@ window.WORD_FAMILIES = {
    "en": "teenager, young person"
   },
   {
-   "w": "Jugendlicher",
+   "w": "Jugendliche",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -84395,7 +84395,7 @@ window.WORD_FAMILIES = {
    "en": "youth"
   },
   {
-   "w": "Jugendlicher",
+   "w": "Jugendliche",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -84403,7 +84403,7 @@ window.WORD_FAMILIES = {
    "en": "teenager"
   }
  ],
- "Jugendlicher": [
+ "Jugendliche": [
   {
    "w": "Jugend",
    "pos": "اسم",
@@ -144283,7 +144283,7 @@ window.WORD_FAMILIES = {
    "en": "suspicious"
   },
   {
-   "w": "Verdächtiger",
+   "w": "Verdächtige",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -144301,7 +144301,7 @@ window.WORD_FAMILIES = {
    "en": "suspicion"
   },
   {
-   "w": "Verdächtiger",
+   "w": "Verdächtige",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -144309,7 +144309,7 @@ window.WORD_FAMILIES = {
    "en": "suspect"
   }
  ],
- "Verdächtiger": [
+ "Verdächtige": [
   {
    "w": "Verdacht",
    "pos": "اسم",
@@ -148035,7 +148035,7 @@ window.WORD_FAMILIES = {
    "en": "fiancée"
   },
   {
-   "w": "Verlobter",
+   "w": "Verlobte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -148061,7 +148061,7 @@ window.WORD_FAMILIES = {
    "en": "fiancée"
   },
   {
-   "w": "Verlobter",
+   "w": "Verlobte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -148087,7 +148087,7 @@ window.WORD_FAMILIES = {
    "en": "in love"
   },
   {
-   "w": "Verlobter",
+   "w": "Verlobte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -148095,7 +148095,7 @@ window.WORD_FAMILIES = {
    "en": "fiancé"
   }
  ],
- "Verlobter": [
+ "Verlobte": [
   {
    "w": "verlobt",
    "pos": "صفت",
@@ -151871,7 +151871,7 @@ window.WORD_FAMILIES = {
    "en": "relative (female)"
   },
   {
-   "w": "Verwandter",
+   "w": "Verwandte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -151897,7 +151897,7 @@ window.WORD_FAMILIES = {
    "en": "related; akin"
   },
   {
-   "w": "Verwandter",
+   "w": "Verwandte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",
@@ -151913,7 +151913,7 @@ window.WORD_FAMILIES = {
    "en": "kinship, relatives"
   }
  ],
- "Verwandter": [
+ "Verwandte": [
   {
    "w": "verwandt",
    "pos": "صفت",
@@ -151957,7 +151957,7 @@ window.WORD_FAMILIES = {
    "en": "relative (female)"
   },
   {
-   "w": "Verwandter",
+   "w": "Verwandte",
    "pos": "اسم",
    "posEn": "noun",
    "a": "der",

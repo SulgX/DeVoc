@@ -4590,7 +4590,7 @@ window.EXAMPLES = {
    "fp": "دَس اَنگِبوت اِست زِیر گوت"
   }
  ],
- "Angestellter": [
+ "Angestellte": [
   {
    "d": "Der Angestellte hilft dem Kunden.",
    "f": "کارمنده به مشتری کمک می‌کنه.",
@@ -4598,6 +4598,13 @@ window.EXAMPLES = {
    "i": "/deːɐ̯ ˈʔanɡəʃtɛltə hɪlft deːm ˈkʊndən/",
    "fp": "دِیر اَنگِشتِلتِه هِلفت دِیم کُندِن",
    "w": "Angestellte"
+  },
+  {
+   "d": "Die Angestellte arbeitet im Büro.",
+   "f": "کارمند زن در دفتر کار می‌کند.",
+   "e": "The employee (woman) works in the office.",
+   "i": "/diː ˈʔanɡəˌʃtɛltə ˈʔaʁbaɪ̯tət ʔɪm byˈʁoː/",
+   "fp": "دی اَنگِشتِلتِه اَربایتِت اِم بُرو"
   }
  ],
  "Antwort": [
@@ -13277,7 +13284,7 @@ window.EXAMPLES = {
    "w": "Chance"
   }
  ],
- "Bekannter": [
+ "Bekannte": [
   {
    "d": "Eine Bekannte von mir wohnt in Hamburg.",
    "f": "یه آشنای من تو هامبورگ زندگی می‌کنه.",
@@ -13287,7 +13294,7 @@ window.EXAMPLES = {
    "w": "Bekannte"
   }
  ],
- "Erwachsener": [
+ "Erwachsene": [
   {
    "d": "Erwachsene dürfen hier nicht spielen.",
    "f": "بزرگسالا اینجا اجازه‌ی بازی ندارن.",
@@ -13295,9 +13302,16 @@ window.EXAMPLES = {
    "i": "/ʔɛɐ̯ˈvaksənə ˈdʏʁfən hiːɐ̯ nɪçt ˈʃpiːlən/",
    "fp": "اِروَکسِنِه دُرفِن هیر نِخت شپیلِن",
    "w": "Erwachsene"
+  },
+  {
+   "d": "Die Erwachsene hilft dem Kind.",
+   "f": "زن بزرگسال به کودک کمک می‌کند.",
+   "e": "The adult woman helps the child.",
+   "i": "/diː ʔɛɐ̯ˈvaksənə hɪlft deːm kɪnt/",
+   "fp": "دی اِروَکسِنِه هِلفت دِیم کِنت"
   }
  ],
- "Fremder": [
+ "Fremde": [
   {
    "d": "Ein Fremder fragt nach dem Weg.",
    "f": "یه غریبه راه رو می‌پرسه.",
@@ -13305,9 +13319,16 @@ window.EXAMPLES = {
    "i": "/ʔaɪ̯n ˈfʁɛmdɐ fʁaːkt naːx deːm veːk/",
    "fp": "آین فرِمدِر فراکت ناخ دِیم وِیک",
    "w": "Fremder"
+  },
+  {
+   "d": "Die Fremde wartet draußen.",
+   "f": "غریبه بیرون منتظر است.",
+   "e": "The stranger is waiting outside.",
+   "i": "/diː ˈfʁɛmdə ˈvaʁtət ˈdʁaʊ̯sən/",
+   "fp": "دی فرِمدِه وَرتِت دراوسِن"
   }
  ],
- "Jugendlicher": [
+ "Jugendliche": [
   {
    "d": "Jugendliche treffen sich im Park.",
    "f": "نوجوانا تو پارک همدیگه رو می‌بینن.",
@@ -13315,9 +13336,16 @@ window.EXAMPLES = {
    "i": "/ˈjuːɡəntlɪçə ˈtʁɛfən zɪç ʔɪm paʁk/",
    "fp": "یوگِنتلِخِه ترِفِن زِخ اِم پَرک",
    "w": "Jugendliche"
+  },
+  {
+   "d": "Die Jugendliche lernt Deutsch.",
+   "f": "نوجوان آلمانی یاد می‌گیرد.",
+   "e": "The teenager is learning German.",
+   "i": "/diː ˈjuːɡəntlɪçə lɛʁnt dɔʏtʃ/",
+   "fp": "دی یوگِنتلِخِه لِرنت دُویچ"
   }
  ],
- "Deutscher": [
+ "Deutsche": [
   {
    "d": "Deutsche essen gern Brot und Wurst.",
    "f": "آلمانی‌ها نون و سوسیس رو دوست دارن.",
@@ -13325,6 +13353,13 @@ window.EXAMPLES = {
    "i": "/ˈdɔʏ̯tʃə ˈʔɛsən ɡɛɐ̯n bʁoːt ʔʊnt vʊʁst/",
    "fp": "دُویچِه اِسِن گِرن بروت اُنت وُرست",
    "w": "Deutsche"
+  },
+  {
+   "d": "Die Deutschen trinken gern Bier.",
+   "f": "آلمانی‌ها دوست دارند آبجو بنوشند.",
+   "e": "Germans like drinking beer.",
+   "i": "/diː ˈdɔʏtʃn̩ ˈtʁɪŋkn̩ ɡɛɐ̯n biːɐ̯/",
+   "fp": "دی دُویچِن ترِنکِن گِرن بیر"
   }
  ],
  "Ausländer": [
@@ -18207,7 +18242,7 @@ window.EXAMPLES = {
    "w": "Ferien"
   }
  ],
- "Arbeitsloser": [
+ "Arbeitslose": [
   {
    "d": "Der Arbeitslose sucht seit einem Jahr eine neue Stelle.",
    "f": "اون آقای بیکار یه ساله که دنبال یه کار جدیده.",
@@ -18217,7 +18252,7 @@ window.EXAMPLES = {
    "w": "Arbeitslose"
   }
  ],
- "Beamter": [
+ "Beamte": [
   {
    "d": "Der Beamte arbeitet im Rathaus und hilft den Bürgern.",
    "f": "اون کارمند دولت تو شهرداری کار می‌کنه و به شهروندا کمک می‌کنه.",
@@ -18225,6 +18260,13 @@ window.EXAMPLES = {
    "i": "/deːɐ̯ bəˈʔamtə ˈʔaʁbaɪtət ɪm ˈʁaːtˌhaʊs ʔʊnt hɪlft deːn ˈbʏʁɡɐn/",
    "fp": "دِیر بِاَمتِه اَربایتِت اِم راتهاوس اُنت هِلفت دِین بُرگِرن",
    "w": "Beamte"
+  },
+  {
+   "d": "Der Beamte hilft mir.",
+   "f": "کارمند به من کمک می‌کند.",
+   "e": "The official helps me.",
+   "i": "/deːɐ̯ bəˈamtə hɪlft miːɐ̯/",
+   "fp": "دِیر بِاَمتِه هِلفت میر"
   }
  ],
  "Einwohner": [
@@ -23927,7 +23969,7 @@ window.EXAMPLES = {
    "w": "Parlament"
   }
  ],
- "Abgeordneter": [
+ "Abgeordnete": [
   {
    "d": "Der Abgeordnete spricht im Parlament.",
    "f": "نماینده مجلس توی پارلمان صحبت می‌کنه.",
@@ -23935,6 +23977,13 @@ window.EXAMPLES = {
    "i": "/deːɐ̯ ˈapɡəˌʔɔʁdnətə ʃpʁɪçt ɪm paʁlaˈmɛnt/",
    "fp": "دِیر اَپگِاُردنِتِه شپرِخت اِم پَرلَمِنت",
    "w": "Abgeordnete"
+  },
+  {
+   "d": "Die Abgeordnete spricht im Parlament.",
+   "f": "نماینده مجلس در پارلمان صحبت می‌کند.",
+   "e": "The deputy speaks in parliament.",
+   "i": "/diː ˈapɡəˌɔʁdnətə ʃpʁɪçt ɪm paʁlaˈmɛnt/",
+   "fp": "دی اَپگِاُردنِتِه شپرِخت اِم پَرلَمِنت"
   }
  ],
  "Minister": [
@@ -24965,9 +25014,7 @@ window.EXAMPLES = {
    "i": "/diː fɛɐ̯ˈloːptə tʁɛːkt ˈaɪnən ˈʃøːnən ʁɪŋ/",
    "fp": "دی فِرلوپتِه ترِیکت آینِن شونِن رِنگ",
    "w": "Verlobte"
-  }
- ],
- "Verlobter": [
+  },
   {
    "d": "Mein Verlobter kauft mir Blumen.",
    "f": "نامزدم برام گل می‌خرد.",
@@ -25047,7 +25094,7 @@ window.EXAMPLES = {
    "w": "Familienfest"
   }
  ],
- "Verwandter": [
+ "Verwandte": [
   {
    "d": "Alle Verwandten kommen zur Hochzeit.",
    "f": "همه‌ی خویشاوندها به عروسی میان.",
@@ -25055,6 +25102,13 @@ window.EXAMPLES = {
    "i": "/ˈalə fɛɐ̯ˈvantn̩ ˈkɔmən tsuːɐ̯ ˈhɔxˌtsaɪt/",
    "fp": "اَلِه فِروَنتِن کُمِن تسور هُختسایت",
    "w": "Verwandten"
+  },
+  {
+   "d": "Die Verwandte kommt aus Berlin.",
+   "f": "خویشاوند زن از برلین می‌آید.",
+   "e": "The relative (woman) comes from Berlin.",
+   "i": "/diː fɛɐ̯ˈvantə kɔmt ʔaʊ̯s bɛʁˈliːn/",
+   "fp": "دی فِروَنتِه کُمت آوس بِرلین"
   }
  ],
  "Stammbaum": [
@@ -26677,7 +26731,7 @@ window.EXAMPLES = {
    "w": "Einspruch"
   }
  ],
- "Angeklagter": [
+ "Angeklagte": [
   {
    "d": "Der Angeklagte sagt, er ist unschuldig.",
    "f": "متهم می‌گوید بی‌گناه است.",
@@ -43815,7 +43869,7 @@ window.EXAMPLES = {
    "w": "Notunterkunft"
   }
  ],
- "Rotes Kreuz": [
+ "Rote Kreuz": [
   {
    "d": "Das Rote Kreuz hilft Menschen in Not auf der ganzen Welt.",
    "e": "The Red Cross helps people in need all over the world.",
@@ -44355,7 +44409,7 @@ window.EXAMPLES = {
    "w": "Tatort"
   }
  ],
- "Verdächtiger": [
+ "Verdächtige": [
   {
    "d": "Der Verdächtige wurde am Bahnhof festgenommen.",
    "e": "The suspect was arrested at the station.",
@@ -48305,7 +48359,7 @@ window.EXAMPLES = {
    "w": "Auswilderung"
   }
  ],
- "Botanischer Garten": [
+ "Botanische Garten": [
   {
    "d": "Im Botanischen Garten wachsen Pflanzen aus der ganzen Welt.",
    "e": "In the botanical garden plants from all over the world grow.",
@@ -48365,7 +48419,7 @@ window.EXAMPLES = {
    "w": "Rosengarten"
   }
  ],
- "Japanischer Garten": [
+ "Japanische Garten": [
   {
    "d": "Der Japanische Garten ist ein Ort der Ruhe.",
    "e": "The Japanese garden is a place of calm.",
@@ -48792,6 +48846,14 @@ window.EXAMPLES = {
    "f": "کارآموز حرفه‌ای آموزشش رو تو سپتامبر شروع می‌کنه.",
    "fp": "دی آوستسُبِلدِندِه بِگِنت ایرِه لِیرِه اِم زِپتِمبِر",
    "i": "/diː ˈaʊstsuˌbɪldəndə bəˈɡɪnt ˈʔiːʁə ˈleːʁə ɪm zɛpˈtɛmbɐ/",
+   "w": "Auszubildende"
+  },
+  {
+   "d": "Jeder Auszubildende bekommt bei uns einen festen Ansprechpartner.",
+   "f": "هر کارآموز حرفه‌ای پیش ما یه مسئول ثابت داره.",
+   "e": "Every apprentice gets a fixed contact person with us.",
+   "i": "/ˈjeːdɐ ˈaʊ̯st͡suːˌbɪldn̩dɐ bəˈkɔmt baɪ̯ ʔʊns ˈaɪ̯nən ˈfɛstən ˈʔanʃpʁɛçˌpaʁtnɐ/",
+   "fp": "یِیدِر آوستسوبِلدِندِر بِکُمت بای اُنس آینِن فِستِن اَنشپرِخپَرتنِر",
    "w": "Auszubildende"
   }
  ],
@@ -50645,7 +50707,7 @@ window.EXAMPLES = {
    "w": "Rekrut"
   }
  ],
- "Gefreiter": [
+ "Gefreite": [
   {
    "d": "Der Gefreite führt die neue Gruppe zum Übungsplatz.",
    "f": "سرباز ارشد گروه جدید رو به محل تمرین می‌بره.",
@@ -51425,7 +51487,7 @@ window.EXAMPLES = {
    "w": "Mülltrennung"
   }
  ],
- "Gelber Sack": [
+ "Gelbe Sack": [
   {
    "d": "Verpackungen aus Plastik gehören in den Gelben Sack.",
    "f": "بسته‌بندی‌های پلاستیکی باید برن تو کیسه زرد.",
@@ -52755,7 +52817,7 @@ window.EXAMPLES = {
    "w": "Teebeutel"
   }
  ],
- "Grüner Tee": [
+ "Grüne Tee": [
   {
    "d": "Grüner Tee schmeckt mir am besten ohne Zucker und ohne Zitrone.",
    "f": "چای سبز رو بدون شکر و بدون لیمو بیشتر دوست دارم.",
@@ -52765,7 +52827,7 @@ window.EXAMPLES = {
    "w": "Grüner Tee"
   }
  ],
- "Schwarzer Tee": [
+ "Schwarze Tee": [
   {
    "d": "Zum Frühstück trinke ich starken Schwarzen Tee mit Milch.",
    "f": "واسه صبحونه چای سیاه قوی با شیر می‌خورم.",
@@ -54205,7 +54267,7 @@ window.EXAMPLES = {
    "w": "Aromatherapie"
   }
  ],
- "ätherisches Öl": [
+ "ätherische Öl": [
   {
    "d": "Ein ätherisches Öl aus Lavendel beruhigt die Sinne und hilft beim Einschlafen.",
    "f": "یه روغن اسانسی اسطوخودوس حواس رو آروم می‌کنه و به خواب رفتن کمک می‌کنه.",
@@ -54395,7 +54457,7 @@ window.EXAMPLES = {
    "w": "Führungsstil"
   }
  ],
- "Vorgesetzter": [
+ "Vorgesetzte": [
   {
    "d": "Mein Vorgesetzter lobte unsere Arbeit vor dem ganzen Team.",
    "f": "مافوقم جلوی کل تیم از کارمون تعریف کرد.",
@@ -54405,7 +54467,7 @@ window.EXAMPLES = {
    "w": "Vorgesetzter"
   }
  ],
- "Untergebener": [
+ "Untergebene": [
   {
    "d": "Ein guter Untergebener sagt ehrlich seine Meinung, auch wenn sie unbequem ist.",
    "f": "یه زیردست خوب نظرش رو صادقانه می‌گه، حتی اگه ناراحت‌کننده باشه.",
@@ -54825,7 +54887,7 @@ window.EXAMPLES = {
    "w": "Lizenzvertrag"
   }
  ],
- "geistiges Eigentum": [
+ "geistige Eigentum": [
   {
    "d": "Geistiges Eigentum umfasst Ideen, Erfindungen und kreative Werke.",
    "f": "مالکیت فکری شامل ایده‌ها، اختراع‌ها و آثار خلاقانه می‌شه.",
@@ -54885,7 +54947,7 @@ window.EXAMPLES = {
    "w": "KI-Modell"
   }
  ],
- "neuronales Netz": [
+ "neuronale Netz": [
   {
    "d": "Ein neuronales Netz erkennt Muster in großen Datenmengen sehr schnell.",
    "f": "یه شبکه عصبی الگوها رو تو حجم زیادی از داده‌ها خیلی سریع تشخیص می‌ده.",
@@ -54895,7 +54957,7 @@ window.EXAMPLES = {
    "w": "neuronales Netz"
   }
  ],
- "maschinelles Lernen": [
+ "maschinelle Lernen": [
   {
    "d": "Maschinelles Lernen verbessert die Suche im Internet jedes Jahr.",
    "f": "یادگیری ماشین هر سال جستجو تو اینترنت رو بهتر می‌کنه.",
@@ -55025,7 +55087,7 @@ window.EXAMPLES = {
    "w": "autonom"
   }
  ],
- "autonomes Fahren": [
+ "autonome Fahren": [
   {
    "d": "Autonomes Fahren könnte in Zukunft viele Unfälle auf den Straßen verhindern.",
    "f": "رانندگی خودکار ممکنه تو آینده جلوی خیلی از تصادفا تو خیابونا رو بگیره.",
@@ -55045,7 +55107,7 @@ window.EXAMPLES = {
    "w": "Robotik"
   }
  ],
- "humanoider Roboter": [
+ "humanoide Roboter": [
   {
    "d": "Ein humanoider Roboter begrüßte die Besucher am Eingang der Messe.",
    "f": "یه ربات انسان‌نما بازدیدکننده‌ها رو دم در نمایشگاه خوش‌آمد گفت.",
@@ -55055,7 +55117,7 @@ window.EXAMPLES = {
    "w": "humanoider Roboter"
   }
  ],
- "unbemanntes Luftfahrzeug": [
+ "unbemannte Luftfahrzeug": [
   {
    "d": "Ein unbemanntes Luftfahrzeug filmte die Küste aus großer Höhe.",
    "f": "یه هواپیمای بدون سرنشین از ارتفاع زیاد از ساحل فیلم گرفت.",
@@ -59005,7 +59067,7 @@ window.EXAMPLES = {
    "w": "Utilitarismus"
   }
  ],
- "Kategorischer Imperativ": [
+ "Kategorische Imperativ": [
   {
    "d": "Kants kategorischer Imperativ verlangt, nur so zu handeln, wie man es als allgemeines Gesetz wollen könnte.",
    "f": "امر مطلق کانت می‌خواهد فقط چنان عمل کنیم که بتوانیم آن را به‌عنوان یک قانون کلی بخواهیم.",
@@ -59355,7 +59417,7 @@ window.EXAMPLES = {
    "w": "Wallfahrtsorte"
   }
  ],
- "Heiliger": [
+ "Heilige": [
   {
    "d": "Der Heilige Franziskus gilt als Schutzpatron der Tiere und der Natur.",
    "f": "قدیس فرانسیس حامی حیوانات و طبیعت شمرده می‌شود.",
@@ -60665,7 +60727,7 @@ window.EXAMPLES = {
    "w": "Expertise"
   }
  ],
- "Sachverständiger": [
+ "Sachverständige": [
   {
    "d": "Der Sachverständige prüft jedes Stück vor der Auktion genau.",
    "f": "کارشناس قبل از حراجی هر قطعه رو دقیق بررسی می‌کنه.",
@@ -62785,7 +62847,7 @@ window.EXAMPLES = {
    "w": "Weltbank"
   }
  ],
- "Internationaler Währungsfonds": [
+ "Internationale Währungsfonds": [
   {
    "d": "Der Internationale Währungsfonds hilft Ländern mit Zahlungsproblemen.",
    "f": "صندوق بین‌المللی پول به کشورهایی که مشکل پرداخت دارن کمک می‌کنه.",
@@ -62815,7 +62877,7 @@ window.EXAMPLES = {
    "w": "Europäische Union"
   }
  ],
- "Europäisches Parlament": [
+ "Europäische Parlament": [
   {
    "d": "Das Europäische Parlament wird alle fünf Jahre direkt gewählt.",
    "f": "پارلمان اروپا هر پنج سال یک بار مستقیم انتخاب می‌شه.",
@@ -62835,7 +62897,7 @@ window.EXAMPLES = {
    "w": "Europäische Kommission"
   }
  ],
- "Europäischer Rat": [
+ "Europäische Rat": [
   {
    "d": "Der Europäische Rat legt die politischen Leitlinien der EU fest.",
    "f": "شورای اروپا خط‌مشی‌های سیاسی اتحادیه اروپا رو تعیین می‌کنه.",
@@ -62855,7 +62917,7 @@ window.EXAMPLES = {
    "w": "Rat der Europäischen Union"
   }
  ],
- "Europäischer Gerichtshof": [
+ "Europäische Gerichtshof": [
   {
    "d": "Der Europäische Gerichtshof entscheidet über Streitfälle zwischen den Mitgliedstaaten.",
    "f": "دادگاه اروپا درباره اختلاف‌های بین کشورهای عضو تصمیم می‌گیره.",
@@ -68465,7 +68527,7 @@ window.EXAMPLES = {
    "w": "Arbeitsverhältnis"
   }
  ],
- "befristeter Vertrag": [
+ "befristete Vertrag": [
   {
    "d": "Sie hat nur einen befristeten Vertrag für ein Jahr.",
    "f": "اون فقط یه قرارداد موقت یک‌ساله داره.",
@@ -68475,7 +68537,7 @@ window.EXAMPLES = {
    "w": "befristeten Vertrag"
   }
  ],
- "unbefristeter Vertrag": [
+ "unbefristete Vertrag": [
   {
    "d": "Ein unbefristeter Vertrag gibt den Mitarbeitern mehr Sicherheit.",
    "f": "قرارداد دائم به کارمندها امنیت بیشتری می‌ده.",
@@ -68543,16 +68605,6 @@ window.EXAMPLES = {
    "i": "/deːɐ̯ ˈnɔʏ̯ə pʁaktiˈkant bəˈɡɪnt ˈnɛːçstə ˈvɔxə ʔɪm byˈʁoː/",
    "fp": "دِیر نُویِه پرَکتِکَنت بِگِنت نِیخستِه وُخِه اِم بُرو",
    "w": "Praktikant"
-  }
- ],
- "Auszubildender": [
-  {
-   "d": "Jeder Auszubildende bekommt bei uns einen festen Ansprechpartner.",
-   "f": "هر کارآموز حرفه‌ای پیش ما یه مسئول ثابت داره.",
-   "e": "Every apprentice gets a fixed contact person with us.",
-   "i": "/ˈjeːdɐ ˈaʊ̯st͡suːˌbɪldn̩dɐ bəˈkɔmt baɪ̯ ʔʊns ˈaɪ̯nən ˈfɛstən ˈʔanʃpʁɛçˌpaʁtnɐ/",
-   "fp": "یِیدِر آوستسوبِلدِندِر بِکُمت بای اُنس آینِن فِستِن اَنشپرِخپَرتنِر",
-   "w": "Auszubildende"
   }
  ],
  "Trainee": [
@@ -68765,7 +68817,7 @@ window.EXAMPLES = {
    "w": "Lohnfortzahlung"
   }
  ],
- "Betriebliches Eingliederungsmanagement": [
+ "Betriebliche Eingliederungsmanagement": [
   {
    "d": "Das Betriebliche Eingliederungsmanagement hilft nach langer Krankheit zurück in den Job.",
    "f": "مدیریت بازگشت به کار بعد از بیماری طولانی کمک می‌کنه برگردی سر کار.",
@@ -68775,7 +68827,7 @@ window.EXAMPLES = {
    "w": "Betriebliche Eingliederungsmanagement"
   }
  ],
- "Betriebliches Gesundheitsmanagement": [
+ "Betriebliche Gesundheitsmanagement": [
   {
    "d": "Unser Betriebliches Gesundheitsmanagement bietet Yoga und Rückenkurse an.",
    "f": "مدیریت سلامت در محل کار ما یوگا و کلاس‌های کمر ارائه می‌ده.",
@@ -72540,15 +72592,6 @@ window.EXAMPLES = {
    "fp": "اِنسگِزَمت کُستِت دَس فُنفتسِخ اُیرُ"
   }
  ],
- "Deutsche": [
-  {
-   "d": "Die Deutschen trinken gern Bier.",
-   "f": "آلمانی‌ها دوست دارند آبجو بنوشند.",
-   "e": "Germans like drinking beer.",
-   "i": "/diː ˈdɔʏtʃn̩ ˈtʁɪŋkn̩ ɡɛɐ̯n biːɐ̯/",
-   "fp": "دی دُویچِن ترِنکِن گِرن بیر"
-  }
- ],
  "gering": [
   {
    "d": "Die Chance ist gering.",
@@ -75591,15 +75634,6 @@ window.EXAMPLES = {
    "fp": "اِخ وِل دَس نِخت فِربیتِن"
   }
  ],
- "Jugendliche": [
-  {
-   "d": "Die Jugendliche lernt Deutsch.",
-   "f": "نوجوان آلمانی یاد می‌گیرد.",
-   "e": "The teenager is learning German.",
-   "i": "/diː ˈjuːɡəntlɪçə lɛʁnt dɔʏtʃ/",
-   "fp": "دی یوگِنتلِخِه لِرنت دُویچ"
-  }
- ],
  "Änderung": [
   {
    "d": "Die Änderung ist gut.",
@@ -75742,15 +75776,6 @@ window.EXAMPLES = {
    "e": "That is a real problem.",
    "i": "/das ɪst aɪn ʁeˈaːləs pʁoˈbleːm/",
    "fp": "دَس اِست آین رِالِس پرُبلِیم"
-  }
- ],
- "Abgeordnete": [
-  {
-   "d": "Die Abgeordnete spricht im Parlament.",
-   "f": "نماینده مجلس در پارلمان صحبت می‌کند.",
-   "e": "The deputy speaks in parliament.",
-   "i": "/diː ˈapɡəˌɔʁdnətə ʃpʁɪçt ɪm paʁlaˈmɛnt/",
-   "fp": "دی اَپگِاُردنِتِه شپرِخت اِم پَرلَمِنت"
   }
  ],
  "verstärken": [
@@ -77713,15 +77738,6 @@ window.EXAMPLES = {
    "e": "I want to take on a lot.",
    "i": "/ɪç vɪl miːɐ̯ fiːl ˈfoːɐ̯ˌneːmən/",
    "fp": "اِخ وِل میر فیل فورنِیمِن"
-  }
- ],
- "Beamte": [
-  {
-   "d": "Der Beamte hilft mir.",
-   "f": "کارمند به من کمک می‌کند.",
-   "e": "The official helps me.",
-   "i": "/deːɐ̯ bəˈamtə hɪlft miːɐ̯/",
-   "fp": "دِیر بِاَمتِه هِلفت میر"
   }
  ],
  "orientieren": [
@@ -80550,15 +80566,6 @@ window.EXAMPLES = {
    "fp": "دِیر آوتور شرایپت اِیبِندا وایتِر"
   }
  ],
- "Erwachsene": [
-  {
-   "d": "Die Erwachsene hilft dem Kind.",
-   "f": "زن بزرگسال به کودک کمک می‌کند.",
-   "e": "The adult woman helps the child.",
-   "i": "/diː ʔɛɐ̯ˈvaksənə hɪlft deːm kɪnt/",
-   "fp": "دی اِروَکسِنِه هِلفت دِیم کِنت"
-  }
- ],
  "friedlich": [
   {
    "d": "Die Demonstration war friedlich.",
@@ -81981,15 +81988,6 @@ window.EXAMPLES = {
    "fp": "دِیر اَلتِه زِتست آوف دِیر بَنک"
   }
  ],
- "Angestellte": [
-  {
-   "d": "Die Angestellte arbeitet im Büro.",
-   "f": "کارمند زن در دفتر کار می‌کند.",
-   "e": "The employee (woman) works in the office.",
-   "i": "/diː ˈʔanɡəˌʃtɛltə ˈʔaʁbaɪ̯tət ʔɪm byˈʁoː/",
-   "fp": "دی اَنگِشتِلتِه اَربایتِت اِم بُرو"
-  }
- ],
  "dankbar": [
   {
    "d": "Ich bin dir sehr dankbar.",
@@ -83095,15 +83093,6 @@ window.EXAMPLES = {
    "e": "The result is very good.",
    "i": "/das ʁezʊlˈtaːt ʔɪst zeːɐ̯ ɡuːt/",
    "fp": "دَس رِزُلتات اِست زِیر گوت"
-  }
- ],
- "Verwandte": [
-  {
-   "d": "Die Verwandte kommt aus Berlin.",
-   "f": "خویشاوند زن از برلین می‌آید.",
-   "e": "The relative (woman) comes from Berlin.",
-   "i": "/diː fɛɐ̯ˈvantə kɔmt ʔaʊ̯s bɛʁˈliːn/",
-   "fp": "دی فِروَنتِه کُمت آوس بِرلین"
   }
  ],
  "Anordnung": [
@@ -91654,15 +91643,6 @@ window.EXAMPLES = {
    "e": "The variation is great.",
    "i": "/diː vaʁi̯aˈtsi̯oːn ʔɪst ɡʁoːs/",
    "fp": "دی وَریَتسیون اِست گروس"
-  }
- ],
- "Fremde": [
-  {
-   "d": "Die Fremde wartet draußen.",
-   "f": "غریبه بیرون منتظر است.",
-   "e": "The stranger is waiting outside.",
-   "i": "/diː ˈfʁɛmdə ˈvaʁtət ˈdʁaʊ̯sən/",
-   "fp": "دی فرِمدِه وَرتِت دراوسِن"
   }
  ],
  "haften": [

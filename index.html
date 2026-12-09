@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
 <meta name="description" content="DeVoc — واژه‌نامه جامع زبان آلمانی از سطح A1 تا C1 با ترجمه فارسی و انگلیسی، تلفظ IPA و تلفظ فارسی، نوع کلمه، پخش تلفظ آفلاین و آزمون هر سطح — کاملا آفلاین">
-<meta name="theme-color" content="rgb(15, 23, 42)">
+<meta name="theme-color" content="#0e1218">
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no, email=no, address=no">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="application-name" content="DeVoc">
 <meta name="referrer" content="no-referrer">
 <title>DeVoc — واژه‌نامه آلمانی</title>
-<script>try{var a=localStorage.getItem("devoc-accent");if(a){document.documentElement.setAttribute("data-accent",a);}var d=localStorage.getItem("devoc-density");if(d){document.documentElement.setAttribute("data-density",d);}var r=localStorage.getItem("devoc-rail");if(r==="1"){document.documentElement.classList.add("rail");}}catch(e){}</script>
+<script>try{var a=localStorage.getItem("devoc-accent");if(["blue","violet","teal","rose","green","indigo","amber","cyan"].indexOf(a)!==-1){document.documentElement.setAttribute("data-accent",a);}var d=localStorage.getItem("devoc-density");if(d){document.documentElement.setAttribute("data-density",d);}var r=localStorage.getItem("devoc-rail");if(r==="1"){document.documentElement.classList.add("rail");}var st=JSON.parse(localStorage.getItem("de-settings-v1")||"{}");var th=st.theme||"dark";if(th==="amoled"){document.documentElement.classList.add("pre-dark","pre-amoled");}else if(th==="dark"||(th==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("pre-dark");}}catch(e){}</script>
 <link rel="stylesheet" href="app/style.css">
 </head>
 <body>
@@ -205,11 +205,12 @@
     <div class="meta-row">
       <span class="meta-count" id="count" aria-live="polite"></span>
       <button class="quiz-btn" id="levelQuizBtn" type="button" data-i18n="levelQuizBtn">آزمون این سطح</button>
+      <button class="quiz-btn level-cats-btn level-flash-btn" id="levelFlashBtn" type="button" data-i18n="levelFlashBtn">فلش‌کارت این سطح</button>
       <button class="quiz-btn level-cats-btn" id="levelCatsBtn" type="button" data-i18n="levelCatsBtn">دسته‌بندی‌های این سطح</button>
       <div class="legend" aria-label="راهنمای جنسیت اسم">
-        <span class="legend-item"><span class="legend-dot" style="background: rgb(30, 64, 175)"></span>der</span>
-        <span class="legend-item"><span class="legend-dot" style="background: rgb(153, 27, 27)"></span>die</span>
-        <span class="legend-item"><span class="legend-dot" style="background: rgb(20, 83, 45)"></span>das</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--der)"></span>der</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--die)"></span>die</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--das)"></span>das</span>
       </div>
     </div>
     <div class="level-tools" id="levelTools"></div>
