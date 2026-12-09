@@ -7,6 +7,41 @@ const CASE_IDS = ["nom", "akk", "dat", "gen"];
 const CASE_DE = { nom: "Nominativ", akk: "Akkusativ", dat: "Dativ", gen: "Genitiv" };
 
 function casesFa() { return settings.lang !== "en"; }
+function casesLang() { return casesFa() ? "fa" : "en"; }
+function casesDir() { return casesFa() ? "rtl" : "ltr"; }
+const CASES_FALLBACK_STR = {
+  fa: { caseNom: "فاعلی", caseAkk: "مفعول مستقیم", caseDat: "مفعول غیرمستقیم", caseGen: "ملکی", caseSingular: "مفرد", caseSingularM: "مفرد مذکر", caseSingularF: "مفرد مؤنث", casePlural: "جمع", casesQuizForm: "صورت {kase} از «{noun}» در {num} کدام است؟", casesQuizGapSub: "اسم: {noun} — {num}", casesQuizIdentify: "«{phrase}» کدام حالت از «{noun}» در {num} است؟" },
+  en: { caseNom: "subject", caseAkk: "direct object", caseDat: "indirect object", caseGen: "possession", caseSingular: "Singular", caseSingularM: "Singular (masculine)", caseSingularF: "Singular (feminine)", casePlural: "Plural", casesQuizForm: "What is the {kase} of “{noun}” in the {num}?", casesQuizGapSub: "Noun: {noun} — {num}", casesQuizIdentify: "Which case of “{noun}” in the {num} is “{phrase}”?" }
+};
+function casesT(lang, k, vars) {
+  let text = "";
+  try {
+    if (typeof STR !== "undefined" && STR[lang] && STR[lang][k]) text = STR[lang][k];
+  } catch (e) { text = ""; }
+  if (!text && CASES_FALLBACK_STR[lang] && CASES_FALLBACK_STR[lang][k]) text = CASES_FALLBACK_STR[lang][k];
+  if (!text) text = lang === casesLang() ? t(k, vars) : k;
+  if (vars && text !== k) Object.keys(vars).forEach(key => { text = text.split("{" + key + "}").join(vars[key]); });
+  return text;
+}
+function caseLabelIn(lang, id) {
+  const map = { nom: "caseNom", akk: "caseAkk", dat: "caseDat", gen: "caseGen" };
+  return casesT(lang, map[id] || "caseNom");
+}
+function casesExplainBlock(inner, cls) {
+  return "<div class=\"grammar-explain" + (cls ? " " + cls : "") + "\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + inner + "</div>";
+}
+function casesFormsBlock(inner, cls) {
+  return "<div class=\"grammar-forms" + (cls ? " " + cls : "") + "\" dir=\"ltr\" lang=\"de\">" + inner + "</div>";
+}
+function casesP(text, cls) {
+  return "<p class=\"grammar-explain cases-p" + (cls ? " " + cls : "") + "\" dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(text || "") + "</p>";
+}
+function casesDeSpan(text, cls) {
+  return "<span" + (cls ? " class=\"" + cls + "\"" : "") + " dir=\"ltr\" lang=\"de\">" + escapeHtml(text || "") + "</span>";
+}
+function casesLocSpan(text, cls) {
+  return "<span" + (cls ? " class=\"" + cls + "\"" : "") + " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(text || "") + "</span>";
+}
 function caseLabel(id) {
   const map = { nom: "caseNom", akk: "caseAkk", dat: "caseDat", gen: "caseGen" };
   return t(map[id] || "caseNom");
@@ -86,9 +121,9 @@ function casePatternExamplesHtml(patternId) {
   if (!examples.length) return "";
   return "<div class=\"cases-pattern-examples\"><div class=\"cases-subtitle\">" + escapeHtml(t("casesPatternExamples")) + "</div>"
     + examples.map(item => "<article class=\"cases-pattern-example\">"
-      + "<div class=\"card-head\"><span class=\"word\" dir=\"ltr\">" + escapeHtml(item.entry.a) + " " + escapeHtml(item.entry.d) + "</span>"
+      + "<div class=\"card-head\"><span class=\"word\" dir=\"ltr\" lang=\"de\">" + escapeHtml(item.entry.a) + " " + escapeHtml(item.entry.d) + "</span>"
       + "<span class=\"level-badge\">" + escapeHtml(t("levelWord") + " " + num(item.level)) + "</span></div>"
-      + "<div class=\"fa\">" + escapeHtml(item.w.f || "") + "</div>"
+      + casesExplainBlock(escapeHtml(casesFa() ? (item.w.f || "") : (item.w.e || item.w.f || "")), casesFa() ? "fa" : "en")
       + nounCaseTableHtml(item.entry, casesState.focus)
       + nounDeclReasonHtml(item.entry)
       + "</article>").join("")
@@ -96,7 +131,7 @@ function casePatternExamplesHtml(patternId) {
 }
 function casePhraseCell(phrase) {
   if (!phrase) return "<span class=\"case-none\">—</span>";
-  return "<div class=\"case-cell\"><span class=\"case-phrase\" dir=\"ltr\">" + escapeHtml(phrase) + "</span>" + caseAudioButtons(phrase) + "</div>";
+  return "<div class=\"case-cell\"><span class=\"case-phrase\" dir=\"ltr\" lang=\"de\">" + escapeHtml(phrase) + "</span>" + caseAudioButtons(phrase) + "</div>";
 }
 function nounCaseTableHtml(entry, focus) {
   if (!entry || (!entry.sg && !entry.sg_m && !entry.pl)) return "";
@@ -108,30 +143,30 @@ function nounCaseTableHtml(entry, focus) {
   const usable = columns.filter(col => col.block && CASE_IDS.some(id => col.block[id]));
   if (!usable.length) return "";
   const colgroup = "<colgroup><col class=\"case-col-name\">" + usable.map(() => "<col class=\"case-col-data\">").join("") + "</colgroup>";
-  const head = "<thead><tr><th>" + escapeHtml(t("cases")) + "</th>" + usable.map(col => "<th>" + escapeHtml(col.label) + "</th>").join("") + "</tr></thead>";
+  const head = "<thead><tr><th dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("cases")) + "</th>" + usable.map(col => "<th dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(col.label) + "</th>").join("") + "</tr></thead>";
   const rows = CASE_IDS.map(id => {
     const cls = focus && focus !== "all" ? (focus === id ? " class=\"case-row-focus\"" : " class=\"case-row-dim\"") : "";
-    return "<tr" + cls + "><td class=\"case-name\"><span dir=\"ltr\">" + CASE_DE[id] + "</span><span class=\"case-name-fa\">" + escapeHtml(caseLabel(id)) + "</span></td>" + usable.map(col => "<td>" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>";
+    return "<tr" + cls + "><td class=\"case-name\">" + casesDeSpan(CASE_DE[id]) + casesLocSpan(caseLabel(id), "case-name-fa") + "</td>" + usable.map(col => "<td dir=\"ltr\" lang=\"de\">" + casePhraseCell(col.block[id]) + "</td>").join("") + "</tr>";
   }).join("");
-  return "<div class=\"case-table-wrap\"><table class=\"case-table case-table-cols-" + usable.length + "\">" + colgroup + head + "<tbody>" + rows + "</tbody></table></div>";
+  return casesFormsBlock("<div class=\"grammar-table-wrap case-table-wrap\"><table class=\"grammar-table case-table case-table-cols-" + usable.length + "\" dir=\"ltr\" lang=\"de\">" + colgroup + head + "<tbody>" + rows + "</tbody></table></div>");
 }
 function nounGenderReasonHtml(entry) {
   if (!entry) return "";
   const reason = casesFa() ? (entry.gender_fa || "") : (entry.gender_en || entry.gender_fa || "");
   if (!reason) return "";
-  return "<div class=\"case-gender-why\" dir=\"" + (casesFa() ? "rtl" : "ltr") + "\"><span class=\"case-gender-why-label\">" + escapeHtml(t("casesGenderWhy")) + "</span> " + escapeHtml(reason) + "</div>";
+  return casesExplainBlock("<span class=\"case-gender-why-label\">" + escapeHtml(t("casesGenderWhy")) + "</span> " + escapeHtml(reason), "case-gender-why");
 }
 function nounDeclReasonHtml(entry) {
   if (!entry) return "";
   const reason = casesFa() ? (entry.decl_fa || "") : (entry.decl_en || entry.decl_fa || "");
   if (!reason) return "";
-  return "<div class=\"case-decl-why\" dir=\"" + (casesFa() ? "rtl" : "ltr") + "\"><span class=\"case-decl-why-label\">" + escapeHtml(t("casesDeclWhy")) + "</span> " + escapeHtml(reason) + "</div>";
+  return casesExplainBlock("<span class=\"case-decl-why-label\">" + escapeHtml(t("casesDeclWhy")) + "</span> " + escapeHtml(reason), "case-decl-why");
 }
 function nounCaseBlockHtml(w) {
   const entry = nounCaseEntryFor(w);
   if (!entry || (!entry.sg && !entry.sg_m && !entry.pl)) return "";
   return "<div class=\"divider\"></div><div class=\"noun-cases\">"
-    + "<button class=\"noun-cases-toggle\" type=\"button\" aria-expanded=\"false\">▸ " + escapeHtml(t("casesToggle")) + " — <span dir=\"ltr\">" + escapeHtml(w.a) + " " + escapeHtml(w.d) + "</span></button>"
+    + "<button class=\"noun-cases-toggle\" type=\"button\" aria-expanded=\"false\">▸ " + escapeHtml(t("casesToggle")) + " — <span dir=\"ltr\" lang=\"de\">" + escapeHtml(w.a) + " " + escapeHtml(w.d) + "</span></button>"
     + "<div class=\"noun-cases-body\" hidden>"
     + nounGenderReasonHtml(entry)
     + nounCaseTableHtml(entry, "all")
@@ -187,9 +222,9 @@ function casesContent() {
 function casesArticleTableHtml() {
   const rows = (casesContent().article_table || []).map(r => {
     const focusCls = casesState.focus !== "all" && CASE_DE[casesState.focus] === r.case ? " class=\"case-row-focus\"" : "";
-    return "<tr" + focusCls + "><td class=\"case-name\" dir=\"ltr\">" + escapeHtml(r.case) + "</td><td dir=\"ltr\"><span class=\"case-art\" style=\"color: var(--der)\">" + escapeHtml(r.der) + "</span></td><td dir=\"ltr\"><span class=\"case-art\" style=\"color: var(--die)\">" + escapeHtml(r.die) + "</span></td><td dir=\"ltr\"><span class=\"case-art\" style=\"color: var(--das)\">" + escapeHtml(r.das) + "</span></td><td dir=\"ltr\">" + escapeHtml(r.plural) + "</td></tr>";
+    return "<tr" + focusCls + "><td class=\"case-name\" dir=\"ltr\" lang=\"de\">" + escapeHtml(r.case) + "</td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--der)\">" + escapeHtml(r.der) + "</span></td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--die)\">" + escapeHtml(r.die) + "</span></td><td dir=\"ltr\" lang=\"de\"><span class=\"case-art\" style=\"color: var(--das)\">" + escapeHtml(r.das) + "</span></td><td dir=\"ltr\" lang=\"de\">" + escapeHtml(r.plural) + "</td></tr>";
   }).join("");
-  return "<div class=\"case-table-wrap\"><table class=\"case-table case-article-table case-table-cols-4\"><colgroup><col class=\"case-col-name\"><col class=\"case-col-data\"><col class=\"case-col-data\"><col class=\"case-col-data\"><col class=\"case-col-data\"></colgroup><thead><tr><th>" + escapeHtml(t("cases")) + "</th><th dir=\"ltr\">der</th><th dir=\"ltr\">die</th><th dir=\"ltr\">das</th><th>" + escapeHtml(t("casePlural")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  return casesFormsBlock("<div class=\"grammar-table-wrap case-table-wrap\"><table class=\"grammar-table case-table case-article-table case-table-cols-4\" dir=\"ltr\" lang=\"de\"><colgroup><col class=\"case-col-name\"><col class=\"case-col-data\"><col class=\"case-col-data\"><col class=\"case-col-data\"><col class=\"case-col-data\"></colgroup><thead><tr><th dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("cases")) + "</th><th dir=\"ltr\" lang=\"de\">der</th><th dir=\"ltr\" lang=\"de\">die</th><th dir=\"ltr\" lang=\"de\">das</th><th dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\">" + escapeHtml(t("casePlural")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>");
 }
 function casesPartId() {
   return casesState.part === "words" || casesState.part === "quiz" ? casesState.part : "teach";
@@ -216,7 +251,7 @@ function casesViewSub(part) {
 function casesViewHeaderHtml(part) {
   return "<div class=\"today-section cases-section\" id=\"casesTop\"><div class=\"today-section-title\">"
     + escapeHtml(casesViewTitle(part)) + "</div>"
-    + "<p class=\"cases-p\">" + escapeHtml(casesViewSub(part)) + "</p></div>";
+    + casesP(casesViewSub(part)) + "</div>";
 }
 function syncCasesMenuActive() {
   const part = casesMode ? casesPartId() : "";
@@ -239,37 +274,37 @@ function casesAccSectionHtml(id, titleHtml, bodyHtml) {
 function casesPatternRulesHtml() {
   const counts = casePatternCounts();
   return CASE_PATTERNS.map(p =>
-    "<div class=\"cases-pattern-teach\"><div class=\"cases-subtitle\"><span dir=\"ltr\">" + escapeHtml(p.de) + "</span> — "
-    + escapeHtml(casePatternTitle(p)) + " (" + escapeHtml(num(counts[p.id] || 0)) + ")</div>"
-    + "<p class=\"cases-p\">" + escapeHtml(casesFa() ? p.rule_fa : p.rule_en) + "</p></div>").join("");
+    "<div class=\"cases-pattern-teach\"><div class=\"cases-subtitle\">" + casesDeSpan(p.de) + " — "
+    + casesLocSpan(casePatternTitle(p)) + " (" + escapeHtml(num(counts[p.id] || 0)) + ")</div>"
+    + casesP(casesFa() ? p.rule_fa : p.rule_en) + "</div>").join("");
 }
 function casesExplainHtml() {
   const c = casesContent();
   const fa = casesFa();
   let html = casesAccSectionHtml("article",
     escapeHtml(t("cases")) + " — " + escapeHtml(t("casesArticleTable")),
-    "<p class=\"cases-p\">" + escapeHtml(fa ? (c.intro_fa || "") : (c.intro_en || c.intro_fa || "")) + "</p>"
+    casesP(fa ? (c.intro_fa || "") : (c.intro_en || c.intro_fa || ""))
     + casesArticleTableHtml());
   (c.cases || []).forEach(cs => {
     const body = fa ? (cs.body_fa || []) : (cs.body_en || cs.body_fa || []);
     html += casesAccSectionHtml("case-" + cs.id,
-      "<span dir=\"ltr\">" + escapeHtml(cs.de) + "</span> — " + escapeHtml(fa ? cs.fa : cs.en),
-      "<div class=\"cases-question\">" + escapeHtml(fa ? cs.question_fa : cs.question_en) + "</div>"
-      + body.map(p => "<p class=\"cases-p\">" + escapeHtml(p) + "</p>").join(""));
+      casesDeSpan(cs.de) + " — " + casesLocSpan(fa ? cs.fa : cs.en),
+      casesExplainBlock(escapeHtml(fa ? cs.question_fa : cs.question_en), "cases-question")
+      + body.map(p => casesP(p)).join(""));
   });
-  let genderBody = "<p class=\"cases-p\">" + escapeHtml(fa ? (c.gender_intro_fa || "") : (c.gender_intro_en || c.gender_intro_fa || "")) + "</p>";
+  let genderBody = casesP(fa ? (c.gender_intro_fa || "") : (c.gender_intro_en || c.gender_intro_fa || ""));
   (c.gender || []).forEach(g => {
-    genderBody += "<div class=\"cases-gender-block\"><div class=\"cases-subtitle\"><span class=\"case-art\" dir=\"ltr\" style=\"color: var(--" + escapeHtml(g.art) + ")\">" + escapeHtml(g.art) + "</span> — " + escapeHtml(fa ? g.title_fa : g.title_en) + "</div>"
-      + (g.rules || []).map(r => "<div class=\"cases-rule\"><span class=\"cases-rule-de\" dir=\"ltr\">" + escapeHtml(r.de) + "</span><span>" + escapeHtml(fa ? r.fa : (r.en || r.fa)) + "</span></div>").join("")
+    genderBody += "<div class=\"cases-gender-block\"><div class=\"cases-subtitle\"><span class=\"case-art\" dir=\"ltr\" lang=\"de\" style=\"color: var(--" + escapeHtml(g.art) + ")\">" + escapeHtml(g.art) + "</span> — " + casesLocSpan(fa ? g.title_fa : g.title_en) + "</div>"
+      + (g.rules || []).map(r => "<div class=\"cases-rule\">" + (fa ? casesFormsBlock(escapeHtml(r.de), "cases-rule-de") : "") + casesExplainBlock(escapeHtml(fa ? r.fa : (r.en || "")), "cases-rule-why") + "</div>").join("")
       + "</div>";
   });
   html += casesAccSectionHtml("gender", escapeHtml(t("casesGenderRules")), genderBody);
   html += casesAccSectionHtml("patterns", escapeHtml(t("casesPatternRules")), casesPatternRulesHtml());
   let examplesBody = "";
   (c.examples || []).forEach(ex => {
-    examplesBody += "<div class=\"example cases-example\"><div class=\"example-de\" dir=\"ltr\">" + escapeHtml(ex.de) + "</div>"
-      + "<div class=\"example-fa\">" + escapeHtml(fa ? ex.fa : ex.en) + "</div>"
-      + "<div class=\"cases-why\"><span class=\"case-chip-label\" dir=\"ltr\">" + escapeHtml(CASE_DE[ex.case] || "") + "</span> " + escapeHtml(fa ? ex.why_fa : (ex.why_en || ex.why_fa)) + "</div></div>";
+    examplesBody += "<div class=\"example cases-example\">" + casesFormsBlock(escapeHtml(ex.de), "example-de")
+      + casesExplainBlock(escapeHtml(fa ? ex.fa : ex.en), "example-fa")
+      + casesExplainBlock(casesDeSpan(CASE_DE[ex.case] || "", "case-chip-label") + " " + escapeHtml(fa ? ex.why_fa : (ex.why_en || ex.why_fa)), "cases-why") + "</div>";
   });
   html += casesAccSectionHtml("examples", escapeHtml(t("casesExamples")), examplesBody);
   return html;
@@ -279,10 +314,9 @@ function casesNounCardHtml(item) {
   const artClass = w.a === "der/die" ? "der die" : w.a;
   const artColor = w.a === "der/die" ? "die" : w.a;
   return "<article class=\"cases-noun card " + escapeHtml(artClass) + "\">"
-    + "<div class=\"card-head\"><span class=\"word\" dir=\"ltr\"><span class=\"word-art\" style=\"color: var(--" + escapeHtml(artColor) + ")\">" + escapeHtml(capFirst(w.a)) + "</span> " + escapeHtml(w.d) + "</span>"
+    + "<div class=\"card-head\"><span class=\"word\" dir=\"ltr\" lang=\"de\"><span class=\"word-art\" style=\"color: var(--" + escapeHtml(artColor) + ")\">" + escapeHtml(capFirst(w.a)) + "</span> " + escapeHtml(w.d) + "</span>"
     + "<span class=\"level-badge\">" + escapeHtml(t("levelWord") + " " + num(item.level)) + "</span></div>"
-    + "<div class=\"fa\">" + escapeHtml(w.f || "") + "</div>"
-    + "<div class=\"en\">" + escapeHtml(w.e || "") + "</div>"
+    + (casesFa() ? "<div class=\"grammar-explain fa\" dir=\"rtl\" lang=\"fa\">" + escapeHtml(w.f || "") + "</div>" : "<div class=\"grammar-explain en\" dir=\"ltr\" lang=\"en\">" + escapeHtml(w.e || "") + "</div>")
     + nounGenderReasonHtml(item.entry)
     + (item.entry && (item.entry.sg || item.entry.sg_m || item.entry.pl) ? nounCaseTableHtml(item.entry, casesState.focus) : "<div class=\"cases-nodata\">" + escapeHtml(t("casesNoData")) + "</div>")
     + nounDeclReasonHtml(item.entry)
@@ -297,9 +331,9 @@ function casesBrowseHtml() {
   const start = casesState.page * CASES_PAGE_SIZE;
   const pageItems = filtered.slice(start, start + CASES_PAGE_SIZE);
   const genderChips = [["all", t("catAll")], ["der", "der"], ["die", "die"], ["das", "das"]].map(pair =>
-    "<button type=\"button\" class=\"picker-chip cases-chip" + (casesState.gender === pair[0] ? " active" : "") + "\" data-cases-gender=\"" + pair[0] + "\">" + escapeHtml(pair[1]) + "</button>").join("");
+    "<button type=\"button\" class=\"picker-chip cases-chip" + (casesState.gender === pair[0] ? " active" : "") + "\" data-cases-gender=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
   const focusChips = [["all", t("catAll")], ["nom", "Nominativ"], ["akk", "Akkusativ"], ["dat", "Dativ"], ["gen", "Genitiv"]].map(pair =>
-    "<button type=\"button\" class=\"picker-chip cases-chip" + (casesState.focus === pair[0] ? " active" : "") + "\" data-cases-focus=\"" + pair[0] + "\">" + escapeHtml(pair[1]) + "</button>").join("");
+    "<button type=\"button\" class=\"picker-chip cases-chip" + (casesState.focus === pair[0] ? " active" : "") + "\" data-cases-focus=\"" + pair[0] + "\"" + (pair[0] === "all" ? " dir=\"" + casesDir() + "\" lang=\"" + casesLang() + "\"" : " dir=\"ltr\" lang=\"de\"") + ">" + escapeHtml(pair[1]) + "</button>").join("");
   const levelOptions = "<option value=\"all\"" + (casesState.level === "all" ? " selected" : "") + ">" + escapeHtml(t("allLevels")) + "</option>"
     + LEVELS.map(l => "<option value=\"" + l.number + "\"" + (String(l.number) === String(casesState.level) ? " selected" : "") + ">" + escapeHtml(t("levelWord") + " " + num(l.number)) + "</option>").join("");
   const patternCounts = casePatternCounts();
@@ -307,7 +341,7 @@ function casesBrowseHtml() {
   const categories = [{ id: "all", de: "", title: t("casesAllNouns"), count: all.length }]
     .concat(CASE_PATTERNS.map(p => ({ id: p.id, de: p.de, title: casePatternTitle(p), count: patternCounts[p.id] || 0 })));
   let html = "<div class=\"today-section cases-section\" id=\"casesBrowse\"><div class=\"today-section-title\">" + escapeHtml(t("casesPartWords")) + "</div>"
-    + "<p class=\"cases-p\">" + escapeHtml(t("casesPatternHint")) + "</p>"
+    + casesP(t("casesPatternHint"))
     + "<div class=\"cases-count-line cases-browse-count\">" + escapeHtml(t("casesCount", { a: num(filtered.length), b: num(all.length) })) + "</div>"
     + "<div class=\"search-wrap cases-search-wrap\"><input type=\"search\" id=\"casesSearch\" placeholder=\"" + escapeHtml(t("casesSearchPh")) + "\" value=\"" + escapeHtml(casesState.query) + "\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" aria-label=\"" + escapeHtml(t("casesSearchPh")) + "\"></div>"
     + "<div class=\"cases-filter-label\">" + escapeHtml(t("casesGenderFilter")) + "</div><div class=\"cases-chips\">" + genderChips + "</div>"
@@ -316,7 +350,7 @@ function casesBrowseHtml() {
     + "<div class=\"cases-cat-list\">";
   categories.forEach(cat => {
     const open = openCat === cat.id;
-    const titleHtml = (cat.de ? "<span dir=\"ltr\">" + escapeHtml(cat.de) + "</span> — " : "") + escapeHtml(cat.title);
+    const titleHtml = (cat.de ? casesDeSpan(cat.de) + " — " : "") + casesLocSpan(cat.title);
     html += "<div class=\"cases-cat" + (open ? " open" : "") + "\">"
       + "<button type=\"button\" class=\"cases-cat-head\" data-cases-cat=\"" + escapeHtml(cat.id) + "\" aria-expanded=\"" + open + "\">"
       + "<span class=\"cases-cat-title\">" + titleHtml + "</span>"
@@ -326,7 +360,7 @@ function casesBrowseHtml() {
       html += "<div class=\"cases-cat-body\">";
       const pattern = cat.id === "all" ? null : casePatternById(cat.id);
       if (pattern) {
-        html += "<div class=\"cases-pattern-rule\"><p class=\"cases-p\">" + escapeHtml(casesFa() ? pattern.rule_fa : pattern.rule_en) + "</p>"
+        html += "<div class=\"cases-pattern-rule\">" + casesP(casesFa() ? pattern.rule_fa : pattern.rule_en)
           + casePatternExamplesHtml(pattern.id) + "</div>";
       }
       if (!pageItems.length) {
@@ -543,10 +577,11 @@ function casesQuizProgress() {
 }
 function caseEntryBlocks(entry) {
   const blocks = [];
-  if (entry.sg_m) blocks.push({ id: "sg_m", label: t("caseSingularM"), block: entry.sg_m });
-  if (entry.sg_f) blocks.push({ id: "sg_f", label: t("caseSingularF"), block: entry.sg_f });
-  if (entry.sg) blocks.push({ id: "sg", label: t("caseSingular"), block: entry.sg });
-  if (entry.pl) blocks.push({ id: "pl", label: t("casePlural"), block: entry.pl });
+  const add = (id, key, block) => blocks.push({ id: id, label: t(key), labelFa: casesT("fa", key), labelEn: casesT("en", key), block: block });
+  if (entry.sg_m) add("sg_m", "caseSingularM", entry.sg_m);
+  if (entry.sg_f) add("sg_f", "caseSingularF", entry.sg_f);
+  if (entry.sg) add("sg", "caseSingular", entry.sg);
+  if (entry.pl) add("pl", "casePlural", entry.pl);
   return blocks.filter(b => b.block && CASE_IDS.some(id => b.block[id]));
 }
 function caseQuizDistractors(entry, blockId, caseId, correct) {
@@ -563,10 +598,15 @@ function caseQuizDistractors(entry, blockId, caseId, correct) {
   }
   return shuffle(out).slice(0, 3);
 }
+function caseQuizWhyBoth(entry, extraFa, extraEn) {
+  return {
+    fa: (extraFa ? extraFa + " " : "") + (entry.decl_fa || ""),
+    en: (extraEn ? extraEn + " " : "") + (entry.decl_en || entry.decl_fa || "")
+  };
+}
 function caseQuizWhy(entry, caseId, extraFa, extraEn) {
-  const decl = casesFa() ? (entry.decl_fa || "") : (entry.decl_en || entry.decl_fa || "");
-  const extra = casesFa() ? extraFa : extraEn;
-  return (extra ? extra + " " : "") + decl;
+  const both = caseQuizWhyBoth(entry, extraFa, extraEn);
+  return casesFa() ? both.fa : both.en;
 }
 const CASE_GAP_FRAMES = {
   nom: [
@@ -640,13 +680,16 @@ function buildCasesQuizQuestions(mode) {
     if (type === "identify") {
       const options = shuffle(CASE_IDS.map(id => CASE_DE[id] + " — " + caseLabel(id)));
       const correctOpt = CASE_DE[caseId] + " — " + caseLabel(caseId);
+      const promptFa = casesT("fa", "casesQuizIdentify", { phrase: correct, noun: nounLabel, num: block.labelFa });
+      const promptEn = casesT("en", "casesQuizIdentify", { phrase: correct, noun: nounLabel, num: block.labelEn });
+      const why = caseQuizWhyBoth(entry,
+        "«" + correct + "» صورت " + CASE_DE[caseId] + " (" + caseLabelIn("fa", caseId) + ") از «" + nounLabel + "» در " + block.labelFa + " است.",
+        "“" + correct + "” is the " + CASE_DE[caseId] + " (" + caseLabelIn("en", caseId) + ") of “" + nounLabel + "” in the " + block.labelEn.toLowerCase() + ".");
       questions.push({
-        type: type, item: item, entry: entry, blockId: block.id, caseId: caseId, phrase: correct,
-        prompt: t("casesQuizIdentify", { phrase: correct, noun: nounLabel, num: block.label }),
+        type: type, item: item, entry: entry, blockId: block.id, caseId: caseId, phrase: correct, nounLabel: nounLabel,
+        prompt: casesFa() ? promptFa : promptEn, promptFa: promptFa, promptEn: promptEn,
         options: options, correctIndex: options.indexOf(correctOpt), optionsDir: "ltr",
-        explain: caseQuizWhy(entry, caseId,
-          "«" + correct + "» صورت " + CASE_DE[caseId] + " (" + caseLabel(caseId) + ") از «" + nounLabel + "» در " + block.label + " است.",
-          "“" + correct + "” is the " + CASE_DE[caseId] + " (" + caseLabel(caseId) + ") of “" + nounLabel + "” in the " + block.label.toLowerCase() + ".")
+        explain: casesFa() ? why.fa : why.en, explainFa: why.fa, explainEn: why.en
       });
       return;
     }
@@ -656,23 +699,30 @@ function buildCasesQuizQuestions(mode) {
     if (type === "gap") {
       const frames = CASE_GAP_FRAMES[caseId];
       const frame = frames[Math.floor(Math.random() * frames.length)];
+      const subFa = casesT("fa", "casesQuizGapSub", { noun: nounLabel, num: block.labelFa });
+      const subEn = casesT("en", "casesQuizGapSub", { noun: nounLabel, num: block.labelEn });
+      const why = caseQuizWhyBoth(entry,
+        frame.fa + " پاسخ درست «" + correct + "» است.",
+        frame.en + " The correct answer is “" + correct + "”.");
       questions.push({
-        type: type, item: item, entry: entry, blockId: block.id, caseId: caseId, phrase: correct,
-        prompt: frame.de, sub: t("casesQuizGapSub", { noun: nounLabel, num: block.label }),
+        type: type, item: item, entry: entry, blockId: block.id, caseId: caseId, phrase: correct, nounLabel: nounLabel,
+        prompt: frame.de, promptFa: frame.de, promptEn: frame.de,
+        sub: casesFa() ? subFa : subEn, subFa: subFa, subEn: subEn,
         options: options, correctIndex: options.indexOf(correct), optionsDir: "ltr",
-        explain: caseQuizWhy(entry, caseId,
-          frame.fa + " پاسخ درست «" + correct + "» است.",
-          frame.en + " The correct answer is “" + correct + "”.")
+        explain: casesFa() ? why.fa : why.en, explainFa: why.fa, explainEn: why.en
       });
     } else {
+      const promptFa = casesT("fa", "casesQuizForm", { noun: nounLabel, kase: CASE_DE[caseId] + " (" + caseLabelIn("fa", caseId) + ")", num: block.labelFa });
+      const promptEn = casesT("en", "casesQuizForm", { noun: nounLabel, kase: CASE_DE[caseId] + " (" + caseLabelIn("en", caseId) + ")", num: block.labelEn });
+      const why = caseQuizWhyBoth(entry,
+        "صورت " + CASE_DE[caseId] + " از «" + nounLabel + "» در " + block.labelFa + " می‌شود «" + correct + "».",
+        "The " + CASE_DE[caseId] + " of “" + nounLabel + "” in the " + block.labelEn.toLowerCase() + " is “" + correct + "”.");
       questions.push({
-        type: type, item: item, entry: entry, blockId: block.id, caseId: caseId, phrase: correct,
-        prompt: t("casesQuizForm", { noun: nounLabel, kase: CASE_DE[caseId] + " (" + caseLabel(caseId) + ")", num: block.label }),
-        sub: casesFa() ? (item.w.f || "") : (item.w.e || ""),
+        type: type, item: item, entry: entry, blockId: block.id, caseId: caseId, phrase: correct, nounLabel: nounLabel,
+        prompt: casesFa() ? promptFa : promptEn, promptFa: promptFa, promptEn: promptEn,
+        sub: casesFa() ? (item.w.f || "") : (item.w.e || ""), subFa: item.w.f || "", subEn: item.w.e || "",
         options: options, correctIndex: options.indexOf(correct), optionsDir: "ltr",
-        explain: caseQuizWhy(entry, caseId,
-          "صورت " + CASE_DE[caseId] + " از «" + nounLabel + "» در " + block.label + " می‌شود «" + correct + "».",
-          "The " + CASE_DE[caseId] + " of “" + nounLabel + "” in the " + block.label.toLowerCase() + " is “" + correct + "”.")
+        explain: casesFa() ? why.fa : why.en, explainFa: why.fa, explainEn: why.en
       });
     }
   });
@@ -688,7 +738,7 @@ function casesQuizHtml() {
     return "<button type=\"button\" class=\"picker-chip cases-chip" + (mode === m ? " active" : "") + "\" data-cases-quiz-mode=\"" + m + "\">" + escapeHtml(casesQuizModeTitle(m)) + " (" + escapeHtml(num(n)) + ")</button>";
   }).join("");
   let html = "<div class=\"today-section cases-section\" id=\"casesQuiz\"><div class=\"today-section-title\">" + escapeHtml(t("casesQuizTitle")) + "</div>"
-    + "<p class=\"cases-p\">" + escapeHtml(t("casesQuizIntro")) + "</p>"
+    + casesP(t("casesQuizIntro"))
     + "<div class=\"cases-count-line\">" + escapeHtml(t("casesQuizProgress", { a: num(prog.done), b: num(prog.total), p: num(pct) })) + "</div>"
     + "<div class=\"cases-chips\">" + chips + "</div>";
   if (!casesQuiz) {
@@ -704,8 +754,10 @@ function casesQuizHtml() {
     html += "<div class=\"cases-quiz-panel\">"
       + "<div class=\"cases-quiz-head\"><span>" + escapeHtml(casesQuizModeTitle(casesQuiz.mode)) + "</span><span>" + escapeHtml(t("casesQuizStep", { a: num(casesQuiz.index + 1), b: num(total), s: num(casesQuiz.score) })) + "</span></div>"
       + "<div class=\"quiz-progress\"><div class=\"quiz-progress-fill\" style=\"width: " + Math.round((casesQuiz.index / total) * 100) + "%\"></div></div>"
-      + "<div class=\"cases-quiz-prompt\" dir=\"" + (q.type === "gap" ? "ltr" : (casesFa() ? "rtl" : "ltr")) + "\">" + escapeHtml(q.prompt) + "</div>"
-      + (q.sub ? "<div class=\"cases-quiz-sub\">" + escapeHtml(q.sub) + "</div>" : "")
+      + (q.type === "gap"
+        ? casesFormsBlock(escapeHtml(q.prompt), "cases-quiz-prompt")
+        : casesExplainBlock(escapeHtml(q.prompt), "cases-quiz-prompt") + casesFormsBlock(escapeHtml(q.type === "identify" ? q.phrase : (q.nounLabel || "")), "cases-quiz-forms"))
+      + (q.sub ? casesExplainBlock(escapeHtml(q.sub), "cases-quiz-sub") : "")
       + "<div class=\"quiz-options cases-quiz-options\">"
       + q.options.map((opt, i) => {
         let cls = "quiz-option";
@@ -715,15 +767,18 @@ function casesQuizHtml() {
           if (i === q.correctIndex) cls += " correct";
           else if (i === q.chosen) cls += " wrong";
         }
-        return "<button type=\"button\" class=\"" + cls + "\" data-cases-quiz-opt=\"" + i + "\" dir=\"ltr\"" + dis + "><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + escapeHtml(opt) + "</span></button>";
+        const optHtml = q.type === "identify"
+          ? casesDeSpan(opt.split(" — ")[0]) + (opt.indexOf(" — ") !== -1 ? " — " + casesLocSpan(opt.split(" — ").slice(1).join(" — ")) : "")
+          : casesDeSpan(opt);
+        return "<button type=\"button\" class=\"" + cls + "\" data-cases-quiz-opt=\"" + i + "\" dir=\"ltr\" lang=\"de\"" + dis + "><span class=\"quiz-option-num\">" + escapeHtml(num(i + 1)) + "</span><span>" + optHtml + "</span></button>";
       }).join("")
       + "</div>";
     if (q.chosen !== null && q.chosen !== undefined) {
       const ok = q.chosen === q.correctIndex;
-      html += "<div class=\"quiz-feedback " + (ok ? "ok" : "bad") + " cases-quiz-feedback\">"
-        + "<div class=\"quiz-feedback-title\">" + escapeHtml(ok ? t("fbCorrect") : t("fbWrong")) + "</div>"
-        + "<div class=\"quiz-feedback-text\">" + escapeHtml(q.explain) + "</div>"
-        + "<div class=\"cases-quiz-audio\"><span dir=\"ltr\">" + escapeHtml(q.phrase) + "</span>" + caseAudioButtons(q.phrase) + "</div>"
+      html += "<div class=\"quiz-feedback " + (ok ? "ok" : "bad") + " cases-quiz-feedback\" role=\"status\" aria-live=\"polite\">"
+        + casesExplainBlock(escapeHtml(ok ? t("fbCorrect") : t("fbWrong")), "quiz-feedback-title")
+        + casesExplainBlock(escapeHtml(q.explain), "quiz-feedback-text")
+        + casesFormsBlock("<span dir=\"ltr\" lang=\"de\">" + escapeHtml(q.phrase) + "</span>" + caseAudioButtons(q.phrase), "cases-quiz-audio")
         + "</div>"
         + "<div class=\"cases-quiz-actions\"><button type=\"button\" class=\"quiz-next\" id=\"casesQuizNext\">" + escapeHtml(casesQuiz.index === total - 1 ? t("seeResult") : t("nextQuestion")) + "</button></div>";
     }
@@ -740,6 +795,26 @@ function startCasesQuiz() {
   renderCasesView();
   scrollToCasesQuiz();
 }
+function recordCasesMistake(q, idx) {
+  try {
+    if (typeof window === "undefined" || !window.DeVocMistakes || typeof window.DeVocMistakes.record !== "function") return;
+    const dePart = (v) => q.type === "identify" ? String(v || "").split(" — ")[0] : v;
+    window.DeVocMistakes.record({
+      source: "cases-quiz",
+      key: q.type + "|" + (q.nounLabel || (q.entry.a + " " + q.entry.d)) + "|" + q.blockId + "|" + q.caseId,
+      prompt: q.prompt,
+      promptFa: q.promptFa || q.prompt,
+      promptEn: q.promptEn || q.prompt,
+      chosen: dePart(q.options[idx]),
+      correct: dePart(q.options[q.correctIndex]),
+      explanationFa: q.explainFa || q.explain || "",
+      explanationEn: q.explainEn || q.explain || "",
+      audioKey: q.phrase || "",
+      skill: "cases",
+      options: q.type === "identify" ? CASE_IDS.map(id => CASE_DE[id]) : q.options.slice()
+    });
+  } catch (e) { return; }
+}
 function answerCasesQuiz(idx) {
   if (!casesQuiz || casesQuiz.finished) return;
   const q = casesQuiz.questions[casesQuiz.index];
@@ -749,7 +824,10 @@ function answerCasesQuiz(idx) {
     casesQuiz.score += 1;
     if (typeof playFeedback === "function") playFeedback("correct");
     if (typeof awardAction === "function") awardAction("quizCorrect");
-  } else if (typeof playFeedback === "function") playFeedback("wrong");
+  } else {
+    recordCasesMistake(q, idx);
+    if (typeof playFeedback === "function") playFeedback("wrong");
+  }
   renderCasesView();
   scrollToCasesQuiz();
 }

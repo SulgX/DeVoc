@@ -294,6 +294,8 @@ function icon(name, cls) {
   return "<span class=\"icon " + (cls || "nav-icon") + "\">" + svgIcon(name) + "</span>";
 }
 const TOPBAR_SECTION_ICONS = {
+  home: "home",
+  reviewcenter: "review",
   words: "book",
   stories: "newspaper",
   conversation: "chat",
@@ -1615,6 +1617,132 @@ const STR = {
   }
 };
 if (typeof window !== "undefined" && window.TOUR2_STR) { Object.assign(STR.fa, window.TOUR2_STR.fa); Object.assign(STR.en, window.TOUR2_STR.en); }
+Object.assign(STR.fa, {
+  homeTitle: "خانه",
+  homeSub: "مسیر یادگیری تو، قدم بعدی و مرورهای امروز در یک نگاه",
+  homeContinue: "ادامه بده",
+  homeContinueSub: "از آخرین جایی که بودی: {a}",
+  homeNextSub: "قدم بعدی مسیر: {a}",
+  homeTodaySeq: "ترتیب امروز",
+  homeStepReview: "مرور سررسیدها",
+  homeStepNew: "واژه‌های جدید",
+  homeStepGrammar: "گرامر",
+  homeStepReading: "خواندن و مکالمه",
+  homeStepWriting: "نوشتار",
+  homeStepExam: "آزمون امروز",
+  homeStepDone: "انجام شد",
+  homeStepCurrent: "قدم فعلی",
+  homeStepUpcoming: "بعدی",
+  homePath: "نقشه مسیر A1 تا C1",
+  homePathSub: "هر جلد با واژه‌ها و زیرسطح گرامرش؛ درصدها انجام‌شده تقسیم بر کل‌اند",
+  homeVolume: "جلد {a}",
+  homeGrammarUnit: "گرامر {a}",
+  homeWordsUnit: "واژه‌ها",
+  homeStreakLine: "استریک {a} روز",
+  homeXpLine: "{a} XP — رتبه {b}",
+  homeGoalLine: "هدف امروز: {a} از {b} واژه",
+  reviewCenter: "مرکز مرور",
+  reviewCenterSub: "سررسیدها، اشتباه‌ها، واژه‌های دشوار و مهارت‌های ضعیف",
+  reviewDueTile: "سررسید امروز",
+  reviewMistakesTile: "دفتر اشتباه‌ها",
+  reviewDifficultTile: "واژه‌های دشوار",
+  reviewWeakTile: "مهارت‌های ضعیف",
+  reviewOpenCenter: "باز کردن مرکز مرور",
+  mistakesEmpty: "هنوز اشتباهی ثبت نشده است.",
+  mistakesEmptySub: "یک آزمون بده؛ هر پاسخ غلط خودکار اینجا جمع می‌شود تا دوباره تمرینش کنی.",
+  mistakesStartQuiz: "شروع آزمون",
+  mistakesAll: "همه",
+  mistakesRetry: "تلاش دوباره",
+  mistakesRetryPh: "پاسخ درست را بنویس…",
+  mistakesRetryCheck: "بررسی پاسخ",
+  mistakesRetryOk: "درست شد؛ این اشتباه تسلط‌یافته و از دفتر حذف شد.",
+  mistakesRetryBad: "هنوز درست نیست؛ پاسخ درست را ببین و دوباره تلاش کن.",
+  mistakesChosen: "پاسخ تو",
+  mistakesCorrect: "پاسخ درست",
+  mistakesCountLine: "{a} اشتباه در {b} بخش",
+  weakSkillsTitle: "تمرین هدفمند مهارت‌های ضعیف",
+  weakMistakes: "اشتباه‌ها",
+  weakWords: "واژه‌ها",
+  weakListening: "شنیدن و دیکته",
+  weakSpeaking: "گفتار",
+  weakSpeakingNote: "تمرین گفتار خودارزیابی است؛ برنامه صدا را نمره نمی‌دهد.",
+  weakGrammar: "گرامر",
+  weakWriting: "نوشتار",
+  weakReading: "خواندن",
+  weakNoData: "هنوز داده‌ای برای این مهارت نیست؛ با یک تمرین شروع کن.",
+  skillListening: "شنیدن",
+  skillSpeaking: "گفتار",
+  grammarChapterOf: "فصل {a} از {b}",
+  grammarFormsLabel: "صورت‌های آلمانی",
+  grammarExplainLabel: "توضیح",
+  grammarMistakeLabel: "اشتباه رایج",
+  navMenu: "منو",
+  navTheme: "تغییر حالت شب و روز",
+  navCalendar: "تقویم و استریک"
+});
+Object.assign(STR.en, {
+  homeTitle: "Home",
+  homeSub: "Your learning path, next step and today's review at a glance",
+  homeContinue: "Continue",
+  homeContinueSub: "From where you left off: {a}",
+  homeNextSub: "Next step on the path: {a}",
+  homeTodaySeq: "Today's order",
+  homeStepReview: "Due review",
+  homeStepNew: "New words",
+  homeStepGrammar: "Grammar",
+  homeStepReading: "Reading and conversation",
+  homeStepWriting: "Writing",
+  homeStepExam: "Today's exam",
+  homeStepDone: "Done",
+  homeStepCurrent: "Current step",
+  homeStepUpcoming: "Up next",
+  homePath: "Path map A1 to C1",
+  homePathSub: "Each volume with its words and grammar sublevel; percentages are completed divided by total",
+  homeVolume: "Volume {a}",
+  homeGrammarUnit: "Grammar {a}",
+  homeWordsUnit: "Words",
+  homeStreakLine: "{a}-day streak",
+  homeXpLine: "{a} XP — rank {b}",
+  homeGoalLine: "Today's goal: {a} of {b} words",
+  reviewCenter: "Review center",
+  reviewCenterSub: "Due words, mistakes, difficult words and weak skills",
+  reviewDueTile: "Due today",
+  reviewMistakesTile: "Mistakes notebook",
+  reviewDifficultTile: "Difficult words",
+  reviewWeakTile: "Weak skills",
+  reviewOpenCenter: "Open the review center",
+  mistakesEmpty: "No mistakes recorded yet.",
+  mistakesEmptySub: "Take a quiz; every wrong answer is collected here automatically so you can practise it again.",
+  mistakesStartQuiz: "Start a quiz",
+  mistakesAll: "All",
+  mistakesRetry: "Retry",
+  mistakesRetryPh: "Type the correct answer…",
+  mistakesRetryCheck: "Check answer",
+  mistakesRetryOk: "Correct; this mistake is mastered and removed from the notebook.",
+  mistakesRetryBad: "Not correct yet; see the correct answer and try again.",
+  mistakesChosen: "Your answer",
+  mistakesCorrect: "Correct answer",
+  mistakesCountLine: "{a} mistakes in {b} sections",
+  weakSkillsTitle: "Targeted weak-skill practice",
+  weakMistakes: "Mistakes",
+  weakWords: "Words",
+  weakListening: "Listening and dictation",
+  weakSpeaking: "Speaking",
+  weakSpeakingNote: "Speaking practice is self-assessed; the app does not grade your voice.",
+  weakGrammar: "Grammar",
+  weakWriting: "Writing",
+  weakReading: "Reading",
+  weakNoData: "No data for this skill yet; start with one practice session.",
+  skillListening: "Listening",
+  skillSpeaking: "Speaking",
+  grammarChapterOf: "Chapter {a} of {b}",
+  grammarFormsLabel: "German forms",
+  grammarExplainLabel: "Explanation",
+  grammarMistakeLabel: "Common mistake",
+  navMenu: "Menu",
+  navTheme: "Toggle light and dark theme",
+  navCalendar: "Calendar and streak"
+});
 
 const SETTINGS_KEY = "de-settings-v1";
 const DEFAULT_SETTINGS = {
@@ -2598,7 +2726,6 @@ function buildSidebar() {
         <div class="level-count">${t("wordsCount", { n: count })}</div>
         <div class="level-mastery"><div class="level-mastery-fill" style="width: ${m}%"></div></div>
         <div class="level-mastery-label">${levelKnownLabel(level.number)}</div>
-        <span class="level-complete-btn" role="button" tabindex="0">${t("examCompletion")}</span>
       </div>
     `;
     tile.addEventListener("click", () => switchLevel(level.number));
@@ -2615,6 +2742,7 @@ function buildSidebar() {
   buildGrammarMenu();
   buildDailyLifeMenu();
   initSidebarSections();
+  decorateSidebar();
   updateReviewCount();
 }
 
@@ -2679,6 +2807,8 @@ function navBackToConv(id) {
   return function () { showConversation(id); };
 }
 function navCurrentRestore() {
+  if (homeMode) return function () { openHome(); };
+  if (reviewCenterMode) return function () { openReviewCenter(); };
   if (typeof casesMode !== "undefined" && casesMode && typeof openCases === "function") {
     const casesPart = typeof casesPartId === "function" ? casesPartId() : "teach";
     return function () { openCases(casesPart); };
@@ -2742,6 +2872,7 @@ function openQuizPicker() {
   const body = $("pickerBody");
   const pickedDomains = new Set(["vocab"]);
   recordLastView("quizzes");
+  syncNavCurrent("quizzes");
   setTopbarIcon("quiz");
   const pickedLevels = new Set(todayMode ? [todayLevel()] : []);
   const pickedKinds = new Set();
@@ -2946,6 +3077,7 @@ function openCategoryPicker() {
   LEVELS.forEach(l => l.words.forEach(w => { counts.set(w.c, (counts.get(w.c) || 0) + 1); }));
   const cats = Array.from(counts.keys()).sort((a, b) => categoryLabel(a).localeCompare(categoryLabel(b), LOCALE()));
   recordLastView("categories");
+  syncNavCurrent("categories");
   const search = document.createElement("input");
   search.type = "search";
   search.className = "picker-search";
@@ -3369,6 +3501,7 @@ function openConvPicker() {
   const body = $("pickerBody");
   const done = loadConvDone();
   recordLastView("conv");
+  syncNavCurrent("conv");
   const list = document.createElement("div");
   list.className = "picker-list";
   CONV_BANDS.forEach(lv => {
@@ -3401,9 +3534,9 @@ function convBubbleHtml(line, stepIdx, mark, correctionLabel) {
       ${mark === "wrong" ? `<span class="conv-mark conv-mark-bad">✕</span>` : ""}
     </div>
     ${correctionLabel ? `<div class="conv-correction-label">${escapeHtml(correctionLabel)}</div>` : ""}
-    <div class="conv-de" dir="ltr">${masked ? `<span class="conv-masked">• • •</span>` : escapeHtml(line.d)}</div>
-    <div class="conv-fa">${escapeHtml(line.f)}</div>
-    <div class="conv-en" dir="ltr">${escapeHtml(line.e)}</div>
+    <div class="conv-de grammar-forms" dir="ltr">${masked ? `<span class="conv-masked">• • •</span>` : escapeHtml(line.d)}</div>
+    <div class="conv-fa grammar-explain" dir="rtl">${escapeHtml(line.f)}</div>
+    <div class="conv-en grammar-explain" dir="ltr">${escapeHtml(line.e)}</div>
     <div class="conv-ipa"${masked ? " hidden" : ""} dir="ltr">${escapeHtml(line.i)} · ${escapeHtml(line.fp)}</div>
     ${masked ? `<div class="conv-shadow-actions"><button class="quiz-btn conv-shadow-play" type="button" data-step="${stepIdx}">${t("convShadowListen")}</button></div>` : `<div class="conv-audio">${convAudioButton(line.d, sp)}</div>`}
     ${masked ? `<div class="conv-rate" data-step="${stepIdx}" hidden>
@@ -3426,9 +3559,9 @@ function convChoiceHtml(step, stepIdx) {
   return `<div class="conv-choice" data-step="${stepIdx}">
     <div class="conv-choice-label">${t("convChoose")}</div>
     ${order.map(i => step.options[i]).map((op, pos) => `<button class="conv-option" type="button" data-step="${stepIdx}" data-opt="${order[pos]}">
-      <span class="conv-option-de" dir="ltr">${escapeHtml(op.d)}</span>
-      <span class="conv-option-fa">${escapeHtml(op.f)}</span>
-      <span class="conv-option-en" dir="ltr">${escapeHtml(op.e)}</span>
+      <span class="conv-option-de grammar-forms" dir="ltr">${escapeHtml(op.d)}</span>
+      <span class="conv-option-fa grammar-explain" dir="rtl">${escapeHtml(op.f)}</span>
+      <span class="conv-option-en grammar-explain" dir="ltr">${escapeHtml(op.e)}</span>
     </button>`).join("")}
   </div>`;
 }
@@ -3476,7 +3609,7 @@ function showConversation(id) {
   convState = { conv, idx: 0, correct: 0, total: convChoiceCount(conv), answered: 0, answers: {}, optionOrders: {}, shadow: false, revealed: {}, done: false, playing: false, playIdx: 0, playToken: 0, playWaiting: false };
   grid.innerHTML = `
   <div class="conv-view">
-    <div class="conv-lesson"><span class="conv-lesson-label">${t("convLesson")}:</span> ${escapeHtml(convLessonText(conv))}</div>
+    <div class="conv-lesson grammar-rule"><div class="grammar-explain" dir="${settings.lang === "en" ? "ltr" : "rtl"}"><span class="conv-lesson-label">${t("convLesson")}:</span> ${grammarInlineHtml(convLessonText(conv))}</div></div>
     ${saved ? `<div class="conv-saved">${escapeHtml(t("convDone", { a: num(saved.correct), b: num(saved.total) }))}</div>` : ""}
     <div class="conv-actions">
       <button class="quiz-btn" type="button" id="convPlayAllBtn">${t("convPlayAll")}</button>
@@ -3542,6 +3675,7 @@ function convAnswerChoice(stepIdx, optIdx) {
   st.answers[stepIdx] = { picked, correctOpt, ok };
   st.answered++;
   if (ok) st.correct++;
+  else recordMistake({ source: "conversation", skill: "reading", key: st.conv.id + ":" + stepIdx, prompt: convTitle(st.conv) + " — " + t("convChoose"), chosen: picked.d, correct: correctOpt.d, explanationFa: step.explain_fa || ("پاسخ درست: «" + correctOpt.d + "» — " + correctOpt.f), explanationEn: step.explain_en || ("Correct answer: «" + correctOpt.d + "» — " + correctOpt.e), audioKey: correctOpt.d });
   playFeedback(ok ? "correct" : "wrong");
   const block = document.querySelector(".conv-choice[data-step=\"" + stepIdx + "\"]");
   if (block) block.outerHTML = convResolvedHtml(step, stepIdx, st.answers[stepIdx]);
@@ -3890,8 +4024,9 @@ function checkWriting() {
   writing.answered = true;
   if (ok) {
     if (!writing.retryMode) writing.correct++;
-  } else if (!writing.retryMode) {
-    if (writing.retry.indexOf(it) === -1) writing.retry.push(it);
+  } else {
+    recordMistake({ source: "writing", skill: "writing", key: it.d, prompt: it.f, chosen: rawTyped, correct: it.d, explanationFa: "جمله درست: «" + it.d + "» — " + it.f, explanationEn: "Correct sentence: «" + it.d + "» — " + it.e, audioKey: it.d });
+    if (!writing.retryMode && writing.retry.indexOf(it) === -1) writing.retry.push(it);
   }
   const fb = $("writeFeedback");
   fb.hidden = false;
@@ -4066,6 +4201,7 @@ function placementAnswer(idx) {
   const ok = idx === q.correctIndex;
   placement.perBand[band].asked++;
   if (ok) placement.perBand[band].correct++;
+  else recordMistake({ source: "placement", skill: q.key && q.key.indexOf("g:") === 0 ? "grammar" : "words", key: q.key || q.prompt, prompt: q.prompt, chosen: q.options[idx], correct: q.options[q.correctIndex], explanationFa: q.explain_fa || q.explain || "", explanationEn: q.explain_en || q.explain || "", audioKey: "" });
   placement.lastOk = ok;
   playFeedback(ok ? "correct" : "wrong");
   document.querySelectorAll("#placeOptions .quiz-option").forEach(b => {
@@ -4150,7 +4286,6 @@ function buildGrammarMenu() {
         <div class="level-count">${t("grammarChaptersCount", { n: num(lv.chapters.length) })}</div>
         <div class="level-mastery"><div class="level-mastery-fill" style="width: ${p.pct}%"></div></div>
         <div class="level-mastery-label">${grammarLevelProgressLabel(lv.id)}</div>
-        <span class="level-complete-btn">${t("examCompletion")}</span>
       </div>
     `;
     tile.addEventListener("click", () => openGrammarLevel(lv.id));
@@ -4189,13 +4324,18 @@ function openGrammarLevel(id) {
   if (grid) grid.style.display = "";
   grid.innerHTML = `
   <div class="grammar-view">
-    ${grammarProgressHtml(lv.id)}
+    <div class="grammar-head">
+      <h2>${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)}</h2>
+      <div class="grammar-head-sub">${escapeHtml(t("grammarChapters"))} · ${escapeHtml(t("grammarChaptersCount", { n: num(lv.chapters.length) }))}</div>
+      ${grammarProgressHtml(lv.id)}
+    </div>
     <div class="grammar-chapters">
-      ${lv.chapters.map(ch => `
-      <button class="grammar-chapter" type="button" data-ch="${ch.id}">
-        <span class="grammar-chapter-num">${escapeHtml(ch.id.replace("g", ""))}</span>
+      ${lv.chapters.map((ch, idx) => `
+      <button class="grammar-chapter side-subrow" type="button" data-ch="${ch.id}" title="${escapeHtml(en ? ch.title_en : ch.title_fa)}">
+        <span class="grammar-chapter-num side-badge">${num(idx + 1)}</span>
         <span class="grammar-chapter-title">${escapeHtml(en ? ch.title_en : ch.title_fa)}</span>
-        ${grammarChapterDone(ch.id) ? `<span class="grammar-chapter-done">✓</span>` : ""}
+        <span class="grammar-chapter-meta">${escapeHtml(t("grammarChapterOf", { a: num(idx + 1), b: num(lv.chapters.length) }))}</span>
+        ${grammarChapterDone(ch.id) ? `<span class="grammar-chapter-done" aria-hidden="true">✓</span>` : ""}
       </button>`).join("")}
     </div>
     <button class="quiz-btn" type="button" id="grammarReviewBtn">${t("grammarReviewBtn")}</button>
@@ -4208,6 +4348,7 @@ function openGrammarLevel(id) {
     const qs = grammarReviewQuestions(lv.id);
     startQuiz({ id: "grammar-review-" + lv.id, title: t("quizGrammar") + " — " + lv.code, questions: qs });
   });
+  syncNavCurrent("grammar:" + lv.id);
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -4292,14 +4433,17 @@ function grammarTableRow(txt) {
   return parts.length === 4 && parts.every(function (p) { var t = p.trim(); return t.length > 0 && t.length <= 60; });
 }
 function grammarTableHtml(rows) {
-  var html = rows.map(function (r, ri) {
+  var rowHtml = rows.map(function (r, ri) {
     var cells = r.split(" — ").map(function (p) {
-      var inner = grammarInlineHtml(p.trim());
-      return ri === 0 ? "<th>" + inner + "</th>" : "<td>" + inner + "</td>";
+      var cell = p.trim();
+      var inner = grammarInlineHtml(cell);
+      var cellDir = isFaText(cell) ? "rtl" : "ltr";
+      return ri === 0 ? '<th dir="' + cellDir + '">' + inner + "</th>" : '<td dir="' + cellDir + '">' + inner + "</td>";
     }).join("");
-    return ri === 0 ? "<thead><tr>" + cells + "</tr></thead>" : "<tr>" + cells + "</tr>";
-  }).join("");
-  return '<div class="grammar-table-wrap"><table class="grammar-table">' + html + "</table></div>";
+    return "<tr>" + cells + "</tr>";
+  });
+  var html = "<thead>" + rowHtml[0] + "</thead><tbody>" + rowHtml.slice(1).join("") + "</tbody>";
+  return '<div class="grammar-table-wrap grammar-forms" dir="ltr"><table class="grammar-table">' + html + "</table></div>";
 }
 function grammarSplitItems(rest, mode) {
   var parts = [];
@@ -4373,11 +4517,28 @@ function grammarCommaLatOk(pairs) {
   }
   return true;
 }
+function grammarIsGermanForms(txt) {
+  if (isFaText(txt) || !/[A-Za-zÄÖÜäöüß]/.test(txt)) return false;
+  if (settings.lang !== "en") return true;
+  var words = txt.toLowerCase().replace(/[^a-zäöüß ]/g, " ").split(/\s+/).filter(Boolean);
+  var germanWords = ["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines", "kein", "keine", "keinen", "keinem", "keiner", "ich", "du", "er", "sie", "es", "wir", "ihr", "und", "ist", "sind", "nicht", "mit", "von", "zu", "im", "am", "als", "auch", "wird", "werden", "haben", "sein", "auf", "für", "nach", "bei", "aus", "um", "vor", "ohne", "gegen", "durch"];
+  var englishWords = ["the", "and", "is", "are", "you", "your", "with", "for", "this", "that", "when", "use", "used", "means", "form", "forms", "example", "note", "rule", "article", "noun", "verb", "plural", "singular", "case", "ending", "endings", "word", "words", "sentence", "before", "after", "only", "always", "never", "often", "also", "in", "on", "of", "to", "a", "an"];
+  var deScore = /[äöüß]/.test(txt) ? 2 : 0;
+  var enScore = 0;
+  words.forEach(function (w) {
+    if (germanWords.indexOf(w) !== -1) deScore++;
+    if (englishWords.indexOf(w) !== -1) enScore++;
+  });
+  return deScore > enScore;
+}
 function grammarItemsOut(parts) {
   var pairs = grammarItemsNorm(parts);
   var out = "";
   for (var j = 0; j < pairs.length; j++) {
-    out += '<span class="grammar-item">' + grammarInlineHtml(pairs[j][0]) + escapeHtml(pairs[j][1] || "") + "</span>";
+    var forms = grammarIsGermanForms(pairs[j][0]);
+    var cls = forms ? "grammar-item grammar-forms" : "grammar-item grammar-explain";
+    var dir = forms ? "ltr" : (isFaText(pairs[j][0]) ? "rtl" : "ltr");
+    out += '<span class="' + cls + '" dir="' + dir + '">' + grammarInlineHtml(pairs[j][0]) + escapeHtml(pairs[j][1] || "") + "</span>";
   }
   return out;
 }
@@ -4427,6 +4588,8 @@ function grammarParaHtml(txt) {
     if (kind) cls += " " + kind;
     labelHtml = '<strong class="grammar-label">' + grammarInlineHtml(m[1] + ":") + "</strong> ";
     rest = m[2];
+  } else if (grammarIsGermanForms(txt)) {
+    cls += " grammar-forms";
   }
   return '<p class="' + cls + '" dir="' + dir + '">' + labelHtml + grammarItemsHtml(rest) + "</p>";
 }
@@ -4443,7 +4606,7 @@ function grammarBodyHtml(body) {
       if (rows.length >= 3) { out.push(grammarTableHtml(rows)); i = j; continue; }
     }
     if (/:\s*$/.test(txt) && i + 1 < lines.length && grammarTableRow(lines[i + 1].trim())) {
-      out.push('<h3 class="grammar-h">' + grammarInlineHtml(txt) + "</h3>");
+      out.push('<h3 class="grammar-h grammar-explain" dir="' + (isFaText(txt) ? "rtl" : "ltr") + '">' + grammarInlineHtml(txt) + "</h3>");
       i++;
       continue;
     }
@@ -4482,15 +4645,20 @@ function openGrammarChapter(lvId, chId) {
   const grid = $("grid");
   if (grid) grid.style.display = "";
   const body = en ? ch.body_en : ch.body_fa;
+  const chapterIndex = lv.chapters.findIndex(c => c.id === ch.id);
   const examples = ch.examples.map(ex => `
     <div class="grammar-example">
-      <div class="grammar-example-de" dir="ltr">${escapeHtml(ex.d)}</div>
-      <div class="grammar-example-fa">${grammarInlineHtml(ex.f)}</div>
-      <div class="grammar-example-en" dir="ltr">${escapeHtml(ex.e)}</div>
-      <div class="grammar-example-audio">${audioButton(ex.d, undefined, "")}</div>
+      <div class="grammar-example-de grammar-forms" dir="ltr">${escapeHtml(ex.d)}</div>
+      <div class="grammar-example-fa grammar-explain" dir="rtl">${grammarInlineHtml(ex.f)}</div>
+      <div class="grammar-example-en grammar-explain" dir="ltr">${escapeHtml(ex.e)}</div>
+      ${audioFileFor(ex.d) ? `<div class="grammar-example-audio">${audioButton(ex.d, undefined, "")}</div>` : ""}
     </div>`).join("");
   grid.innerHTML = `
   <div class="grammar-view">
+    <div class="grammar-head">
+      <div class="grammar-head-sub">${escapeHtml(lv.code)} — ${escapeHtml(en ? lv.title_en : lv.title_fa)} · ${escapeHtml(t("grammarChapterOf", { a: num(chapterIndex + 1), b: num(lv.chapters.length) }))}</div>
+      <h2>${escapeHtml(en ? ch.title_en : ch.title_fa)}</h2>
+    </div>
     <div class="grammar-body">${grammarBodyHtml(body)}</div>
     <div class="grammar-examples-title">${t("grammarExamples")}</div>
     <div class="grammar-examples">${examples}</div>
@@ -4509,6 +4677,7 @@ function openGrammarChapter(lvId, chId) {
   if (pb) pb.addEventListener("click", () => { if (window.PROD) PROD_openCloze(ch.id); });
   const bk = $("grammarBackBtn");
   if (bk) bk.addEventListener("click", () => { if (chapterFromToday) returnToToday(); else openGrammarLevel(lv.id); });
+  syncNavCurrent("grammar:" + lv.id);
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -4621,24 +4790,33 @@ function saveMenuState(state) {
   try { localStorage.setItem(MENU_STATE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 function setSectionOpen(name, open) {
-  const sec = document.querySelector(`.side-section[data-section="${name}"]`);
-  if (!sec) return;
-  const head = sec.querySelector(".side-section-head");
-  const body = sec.querySelector(".side-section-body");
-  if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
-  if (body) body.hidden = !open;
   const st = loadMenuState();
-  st[name] = open;
+  document.querySelectorAll(".side-section").forEach(sec => {
+    const secName = sec.dataset.section;
+    const shouldOpen = open && secName === name;
+    const head = sec.querySelector(".side-section-head");
+    const body = sec.querySelector(".side-section-body");
+    if (head) head.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+    if (body) body.hidden = !shouldOpen;
+    if (secName) st[secName] = shouldOpen;
+  });
   saveMenuState(st);
 }
 function initSidebarSections() {
   const st = loadMenuState();
+  let defaultSection = "today";
+  const saved = loadLastView();
+  if (saved.indexOf("words:") === 0 || saved === "categories") defaultSection = "levels";
+  else if (saved.indexOf("grammar:") === 0) defaultSection = "grammar";
+  else if (saved.indexOf("cases") === 0) defaultSection = "cases";
+  else if (saved === "review" || saved === "reviewcenter") defaultSection = "today";
+  else if (saved === "conv" || saved === "writing" || saved === "flash" || saved === "dict") defaultSection = "practice";
+  else if (saved === "dailylife" || saved === "sentences") defaultSection = "dailylife";
+  else if (st.levels && !saved) defaultSection = "levels";
   document.querySelectorAll(".side-section").forEach(sec => {
     const name = sec.dataset.section;
     const head = sec.querySelector(".side-section-head");
     if (!head) return;
-    const open = st[name] !== false;
-    setSectionOpen(name, open);
     if (head.dataset.bound) return;
     head.dataset.bound = "1";
     head.addEventListener("click", () => {
@@ -4646,6 +4824,7 @@ function initSidebarSections() {
       setSectionOpen(name, now);
     });
   });
+  setSectionOpen(defaultSection, true);
 }
 
 function updateReviewCount() {
@@ -4663,6 +4842,7 @@ function updateReviewCount() {
       ? t("noDueToday")
       : t("dueToday", { n: num(n) });
   }
+  updateReviewBadge();
   refreshLevelTiles();
 }
 
@@ -6076,6 +6256,8 @@ function EXAM_fmtTime(s) {
   return (m < 10 ? "0" + m : "" + m) + ":" + (r < 10 ? "0" + r : "" + r);
 }
 function EXAM_resetModes() {
+  homeMode = false;
+  reviewCenterMode = false;
   try { if (typeof todayMode !== "undefined") todayMode = false; } catch (e) {}
   try { if (typeof convMode !== "undefined") convMode = false; } catch (e) {}
   try { if (typeof reviewMode !== "undefined") reviewMode = false; } catch (e) {}
@@ -6304,6 +6486,10 @@ function EXAM_answerReceptive(chosenIdx) {
   const items = exam.modules[mod].items;
   const q = items[EXAM_run.qIdx];
   const correct = chosenIdx === q.correctIndex;
+  if (!correct) {
+    const enOpts = (typeof settings !== "undefined" && settings && settings.lang === "en" && q.optionsEn) ? q.optionsEn : q.options;
+    recordMistake({ source: "exam", skill: mod === "horen" ? "listening" : "reading", key: q.textId || q.listenId || q.audioText || q.prompt || q.promptDe || "", prompt: q.prompt || q.promptDe || q.sub || "", chosen: enOpts[chosenIdx], correct: enOpts[q.correctIndex], explanationFa: q.explain_fa || q.explain || "", explanationEn: q.explain_en || q.explain || "", audioKey: q.audioText || "" });
+  }
   EXAM_run.modAnswers.push({ idx: EXAM_run.qIdx, chosen: chosenIdx, correct: correct, audioText: q.audioText || null, played: !!q._examPlayed });
   if (typeof playFeedback === "function") playFeedback(correct ? "correct" : "wrong");
   if (typeof recordActivity === "function") recordActivity();
@@ -6382,6 +6568,10 @@ function EXAM_renderSpeakItem() {
         if (b.disabled) return;
         optsBox.querySelectorAll(".quiz-btn").forEach(x => { x.disabled = true; });
         const correct = !!opt.correct;
+        if (!correct) {
+          const right = item.step.options.find(o => o.correct);
+          recordMistake({ source: "exam", skill: "speaking", key: item.convId + ":" + idx, prompt: item.convTitle || "", chosen: opt.d, correct: right ? right.d : "", explanationFa: item.step.explain_fa || (right ? right.f : ""), explanationEn: item.step.explain_en || (right ? right.e : ""), audioKey: right ? right.d : "" });
+        }
         if (typeof playFeedback === "function") playFeedback(correct ? "correct" : "wrong");
         EXAM_run.modScores.push(correct ? 100 : 0);
         EXAM_run.modAnswers.push({ idx: idx, score: correct ? 100 : 0 });
@@ -6923,6 +7113,7 @@ function EXAM_runReadingQuestions(tx, wrap) {
       const b = EXAM_mkBtn(opt, "quiz-btn", () => {
         const ok = oi === q.a;
         if (ok) correct++;
+        else recordMistake({ source: "exam", skill: "reading", key: tx.id + ":" + qIdx, prompt: q.q, chosen: opt, correct: opts[q.a], explanationFa: q.explain_fa || "", explanationEn: q.explain_en || "", audioKey: "" });
         if (typeof playFeedback === "function") playFeedback(ok ? "correct" : "wrong");
         const exText = EXAM_explainFor(q);
         box.innerHTML = "<div class=\"today-section-title\">" + EXAM_esc(ok ? EXAM_t("STR_EXAM_correct") : EXAM_t("STR_EXAM_wrong")) + "</div>" +
@@ -7073,6 +7264,7 @@ function EXAM_openListenItem(id) {
       const b = EXAM_mkBtn(opt, "quiz-btn", () => {
         const ok = oi === q.a;
         if (ok) correct++;
+        else recordMistake({ source: "exam", skill: "listening", key: li.id + ":" + qIdx, prompt: q.q, chosen: opt, correct: opts[q.a], explanationFa: q.explain_fa || "", explanationEn: q.explain_en || "", audioKey: li.script || "" });
         if (typeof playFeedback === "function") playFeedback(ok ? "correct" : "wrong");
         const exText = EXAM_explainFor(q);
         box.innerHTML = "<div class=\"today-section-title\">" + EXAM_esc(ok ? EXAM_t("STR_EXAM_correct") : EXAM_t("STR_EXAM_wrong")) + "</div>" +
@@ -7167,6 +7359,7 @@ function EXAM_runSprachRound(allItems) {
       const b = EXAM_mkBtn(opt, "quiz-btn", () => {
         const ok = oi === it.correctIndex;
         if (ok) correct++;
+        else recordMistake({ source: "exam", skill: "grammar", key: it.id || it.sentence, prompt: it.sentence, chosen: opt, correct: it.options[it.correctIndex], explanationFa: it.explain_fa || it.meaning || "", explanationEn: it.explain_en || "", audioKey: it.full || "" });
         if (typeof playFeedback === "function") playFeedback(ok ? "correct" : "wrong");
         const exText = EXAM_explainFor(it);
         box.innerHTML = "<div class=\"today-section-title\">" + EXAM_esc(ok ? EXAM_t("STR_EXAM_correct") : EXAM_t("STR_EXAM_wrong")) + "</div>" +
@@ -7223,6 +7416,7 @@ function openToday() {
   const tools = $("levelTools");
   if (tools) tools.style.display = "none";
   renderToday();
+  syncNavCurrent("today");
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -7419,6 +7613,7 @@ function renderPlant() {
         } else {
           btn.disabled = true;
           btn.classList.add("wrong");
+          recordMistake({ source: "plant", skill: "words", key: w.d, prompt: plant.step === 1 ? wordDisplay(w) : w.f, chosen: btn.textContent.trim(), correct: plant.step === 1 ? w.f : wordDisplay(w), explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "«" + wordDisplay(w) + "» means «" + w.e + "».", audioKey: w.d });
           if (fb) fb.textContent = t("fbWrong");
         }
       });
@@ -7440,6 +7635,7 @@ function plantCheckType() {
   if (ok) {
     plantWordDone(w);
   } else {
+    recordMistake({ source: "plant", skill: "writing", key: w.d, prompt: w.f, chosen: input.value, correct: wordDisplay(w), explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "«" + wordDisplay(w) + "» means «" + w.e + "».", audioKey: w.d });
     if (fb) fb.textContent = t("fbWrong") + " — " + wordDisplay(w);
     input.select();
   }
@@ -7499,6 +7695,7 @@ function openDifficult() {
   const tools = $("levelTools");
   if (tools) tools.style.display = "none";
   renderDifficult();
+  syncNavCurrent("difficult");
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -7538,6 +7735,8 @@ let speed = null;
 function resetViewState() {
   if (typeof casesMode !== "undefined") casesMode = false;
   if (typeof syncCasesMenuActive === "function") syncCasesMenuActive();
+  homeMode = false;
+  reviewCenterMode = false;
   todayMode = false;
   convMode = false;
   reviewMode = false;
@@ -7645,6 +7844,10 @@ function speedAnswer(btn) {
   if (!speed) return;
   if (speed.qTimer) { clearTimeout(speed.qTimer); speed.qTimer = null; }
   const correct = btn && btn.dataset.correct === "1";
+  if (!correct) {
+    const w = speed.words[speed.idx];
+    if (w) recordMistake({ source: "speed", skill: "words", key: w.d, prompt: wordDisplay(w), chosen: btn ? btn.textContent.trim() : "", correct: w.f, explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "«" + wordDisplay(w) + "» means «" + w.e + "».", audioKey: w.d });
+  }
   if (correct) {
     const secs = (Date.now() - speed.qStart) / 1000;
     speed.score++;
@@ -7713,6 +7916,7 @@ function showReview() {
   }
   buildChips();
   applyFilters();
+  syncNavCurrent("reviewcenter");
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -7750,6 +7954,7 @@ function switchLevel(n) {
   });
   buildChips();
   applyFilters();
+  syncNavCurrent("words:" + n);
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -8442,17 +8647,17 @@ function renderCard(w) {
     <div class="inflect">
       <button class="inflect-toggle" type="button" aria-expanded="false">\u25b8 ${escapeHtml(t("inflectToggle"))} \u2014 ${escapeHtml(inflectTitle(inflect))}</button>
       <div class="inflect-body" hidden>
-        ${inflectNote(inflect) ? `<div class="inflect-note">${escapeHtml(inflectNote(inflect))}</div>` : ""}
-        ${inflectRows.length ? `<table class="inflect-table"><tbody>${inflectRows.map(r => `<tr><td>${escapeHtml(r[0])}</td><td dir="ltr">${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join("")}</tbody></table>` : ""}
-        ${(inflect.examples || []).slice(0, 2).map(ex2 => `<div class="example"><div class="example-de" dir="ltr">${escapeHtml(ex2.d)}</div><div class="example-fa">${escapeHtml(ex2.f)}</div><div class="example-en" dir="ltr">${escapeHtml(ex2.e)}</div></div>`).join("")}
+        ${inflectNote(inflect) ? `<div class="inflect-note grammar-explain" dir="${isFaText(inflectNote(inflect)) ? "rtl" : "ltr"}">${grammarInlineHtml(inflectNote(inflect))}</div>` : ""}
+        ${inflectRows.length ? `<div class="grammar-forms grammar-table-wrap" dir="ltr"><table class="inflect-table grammar-table"><tbody>${inflectRows.map(r => `<tr><td dir="ltr">${escapeHtml(r[0])}</td><td dir="ltr">${escapeHtml(r[1])}</td><td dir="${isFaText(r[2]) ? "rtl" : "ltr"}">${escapeHtml(r[2])}</td></tr>`).join("")}</tbody></table></div>` : ""}
+        ${(inflect.examples || []).slice(0, 2).map(ex2 => `<div class="example grammar-example"><div class="example-de grammar-forms" dir="ltr">${escapeHtml(ex2.d)}</div><div class="example-fa grammar-explain" dir="rtl">${escapeHtml(ex2.f)}</div><div class="example-en grammar-explain" dir="ltr">${escapeHtml(ex2.e)}</div>${audioFileFor(ex2.d) ? `<div class="example-audio">${audioButton(ex2.d)}</div>` : ""}</div>`).join("")}
     </div>` : ""}
     ${typeof nounCaseBlockHtml === "function" ? nounCaseBlockHtml(w) : ""}
     ${(note || fam.length) ? `<div class="divider"></div>
     <div class="wordnote">
       <button class="wordnote-toggle" type="button" aria-expanded="false">\u25b8 ${note ? escapeHtml(t("wordNoteTitle")) + " \u2014 " + escapeHtml(wordNoteKindLabel(note.k)) : escapeHtml(t("wordFamilyTitle"))}</button>
       <div class="wordnote-body" hidden>
-        ${note ? `<p class="wordnote-fa">${escapeHtml(note.fa)}</p>
-        <p class="wordnote-en" dir="ltr">${escapeHtml(note.en)}</p>` : ""}
+        ${note ? `<p class="wordnote-fa grammar-explain" dir="rtl">${grammarInlineHtml(note.fa)}</p>
+        <p class="wordnote-en grammar-explain" dir="ltr">${escapeHtml(note.en)}</p>` : ""}
         ${wordFamilyHtml(w)}
       </div>
     </div>` : ""}
@@ -8511,7 +8716,7 @@ function renderMore() {
   return pageShown < pageList.length;
 }
 function applyFilters() {
-  if (grammarMode || storyMode || todayMode || levelCatsMode || (typeof casesMode !== "undefined" && casesMode)) return;
+  if (homeMode || reviewCenterMode || grammarMode || storyMode || todayMode || levelCatsMode || (typeof casesMode !== "undefined" && casesMode)) return;
   query = ($("searchInput").value || "").trim();
   pageList = filterWords();
   pageShown = 0;
@@ -8805,7 +9010,9 @@ function closeQuiz() {
   if (toolbar) toolbar.style.display = "";
   if (content) content.classList.remove("quiz-open");
   if (hadQuiz) {
-    if (todayMode || quizFromToday) renderToday();
+    if (homeMode) renderHome();
+    else if (reviewCenterMode) renderReviewCenter();
+    else if (todayMode || quizFromToday) renderToday();
     else applyFilters();
   }
 }
@@ -8901,6 +9108,30 @@ function answerQuiz(chosenIdx) {
     if (typeof awardAction === "function") awardAction("quizCorrect");
   } else {
     quiz.hadWrong = true;
+    const qid = String(quiz.id || "");
+    const source = q.kind === "grammar" || qid.indexOf("grammar") === 0 ? "grammar"
+      : q.kind === "story" || qid.indexOf("story") === 0 ? "story"
+      : q.kind === "daily" || qid.indexOf("daily") === 0 ? "daily"
+      : qid === "today-exam" ? "today"
+      : qid === "review-due" ? "due"
+      : qid.indexOf("review") === 0 ? "review"
+      : qid === "cat" || qid.indexOf("cat") === 0 ? "category"
+      : qid === "all" ? "comprehensive"
+      : qid.indexOf("level-") === 0 ? "level" : "quiz";
+    const skill = q.kind === "grammar" ? "grammar"
+      : q.kind === "story" ? "reading"
+      : q.kind === "listen" ? "listening" : "words";
+    recordMistake({
+      source: source,
+      skill: skill,
+      key: q.word && q.word.d ? q.word.d : q.prompt,
+      prompt: q.prompt,
+      chosen: q.options[chosenIdx],
+      correct: q.options[q.correctIndex],
+      explanationFa: q.explain_fa || (q.word && q.word.f ? "پاسخ صحیح: «" + q.options[q.correctIndex] + "» — «" + wordDisplay(q.word) + "» به معنای «" + q.word.f + "» است." : q.explain || ""),
+      explanationEn: q.explain_en || (q.word && q.word.e ? "Correct answer: «" + q.options[q.correctIndex] + "» — «" + wordDisplay(q.word) + "» means «" + q.word.e + "»." : q.explain || ""),
+      audioKey: q.word && q.word.d ? q.word.d : ""
+    });
   }
   quiz.answered += 1;
   const section = $("quizSection");
@@ -9083,7 +9314,7 @@ function applySettings() {
   const metaTheme = document.querySelector("meta[name=\"theme-color\"]");
   if (metaTheme) metaTheme.setAttribute("content", amoled ? "#000000" : (dark ? "#101318" : "#f7f4ee"));
   const tb = $("themeBtn");
-  if (tb) tb.innerHTML = svgIcon(amoled ? "sun" : (dark ? "sparkles" : "moon"));
+  if (tb) tb.innerHTML = svgIcon(amoled ? "sun" : (dark ? "sparkles" : "moon")) + "<span class=\"topbar-btn-label\">" + escapeHtml(t("theme")) + "</span>";
   document.documentElement.style.setProperty("--fa-scale", settings.faSize);
   document.documentElement.style.setProperty("--de-scale", settings.deSize);
   document.body.classList.toggle("hide-ipa", !settings.showIpa);
@@ -9356,6 +9587,7 @@ const TOUR_STEPS_OLD = [
 const TOUR2_NEW = (typeof TOUR2_legacySteps === "function") ? TOUR2_legacySteps() : null;
 const TOUR_STEPS = TOUR2_NEW ? [
   TOUR_STEPS_OLD[0],
+  TOUR2_NEW[17], TOUR2_NEW[18],
   TOUR2_NEW[0], TOUR2_NEW[1],
   TOUR_STEPS_OLD[1], TOUR2_NEW[2], TOUR2_NEW[3],
   TOUR_STEPS_OLD[2],
@@ -9495,8 +9727,17 @@ function applyLanguage() {
     if (qb) qb.textContent = t("levelQuizBtn");
   }
   const tools = $("levelTools");
+  syncTopbarLabels();
   if (quiz) {
     if (tools) tools.style.display = "none";
+  } else if (homeMode) {
+    if (tools) tools.style.display = "none";
+    renderHome();
+    syncNavCurrent("home");
+  } else if (reviewCenterMode) {
+    if (tools) tools.style.display = "none";
+    renderReviewCenter();
+    syncNavCurrent("reviewcenter");
   } else if (typeof casesMode !== "undefined" && casesMode && typeof renderCasesView === "function") {
     if (tools) tools.style.display = "none";
     renderCasesView();
@@ -9537,7 +9778,7 @@ function chooseLanguage(lang) {
   if (ov) ov.hidden = true;
   applyLanguage();
   if (!tourDone()) startTour();
-  else if (settings.showWelcome) showWelcome();
+  else openHome();
 }
 function welcomeGo(target) {
   if (target === "about") {
@@ -9567,10 +9808,14 @@ function welcomeGo(target) {
     openCategoryPicker();
   } else if (target === "sentences") {
     openSentencePicker();
-  } else if (target === "review") {
-    openReviewPicker();
+  } else if (target === "review" || target === "reviewcenter") {
+    openReviewCenter();
+  } else if (target === "home") {
+    openHome();
   } else if (target === "settings") {
     openSettings();
+  } else if (target === "matching") {
+    if (window.DeVocMatching) window.DeVocMatching.open({ onBack: openReviewCenter });
   } else if (target === "flash") {
     openFlashcards();
   } else if (target === "dict") {
@@ -9634,8 +9879,10 @@ function lastViewName(target) {
     return lv.code + " — " + (settings.lang === "en" ? lv.title_en : lv.title_fa);
   }
   if (base === "today") return t("today");
+  if (base === "home") return t("homeTitle");
   if (base === "quizzes") return t("quizzes");
-  if (base === "review") return t("review");
+  if (base === "review" || base === "reviewcenter") return t("reviewCenter");
+  if (base === "matching") return t("matchingTitle");
   if (base === "categories") return t("categories");
   if (base === "flash") return t("goFlash");
   if (base === "dict") return t("goDict");
@@ -10058,6 +10305,7 @@ function flashAnswer(grade) {
     fsrsGradeWord(w.d, g, 1);
     if (typeof questCount === "function") questCount("flash");
   } else {
+    recordMistake({ source: "flash", skill: "words", key: w.d, prompt: wordDisplay(w), chosen: t("again"), correct: w.f, explanationFa: "«" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "«" + wordDisplay(w) + "» means «" + w.e + "».", audioKey: w.d });
     fsrsGradeWord(w.d, 1, 1);
   }
   recordActivity();
@@ -10171,6 +10419,8 @@ function checkDictation() {
     const ach = loadAchievements();
     ach.dictCorrect = (ach.dictCorrect || 0) + 1;
     saveAchievements(ach);
+  } else {
+    recordMistake({ source: "dictation", skill: "listening", key: w.d, prompt: t("dictPrompt") + " — " + w.f, chosen: rawTyped, correct: wordDisplay(w), explanationFa: "کلمه درست «" + wordDisplay(w) + "» به معنای «" + w.f + "» است.", explanationEn: "The correct word is «" + wordDisplay(w) + "», meaning «" + w.e + "».", audioKey: w.d });
   }
   const fb = $("dictFeedback");
   fb.hidden = false;
@@ -11649,6 +11899,7 @@ function buildBackup() {
     convDone: loadConvDone(),
     writing: loadWriting(),
     placement: loadPlacement(),
+    mistakes: (window.DeVocMistakes && typeof window.DeVocMistakes.exportData === "function" ? window.DeVocMistakes.exportData() : null),
     prod: (typeof PROD_loadStats === "function" ? PROD_loadStats() : null),
     achievements: {
       quizzes: ach.quizzes || 0,
@@ -11731,6 +11982,7 @@ function restoreBackup(data) {
       if (o.convDone && typeof o.convDone === "object") saveConvDone(o.convDone);
       if (o.writing && typeof o.writing === "object") saveWriting(o.writing);
       if (o.placement && typeof o.placement === "object") savePlacement(o.placement);
+      if (o.mistakes && window.DeVocMistakes && typeof window.DeVocMistakes.importData === "function") window.DeVocMistakes.importData(o.mistakes);
       if (o.prod && typeof o.prod === "object" && typeof PROD_saveStats === "function") PROD_saveStats(o.prod);
       if (o.achievements) saveAchievements(Object.assign({}, loadAchievements(), o.achievements));
       if (o.settings) {
@@ -12062,10 +12314,19 @@ function bindEvents() {
   const wcb = $("welcomeCloseBtn");
   const wab = $("welcomeAboutBackBtn");
   const rpb = $("reviewPickerBtn");
-  if (rpb) rpb.addEventListener("click", openReviewPicker);
+  if (rpb) rpb.addEventListener("click", () => openReviewCenter());
+  const hob = $("homeOpenBtn");
+  if (hob) hob.addEventListener("click", openHome);
+  const rcb = $("reviewCenterBtn");
+  if (rcb) rcb.addEventListener("click", () => openReviewCenter());
+  document.querySelectorAll("[data-bottom-go]").forEach(btn => {
+    btn.addEventListener("click", () => welcomeGo(btn.dataset.bottomGo));
+  });
   const hmb = $("homeBtn");
   const cb = $("calBtn");
   const fob = $("flashOpenBtn");
+  const mob = $("matchingOpenBtn");
+  if (mob) mob.addEventListener("click", () => { if (window.DeVocMatching) window.DeVocMatching.open({ onBack: openReviewCenter }); });
   const dob = $("dictOpenBtn");
   const stb = $("statsOpenBtn");
   const hpb = $("helpOpenBtn");
@@ -12082,7 +12343,7 @@ function bindEvents() {
   });
   if (tb) tb.addEventListener("click", toggleTheme);
   if (bd) bd.addEventListener("click", toggleSidebar);
-  if (hmb) hmb.addEventListener("click", showWelcome);
+  if (hmb) hmb.addEventListener("click", openHome);
   if (cb) cb.addEventListener("click", openCalendar);
   if (fob) fob.addEventListener("click", openFlashcards);
   const qsb = $("quizSideBtn");
@@ -12092,7 +12353,12 @@ function bindEvents() {
   const cvb = $("convSideBtn");
   if (cvb) cvb.addEventListener("click", openConvPicker);
   document.querySelectorAll("[data-cases-open]").forEach(b => {
-    b.addEventListener("click", () => { if (typeof openCases === "function") openCases(b.dataset.casesOpen); });
+    b.addEventListener("click", () => {
+      homeMode = false;
+      reviewCenterMode = false;
+      if (typeof openCases === "function") openCases(b.dataset.casesOpen);
+      syncNavCurrent("cases:" + b.dataset.casesOpen);
+    });
   });
   const tdb = $("todayOpenBtn");
   if (tdb) tdb.addEventListener("click", openToday);
@@ -12102,6 +12368,8 @@ function bindEvents() {
   if (spd) spd.addEventListener("click", openSpeedReview);
   const wrb = $("writeOpenBtn");
   if (wrb) wrb.addEventListener("click", openWriting);
+  const stob = $("storiesOpenBtn");
+  if (stob) stob.addEventListener("click", () => { openStoryPicker(); syncNavCurrent("stories"); });
   if (dob) dob.addEventListener("click", openDictation);
   if (stb) stb.addEventListener("click", openStats);
   if (hpb) hpb.addEventListener("click", openHelp);
@@ -12269,7 +12537,500 @@ function init() {
     return;
   }
   applyLanguage();
-  if (settings.showWelcome) showWelcome();
+  openHome(true);
+}
+
+let homeMode = false;
+let reviewCenterMode = false;
+let reviewFilter = "all";
+let reviewCenterItems = [];
+function mistakesApi() {
+  return (typeof window !== "undefined" && window.DeVocMistakes && typeof window.DeVocMistakes.list === "function") ? window.DeVocMistakes : null;
+}
+function mistakesList() {
+  const api = mistakesApi();
+  if (!api) return [];
+  try {
+    const out = api.list();
+    return Array.isArray(out) ? out.filter(x => x && typeof x === "object") : [];
+  } catch (e) { return []; }
+}
+function mistakesCounts() {
+  const api = mistakesApi();
+  const list = mistakesList();
+  let total = list.length;
+  if (api && typeof api.counts === "function") {
+    try {
+      const c = api.counts();
+      if (typeof c === "number") total = c;
+      else if (c && typeof c.active === "number") total = c.active;
+      else if (c && typeof c.due === "number") total = c.due;
+      else if (c && typeof c.total === "number") total = c.total;
+      else if (c && typeof c.count === "number") total = c.count;
+    } catch (e) {}
+  }
+  const bySource = {};
+  const bySkill = {};
+  list.forEach(m => {
+    const s = String(m.source || "quiz");
+    const k = String(m.skill || "words");
+    bySource[s] = (bySource[s] || 0) + 1;
+    bySkill[k] = (bySkill[k] || 0) + 1;
+  });
+  return { total: total, bySource: bySource, bySkill: bySkill, list: list };
+}
+function mistakeHash(s) {
+  let h = 7;
+  const str = String(s || "");
+  for (let i = 0; i < str.length; i++) h = ((h * 31) + str.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+function recordMistake(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  const source = String(entry.source || "quiz");
+  const skill = String(entry.skill || "words");
+  const key = String(entry.key || entry.audioKey || entry.correct || entry.prompt || "");
+  const prompt = String(entry.prompt || "");
+  const correct = String(entry.correct || "");
+  if (!prompt && !correct && !key) return null;
+  const normalized = {
+    id: String(entry.id || (source + ":" + mistakeHash(source + "|" + skill + "|" + key + "|" + prompt + "|" + correct))),
+    source: source,
+    key: key,
+    prompt: prompt,
+    chosen: String(entry.chosen == null ? "" : entry.chosen),
+    correct: correct,
+    explanationFa: String(entry.explanationFa || entry.explanation_fa || ""),
+    explanationEn: String(entry.explanationEn || entry.explanation_en || ""),
+    audioKey: String(entry.audioKey || (key && typeof audioFileFor === "function" && audioFileFor(key) ? key : "")),
+    skill: skill
+  };
+  const api = mistakesApi();
+  let saved = normalized;
+  if (api && typeof api.record === "function") {
+    try { saved = api.record(normalized) || normalized; } catch (e) {}
+  }
+  updateReviewBadge();
+  return saved;
+}
+window.DeVocRecordMistake = recordMistake;
+function updateReviewBadge() {
+  const n = srsDueWords().length + mistakesCounts().total;
+  ["reviewCenterBadge", "bottomReviewBadge"].forEach(id => {
+    const badge = $(id);
+    if (!badge) return;
+    badge.hidden = n === 0;
+    badge.textContent = n ? num(n) : "";
+  });
+}
+function syncNavCurrent(dest) {
+  const target = String(dest || "");
+  document.querySelectorAll("[data-nav]").forEach(el => {
+    const on = el.dataset.nav === target;
+    el.classList.toggle("active", on);
+    if (on) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".level-tile[data-level]").forEach(el => {
+    const on = target === "words:" + el.dataset.level;
+    el.classList.toggle("active", on);
+    if (on) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-grammar-menu-progress]").forEach(el => {
+    const on = target === "grammar:" + el.dataset.grammarMenuProgress;
+    el.classList.toggle("active", on);
+    if (on) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  const sectionFor = { home: "today", today: "today", reviewcenter: "today", difficult: "review", quizzes: "today", categories: "levels", conv: "practice", settings: "today" };
+  let section = sectionFor[target] || "";
+  if (target.indexOf("words:") === 0) section = "levels";
+  if (target.indexOf("grammar:") === 0) section = "grammar";
+  if (target.indexOf("cases:") === 0) section = "cases";
+  if (section && typeof setSectionOpen === "function") setSectionOpen(section, true);
+  const bottomTarget = target.indexOf("words:") === 0 ? "words" : target;
+  document.querySelectorAll("[data-bottom-go]").forEach(el => {
+    const on = el.dataset.bottomGo === bottomTarget;
+    el.classList.toggle("active", on);
+    if (on) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  updateReviewBadge();
+}
+function decorateSidebar() {
+  document.querySelectorAll(".side-section").forEach(sec => sec.classList.add("side-group"));
+  document.querySelectorAll("#sidebar .side-btn, #sidebar .side-settings-btn, #sidebar .cat-menu-btn, #sidebar .quiz-menu-btn, #sidebar .level-tile, #sidebar .side-about-btn").forEach(el => {
+    el.classList.add("side-subrow");
+    const label = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (label) el.setAttribute("title", label);
+    const ic = el.querySelector(".icon");
+    if (ic) ic.classList.add("side-subicon");
+    el.querySelectorAll(".cat-count").forEach(c => c.classList.add("side-badge"));
+  });
+  document.querySelectorAll(".level-tile[data-level]").forEach(el => { el.dataset.nav = "words:" + el.dataset.level; });
+  document.querySelectorAll("[data-grammar-menu-progress]").forEach(el => { el.dataset.nav = "grammar:" + el.dataset.grammarMenuProgress; });
+  const examIcons = ["award", "target", "book", "file", "message", "chat", "zap"];
+  document.querySelectorAll("#examWrap .side-btn").forEach((el, idx) => {
+    el.classList.add("side-subrow");
+    if (!el.dataset.nav) el.dataset.nav = "exam:" + idx;
+    if (!el.querySelector(".icon")) {
+      const span = document.createElement("span");
+      span.innerHTML = icon(examIcons[idx] || "award", "nav-icon side-subicon");
+      el.prepend(span.firstChild);
+    }
+  });
+  document.querySelectorAll("#practiceWrap .side-btn, #dailyLifeWrap .cat-menu-btn, #reviewWrap .side-btn, #casesMenuWrap .side-btn").forEach(el => {
+    el.classList.add("side-subrow");
+    const ic = el.querySelector(".icon");
+    if (ic) ic.classList.add("side-subicon");
+  });
+  syncTopbarLabels();
+}
+function syncTopbarLabels() {
+  const pairs = [["homeBtn", t("homeTitle")], ["profileBtn", t("goProfile")], ["calBtn", t("navCalendar")], ["themeBtn", t("navTheme")], ["hamburgerBtn", t("navMenu")]];
+  pairs.forEach(pair => {
+    const el = $(pair[0]);
+    if (!el) return;
+    el.setAttribute("aria-label", pair[1]);
+    el.setAttribute("title", pair[1]);
+  });
+  const tb = $("themeBtn");
+  if (tb && !tb.querySelector(".topbar-btn-label")) {
+    const span = document.createElement("span");
+    span.className = "topbar-btn-label";
+    span.textContent = t("theme");
+    tb.appendChild(span);
+  }
+}
+function continueInfo() {
+  const saved = loadLastView();
+  if (saved && saved !== "home" && saved !== "reviewcenter" && lastViewName(saved)) {
+    return { target: saved, label: lastViewName(saved), resumed: true };
+  }
+  const lvl = todayLevel();
+  const levelObj = LEVELS.find(l => l.number === lvl) || LEVELS[0];
+  return { target: "today", label: levelTitle(levelObj), resumed: false };
+}
+function todaySequence() {
+  const due = srsDueWords().length;
+  const goal = settings.dailyGoal || 10;
+  const learnedToday = learnedTodayCount();
+  const lvl = todayLevel();
+  const nextWord = nextUnlearnedWord(lvl);
+  const plan = loadPlanDone();
+  const steps = [
+    { id: "review", icon: "review", title: t("homeStepReview"), sub: due ? t("dueToday", { n: num(due) }) : t("noDueToday"), done: due === 0 },
+    { id: "new", icon: "book", title: t("homeStepNew"), sub: t("todayGoalOf", { a: num(learnedToday), g: num(goal) }) + (nextWord ? " — " + wordDisplay(nextWord) : ""), done: learnedToday >= goal || !nextWord },
+    { id: "grammar", icon: "type", title: t("homeStepGrammar"), sub: t("todayTaughtToday", { a: num(dayTaughtCount("grammar")) }), done: dayTaughtCount("grammar") > 0 },
+    { id: "reading", icon: "chat", title: t("homeStepReading"), sub: t("todayTaughtToday", { a: num(dayTaughtCount("reading")) }), done: dayTaughtCount("reading") > 0 || !!plan.conv },
+    { id: "writing", icon: "file", title: t("homeStepWriting"), sub: t("todayTaughtToday", { a: num(dayTaughtCount("writing")) }), done: dayTaughtCount("writing") > 0 },
+    { id: "exam", icon: "quiz", title: t("homeStepExam"), sub: t("todayExamSub"), done: !!plan.quiz }
+  ];
+  let currentFound = false;
+  steps.forEach(step => {
+    if (step.done) step.state = "done";
+    else if (!currentFound) { step.state = "current"; currentFound = true; }
+    else step.state = "upcoming";
+  });
+  return steps;
+}
+function openTodayStep(id) {
+  if (id === "review") {
+    if (srsDueWords().length > 0) startDueQuiz();
+    else openReviewCenter();
+    return;
+  }
+  if (id === "new") {
+    if (plantWordsForLevel(todayLevel()).length) openPlanting(todayLevel());
+    else switchLevel(todayLevel());
+    return;
+  }
+  if (id === "grammar") { openTodaySkill("grammar"); return; }
+  if (id === "reading") { openTodaySkill("reading"); return; }
+  if (id === "writing") { openTodaySkill("writing"); return; }
+  if (id === "exam") {
+    if (buildDayExamQuestions().length) startDayExam();
+    else openToday();
+  }
+}
+function weakSkillRows() {
+  const counts = mistakesCounts();
+  const sp = skillProgress();
+  const pctFor = key => {
+    const found = sp.skills.find(s => s.key === key);
+    return found ? found.pct : null;
+  };
+  const rows = [
+    { id: "mistakes", icon: "target", title: t("weakMistakes"), skill: "mistakes", pct: null },
+    { id: "words", icon: "book", title: t("weakWords"), skill: "words", pct: pctFor("vocab") },
+    { id: "listening", icon: "message", title: t("weakListening"), skill: "listening", pct: null },
+    { id: "speaking", icon: "chat", title: t("weakSpeaking"), skill: "speaking", pct: null, note: t("weakSpeakingNote") },
+    { id: "grammar", icon: "type", title: t("weakGrammar"), skill: "grammar", pct: pctFor("grammar") },
+    { id: "writing", icon: "file", title: t("weakWriting"), skill: "writing", pct: pctFor("writing") },
+    { id: "reading", icon: "newspaper", title: t("weakReading"), skill: "reading", pct: pctFor("reading") }
+  ];
+  rows.forEach(row => {
+    row.mistakes = row.id === "mistakes" ? counts.total : (counts.bySkill[row.skill] || 0);
+  });
+  return rows.sort((a, b) => (b.mistakes - a.mistakes) || ((a.pct == null ? 101 : a.pct) - (b.pct == null ? 101 : b.pct)));
+}
+function openWeakSkill(id) {
+  if (id === "mistakes") { reviewFilter = "all"; openReviewCenter(); return; }
+  if (id === "words") {
+    const diff = difficultWords();
+    if (diff.length >= 4) startQuiz({ id: "review-difficult", title: t("difficult"), words: diff }, quizKinds(true));
+    else if (learnedWords().length >= 4) startReviewQuiz();
+    else switchLevel(todayLevel());
+    return;
+  }
+  if (id === "listening") { openDictation(); return; }
+  if (id === "speaking") { if (typeof EXAM_openSpeakTrainer === "function") EXAM_openSpeakTrainer(); return; }
+  if (id === "grammar") { openTodaySkill("grammar"); return; }
+  if (id === "writing") { openWriting(); return; }
+  if (id === "reading") { if (typeof EXAM_openReadingPicker === "function") EXAM_openReadingPicker(); else openStoryPicker(); }
+}
+function reviewSummaryHtml() {
+  const due = srsDueWords().length;
+  const mistakes = mistakesCounts().total;
+  const difficult = difficultWords().length;
+  const weak = weakSkillRows().filter(r => r.mistakes > 0).length;
+  const tile = (action, iconName, title, value) => "<button class=\"review-tile\" type=\"button\" data-review-action=\"" + action + "\"><span class=\"review-tile-icon\">" + icon(iconName) + "</span><span class=\"review-tile-title\">" + escapeHtml(title) + "</span><span class=\"review-tile-count side-badge\">" + num(value) + "</span></button>";
+  return "<section class=\"review-summary\"><div class=\"today-section-title\">" + escapeHtml(t("reviewCenter")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("reviewCenterSub")) + "</div><div class=\"review-grid\">" +
+    tile("due", "clock", t("reviewDueTile"), due) +
+    tile("mistakes", "target", t("reviewMistakesTile"), mistakes) +
+    tile("difficult", "zap", t("reviewDifficultTile"), difficult) +
+    tile("weak", "stats", t("reviewWeakTile"), weak) +
+    tile("matching", "zap", t("matchingTitle"), due + mistakes + difficult) +
+    "</div></section>";
+}
+function bindReviewSummary(root) {
+  if (!root) return;
+  root.querySelectorAll("[data-review-action]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const action = btn.dataset.reviewAction;
+      if (action === "due") {
+        if (srsDueWords().length > 0) startDueQuiz();
+        else openReviewCenter();
+      } else if (action === "difficult") openDifficult();
+      else if (action === "weak") openReviewCenter("weak");
+      else if (action === "matching") { if (window.DeVocMatching) window.DeVocMatching.open({ onBack: openReviewCenter }); }
+      else openReviewCenter("mistakes");
+    });
+  });
+}
+function openHome(isBoot) {
+  if (!isBoot) navPush("home", navCurrentRestore());
+  resetViewState();
+  closeQuiz();
+  homeMode = true;
+  reviewCenterMode = false;
+  todayMode = false;
+  activeLevel = { number: 0, title: t("homeTitle"), subtitle: t("homeSub"), color: "gray", words: [] };
+  setTopbarIcon("home");
+  if (!isBoot) recordLastView("home");
+  renderHome();
+  syncNavCurrent("home");
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderHome() {
+  const grid = $("grid");
+  const empty = $("empty");
+  const countEl = $("count");
+  if (!grid) return;
+  if (empty) empty.style.display = "none";
+  const toolbar = document.querySelector(".toolbar");
+  if (toolbar) toolbar.style.display = "none";
+  const tools = $("levelTools");
+  if (tools) tools.style.display = "none";
+  const qb = $("levelQuizBtn");
+  if (qb) qb.style.display = "none";
+  if (pageObserver) pageObserver.disconnect();
+  const cont = continueInfo();
+  const steps = todaySequence();
+  const lvl = todayLevel();
+  const xp = loadXpSafe();
+  const rank = rankFor(xp.total);
+  const goal = settings.dailyGoal || 10;
+  const path = LEVELS.map(level => {
+    const v = vocabTrack(level.number);
+    const g = grammarTrack(level.number);
+    const glv = GRAMMAR.levels[level.number - 1];
+    const done = v.total > 0 && v.done >= v.total && g.total > 0 && g.done >= g.total;
+    const state = done ? "done" : (level.number === lvl ? "current" : "upcoming");
+    const cefr = (LEVEL_EN[level.number] || {}).cefr || "";
+    return "<button class=\"path-level " + state + "\" type=\"button\" data-path-level=\"" + level.number + "\"" + (state === "current" ? " aria-current=\"step\"" : "") + ">" +
+      "<span class=\"path-level-head\"><span class=\"path-level-code\" dir=\"ltr\">" + escapeHtml(cefr) + "</span><span class=\"path-level-title\">" + escapeHtml(t("homeVolume", { a: num(level.number) })) + " — " + escapeHtml(levelTitle(level)) + "</span>" + (done ? "<span class=\"path-check\" aria-hidden=\"true\">✓</span>" : "") + "</span>" +
+      "<span class=\"path-unit\"><span>" + escapeHtml(t("homeWordsUnit")) + "</span><span>" + escapeHtml(t("skillOf", { a: num(v.done), b: num(v.total) })) + " (" + num(v.pct) + (settings.lang === "en" ? "%" : "٪") + ")</span><span class=\"stat-bar\"><span class=\"stat-fill\" style=\"width: " + v.pct + "%\"></span></span></span>" +
+      "<span class=\"path-unit\"><span>" + escapeHtml(t("homeGrammarUnit", { a: glv ? glv.code : "" })) + "</span><span>" + escapeHtml(t("skillOf", { a: num(g.done), b: num(g.total) })) + " (" + num(g.pct) + (settings.lang === "en" ? "%" : "٪") + ")</span><span class=\"stat-bar\"><span class=\"stat-fill\" style=\"width: " + g.pct + "%\"></span></span></span>" +
+      "</button>";
+  }).join("");
+  grid.innerHTML = "<div class=\"home-dashboard\">" +
+    "<section class=\"home-hero\"><h1>" + escapeHtml(t("homeTitle")) + "</h1><p>" + escapeHtml(t("homeSub")) + "</p>" +
+    "<div class=\"home-hero-meta\"><span>" + escapeHtml(t("homeStreakLine", { a: num(getStreak()) })) + "</span><span>" + escapeHtml(t("homeXpLine", { a: num(xp.total), b: rank.name })) + "</span><span>" + escapeHtml(t("homeGoalLine", { a: num(learnedTodayCount()), b: num(goal) })) + "</span></div></section>" +
+    "<section class=\"continue-card\"><div class=\"continue-card-text\"><div class=\"today-section-title\">" + escapeHtml(t("continueLearning")) + "</div><div class=\"today-stat-line\">" + escapeHtml(cont.resumed ? t("homeContinueSub", { a: cont.label }) : t("homeNextSub", { a: cont.label })) + "</div></div>" +
+    "<button class=\"quiz-btn continue-btn\" type=\"button\" id=\"homeContinueBtn\">" + escapeHtml(t("homeContinue")) + "</button></section>" +
+    "<section class=\"today-sequence\"><div class=\"today-section-title\">" + escapeHtml(t("homeTodaySeq")) + "</div>" +
+    steps.map(step => "<button class=\"today-step " + step.state + "\" type=\"button\" data-today-step=\"" + step.id + "\"" + (step.state === "current" ? " aria-current=\"step\"" : "") + "><span class=\"today-step-check\" aria-hidden=\"true\">" + (step.state === "done" ? "✓" : icon(step.icon)) + "</span><span class=\"today-step-text\"><span class=\"today-step-title\">" + escapeHtml(step.title) + "</span><span class=\"today-step-sub\">" + escapeHtml(step.sub) + "</span></span><span class=\"today-step-state side-badge\">" + escapeHtml(t(step.state === "done" ? "homeStepDone" : step.state === "current" ? "homeStepCurrent" : "homeStepUpcoming")) + "</span></button>").join("") +
+    "</section>" +
+    reviewSummaryHtml() +
+    "<section class=\"path-map\"><div class=\"today-section-title\">" + escapeHtml(t("homePath")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("homePathSub")) + "</div>" + path + "</section>" +
+    "</div>";
+  if (countEl) countEl.textContent = t("homeTitle");
+  const cb = $("homeContinueBtn");
+  if (cb) cb.addEventListener("click", () => welcomeGo(cont.target));
+  grid.querySelectorAll("[data-today-step]").forEach(btn => btn.addEventListener("click", () => openTodayStep(btn.dataset.todayStep)));
+  grid.querySelectorAll("[data-path-level]").forEach(btn => btn.addEventListener("click", () => switchLevel(parseInt(btn.dataset.pathLevel, 10))));
+  bindReviewSummary(grid);
+}
+function openReviewCenter(focus) {
+  navPush("reviewcenter", navCurrentRestore());
+  resetViewState();
+  closeQuiz();
+  reviewCenterMode = true;
+  homeMode = false;
+  todayMode = false;
+  activeLevel = { number: 0, title: t("reviewCenter"), subtitle: t("reviewCenterSub"), color: "gray", words: [] };
+  setTopbarIcon("reviewcenter");
+  recordLastView("reviewcenter");
+  renderReviewCenter();
+  syncNavCurrent("reviewcenter");
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (focus) {
+    const el = document.getElementById(focus === "weak" ? "weakSkillsSection" : "mistakesSection");
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
+  }
+}
+function mistakeSourceLabel(source) {
+  const labels = {
+    quiz: ["آزمون", "Quiz"], level: ["آزمون سطح", "Level quiz"], category: ["آزمون دسته‌بندی", "Category quiz"],
+    comprehensive: ["آزمون جامع", "Cumulative quiz"], daily: ["آزمون روزمرگی", "Daily-life quiz"],
+    review: ["مرور", "Review"], due: ["مرور سررسید", "Due review"], dictation: ["دیکته", "Dictation"],
+    grammar: ["گرامر", "Grammar"], conversation: ["مکالمه", "Conversation"], story: ["داستان", "Story"],
+    writing: ["نوشتار", "Writing"], cases: ["حالت‌ها", "Cases"], exam: ["آزمون رسمی", "Exam practice"],
+    placement: ["تعیین سطح", "Placement"], plant: ["کاشت واژه", "Planting"], speed: ["مرور سرعتی", "Speed review"],
+    flash: ["فلش‌کارت", "Flashcards"], matching: ["جفت‌های هم‌معنی", "Matching pairs"], prod: ["تولید جمله", "Production"], today: ["آزمون امروز", "Today's exam"]
+  };
+  const pair = labels[source] || [source, source];
+  return settings.lang === "en" ? pair[1] : pair[0];
+}
+function mistakeSkillLabel(skill) {
+  const labels = { words: t("weakWords"), listening: t("weakListening"), speaking: t("weakSpeaking"), grammar: t("weakGrammar"), writing: t("weakWriting"), reading: t("weakReading"), mistakes: t("weakMistakes") };
+  return labels[skill] || skill;
+}
+function renderReviewCenter() {
+  const grid = $("grid");
+  const empty = $("empty");
+  const countEl = $("count");
+  if (!grid) return;
+  if (empty) empty.style.display = "none";
+  const toolbar = document.querySelector(".toolbar");
+  if (toolbar) toolbar.style.display = "none";
+  const tools = $("levelTools");
+  if (tools) tools.style.display = "none";
+  const qb = $("levelQuizBtn");
+  if (qb) qb.style.display = "none";
+  if (pageObserver) pageObserver.disconnect();
+  const counts = mistakesCounts();
+  const all = counts.list;
+  const sources = Object.keys(counts.bySource).sort();
+  const skills = Object.keys(counts.bySkill).sort();
+  if (reviewFilter !== "all" && sources.indexOf(reviewFilter) === -1 && skills.indexOf(reviewFilter) === -1) reviewFilter = "all";
+  const filtered = reviewFilter === "all" ? all : all.filter(m => String(m.source || "") === reviewFilter || String(m.skill || "") === reviewFilter);
+  reviewCenterItems = filtered;
+  const chip = (value, label, count) => "<button class=\"picker-chip" + (reviewFilter === value ? " active" : "") + "\" type=\"button\" data-mistake-filter=\"" + escapeHtml(value) + "\" aria-pressed=\"" + (reviewFilter === value ? "true" : "false") + "\">" + escapeHtml(label) + " <span class=\"side-badge\">" + num(count) + "</span></button>";
+  let mistakesHtml = "";
+  if (!all.length) {
+    mistakesHtml = "<div class=\"today-section\"><div class=\"today-section-title\">" + escapeHtml(t("mistakesEmpty")) + "</div><div class=\"today-stat-line\">" + escapeHtml(t("mistakesEmptySub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"mistakesQuizBtn\">" + escapeHtml(t("mistakesStartQuiz")) + "</button></div>";
+  } else {
+    const groups = {};
+    filtered.forEach((m, idx) => {
+      const source = String(m.source || "quiz");
+      if (!groups[source]) groups[source] = [];
+      groups[source].push({ m: m, idx: idx });
+    });
+    mistakesHtml = Object.keys(groups).sort().map(source => {
+      const cards = groups[source].map(item => {
+        const m = item.m;
+        const explain = settings.lang === "en" ? (m.explanationEn || m.explanationFa || "") : (m.explanationFa || m.explanationEn || "");
+        const promptDir = isFaText(m.prompt) ? "rtl" : "ltr";
+        const correctDir = isFaText(m.correct) ? "rtl" : "ltr";
+        const audio = m.audioKey && audioFileFor(m.audioKey) ? "<div class=\"mistake-audio\">" + audioButton(m.audioKey) + "</div>" : "";
+        return "<article class=\"mistake-card\" data-mistake-idx=\"" + item.idx + "\">" +
+          "<div class=\"mistake-card-head\"><span class=\"side-badge\">" + escapeHtml(mistakeSourceLabel(source)) + "</span><span class=\"side-badge\">" + escapeHtml(mistakeSkillLabel(String(m.skill || "words"))) + "</span></div>" +
+          (m.prompt ? "<div class=\"mistake-prompt\" dir=\"" + promptDir + "\">" + escapeHtml(m.prompt) + "</div>" : "") +
+          (m.chosen ? "<div class=\"mistake-chosen\"><span>" + escapeHtml(t("mistakesChosen")) + ": </span><span dir=\"" + (isFaText(m.chosen) ? "rtl" : "ltr") + "\">" + escapeHtml(m.chosen) + "</span></div>" : "") +
+          "<div class=\"mistake-correct\"><span>" + escapeHtml(t("mistakesCorrect")) + ": </span><strong dir=\"" + correctDir + "\">" + escapeHtml(m.correct) + "</strong></div>" +
+          (explain ? "<div class=\"mistake-explain grammar-explain\" dir=\"" + (isFaText(explain) ? "rtl" : "ltr") + "\">" + escapeHtml(explain) + "</div>" : "") +
+          audio +
+          "<button class=\"quiz-btn mistake-retry-btn\" type=\"button\" data-retry-idx=\"" + item.idx + "\">" + escapeHtml(t("mistakesRetry")) + "</button>" +
+          "<div class=\"mistake-retry\" hidden><input type=\"text\" class=\"dict-input mistake-retry-input\" dir=\"auto\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" placeholder=\"" + escapeHtml(t("mistakesRetryPh")) + "\" aria-label=\"" + escapeHtml(t("mistakesRetryPh")) + "\">" +
+          "<button class=\"quiz-btn mistake-retry-check\" type=\"button\" data-retry-check=\"" + item.idx + "\">" + escapeHtml(t("mistakesRetryCheck")) + "</button>" +
+          "<div class=\"mistake-retry-feedback\" aria-live=\"polite\"></div></div>" +
+          "</article>";
+      }).join("");
+      return "<div class=\"mistake-group\"><h3>" + escapeHtml(mistakeSourceLabel(source)) + " <span class=\"side-badge\">" + num(groups[source].length) + "</span></h3><div class=\"mistake-list\">" + cards + "</div></div>";
+    }).join("");
+  }
+  const weakRows = weakSkillRows().map(row => {
+    const sub = row.mistakes > 0
+      ? num(row.mistakes) + " — " + t("reviewMistakesTile")
+      : (row.pct == null ? t("weakNoData") : t("skillOf", { a: num(row.pct), b: num(100) }));
+    return "<button class=\"weak-skill-row\" type=\"button\" data-weak-skill=\"" + row.id + "\"><span class=\"weak-skill-icon\">" + icon(row.icon) + "</span><span class=\"weak-skill-text\"><span class=\"weak-skill-title\">" + escapeHtml(row.title) + "</span><span class=\"weak-skill-sub\">" + escapeHtml(sub) + (row.note ? " — " + escapeHtml(row.note) : "") + "</span></span><span class=\"side-badge\">" + num(row.mistakes) + "</span></button>";
+  }).join("");
+  const diff = difficultWords();
+  grid.innerHTML = "<div class=\"review-center\">" +
+    "<section class=\"home-hero\"><h1>" + escapeHtml(t("reviewCenter")) + "</h1><p>" + escapeHtml(t("reviewCenterSub")) + "</p></section>" +
+    reviewSummaryHtml() +
+    "<section id=\"mistakesSection\"><div class=\"today-section-title\">" + escapeHtml(t("reviewMistakesTile")) + "</div>" +
+    "<div class=\"today-stat-line\">" + escapeHtml(t("mistakesCountLine", { a: num(counts.total), b: num(sources.length) })) + "</div>" +
+    (all.length ? "<div class=\"picker-chip-row mistake-filters\">" + chip("all", t("mistakesAll"), all.length) + sources.map(s => chip(s, mistakeSourceLabel(s), counts.bySource[s])).join("") + skills.map(s => chip(s, mistakeSkillLabel(s), counts.bySkill[s])).join("") + "</div>" : "") +
+    mistakesHtml + "</section>" +
+    "<section id=\"weakSkillsSection\"><div class=\"today-section-title\">" + escapeHtml(t("weakSkillsTitle")) + "</div><div class=\"weak-skill-list\">" + weakRows + "</div></section>" +
+    "<section id=\"difficultSection\"><div class=\"today-section-title\">" + escapeHtml(t("reviewDifficultTile")) + " <span class=\"side-badge\">" + num(diff.length) + "</span></div>" +
+    (diff.length ? "<div class=\"today-stat-line\">" + escapeHtml(t("difficultSub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"reviewDiffOpenBtn\">" + escapeHtml(t("reviewDifficultTile")) + "</button><div class=\"grid review-diff-grid\" id=\"reviewDiffGrid\"></div>" : "<div class=\"today-stat-line\">" + escapeHtml(t("difficultEmpty")) + "</div>") +
+    "</section></div>";
+  if (countEl) countEl.textContent = t("reviewCenter");
+  bindReviewSummary(grid);
+  const mq = $("mistakesQuizBtn");
+  if (mq) mq.addEventListener("click", openQuizPicker);
+  grid.querySelectorAll("[data-mistake-filter]").forEach(btn => btn.addEventListener("click", () => { reviewFilter = btn.dataset.mistakeFilter; renderReviewCenter(); }));
+  grid.querySelectorAll("[data-weak-skill]").forEach(btn => btn.addEventListener("click", () => openWeakSkill(btn.dataset.weakSkill)));
+  grid.querySelectorAll("[data-retry-idx]").forEach(btn => btn.addEventListener("click", () => {
+    const card = btn.closest(".mistake-card");
+    const box = card ? card.querySelector(".mistake-retry") : null;
+    if (box) {
+      box.hidden = !box.hidden;
+      const input = box.querySelector(".mistake-retry-input");
+      if (!box.hidden && input) input.focus();
+    }
+  }));
+  grid.querySelectorAll("[data-retry-check]").forEach(btn => btn.addEventListener("click", () => {
+    const idx = parseInt(btn.dataset.retryCheck, 10);
+    const m = reviewCenterItems[idx];
+    const card = btn.closest(".mistake-card");
+    const input = card ? card.querySelector(".mistake-retry-input") : null;
+    const feedback = card ? card.querySelector(".mistake-retry-feedback") : null;
+    if (!m || !input) return;
+    const ok = normWrite(input.value) === normWrite(m.correct) || dictNorm(input.value) === dictNorm(m.correct);
+    const api = mistakesApi();
+    if (api && typeof api.markRetry === "function") { try { api.markRetry(m.id, ok); } catch (e) {} }
+    playFeedback(ok ? "correct" : "wrong");
+    if (ok) {
+      if (api && typeof api.clearMastered === "function") { try { api.clearMastered(m.id); } catch (e) {} }
+      if (feedback) feedback.textContent = t("mistakesRetryOk");
+      updateReviewBadge();
+      setTimeout(() => { if (reviewCenterMode) renderReviewCenter(); }, 700);
+    } else if (feedback) {
+      feedback.textContent = t("mistakesRetryBad") + " " + t("mistakesCorrect") + ": " + m.correct;
+    }
+  }));
+  const diffGrid = $("reviewDiffGrid");
+  if (diffGrid) diff.slice(0, 12).forEach(w => diffGrid.appendChild(renderCard(w)));
+  const diffOpen = $("reviewDiffOpenBtn");
+  if (diffOpen) diffOpen.addEventListener("click", openDifficult);
 }
 
 init();

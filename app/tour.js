@@ -1,6 +1,12 @@
 window.TOUR2_STR = {
   fa: {
     TOUR2_replay: "مشاهده دوباره تور",
+    TOUR2_homeTitle: "خانه",
+    TOUR2_homeBody: "برنامه با خانه باز می‌شود: دکمه ادامه از آخرین جایی که بودی، ترتیب امروز با قدم‌های انجام‌شده و فعلی و بعدی، نقشه مسیر A1 تا C1 و خلاصه مرکز مرور. استریک و XP پایین‌تر از قدم بعدی‌اند.",
+    TOUR2_reviewCenterTitle: "مرکز مرور",
+    TOUR2_reviewCenterBody: "مرکز مرور سررسیدها، دفتر اشتباه‌ها، واژه‌های دشوار و مهارت‌های ضعیف را یکجا نشان می‌دهد. هر پاسخ غلط خودکار در دفتر اشتباه‌ها ثبت می‌شود؛ با تلاش دوباره و پاسخ درست، آن اشتباه تسلط‌یافته و حذف می‌شود.",
+    TOUR2_help_home: "<p><strong>خانه:</strong> صفحه شروع برنامه است. ادامه از آخرین بخش، ترتیب امروز، نقشه مسیر هر جلد با واژه‌ها و زیرسطح گرامرش و خلاصه مرور را نشان می‌دهد؛ درصدها انجام‌شده تقسیم بر کل‌اند.</p>",
+    TOUR2_help_reviewcenter: "<p><strong>مرکز مرور:</strong> سررسیدهای FSRS، دفتر اشتباه‌ها با فیلتر بخش و مهارت، واژه‌های دشوار و تمرین هدفمند مهارت‌های ضعیف. اشتباه‌ها از آزمون‌ها، دیکته، گرامر، مکالمه، داستان، نوشتار و آزمون رسمی خودکار ثبت می‌شوند و با تلاش دوباره درست، تسلط‌یافته می‌شوند.</p>",
     TOUR2_todayTitle: "امروز",
     TOUR2_todayBody: "صفحه «امروز» برنامه روزانه توست: چند کلمه برای مرور سررسید شده، چند کلمه جدید، فردا چه چیزی سررسید می‌شود و چند دقیقه طول می‌کشد. با «شروع برنامه» همه را به ترتیب انجام می‌دهی.",
     TOUR2_plantingTitle: "کاشت واژه",
@@ -55,6 +61,12 @@ window.TOUR2_STR = {
   },
   en: {
     TOUR2_replay: "View the tour again",
+    TOUR2_homeTitle: "Home",
+    TOUR2_homeBody: "The app opens on Home: a continue button from where you left off, today's order with done, current and upcoming steps, the A1 to C1 path map and a review-center summary. Streak and XP sit below the next step.",
+    TOUR2_reviewCenterTitle: "Review center",
+    TOUR2_reviewCenterBody: "The review center brings due words, the mistakes notebook, difficult words and weak skills together. Every wrong answer is recorded in the notebook automatically; retry it correctly and that mistake is mastered and removed.",
+    TOUR2_help_home: "<p><strong>Home:</strong> the app's start screen. It shows continue from your last section, today's order, the path map for each volume with its words and grammar sublevel, and a review summary; percentages are completed divided by total.</p>",
+    TOUR2_help_reviewcenter: "<p><strong>Review center:</strong> FSRS due words, the mistakes notebook filtered by section and skill, difficult words and targeted weak-skill practice. Mistakes from quizzes, dictation, grammar, conversation, stories, writing and exam practice are recorded automatically and are mastered by a correct retry.</p>",
     TOUR2_todayTitle: "Today",
     TOUR2_todayBody: "The Today page is your daily plan: how many words are due for review, how many new words, what is due tomorrow and how many minutes it takes. Tap Start the plan to do everything in order.",
     TOUR2_plantingTitle: "Planting a word",
@@ -126,7 +138,9 @@ window.TOUR2_STEPS = [
   { section: "speaking", key: "TOUR2_speaking", sel: "[id=\"speakingOpenBtn\"]", fallback: "[id=\"convSideBtn\"]", pending: false },
   { section: "listening", key: "TOUR2_listening", sel: "[id=\"listeningOpenBtn\"]", fallback: ".side-section[data-section=\"practice\"]", pending: false },
   { section: "workshop", key: "TOUR2_workshop", sel: "[id=\"writingWorkshopBtn\"]", fallback: ".side-section[data-section=\"practice\"]", pending: false },
-  { section: "xp", key: "TOUR2_xp", sel: "[id=\"sidebarProfileBtn\"]", fallback: "[id=\"sidebar\"]", pending: false }
+  { section: "xp", key: "TOUR2_xp", sel: "[id=\"sidebarProfileBtn\"]", fallback: "[id=\"sidebar\"]", pending: false },
+  { section: "home", key: "TOUR2_home", sel: "[id=\"homeOpenBtn\"]", fallback: ".side-section[data-section=\"today\"]", pending: false },
+  { section: "reviewcenter", key: "TOUR2_reviewCenter", sel: "[id=\"reviewCenterBtn\"]", fallback: ".side-section[data-section=\"today\"]", pending: false }
 ];
 window.TOUR2_HELP = [
   { section: "today", key: "TOUR2_help_today" },
@@ -145,7 +159,9 @@ window.TOUR2_HELP = [
   { section: "speaking", key: "TOUR2_help_speaking" },
   { section: "listening", key: "TOUR2_help_listening" },
   { section: "workshop", key: "TOUR2_help_workshop" },
-  { section: "xp", key: "TOUR2_help_xp" }
+  { section: "xp", key: "TOUR2_help_xp" },
+  { section: "home", key: "TOUR2_help_home" },
+  { section: "reviewcenter", key: "TOUR2_help_reviewcenter" }
 ];
 function TOUR2_text(key, lang) {
   var pack = (window.TOUR2_STR && window.TOUR2_STR[lang === "en" ? "en" : "fa"]) || {};

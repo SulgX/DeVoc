@@ -35,13 +35,15 @@
     </button>
   </div>
 
-  <div class="side-section" data-section="today">
+  <div class="side-section side-group" data-section="today">
     <div class="review-box">
-      <button class="side-btn side-btn-accent" type="button" id="todayOpenBtn" data-i18n="todayPlan"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>برنامه امروز</button>
+      <button class="side-btn side-subrow side-btn-accent" type="button" id="homeOpenBtn" data-nav="home"><span class="icon nav-icon side-subicon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span data-i18n="homeTitle">خانه</span></button>
+      <button class="side-btn side-subrow" type="button" id="todayOpenBtn" data-nav="today"><span class="icon nav-icon side-subicon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span data-i18n="todayPlan">برنامه امروز</span></button>
+      <button class="side-btn side-subrow" type="button" id="reviewCenterBtn" data-nav="reviewcenter"><span class="icon nav-icon side-subicon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><span data-i18n="reviewCenter">مرکز مرور</span><span class="side-badge" id="reviewCenterBadge" hidden></span></button>
     </div>
   </div>
 
-  <div class="side-section" data-section="levels">
+  <div class="side-section side-group" data-section="levels">
     <button class="side-section-head" type="button" aria-expanded="true" aria-controls="levelsWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span data-i18n="wordsSection">لغات</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
@@ -51,7 +53,7 @@
     </div>
   </div>
 
-<div class="side-section" data-section="grammar">
+<div class="side-section side-group" data-section="grammar">
     <button class="side-section-head" type="button" aria-expanded="false" aria-controls="grammarMenuWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="grammar">گرامر</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
@@ -61,23 +63,23 @@
     </div>
   </div>
 
-  <div class="side-section" data-section="cases">
+  <div class="side-section side-group" data-section="cases">
     <button class="side-section-head" type="button" aria-expanded="false" aria-controls="casesMenuWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><span data-i18n="cases">حالت‌ها</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
     </button>
     <div class="side-section-body" id="casesMenuWrap" hidden>
       <div class="review-box">
-        <button class="side-btn" type="button" id="casesTeachBtn" data-cases-open="teach" data-i18n="casesPartTeach"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>آموزش کامل</button>
-        <button class="side-btn" type="button" id="casesWordsBtn" data-cases-open="words" data-i18n="casesPartWords"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>اسم‌های دسته‌بندی‌شده</button>
-        <button class="side-btn" type="button" id="casesQuizBtn" data-cases-open="quiz" data-i18n="casesQuizTitle"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>آزمون حالت‌ها</button>
+        <button class="side-btn side-subrow" type="button" id="casesTeachBtn" data-nav="cases:teach" data-cases-open="teach" data-i18n="casesPartTeach"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>آموزش کامل</button>
+        <button class="side-btn side-subrow" type="button" id="casesWordsBtn" data-nav="cases:words" data-cases-open="words" data-i18n="casesPartWords"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>اسم‌های دسته‌بندی‌شده</button>
+        <button class="side-btn side-subrow" type="button" id="casesQuizBtn" data-nav="cases:quiz" data-cases-open="quiz" data-i18n="casesQuizTitle"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>آزمون حالت‌ها</button>
       </div>
     </div>
   </div>
 
-  <button class="side-settings-btn" type="button" id="quizSideBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span> <span data-i18n="quizzes">آزمون</span></button>
+  <button class="side-settings-btn side-subrow side-group" type="button" id="quizSideBtn" data-nav="quizzes"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span> <span data-i18n="quizzes">آزمون</span></button>
 
-  <div class="side-section" data-section="review">
+  <div class="side-section side-group" data-section="review">
     <button class="side-section-head" type="button" aria-expanded="false" aria-controls="reviewWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><span data-i18n="review">مرور</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
@@ -86,33 +88,35 @@
       <div class="review-box">
         <div class="review-count" id="reviewCount">هنوز کلمه‌ای علامت نزده‌اید</div>
         <div class="review-count" id="reviewDueCount"></div>
-        <button class="side-btn side-btn-accent" type="button" id="reviewPickerBtn" data-i18n="pickerReviewTitle"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>مرور</button>
-        <button class="side-btn" type="button" id="difficultOpenBtn" data-i18n="difficult"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>واژه‌های دشوار</button>
+        <button class="side-btn side-subrow side-btn-accent" type="button" id="reviewPickerBtn" data-nav="reviewcenter" data-i18n="pickerReviewTitle"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>مرور</button>
+        <button class="side-btn side-subrow" type="button" id="difficultOpenBtn" data-nav="difficult" data-i18n="difficult"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>واژه‌های دشوار</button>
       </div>
     </div>
   </div>
 
-  <button class="side-settings-btn" type="button" id="catSideBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> <span data-i18n="categories">دسته‌بندی‌ها</span></button>
+  <button class="side-settings-btn side-subrow side-group" type="button" id="catSideBtn" data-nav="categories"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> <span data-i18n="categories">دسته‌بندی‌ها</span></button>
 
-  <div class="side-section" data-section="practice">
+  <div class="side-section side-group" data-section="practice">
     <button class="side-section-head" type="button" aria-expanded="false" aria-controls="practiceWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span data-i18n="practice">تمرین</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
     </button>
     <div class="side-section-body" id="practiceWrap" hidden>
       <div class="review-box">
+        <button class="side-btn side-subrow" type="button" id="matchingOpenBtn" data-nav="matching"><span class="icon nav-icon side-subicon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M10 12h4"/></svg></span><span data-i18n="matchingTitle">جفت‌های هم‌معنی</span></button>
         <button class="side-btn" type="button" id="flashOpenBtn" data-i18n="goFlash"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>فلش‌کارت</button>
         <button class="side-btn" type="button" id="dictOpenBtn" data-i18n="goDict"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>دیکته شنیداری</button>
         <button class="side-btn" type="button" id="speedOpenBtn" data-i18n="speedReview"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>مرور سرعتی</button>
         <button class="side-btn" type="button" id="writeOpenBtn" data-i18n="convWrite"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>نوشتار</button>
-        <button class="side-btn" type="button" id="statsOpenBtn" data-i18n="goStats"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>آمار پیشرفت</button>
+        <button class="side-btn side-subrow" type="button" id="storiesOpenBtn" data-nav="stories"><span class="icon nav-icon side-subicon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="stories">داستان‌ها</span></button>
+        <button class="side-btn side-subrow" type="button" id="statsOpenBtn" data-nav="stats"><span class="icon nav-icon side-subicon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span><span data-i18n="goStats">آمار پیشرفت</span></button>
       </div>
     </div>
   </div>
 
-  <button class="side-settings-btn" type="button" id="convSideBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> <span data-i18n="conv">مکالمه‌ها</span></button>
+  <button class="side-settings-btn side-subrow side-group" type="button" id="convSideBtn" data-nav="conv"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> <span data-i18n="conv">مکالمه‌ها</span></button>
 
-  <div class="side-section" data-section="exam">
+  <div class="side-section side-group" data-section="exam">
     <button class="side-section-head" type="button" aria-expanded="false" aria-controls="examWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></span><span data-i18n="exam">آزمون رسمی</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
@@ -130,7 +134,7 @@
     </div>
   </div>
 
-  <div class="side-section" data-section="dailylife">
+  <div class="side-section side-group" data-section="dailylife">
     <button class="side-section-head" type="button" aria-expanded="false" aria-controls="dailyLifeWrap">
       <span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="dailyLife">روزمرگی در آلمان</span>
       <span class="side-section-caret" aria-hidden="true">▾</span>
@@ -141,10 +145,11 @@
     </div>
   </div>
 
-  <button class="side-settings-btn" type="button" id="settingsOpenBtn"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="settings">تنظیمات</span></button>
+  <button class="side-settings-btn side-subrow side-group" type="button" id="settingsOpenBtn" data-nav="settings"><span class="icon nav-icon"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="settings">تنظیمات</span></button>
   <div class="side-about-box" role="group" aria-label="درباره و تماس">
-    <button class="side-about-btn" type="button" id="aboutOpenBtn"><span data-i18n="goAbout">درباره ما</span></button>
-    <button class="side-about-btn" type="button" id="contactOpenBtn"><span data-i18n="goContact">تماس با ما</span></button>
+    <button class="side-about-btn side-subrow" type="button" id="helpOpenBtn" data-nav="help"><span data-i18n="goHelp">راهنما</span></button>
+    <button class="side-about-btn side-subrow" type="button" id="aboutOpenBtn" data-nav="about"><span data-i18n="goAbout">درباره ما</span></button>
+    <button class="side-about-btn side-subrow" type="button" id="contactOpenBtn" data-nav="contact"><span data-i18n="goContact">تماس با ما</span></button>
   </div>
 
   <div class="sidebar-footer">
@@ -178,15 +183,15 @@
     </div>
     <div class="topbar-section-icon" id="topbarSectionIcon" aria-hidden="true"><svg class="icon-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
     <div class="topbar-actions">
-      <button class="theme-btn avatar-btn" id="profileBtn" type="button" aria-label="پروفایل">
-        <span class="avatar-mini" id="avatarMini">ز</span>
+      <button class="theme-btn avatar-btn" id="profileBtn" type="button" aria-label="پروفایل" title="پروفایل">
+        <span class="avatar-mini" id="avatarMini">ز</span><span class="topbar-btn-label" data-i18n="goProfile">پروفایل</span>
       </button>
-      <button class="theme-btn" id="homeBtn" type="button" aria-label="بازگشت به منوی اصلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
-      <button class="theme-btn cal-btn" id="calBtn" type="button" aria-label="تقویم و استریک">
+      <button class="theme-btn" id="homeBtn" type="button" aria-label="خانه" title="خانه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="topbar-btn-label" data-i18n="homeTitle">خانه</span></button>
+      <button class="theme-btn cal-btn" id="calBtn" type="button" aria-label="تقویم و استریک" title="تقویم و استریک">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
-        <span class="streak-badge" id="streakBadge" hidden></span>
+        <span class="streak-badge" id="streakBadge" hidden></span><span class="topbar-btn-label" data-i18n="streakTitle">تقویم و استریک</span>
       </button>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت شب و روز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت شب و روز" title="تغییر حالت شب و روز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="topbar-btn-label" data-i18n="theme">تم</span></button>
     </div>
   </header>
 
@@ -234,6 +239,14 @@
     </div>
   </section>
 </main>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Primary">
+  <button class="bottom-nav-btn" type="button" data-bottom-go="home"><span class="bottom-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span data-i18n="homeTitle">خانه</span></button>
+  <button class="bottom-nav-btn" type="button" data-bottom-go="today"><span class="bottom-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span data-i18n="todayPlan">برنامه امروز</span></button>
+  <button class="bottom-nav-btn" type="button" data-bottom-go="reviewcenter"><span class="bottom-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><span data-i18n="reviewCenter">مرکز مرور</span><span class="bottom-nav-badge side-badge" id="bottomReviewBadge" hidden></span></button>
+  <button class="bottom-nav-btn" type="button" data-bottom-go="words"><span class="bottom-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="wordsSection">لغات</span></button>
+  <button class="bottom-nav-btn" type="button" data-bottom-go="profile"><span class="bottom-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="goProfile">پروفایل</span></button>
+</nav>
 
 <div class="overlay lang-opaque" id="langOverlay" hidden>
   <div class="overlay-panel lang-panel" role="dialog" aria-modal="true" aria-label="انتخاب زبان">
@@ -480,7 +493,9 @@
 <script src="data/noun_cases.js"></script>
 <script src="app/cases.js"></script>
 <script src="app/prod.js"></script>
+<script src="app/review.js"></script>
 <script src="app/app.js"></script>
+<script src="app/matching.js"></script>
 
 </body>
 </html>

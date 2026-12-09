@@ -77,7 +77,10 @@ const PROD_STR = {
     prodSpellCapital: "اسم‌ها در آلمانی با حرف بزرگ نوشته می‌شوند: «{word}».",
     prodSpellEsszett: "«{word}» با ß نوشته می‌شود، نه با ss.",
     prodSpellUmlaut: "در «{word}» حرف ä / ö / ü به کار می‌رود، نه a / o / u.",
-    prodYouPicked: "تو «{picked}» را انتخاب کردی ({meaning})."
+    prodYouPicked: "تو «{picked}» را انتخاب کردی ({meaning}).",
+    prodClose: "بستن",
+    prodPickedWords: "کلمه‌های انتخاب‌شده",
+    prodWordBank: "کلمه‌های موجود"
   },
   en: {
     prodTitle: "Production practice",
@@ -157,7 +160,10 @@ const PROD_STR = {
     prodSpellCapital: "German nouns are written with a capital letter: «{word}».",
     prodSpellEsszett: "«{word}» is spelled with ß, not ss.",
     prodSpellUmlaut: "«{word}» is spelled with an umlaut (ä / ö / ü), not a / o / u.",
-    prodYouPicked: "You picked «{picked}» ({meaning})."
+    prodYouPicked: "You picked «{picked}» ({meaning}).",
+    prodClose: "Close",
+    prodPickedWords: "Selected words",
+    prodWordBank: "Available words"
   }
 };
 function PROD_lang() {
@@ -167,10 +173,33 @@ function PROD_lang() {
   } catch (e) { return "fa"; }
 }
 function PROD_t(k, vars) {
-  const lang = PROD_lang();
+  return PROD_tLang(PROD_lang(), k, vars);
+}
+function PROD_tLang(lang, k, vars) {
   let s = (PROD_STR[lang] && PROD_STR[lang][k]) || PROD_STR.fa[k] || k;
   if (vars) Object.keys(vars).forEach(key => { s = s.split("{" + key + "}").join(vars[key]); });
   return s;
+}
+function PROD_dir() { return PROD_lang() === "en" ? "ltr" : "rtl"; }
+function PROD_explainBlock(inner, cls) {
+  return "<div class=\"grammar-explain" + (cls ? " " + cls : "") + "\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + inner + "</div>";
+}
+function PROD_formsBlock(inner, cls) {
+  return "<div class=\"grammar-forms" + (cls ? " " + cls : "") + "\" dir=\"ltr\" lang=\"de\">" + inner + "</div>";
+}
+function PROD_meaningHtml(fa, en, cls) {
+  const isEn = PROD_lang() === "en";
+  const text = isEn ? (en || fa || "") : (fa || en || "");
+  if (!text) return "";
+  return "<div class=\"grammar-explain " + (cls || "prod-mean") + "\" dir=\"" + (isEn ? "ltr" : "rtl") + "\" lang=\"" + (isEn ? "en" : "fa") + "\">" + PROD_esc(text) + "</div>";
+}
+function PROD_answerBlock(labelKey, value) {
+  return PROD_explainBlock(PROD_esc(PROD_t(labelKey)), "prod-answer-label dict-feedback-line") + PROD_formsBlock(PROD_esc(value || "—"), "dict-feedback-word");
+}
+function PROD_recordMistake(entry) {
+  try {
+    if (typeof window !== "undefined" && window.DeVocMistakes && typeof window.DeVocMistakes.record === "function") window.DeVocMistakes.record(entry);
+  } catch (e) { return; }
 }
 const PROD_ARTICLE_SAFE = {
   der: ["die", "das", "den"],
@@ -1211,34 +1240,35 @@ function PROD_paradigmHtml(it) {
   const parts = [];
   rows.forEach(r => { if (r[1]) parts.push(r[0] + " " + r[1]); });
   if (parts.length === 0) return "";
-  return "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodParadigm")) + ":</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(parts.join(" · ")) + "</div>";
+  const tableRows = rows.filter(r => r[1]).map(r => "<tr><th scope=\"row\" dir=\"ltr\" lang=\"de\">" + PROD_esc(r[0]) + "</th><td dir=\"ltr\" lang=\"de\">" + PROD_esc(r[1]) + "</td></tr>").join("");
+  return PROD_explainBlock(PROD_esc(PROD_t("prodParadigm")) + ":", "dict-feedback-line") + PROD_formsBlock("<div class=\"grammar-table-wrap\"><table class=\"grammar-table\" dir=\"ltr\" lang=\"de\"><tbody>" + tableRows + "</tbody></table></div>");
 }
-function PROD_conjDiagnose(typed, it) {
+function PROD_conjDiagnose(typed, it, langArg) {
   const t = PROD_norm(typed);
   if (!t) return "";
   const f = it.forms || {};
-  if (t === PROD_norm(it.verb)) return PROD_t("prodDiagInf", { typed: typed });
+  if (t === PROD_norm(it.verb)) return PROD_tLang(langArg || PROD_lang(), "prodDiagInf", { typed: typed });
   const order = ["ich", "du", "er", "plural", "pret", "perf"];
   for (let i = 0; i < order.length; i++) {
     const p = order[i];
     const form = p === "plural" ? PROD_pluralForm(it.verb, f) : f[p];
     if (form && t === PROD_norm(form) && p !== it.person) {
-      return PROD_t("prodDiagPerson", { typed: typed, person: PROD_PERSON_LABEL[p] || p, asked: it.label });
+      return PROD_tLang(langArg || PROD_lang(), "prodDiagPerson", { typed: typed, person: PROD_PERSON_LABEL[p] || p, asked: it.label });
     }
   }
   const ans = String(it.answer || "");
   const words = ans.split(" ").filter(Boolean);
   const lastIsPrefix = words.length > 0 && PROD_SEP_PREFIXES.indexOf(words[words.length - 1]) !== -1;
   if (it.person === "perf") {
-    if (words.length === 2 && t === PROD_norm(words[1])) return PROD_t("prodDiagAuxMissing", { aux: words[0] });
-    if (words.length === 3 && t === PROD_norm(words[1] + " " + words[2])) return PROD_t("prodDiagAuxMissing", { aux: words[0] });
+    if (words.length === 2 && t === PROD_norm(words[1])) return PROD_tLang(langArg || PROD_lang(), "prodDiagAuxMissing", { aux: words[0] });
+    if (words.length === 3 && t === PROD_norm(words[1] + " " + words[2])) return PROD_tLang(langArg || PROD_lang(), "prodDiagAuxMissing", { aux: words[0] });
     if (words.length === 2) {
       const tw = t.split(" ");
-      if (tw.length === 2 && (tw[0] === "habe" || tw[0] === "bin") && tw[0] !== words[0] && PROD_norm(tw[1]) === PROD_norm(words[1])) return PROD_t("prodDiagAuxWrong", { picked: tw[0], aux: words[0] });
+      if (tw.length === 2 && (tw[0] === "habe" || tw[0] === "bin") && tw[0] !== words[0] && PROD_norm(tw[1]) === PROD_norm(words[1])) return PROD_tLang(langArg || PROD_lang(), "prodDiagAuxWrong", { picked: tw[0], aux: words[0] });
     }
   } else if (lastIsPrefix) {
-    if (words.length === 2 && t === PROD_norm(words[0])) return PROD_t("prodDiagPrefix", { prefix: words[1] });
-    if (words.length === 3 && t === PROD_norm(words[0] + " " + words[1])) return PROD_t("prodDiagPrefix", { prefix: words[2] });
+    if (words.length === 2 && t === PROD_norm(words[0])) return PROD_tLang(langArg || PROD_lang(), "prodDiagPrefix", { prefix: words[1] });
+    if (words.length === 3 && t === PROD_norm(words[0] + " " + words[1])) return PROD_tLang(langArg || PROD_lang(), "prodDiagPrefix", { prefix: words[2] });
   }
   return "";
 }
@@ -1251,7 +1281,7 @@ function PROD_conjItem(verb) {
   if (!answer) { answer = verb.forms.ich; }
   return { verb: verb.d, f: verb.f, e: verb.e, person: person, label: label, answer: answer, irregular: verb.irregular, stem: verb.forms.stem || "", forms: verb.forms };
 }
-const PROD_CSS = ".prod-menu{display:grid;gap:8px}.prod-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);color:var(--text-1);cursor:pointer}.prod-card b{font-size:15px;font-weight:600}.prod-card span{font-size:13px;color:var(--text-2)}.prod-opt-list{display:grid;gap:8px;margin-block-start:12px}.prod-opt{text-align:start}.prod-opt-sub{display:block;font-size:13px;color:var(--text-2);font-weight:400}.prod-blank{font-weight:600;color:var(--accent)}.prod-wo-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:1px dashed var(--line-2);border-radius:var(--radius-m);margin-block:8px}.prod-wo-bank{display:flex;flex-wrap:wrap;gap:6px}.prod-wo-chip{padding:8px 12px;min-height:48px;border-radius:var(--radius-m);border:1px solid var(--line-2);background:var(--surface);color:var(--text-1);cursor:pointer;font-size:15px;font-weight:500}.prod-wo-chip.picked{opacity:.55}.prod-diff-bad{color:var(--danger,red);font-weight:700}.prod-diff-ok{color:var(--text-1)}.prod-mean{font-size:13px;color:var(--text-2);margin-block-start:6px}.prod-select{width:100%;min-height:48px;padding:10px 12px;border-radius:var(--radius-m);border:1px solid var(--line);background:var(--surface);color:var(--text-1);margin-block:8px}.prod-stats{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);margin-block-end:12px}.prod-stats-title{font-weight:600;font-size:15px}.prod-stats-row{display:flex;justify-content:space-between;gap:8px;font-size:14px}.prod-stats-row b{font-weight:600}.prod-stats-sub{font-size:13px;color:var(--text-2)}.prod-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prod-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface)}.prod-stat b{font-size:17px;font-weight:700}.prod-stat span{font-size:12px;color:var(--text-2);text-align:center}";
+const PROD_CSS = ".prod-overlay-panel{background:var(--surface);color:var(--text-1);opacity:1}.prod-overlay-panel .practice-note{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--text-1);opacity:1}.prod-overlay-panel .dict-feedback{opacity:1}.prod-overlay-panel .dict-feedback.ok{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text-1)}.prod-overlay-panel .dict-feedback.bad{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--text-1)}.prod-overlay-panel .grammar-explain{line-height:1.85;text-align:start;overflow-wrap:anywhere}.prod-overlay-panel .grammar-forms{direction:ltr;text-align:start;line-height:1.7;overflow-wrap:anywhere}.prod-feedback-title{font-weight:700;font-size:16px}.prod-answer-label{font-weight:600;margin-block-start:8px}.prod-menu{display:grid;gap:8px}.prod-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);color:var(--text-1);cursor:pointer}.prod-card b{font-size:15px;font-weight:600}.prod-card span{font-size:13px;color:var(--text-2)}.prod-card:focus-visible,.prod-wo-chip:focus-visible,.prod-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.prod-opt-list{display:grid;gap:8px;margin-block-start:12px}.prod-opt{text-align:start}.prod-opt-sub{display:block;font-size:13px;color:var(--text-2);font-weight:400}.prod-blank{font-weight:600;color:var(--accent)}.prod-wo-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;border:1px dashed var(--line-2);border-radius:var(--radius-m);background:var(--surface);margin-block:8px}.prod-wo-bank{display:flex;flex-wrap:wrap;gap:6px}.prod-wo-chip{padding:8px 12px;min-height:48px;border-radius:var(--radius-m);border:1px solid var(--line-2);background:var(--surface);color:var(--text-1);cursor:pointer;font-size:15px;font-weight:500}.prod-wo-chip.picked{background:var(--surface-2);color:var(--text-2)}.prod-diff-bad{color:var(--danger,red);font-weight:700}.prod-diff-ok{color:var(--text-1)}.prod-mean{font-size:13px;color:var(--text-2);margin-block-start:6px}.prod-select{width:100%;min-height:48px;padding:10px 12px;border-radius:var(--radius-m);border:1px solid var(--line);background:var(--surface);color:var(--text-1);margin-block:8px}.prod-stats{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);color:var(--text-1);margin-block-end:12px}.prod-stats-title{font-weight:600;font-size:15px}.prod-stats-row{display:flex;justify-content:space-between;gap:8px;font-size:14px}.prod-stats-row b{font-weight:600}.prod-stats-sub{font-size:13px;color:var(--text-2)}.prod-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prod-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface)}.prod-stat b{font-size:17px;font-weight:700}.prod-stat span{font-size:12px;color:var(--text-2);text-align:center}";
 function PROD_el(id) { return document.getElementById(id); }
 function PROD_esc(s) {
   if (typeof escapeHtml === "function") return escapeHtml(s);
@@ -1289,10 +1319,16 @@ function PROD_init() {
     ov.className = "overlay";
     ov.id = "prodOverlay";
     ov.hidden = true;
-    ov.innerHTML = "<div class=\"overlay-panel\" role=\"dialog\" aria-modal=\"true\"><div class=\"overlay-head\"><h2 id=\"prodTitle\"></h2><button class=\"overlay-close\" type=\"button\" id=\"prodCloseBtn\" aria-label=\"close\">✕</button></div><div id=\"prodBody\"></div></div>";
+    ov.innerHTML = "<div class=\"overlay-panel prod-overlay-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"prodTitle\" tabindex=\"-1\"><div class=\"overlay-head\"><h2 id=\"prodTitle\"></h2><button class=\"overlay-close\" type=\"button\" id=\"prodCloseBtn\">✕</button></div><div id=\"prodBody\"></div></div>";
     document.body.appendChild(ov);
     const cb = PROD_el("prodCloseBtn");
-    if (cb) cb.addEventListener("click", () => { ov.hidden = true; if (typeof navDrop === "function") navDrop("prod"); });
+    if (cb) {
+      cb.setAttribute("aria-label", PROD_t("prodClose"));
+      cb.addEventListener("click", () => { ov.hidden = true; if (typeof navDrop === "function") navDrop("prod"); });
+    }
+    ov.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { ov.hidden = true; if (typeof navDrop === "function") navDrop("prod"); }
+    });
     ov.addEventListener("click", (e) => { if (e.target === ov) { ov.hidden = true; if (typeof navDrop === "function") navDrop("prod"); } });
   }
   const wrap = PROD_el("practiceWrap");
@@ -1313,14 +1349,18 @@ function PROD_show(title) {
   const ov = PROD_el("prodOverlay");
   if (!ov) return;
   PROD_el("prodTitle").textContent = title;
+  const closeBtn = PROD_el("prodCloseBtn");
+  if (closeBtn) closeBtn.setAttribute("aria-label", PROD_t("prodClose"));
   ov.hidden = false;
+  const panel = ov.querySelector(".prod-overlay-panel");
+  if (panel && panel.focus) panel.focus({ preventScroll: true });
   if (typeof closeSidebar === "function") closeSidebar();
 }
 let PROD_session = null;
 function PROD_statsHtml() {
   const st = PROD_loadStats();
   const cell = (label, n) => "<div class=\"prod-stat\"><b>" + PROD_num(n) + "</b><span>" + PROD_esc(label) + "</span></div>";
-  return "<div class=\"prod-stats\" id=\"prodStats\"><div class=\"prod-stats-title\">" + PROD_esc(PROD_t("prodStatsTitle")) + "</div>" +
+  return "<div class=\"prod-stats\" id=\"prodStats\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\"><div class=\"prod-stats-title\">" + PROD_esc(PROD_t("prodStatsTitle")) + "</div>" +
     "<div class=\"prod-stats-row\"><span>" + PROD_esc(PROD_t("prodStatsCorrect")) + "</span><b>" + PROD_num(st.correct) + " / " + PROD_num(st.attempts) + "</b></div>" +
     "<div class=\"prod-stats-row\"><span>" + PROD_esc(PROD_t("prodStatsRounds")) + "</span><b>" + PROD_num(st.rounds) + "</b></div>" +
     "<div class=\"prod-stats-sub\">" + PROD_esc(PROD_t("prodStatsByMode")) + "</div><div class=\"prod-stats-grid\">" +
@@ -1330,7 +1370,7 @@ function PROD_statsHtml() {
 function PROD_openSection() {
   PROD_show(PROD_t("prodTitle"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-note\">" + PROD_esc(PROD_t("prodIntro")) + "</div>" + PROD_statsHtml() + "<div class=\"prod-menu\">" +
+  body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodIntro")), "practice-note") + PROD_statsHtml() + "<div class=\"prod-menu\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" +
     "<button class=\"prod-card\" type=\"button\" id=\"prodGoCloze\"><b>" + PROD_esc(PROD_t("prodCloze")) + "</b><span>" + PROD_esc(PROD_t("prodClozeSub")) + "</span></button>" +
     "<button class=\"prod-card\" type=\"button\" id=\"prodGoConj\"><b>" + PROD_esc(PROD_t("prodConj")) + "</b><span>" + PROD_esc(PROD_t("prodConjSub")) + "</span></button>" +
     "<button class=\"prod-card\" type=\"button\" id=\"prodGoWo\"><b>" + PROD_esc(PROD_t("prodWordOrder")) + "</b><span>" + PROD_esc(PROD_t("prodWordOrderSub")) + "</span></button>" +
@@ -1348,7 +1388,7 @@ function PROD_openCloze(chapterId) {
   if (!chapterId) {
     const chapters = PROD_chapterList();
     const opts = chapters.map(ch => "<option value=\"" + ch.id + "\">" + PROD_esc(ch.code + " — " + (PROD_lang() === "en" ? ch.title_en : ch.title_fa)) + "</option>").join("");
-    body.innerHTML = "<div class=\"practice-setup\"><label class=\"practice-label\">" + PROD_esc(PROD_t("prodChooseChapter")) + "</label><select class=\"prod-select\" id=\"prodChapterSel\"><option value=\"all\">" + PROD_esc(PROD_t("prodAllChapters")) + "</option>" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodClozeStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+    body.innerHTML = "<div class=\"practice-setup\"><label class=\"practice-label\" for=\"prodChapterSel\">" + PROD_esc(PROD_t("prodChooseChapter")) + "</label><select class=\"prod-select\" id=\"prodChapterSel\"><option value=\"all\">" + PROD_esc(PROD_t("prodAllChapters")) + "</option>" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodClozeStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
     PROD_el("prodClozeStartBtn").addEventListener("click", () => PROD_startCloze(PROD_el("prodChapterSel").value));
     return;
   }
@@ -1358,7 +1398,7 @@ function PROD_startCloze(chapterId) {
   const items = PROD_shuffle(PROD_clozeFor(chapterId)).slice(0, 10);
   const body = PROD_el("prodBody");
   if (items.length === 0) {
-    body.innerHTML = "<div class=\"practice-note\">" + PROD_esc(PROD_t("prodNoItems")) + "</div>";
+    body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
     return;
   }
   PROD_session = { kind: "cloze", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1373,21 +1413,20 @@ function PROD_renderCloze() {
   if (setup) setup.style.display = "none";
   host.hidden = false;
   const sentenceHtml = PROD_esc(it.sentence).split("___").join("<span class=\"prod-blank\">___</span>");
-  host.innerHTML = "<div class=\"flash-progress\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
-    "<div class=\"write-prompt\" dir=\"ltr\">" + sentenceHtml + "</div>" +
-    "<div class=\"prod-mean\">" + PROD_esc(it.fa) + "</div>" +
-    "<div class=\"prod-mean\" dir=\"ltr\">" + PROD_esc(it.en) + "</div>" +
-    "<div class=\"prod-opt-list\" id=\"prodClozeOpts\">" + it.options.map((o, i) => "<button class=\"quiz-btn prod-opt\" type=\"button\" data-opt=\"" + i + "\" dir=\"ltr\">" + PROD_esc(o) + "</button>").join("") + "</div>" +
-    "<div class=\"dict-feedback\" id=\"prodFeedback\" hidden></div>" +
+  host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
+    PROD_formsBlock(sentenceHtml, "write-prompt") +
+    PROD_meaningHtml(it.fa, it.en) +
+    "<div class=\"prod-opt-list\" id=\"prodClozeOpts\">" + it.options.map((o, i) => "<button class=\"quiz-btn prod-opt\" type=\"button\" data-opt=\"" + i + "\" dir=\"ltr\" lang=\"de\">" + PROD_esc(o) + "</button>").join("") + "</div>" +
+    "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
     "<button class=\"quiz-next\" type=\"button\" id=\"prodNextBtn\" hidden>" + PROD_esc(PROD_t("prodNext")) + "</button>";
   host.querySelectorAll("[data-opt]").forEach(btn => {
     btn.addEventListener("click", () => PROD_checkCloze(parseInt(btn.getAttribute("data-opt"), 10)));
   });
   PROD_el("prodNextBtn").addEventListener("click", () => PROD_next());
 }
-function PROD_clozeWhy(it, picked) {
+function PROD_clozeWhy(it, picked, langArg) {
   if (!it || !picked) return "";
-  const lang = PROD_lang();
+  const lang = langArg || PROD_lang();
   const low = String(picked || "").toLowerCase();
   const ansLow = String(it.answer || "").toLowerCase();
   const pickTxt = (f) => (lang === "en" ? f.en : f.fa);
@@ -1395,19 +1434,19 @@ function PROD_clozeWhy(it, picked) {
     const pd = PROD_ARTICLE_DESC[low];
     const ad = PROD_ARTICLE_DESC[ansLow];
     if (!pd || !ad || low === ansLow) return "";
-    return PROD_t("prodWhyForm", { picked: picked, pickedDesc: pickTxt(pd), answer: it.answer, answerDesc: pickTxt(ad) });
+    return PROD_tLang(langArg || PROD_lang(), "prodWhyForm", { picked: picked, pickedDesc: pickTxt(pd), answer: it.answer, answerDesc: pickTxt(ad) });
   }
   if (it.kind === "poss") {
     const pd = PROD_possDesc(low);
     const ad = PROD_possDesc(ansLow);
     if (!pd || !ad || low === ansLow) return "";
-    return PROD_t("prodWhyForm", { picked: picked, pickedDesc: pickTxt(pd), answer: it.answer, answerDesc: pickTxt(ad) });
+    return PROD_tLang(langArg || PROD_lang(), "prodWhyForm", { picked: picked, pickedDesc: pickTxt(pd), answer: it.answer, answerDesc: pickTxt(ad) });
   }
   if (it.kind === "aux") {
     const pd = PROD_AUX_PERSON_LABEL[PROD_AUX_PERSON[low]];
     const ad = PROD_AUX_PERSON_LABEL[PROD_AUX_PERSON[ansLow]];
     if (!pd || !ad || low === ansLow) return "";
-    return PROD_t("prodWhyAux", { picked: picked, pickedPerson: pickTxt(pd), answer: it.answer, answerPerson: pickTxt(ad) });
+    return PROD_tLang(langArg || PROD_lang(), "prodWhyAux", { picked: picked, pickedPerson: pickTxt(pd), answer: it.answer, answerPerson: pickTxt(ad) });
   }
   if (it.kind === "verb") {
     if (!it.verbForms) return "";
@@ -1428,14 +1467,14 @@ function PROD_clozeWhy(it, picked) {
     const pp = personOf[low];
     const ap = personOf[ansLow];
     if (!pp || !ap || pp === ap) return "";
-    return PROD_t("prodWhyVerb", { picked: picked, pickedPerson: PROD_PERSON_LABEL[pp] || pp, answerPerson: PROD_PERSON_LABEL[ap] || ap });
+    return PROD_tLang(langArg || PROD_lang(), "prodWhyVerb", { picked: picked, pickedPerson: PROD_PERSON_LABEL[pp] || pp, answerPerson: PROD_PERSON_LABEL[ap] || ap });
   }
   if (it.kind === "adj") {
     if (!it.article || !it.noun || !it.adjWord) return "";
     const pe = PROD_adjEndingOf(low);
     const ae = PROD_adjEndingOf(ansLow);
     if (!pe || !ae || pe === ae) return "";
-    return PROD_t("prodWhyAdj", { article: it.article, adj: it.adjWord, noun: it.noun, answerEnding: ae, pickedEnding: pe });
+    return PROD_tLang(langArg || PROD_lang(), "prodWhyAdj", { article: it.article, adj: it.adjWord, noun: it.noun, answerEnding: ae, pickedEnding: pe });
   }
   return "";
 }
@@ -1457,9 +1496,19 @@ function PROD_checkCloze(optIdx) {
   fb.hidden = false;
   fb.className = "dict-feedback " + (ok ? "ok" : "bad");
   const why = ok ? "" : PROD_clozeWhy(it, picked);
+  if (!ok && !s.retryMode) {
+    PROD_recordMistake({
+      source: "prod-cloze", key: it.original + "|" + it.answer,
+      prompt: it.sentence, promptFa: it.sentence, promptEn: it.sentence,
+      chosen: picked, correct: it.answer,
+      explanationFa: (it.hintFa || "") + (PROD_clozeWhy(it, picked, "fa") ? " " + PROD_clozeWhy(it, picked, "fa") : ""),
+      explanationEn: (it.hintEn || it.hintFa || "") + (PROD_clozeWhy(it, picked, "en") ? " " + PROD_clozeWhy(it, picked, "en") : ""),
+      audioKey: "", skill: "grammar", options: it.options.slice()
+    });
+  }
   fb.innerHTML = ok
-    ? PROD_esc(PROD_t("prodCorrect")) + "<div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.original) + "</div>"
-    : PROD_esc(PROD_t("prodWrong")) + "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodCorrectAnswer")) + " «" + PROD_esc(it.answer) + "»</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.original) + "</div><div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodRule")) + ": " + PROD_esc(PROD_lang() === "en" ? it.hintEn : it.hintFa) + "</div>" + (why ? "<div class=\"dict-feedback-line\">" + PROD_esc(why) + "</div>" : "");
+    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.original), "dict-feedback-word")
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodCorrectAnswer", it.answer) + PROD_formsBlock(PROD_esc(it.original), "dict-feedback-word") + PROD_explainBlock(PROD_esc(PROD_t("prodRule")) + ": " + PROD_esc(PROD_lang() === "en" ? it.hintEn : it.hintFa), "dict-feedback-line") + (why ? PROD_explainBlock(PROD_esc(why), "dict-feedback-line") : "");
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
@@ -1467,11 +1516,11 @@ function PROD_checkCloze(optIdx) {
 function PROD_openConj() {
   PROD_show(PROD_t("prodConj"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\"><div class=\"practice-note\">" + PROD_esc(PROD_t("prodConjSub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"prodConjStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+  body.innerHTML = "<div class=\"practice-setup\">" + PROD_explainBlock(PROD_esc(PROD_t("prodConjSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodConjStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
   PROD_el("prodConjStartBtn").addEventListener("click", () => {
     const verbs = PROD_shuffle(PROD_allVerbs()).slice(0, 10);
     if (verbs.length === 0) {
-      body.innerHTML = "<div class=\"practice-note\">" + PROD_esc(PROD_t("prodNoItems")) + "</div>";
+      body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
       return;
     }
     PROD_session = { kind: "conj", items: verbs.map(v => PROD_conjItem(v)), total: 10, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1486,14 +1535,13 @@ function PROD_renderConj() {
   const setup = PROD_el("prodBody").querySelector(".practice-setup");
   if (setup) setup.style.display = "none";
   host.hidden = false;
-  host.innerHTML = "<div class=\"flash-progress\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
-    "<div class=\"write-prompt\" dir=\"ltr\">" + PROD_esc(it.verb) + " — " + PROD_esc(it.label) + "</div>" +
-    "<div class=\"prod-mean\">" + PROD_esc(it.f) + "</div>" +
-    "<div class=\"prod-mean\" dir=\"ltr\">" + PROD_esc(it.e) + "</div>" +
-    "<div class=\"dict-note\">" + PROD_esc(PROD_t("prodTypeForm")) + "</div>" +
-    "<input type=\"text\" id=\"prodConjInput\" class=\"dict-input\" dir=\"ltr\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"go\" placeholder=\"…\">" +
+  host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
+    PROD_formsBlock(PROD_esc(it.verb) + " — " + PROD_esc(it.label), "write-prompt") +
+    PROD_meaningHtml(it.f, it.e) +
+    PROD_explainBlock(PROD_esc(PROD_t("prodTypeForm")), "dict-note") +
+    "<input type=\"text\" id=\"prodConjInput\" class=\"dict-input\" dir=\"ltr\" lang=\"de\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"go\" placeholder=\"…\" aria-label=\"" + PROD_esc(PROD_t("prodTypeForm")) + "\">" +
     "<div class=\"dict-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodConjCheckBtn\">" + PROD_esc(PROD_t("prodCheck")) + "</button></div>" +
-    "<div class=\"dict-feedback\" id=\"prodFeedback\" hidden></div>" +
+    "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
     "<button class=\"quiz-next\" type=\"button\" id=\"prodNextBtn\" hidden>" + PROD_esc(PROD_t("prodNext")) + "</button>";
   PROD_el("prodConjCheckBtn").addEventListener("click", () => PROD_checkConj());
   PROD_el("prodConjInput").addEventListener("keydown", e => { if (e.key === "Enter") PROD_checkConj(); });
@@ -1521,9 +1569,19 @@ function PROD_checkConj() {
   const hint = it.irregular ? PROD_t("prodIrregularHint") : PROD_t("prodRegularHint");
   const diag = ok ? "" : PROD_conjDiagnose(typed, it);
   const paradigm = ok ? "" : PROD_paradigmHtml(it);
+  if (!ok && !s.retryMode) {
+    PROD_recordMistake({
+      source: "prod-conj", key: it.verb + "|" + it.person,
+      prompt: it.verb + " — " + it.label, promptFa: it.verb + " — " + it.label, promptEn: it.verb + " — " + it.label,
+      chosen: typed, correct: it.answer,
+      explanationFa: PROD_conjDiagnose(typed, it, "fa") || PROD_tLang("fa", it.irregular ? "prodIrregularHint" : "prodRegularHint"),
+      explanationEn: PROD_conjDiagnose(typed, it, "en") || PROD_tLang("en", it.irregular ? "prodIrregularHint" : "prodRegularHint"),
+      audioKey: "", skill: "grammar", options: []
+    });
+  }
   fb.innerHTML = ok
-    ? PROD_esc(PROD_t("prodCorrect")) + "<div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.answer) + "</div>"
-    : PROD_esc(PROD_t("prodWrong")) + "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodYourAnswer")) + " «" + PROD_esc(typed || "—") + "»</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.answer) + "</div>" + (diag ? "<div class=\"dict-feedback-line\">" + PROD_esc(diag) + "</div>" : "<div class=\"dict-feedback-line\">" + PROD_esc(hint) + "</div>") + paradigm;
+    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.answer), "dict-feedback-word")
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", typed) + PROD_answerBlock("prodCorrectAnswer", it.answer) + PROD_explainBlock(PROD_esc(diag || hint), "dict-feedback-line") + paradigm;
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
@@ -1533,7 +1591,7 @@ function PROD_openWordOrder(level) {
   const body = PROD_el("prodBody");
   if (!level) {
     const pool = PROD_wordOrderPool();
-    body.innerHTML = "<div class=\"practice-setup\"><div class=\"prod-menu\">" +
+    body.innerHTML = "<div class=\"practice-setup\"><div class=\"prod-menu\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" +
       "<button class=\"prod-card\" type=\"button\" data-wo=\"short\"><b>" + PROD_esc(PROD_t("prodShort")) + "</b><span>" + PROD_num(pool.short.length) + "</span></button>" +
       "<button class=\"prod-card\" type=\"button\" data-wo=\"medium\"><b>" + PROD_esc(PROD_t("prodMedium")) + "</b><span>" + PROD_num(pool.medium.length) + "</span></button>" +
       "<button class=\"prod-card\" type=\"button\" data-wo=\"long\"><b>" + PROD_esc(PROD_t("prodLong")) + "</b><span>" + PROD_num(pool.long.length) + "</span></button></div></div><div id=\"prodCard\" hidden></div>";
@@ -1552,7 +1610,7 @@ function PROD_startWordOrder(level) {
   }
   const body = PROD_el("prodBody");
   if (items.length === 0) {
-    body.innerHTML = "<div class=\"practice-note\">" + PROD_esc(PROD_t("prodNoItems")) + "</div>";
+    body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
     return;
   }
   PROD_session = { kind: "wordorder", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0, picked: [] };
@@ -1567,12 +1625,12 @@ function PROD_renderWordOrder() {
   const setup = PROD_el("prodBody").querySelector(".practice-setup");
   if (setup) setup.style.display = "none";
   host.hidden = false;
-  host.innerHTML = "<div class=\"flash-progress\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
-    "<div class=\"dict-note\">" + PROD_esc(PROD_t("prodTapOrder")) + "</div>" +
-    "<div class=\"prod-wo-picked\" id=\"prodWoPicked\"></div>" +
-    "<div class=\"prod-wo-bank\" id=\"prodWoBank\"></div>" +
+  host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
+    PROD_explainBlock(PROD_esc(PROD_t("prodTapOrder")), "dict-note") +
+    "<div class=\"grammar-forms prod-wo-picked\" id=\"prodWoPicked\" dir=\"ltr\" lang=\"de\" role=\"group\" aria-label=\"" + PROD_esc(PROD_t("prodPickedWords")) + "\"></div>" +
+    "<div class=\"grammar-forms prod-wo-bank\" id=\"prodWoBank\" dir=\"ltr\" lang=\"de\" role=\"group\" aria-label=\"" + PROD_esc(PROD_t("prodWordBank")) + "\"></div>" +
     "<div class=\"dict-actions\"><button class=\"side-btn\" type=\"button\" id=\"prodWoResetBtn\">" + PROD_esc(PROD_t("prodReset")) + "</button><button class=\"quiz-btn\" type=\"button\" id=\"prodWoCheckBtn\">" + PROD_esc(PROD_t("prodCheck")) + "</button></div>" +
-    "<div class=\"dict-feedback\" id=\"prodFeedback\" hidden></div>" +
+    "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
     "<button class=\"quiz-next\" type=\"button\" id=\"prodNextBtn\" hidden>" + PROD_esc(PROD_t("prodNext")) + "</button>";
   PROD_drawWoBank();
   PROD_el("prodWoResetBtn").addEventListener("click", () => { s.picked = []; PROD_drawWoBank(); });
@@ -1591,7 +1649,9 @@ function PROD_drawWoBank() {
     chip.className = "prod-wo-chip";
     chip.type = "button";
     chip.dir = "ltr";
+    chip.lang = "de";
     chip.textContent = it.shuffled[idx];
+    chip.setAttribute("aria-label", it.shuffled[idx]);
     chip.addEventListener("click", () => {
       if (s.answered) return;
       s.picked = s.picked.filter(x => x !== idx);
@@ -1605,7 +1665,9 @@ function PROD_drawWoBank() {
     chip.className = "prod-wo-chip";
     chip.type = "button";
     chip.dir = "ltr";
+    chip.lang = "de";
     chip.textContent = w;
+    chip.setAttribute("aria-label", w);
     chip.addEventListener("click", () => {
       if (s.answered) return;
       s.picked.push(idx);
@@ -1643,9 +1705,19 @@ function PROD_checkWordOrder() {
   fb.hidden = false;
   fb.className = "dict-feedback " + (ok ? "ok" : "bad");
   const firstDiff = ok ? null : PROD_woFirstDiff(built, it.words.join(" "));
+  if (!ok && !s.retryMode) {
+    PROD_recordMistake({
+      source: "prod-wordorder", key: it.sentence,
+      prompt: it.sentence, promptFa: it.sentence, promptEn: it.sentence,
+      chosen: built, correct: it.sentence,
+      explanationFa: PROD_tLang("fa", "prodWoRuleV2") + (firstDiff ? " " + PROD_tLang("fa", "prodWoFirstDiff", { pos: firstDiff.pos, typed: firstDiff.typed, correct: firstDiff.correct }) : ""),
+      explanationEn: PROD_tLang("en", "prodWoRuleV2") + (firstDiff ? " " + PROD_tLang("en", "prodWoFirstDiff", { pos: firstDiff.pos, typed: firstDiff.typed, correct: firstDiff.correct }) : ""),
+      audioKey: "", skill: "grammar", options: []
+    });
+  }
   fb.innerHTML = ok
-    ? PROD_esc(PROD_t("prodCorrect")) + "<div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.sentence) + "</div>"
-    : PROD_esc(PROD_t("prodWrong")) + "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodYourAnswer")) + " «" + PROD_esc(built || "—") + "»</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.sentence) + "</div><div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodCorrectAnswer")) + " «" + PROD_esc(it.sentence) + "»</div><div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodWoRuleV2")) + "</div>" + (firstDiff ? "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodWoFirstDiff", { pos: PROD_num(firstDiff.pos), typed: firstDiff.typed, correct: firstDiff.correct })) + "</div>" : "");
+    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.sentence), "dict-feedback-word")
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", built) + PROD_answerBlock("prodCorrectAnswer", it.sentence) + PROD_explainBlock(PROD_esc(PROD_t("prodWoRuleV2")), "dict-feedback-line") + (firstDiff ? PROD_explainBlock(PROD_esc(PROD_t("prodWoFirstDiff", { pos: PROD_num(firstDiff.pos), typed: firstDiff.typed, correct: firstDiff.correct })), "dict-feedback-line") : "");
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
@@ -1653,11 +1725,11 @@ function PROD_checkWordOrder() {
 function PROD_openDictation() {
   PROD_show(PROD_t("prodDictation"));
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\"><div class=\"practice-note\">" + PROD_esc(PROD_t("prodDictationSub")) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"prodDictStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+  body.innerHTML = "<div class=\"practice-setup\">" + PROD_explainBlock(PROD_esc(PROD_t("prodDictationSub")), "practice-note") + "<button class=\"quiz-btn\" type=\"button\" id=\"prodDictStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
   PROD_el("prodDictStartBtn").addEventListener("click", () => {
     const items = PROD_shuffle(PROD_dictationPool()).slice(0, 10);
     if (items.length === 0) {
-      body.innerHTML = "<div class=\"practice-note\">" + PROD_esc(PROD_t("prodNoItems")) + "</div>";
+      body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
       return;
     }
     PROD_session = { kind: "dictation", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1672,14 +1744,13 @@ function PROD_renderDictation() {
   const setup = PROD_el("prodBody").querySelector(".practice-setup");
   if (setup) setup.style.display = "none";
   host.hidden = false;
-  host.innerHTML = "<div class=\"flash-progress\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
-    "<div class=\"prod-mean\">" + PROD_esc(it.f) + "</div>" +
-    "<div class=\"prod-mean\" dir=\"ltr\">" + PROD_esc(it.e) + "</div>" +
+  host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
+    PROD_meaningHtml(it.f, it.e) +
     "<div class=\"dict-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodDictPlayBtn\">" + PROD_esc(PROD_t("prodPlayAudio")) + "</button><button class=\"side-btn\" type=\"button\" id=\"prodDictSlowBtn\">" + PROD_esc(PROD_t("prodSlowAudio")) + "</button></div>" +
-    "<div class=\"dict-note\">" + PROD_esc(PROD_t("prodListenType")) + "</div>" +
-    "<input type=\"text\" id=\"prodDictInput\" class=\"dict-input\" dir=\"ltr\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"go\" placeholder=\"Deutsch…\">" +
+    PROD_explainBlock(PROD_esc(PROD_t("prodListenType")), "dict-note") +
+    "<input type=\"text\" id=\"prodDictInput\" class=\"dict-input\" dir=\"ltr\" lang=\"de\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"go\" placeholder=\"Deutsch…\" aria-label=\"" + PROD_esc(PROD_t("prodListenType")) + "\">" +
     "<div class=\"dict-actions\"><button class=\"quiz-btn\" type=\"button\" id=\"prodDictCheckBtn\">" + PROD_esc(PROD_t("prodCheck")) + "</button></div>" +
-    "<div class=\"dict-feedback\" id=\"prodFeedback\" hidden></div>" +
+    "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
     "<button class=\"quiz-next\" type=\"button\" id=\"prodNextBtn\" hidden>" + PROD_esc(PROD_t("prodNext")) + "</button>";
   PROD_el("prodDictPlayBtn").addEventListener("click", (e) => {
     if (typeof playAudioFile === "function") playAudioFile(it.d, e.currentTarget, null, 1);
@@ -1694,7 +1765,7 @@ function PROD_renderDictation() {
   if (inp) inp.focus({ preventScroll: true });
   if (typeof playAudioFile === "function") playAudioFile(it.d, null, null, 1);
 }
-function PROD_spellingNote(typed, correct) {
+function PROD_spellingNote(typed, correct, langArg) {
   const rawA = String(typed || "").trim().split(/\s+/).filter(Boolean);
   const rawB = String(correct || "").trim().split(/\s+/).filter(Boolean);
   const stripPunct = (s) => s.replace(/[.!?,;:]+$/, "");
@@ -1705,11 +1776,11 @@ function PROD_spellingNote(typed, correct) {
     const tw = stripPunct(rawA[i] || "");
     if (!cw || !tw) continue;
     if (cw === tw) continue;
-    if (cw.indexOf("ß") !== -1 && cw.replace(/ß/g, "ss").toLowerCase() === tw.toLowerCase()) return PROD_t("prodSpellEsszett", { word: cw });
-    if (/[äöüÄÖÜ]/.test(cw) && stripUmlaut(cw).toLowerCase() === tw.toLowerCase()) return PROD_t("prodSpellUmlaut", { word: cw });
+    if (cw.indexOf("ß") !== -1 && cw.replace(/ß/g, "ss").toLowerCase() === tw.toLowerCase()) return PROD_tLang(langArg || PROD_lang(), "prodSpellEsszett", { word: cw });
+    if (/[äöüÄÖÜ]/.test(cw) && stripUmlaut(cw).toLowerCase() === tw.toLowerCase()) return PROD_tLang(langArg || PROD_lang(), "prodSpellUmlaut", { word: cw });
     const cwUp = cw.charAt(0) >= "A" && cw.charAt(0) <= "Z" || cw.charAt(0) === "Ä" || cw.charAt(0) === "Ö" || cw.charAt(0) === "Ü";
     const twLow = tw.charAt(0) >= "a" && tw.charAt(0) <= "z" || tw.charAt(0) === "ä" || tw.charAt(0) === "ö" || tw.charAt(0) === "ü";
-    if (i > 0 && cwUp && twLow && tw.toLowerCase() === cw.toLowerCase()) return PROD_t("prodSpellCapital", { word: cw });
+    if (i > 0 && cwUp && twLow && tw.toLowerCase() === cw.toLowerCase()) return PROD_tLang(langArg || PROD_lang(), "prodSpellCapital", { word: cw });
   }
   return "";
 }
@@ -1733,13 +1804,23 @@ function PROD_checkDictation() {
   let diffHtml = "";
   if (!ok) {
     const diff = PROD_diffWords(typed, it.d);
-    diffHtml = "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodDiffLabel")) + "</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + diff.map(p => "<span class=\"" + (p.ok ? "prod-diff-ok" : "prod-diff-bad") + "\">" + PROD_esc(p.word) + "</span>").join(" ") + "</div>";
+    diffHtml = PROD_explainBlock(PROD_esc(PROD_t("prodDiffLabel")), "dict-feedback-line") + PROD_formsBlock(diff.map(p => "<span class=\"" + (p.ok ? "prod-diff-ok" : "prod-diff-bad") + "\">" + PROD_esc(p.word) + "</span>").join(" "), "dict-feedback-word");
   }
   const spellNote = ok ? "" : PROD_spellingNote(typed, it.d);
-  const spellHtml = spellNote ? "<div class=\"dict-feedback-line\">" + PROD_esc(spellNote) + "</div>" : "";
+  const spellHtml = spellNote ? PROD_explainBlock(PROD_esc(spellNote), "dict-feedback-line") : "";
+  if (!ok && !s.retryMode) {
+    PROD_recordMistake({
+      source: "prod-dictation", key: it.d,
+      prompt: PROD_lang() === "en" ? (it.e || it.f || "") : (it.f || it.e || ""), promptFa: it.f || "", promptEn: it.e || "",
+      chosen: typed, correct: it.d,
+      explanationFa: PROD_spellingNote(typed, it.d, "fa"),
+      explanationEn: PROD_spellingNote(typed, it.d, "en"),
+      audioKey: it.d, skill: "listening", options: []
+    });
+  }
   fb.innerHTML = ok
-    ? PROD_esc(PROD_t("prodCorrect")) + "<div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.d) + "</div>"
-    : PROD_esc(PROD_t("prodWrong")) + "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodYourAnswer")) + " «" + PROD_esc(typed || "—") + "»</div><div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(it.d) + "</div>" + diffHtml + spellHtml;
+    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(it.d), "dict-feedback-word")
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodYourAnswer", typed) + PROD_answerBlock("prodCorrectAnswer", it.d) + diffHtml + spellHtml;
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
@@ -1769,7 +1850,7 @@ function PROD_openWriting(band) {
     const countFor = (b) => b === "all" ? all.length : all.filter(it => it.level === b).length;
     const opt = (b, label) => "<option value=\"" + b + "\">" + PROD_esc(label) + " (" + PROD_num(countFor(b)) + ")</option>";
     const opts = opt("all", PROD_t("prodAllBands")) + ["A1", "A2", "B1", "B2", "C1"].map(b => opt(b, b)).join("");
-    body.innerHTML = "<div class=\"practice-setup\"><label class=\"practice-label\">" + PROD_esc(PROD_t("prodChooseBand")) + "</label><select class=\"prod-select\" id=\"prodWritingSel\">" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodWritingStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
+    body.innerHTML = "<div class=\"practice-setup\"><label class=\"practice-label\" for=\"prodWritingSel\">" + PROD_esc(PROD_t("prodChooseBand")) + "</label><select class=\"prod-select\" id=\"prodWritingSel\">" + opts + "</select><button class=\"quiz-btn\" type=\"button\" id=\"prodWritingStartBtn\">" + PROD_esc(PROD_t("prodStart")) + "</button></div><div id=\"prodCard\" hidden></div>";
     PROD_el("prodWritingStartBtn").addEventListener("click", () => PROD_startWriting(PROD_el("prodWritingSel").value));
     return;
   }
@@ -1779,7 +1860,7 @@ function PROD_startWriting(band) {
   const items = PROD_shuffle(PROD_writingPool(band)).slice(0, 10);
   const body = PROD_el("prodBody");
   if (items.length === 0) {
-    body.innerHTML = "<div class=\"practice-note\">" + PROD_esc(PROD_t("prodNoItems")) + "</div>";
+    body.innerHTML = PROD_explainBlock(PROD_esc(PROD_t("prodNoItems")), "practice-note");
     return;
   }
   PROD_session = { kind: "writing", items: items, total: items.length, index: 0, correct: 0, retry: [], retryMode: false, answered: false, xp: 0 };
@@ -1793,12 +1874,11 @@ function PROD_renderWriting() {
   const setup = PROD_el("prodBody").querySelector(".practice-setup");
   if (setup) setup.style.display = "none";
   host.hidden = false;
-  host.innerHTML = "<div class=\"flash-progress\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
-    "<div class=\"prod-mean\">" + PROD_esc(it.level) + " · " + PROD_esc(it.topic) + "</div>" +
-    "<div class=\"write-prompt\">" + PROD_esc(it.q) + "</div>" +
-    "<div class=\"prod-mean\" dir=\"ltr\">" + PROD_esc(it.qe) + "</div>" +
-    "<div class=\"prod-opt-list\" id=\"prodWritingOpts\">" + it.options.map((o, i) => "<button class=\"quiz-btn prod-opt\" type=\"button\" data-opt=\"" + i + "\" dir=\"ltr\">" + PROD_esc(o.de) + "<br><span class=\"prod-opt-sub\">" + PROD_esc(o.en) + "</span></button>").join("") + "</div>" +
-    "<div class=\"dict-feedback\" id=\"prodFeedback\" hidden></div>" +
+  host.innerHTML = "<div class=\"flash-progress\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\">" + PROD_esc(PROD_t("prodOf", { a: PROD_num(s.index + 1), b: PROD_num(s.items.length) })) + " · ✓ " + PROD_num(s.correct) + (s.retryMode ? " · " + PROD_esc(PROD_t("prodRetryNote")) : "") + "</div>" +
+    "<div class=\"prod-mean\" dir=\"ltr\" lang=\"en\">" + PROD_esc(it.level) + " · " + PROD_esc(it.topic) + "</div>" +
+    PROD_meaningHtml(it.q, it.qe, "write-prompt") +
+    "<div class=\"prod-opt-list\" id=\"prodWritingOpts\">" + it.options.map((o, i) => "<button class=\"quiz-btn prod-opt\" type=\"button\" data-opt=\"" + i + "\" dir=\"ltr\"><span dir=\"ltr\" lang=\"de\">" + PROD_esc(o.de) + "</span><span class=\"prod-opt-sub\" dir=\"ltr\" lang=\"en\">" + PROD_esc(o.en) + "</span></button>").join("") + "</div>" +
+    "<div class=\"dict-feedback\" id=\"prodFeedback\" role=\"status\" aria-live=\"polite\" hidden></div>" +
     "<button class=\"quiz-next\" type=\"button\" id=\"prodNextBtn\" hidden>" + PROD_esc(PROD_t("prodNext")) + "</button>";
   host.querySelectorAll("[data-opt]").forEach(btn => {
     btn.addEventListener("click", () => PROD_checkWriting(parseInt(btn.getAttribute("data-opt"), 10)));
@@ -1823,9 +1903,18 @@ function PROD_checkWriting(optIdx) {
   const fb = PROD_el("prodFeedback");
   fb.hidden = false;
   fb.className = "dict-feedback " + (ok ? "ok" : "bad");
+  if (!ok && !s.retryMode) {
+    PROD_recordMistake({
+      source: "prod-writing", key: String(it.id || it.q),
+      prompt: PROD_lang() === "en" ? (it.qe || it.q) : it.q, promptFa: it.q, promptEn: it.qe || "",
+      chosen: picked ? picked.de : "", correct: correctOpt.de,
+      explanationFa: it.explainFa || "", explanationEn: it.explainEn || "",
+      audioKey: "", skill: "writing", options: it.options.map(o => o.de)
+    });
+  }
   fb.innerHTML = ok
-    ? PROD_esc(PROD_t("prodCorrect")) + "<div class=\"dict-feedback-word\" dir=\"ltr\">" + PROD_esc(correctOpt.de) + "</div><div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodExplain")) + ": " + PROD_esc(it.explainFa) + "</div><div class=\"dict-feedback-line\" dir=\"ltr\">" + PROD_esc(it.explainEn) + "</div>"
-    : PROD_esc(PROD_t("prodWrong")) + "<div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodCorrectAnswer")) + " «" + PROD_esc(correctOpt.de) + "»</div><div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodYouPicked", { picked: picked.de, meaning: picked.en })) + "</div><div class=\"dict-feedback-line\">" + PROD_esc(PROD_t("prodExplain")) + ": " + PROD_esc(it.explainFa) + "</div><div class=\"dict-feedback-line\" dir=\"ltr\">" + PROD_esc(it.explainEn) + "</div>";
+    ? PROD_explainBlock(PROD_esc(PROD_t("prodCorrect")), "prod-feedback-title") + PROD_formsBlock(PROD_esc(correctOpt.de), "dict-feedback-word") + PROD_explainBlock(PROD_esc(PROD_t("prodExplain")) + ": " + PROD_esc(PROD_lang() === "en" ? (it.explainEn || it.explainFa) : it.explainFa), "dict-feedback-line")
+    : PROD_explainBlock(PROD_esc(PROD_t("prodWrong")), "prod-feedback-title") + PROD_answerBlock("prodCorrectAnswer", correctOpt.de) + PROD_explainBlock(PROD_esc(PROD_t("prodYouPicked", { picked: picked.de, meaning: picked.en })), "dict-feedback-line") + PROD_explainBlock(PROD_esc(PROD_t("prodExplain")) + ": " + PROD_esc(PROD_lang() === "en" ? (it.explainEn || it.explainFa) : it.explainFa), "dict-feedback-line");
   const next = PROD_el("prodNextBtn");
   next.hidden = false;
   next.textContent = s.index === s.items.length - 1 ? PROD_t("prodSeeResult") : PROD_t("prodNext");
@@ -1877,7 +1966,7 @@ function PROD_finish() {
     saveAchievements(a);
   } catch (e) {}
   const body = PROD_el("prodBody");
-  body.innerHTML = "<div class=\"practice-setup\"><div class=\"practice-label\">" + PROD_esc(PROD_t("prodDone")) + "</div><div class=\"prod-mean\">" + PROD_esc(PROD_t("prodScore")) + ": " + PROD_num(s.correct) + " / " + PROD_num(s.total) + "</div><div class=\"prod-mean\">" + PROD_esc(PROD_t("prodXpEarned", { n: PROD_num(s.xp) })) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"prodAgainBtn\">" + PROD_esc(PROD_t("prodAgain")) + "</button></div>";
+  body.innerHTML = "<div class=\"practice-setup\" dir=\"" + PROD_dir() + "\" lang=\"" + PROD_lang() + "\"><div class=\"practice-label\">" + PROD_esc(PROD_t("prodDone")) + "</div><div class=\"prod-mean\">" + PROD_esc(PROD_t("prodScore")) + ": " + PROD_num(s.correct) + " / " + PROD_num(s.total) + "</div><div class=\"prod-mean\">" + PROD_esc(PROD_t("prodXpEarned", { n: PROD_num(s.xp) })) + "</div><button class=\"quiz-btn\" type=\"button\" id=\"prodAgainBtn\">" + PROD_esc(PROD_t("prodAgain")) + "</button></div>";
   PROD_el("prodAgainBtn").addEventListener("click", () => PROD_openSection());
   PROD_session = null;
 }
