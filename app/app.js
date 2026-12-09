@@ -299,6 +299,7 @@ const TOPBAR_SECTION_ICONS = {
   conversation: "chat",
   placement: "cap",
   grammar: "type",
+  cases: "scale",
   swear: "flame",
   catchphrases: "message",
   today: "calendar",
@@ -461,6 +462,46 @@ const STR = {
     goAbout: "درباره ما",
     goAbout: "درباره ما",
     grammar: "گرامر",
+    cases: "حالت‌ها",
+    casesToggle: "حالت‌های اسم",
+    casesHide: "بستن حالت‌ها",
+    caseSingular: "مفرد",
+    caseSingularM: "مفرد مذکر",
+    caseSingularF: "مفرد مؤنث",
+    casePlural: "جمع",
+    caseNom: "فاعلی",
+    caseAkk: "مفعول مستقیم",
+    caseDat: "مفعول غیرمستقیم",
+    caseGen: "ملکی",
+    casesArticleTable: "جدول حرف‌های تعریف معین",
+    casesGenderRules: "چرا der، die یا das؟ قاعده‌های جنسیت اسم",
+    casesExamples: "مثال‌ها: چرا این حالت؟",
+    casesBrowse: "همهٔ اسم‌ها بر اساس جنسیت و حالت",
+    casesSearchPh: "جستجوی اسم آلمانی، فارسی یا انگلیسی…",
+    casesGenderFilter: "جنسیت",
+    casesFocusFilter: "تمرکز روی حالت",
+    casesCount: "{a} اسم از {b} اسم",
+    casesPrev: "قبلی",
+    casesNext: "بعدی",
+    casesPage: "صفحهٔ {a} از {b}",
+    casesNoData: "صرف این اسم هنوز آماده نشده است.",
+    casesAudioPending: "صدای این عبارت هنوز آماده نشده است",
+    casesGenderWhy: "چرا این جنسیت؟",
+    casesDeclWhy: "چرا این صورت‌ها؟",
+    casesPatternFilter: "نوع صرف (دسته‌بندی صرفی)",
+    casesPatternHint: "اسم‌ها را بر اساس نوع صرفشان جدا کن: هر دسته قاعدهٔ خودش را دارد و تعداد اسم‌هایش کنارش نوشته شده است.",
+    casesPatternExamples: "نمونه‌های این دسته با صدا",
+    casesQuizTitle: "آزمون حالت‌ها",
+    casesQuizIntro: "هر آزمون ۱۰ سؤال دارد: انتخاب صورت درست، جملهٔ جای‌خالی با حرف اضافه یا فعل حاکم، و تشخیص حالت. می‌توانی هر دستهٔ صرفی را جدا مرور کنی یا آزمون ترکیبی بدهی.",
+    casesQuizMixed: "ترکیبی (همه)",
+    casesQuizProgress: "بهترین نتیجه‌ها: {a} از {b} ({p}٪)",
+    casesQuizStart: "شروع آزمون ({n} سؤال)",
+    casesQuizAgain: "آزمون دوباره",
+    casesQuizResult: "نتیجه: {a} از {b} ({p}٪)",
+    casesQuizStep: "سؤال {a} از {b} — امتیاز {s}",
+    casesQuizForm: "صورت {kase} از «{noun}» در {num} کدام است؟",
+    casesQuizGapSub: "اسم: {noun} — {num}",
+    casesQuizIdentify: "«{phrase}» کدام حالت از «{noun}» در {num} است؟",
     stories: "داستان‌ها",
     goContact: "تماس با ما",
     playAll: "پخش کل داستان",
@@ -991,6 +1032,46 @@ const STR = {
     goAbout: "About Us",
     goAbout: "About Us",
     grammar: "Grammar",
+    cases: "Cases",
+    casesToggle: "Noun cases",
+    casesHide: "Hide cases",
+    caseSingular: "Singular",
+    caseSingularM: "Singular (masculine)",
+    caseSingularF: "Singular (feminine)",
+    casePlural: "Plural",
+    caseNom: "subject",
+    caseAkk: "direct object",
+    caseDat: "indirect object",
+    caseGen: "possession",
+    casesArticleTable: "Definite article table",
+    casesGenderRules: "Why der, die or das? Gender rules",
+    casesExamples: "Examples: why this case?",
+    casesBrowse: "All nouns by gender and case",
+    casesSearchPh: "Search a German, Persian or English noun…",
+    casesGenderFilter: "Gender",
+    casesFocusFilter: "Focus on a case",
+    casesCount: "{a} of {b} nouns",
+    casesPrev: "Previous",
+    casesNext: "Next",
+    casesPage: "Page {a} of {b}",
+    casesNoData: "Declension for this noun is not ready yet.",
+    casesAudioPending: "Audio for this phrase is not ready yet",
+    casesGenderWhy: "Why this gender?",
+    casesDeclWhy: "Why these forms?",
+    casesPatternFilter: "Declension type (pattern)",
+    casesPatternHint: "Separate nouns by declension type: each group has its own rule and its noun count is shown beside it.",
+    casesPatternExamples: "Examples of this group with audio",
+    casesQuizTitle: "Cases quiz",
+    casesQuizIntro: "Each quiz has 10 questions: choose the correct form, fill the gap governed by a preposition or verb, and identify the case. Review each declension group separately or take the mixed quiz.",
+    casesQuizMixed: "Mixed (all)",
+    casesQuizProgress: "Best scores: {a} of {b} ({p}%)",
+    casesQuizStart: "Start quiz ({n} questions)",
+    casesQuizAgain: "Quiz again",
+    casesQuizResult: "Result: {a} of {b} ({p}%)",
+    casesQuizStep: "Question {a} of {b} — score {s}",
+    casesQuizForm: "What is the {kase} of “{noun}” in the {num}?",
+    casesQuizGapSub: "Noun: {noun} — {num}",
+    casesQuizIdentify: "Which case of “{noun}” in the {num} is “{phrase}”?",
     stories: "Stories",
     goContact: "Contact Us",
     playAll: "Play the whole story",
@@ -1767,7 +1848,7 @@ function quizTotals(prefixes) {
 }
 function ratioPct(done, total) {
   if (!total) return 0;
-  return Math.round((done / total) * 100);
+  return Math.max(0, Math.min(100, Math.round((done / total) * 100)));
 }
 function skillProgress() {
   const totalWords = LEVELS.reduce((s, l) => s + l.words.length, 0);
@@ -1777,25 +1858,33 @@ function skillProgress() {
   let gDone = 0;
   let gTotal = 0;
   GRAMMAR.levels.forEach(lv => { const p = grammarLevelProgress(lv.id); gDone += p.done; gTotal += p.total; });
-  const grammarDone = gDone;
-  const grammarTotal = gTotal;
+  const casesQuizProg = (typeof casesQuizProgress === "function") ? casesQuizProgress() : { done: 0, total: 0 };
+  const grammarDone = gDone + casesQuizProg.done / 10;
+  const grammarTotal = gTotal + casesQuizProg.total / 10;
   const grammarPct = ratioPct(grammarDone, grammarTotal);
   const ach = loadAchievements();
-  const storiesDone = Array.isArray(ach.storiesDone) ? ach.storiesDone.length : 0;
+  const storyIds = {};
+  STORIES.forEach(st => { storyIds[st.id] = true; });
+  const storiesDoneSet = {};
+  (Array.isArray(ach.storiesDone) ? ach.storiesDone : []).forEach(id => { if (storyIds[id]) storiesDoneSet[id] = true; });
+  const storiesDone = Object.keys(storiesDoneSet).length;
   const store = EXAM_loadStore();
   const texts = EXAM_readingTexts();
   const textsDone = texts.filter(tx => typeof store.reading[tx.id] === "number").length;
   const convDoneMap = loadConvDone();
-  const convDone = Object.keys(convDoneMap).filter(k => convDoneMap[k]).length;
+  const convDone = CONVERSATIONS.filter(c => convDoneMap[c.id]).length;
   const convTotal = CONVERSATIONS.length;
   const readDone = storiesDone + textsDone + convDone;
   const readTotal = STORIES.length + texts.length + convTotal;
   const readingDone = readDone;
   const readingTotal = readTotal;
   const readingPct = ratioPct(readingDone, readingTotal);
-  const wEntries = Object.keys(store.writing).map(id => store.writing[id]).filter(w => w && typeof w.score === "number");
-  const examScoreSum = wEntries.reduce((s, w) => s + w.score, 0);
-  const workshopTasks = Array.isArray(window.WRITING_TASKS) ? window.WRITING_TASKS.length : 13;
+  const writingTaskList = Array.isArray(window.WRITING_TASKS) ? window.WRITING_TASKS : [];
+  const examScoreSum = writingTaskList.reduce((s, tk) => {
+    const w = store.writing[tk.id];
+    return s + (w && typeof w.score === "number" ? Math.max(0, Math.min(100, w.score)) : 0);
+  }, 0);
+  const workshopTasks = writingTaskList.length || 13;
   const writingDone = examScoreSum;
   const writingTotal = workshopTasks * 100;
   const writingPct = ratioPct(writingDone, writingTotal);
@@ -2552,6 +2641,7 @@ function navBackToConv(id) {
   return function () { showConversation(id); };
 }
 function navCurrentRestore() {
+  if (typeof casesMode !== "undefined" && casesMode && typeof openCases === "function") return function () { openCases(); };
   if (grammarMode && activeGrammar && activeGrammar.ch) return navBackToGrammarChapter(activeGrammar.lv, activeGrammar.ch);
   if (grammarMode && activeGrammar) return navBackToGrammarLevel(activeGrammar.lv);
   if (storyMode && activeStory) return navBackToStory(activeStory.id);
@@ -3204,6 +3294,24 @@ const CONV_TOPIC_LABELS = {
   "news_debate": { fa: "بحث درباره خبر", en: "Debating the news" },
   "train_delay": { fa: "تأخیر قطار", en: "Train delays" },
   buergeramt: { fa: "اداره شهروندان", en: "At the Bürgeramt" },
+  "post-office": { fa: "اداره پست", en: "At the post office" },
+  "bus-tram": { fa: "اتوبوس و تراموا", en: "Bus and tram" },
+  flatshare: { fa: "خانهٔ اشتراکی", en: "Flatshare" },
+  "health-insurance": { fa: "بیمهٔ درمانی", en: "Health insurance" },
+  "housing-repair": { fa: "تعمیر خانه", en: "Housing repair" },
+  "school-enrolment": { fa: "ثبت‌نام مدرسه", en: "School enrolment" },
+  emergency: { fa: "شرایط اضطراری", en: "Emergency" },
+  "sick-note": { fa: "گواهی بیماری", en: "Sick note" },
+  "flat-viewing": { fa: "بازدید آپارتمان", en: "Viewing a flat" },
+  "bank-account": { fa: "حساب بانکی", en: "Bank account" },
+  "appointment-formal": { fa: "قرار رسمی", en: "Formal appointment" },
+  "rental-contract": { fa: "قرارداد اجاره", en: "Rental contract" },
+  "employment-contract": { fa: "قرارداد کاری", en: "Employment contract" },
+  "insurance-claim": { fa: "خسارت بیمه", en: "Insurance claim" },
+  "register-du-sie": { fa: "سطح گفتار", en: "Register: du or Sie" },
+  "formal-letter": { fa: "نامهٔ رسمی", en: "Formal letter" },
+  "rent-increase": { fa: "افزایش اجاره", en: "Rent increase" },
+  "integration-debate": { fa: "بحث ادغام", en: "Integration debate" },
 };
 function convTopicLabel(topic) {
   const e = CONV_TOPIC_LABELS[topic];
@@ -3262,10 +3370,19 @@ function convBubbleHtml(line, stepIdx, mark, correctionLabel) {
   </div>`;
 }
 
+function convOptionOrder(step, stepIdx) {
+  const st = convState;
+  if (!st || !st.conv || !st.conv.steps || st.conv.steps[stepIdx] !== step) return shuffle(step.options.map((op, i) => i));
+  if (!st.optionOrders) st.optionOrders = {};
+  if (!st.optionOrders[stepIdx]) st.optionOrders[stepIdx] = shuffle(step.options.map((op, i) => i));
+  return st.optionOrders[stepIdx];
+}
+
 function convChoiceHtml(step, stepIdx) {
+  const order = convOptionOrder(step, stepIdx);
   return `<div class="conv-choice" data-step="${stepIdx}">
     <div class="conv-choice-label">${t("convChoose")}</div>
-    ${step.options.map((op, i) => `<button class="conv-option" type="button" data-step="${stepIdx}" data-opt="${i}">
+    ${order.map(i => step.options[i]).map((op, pos) => `<button class="conv-option" type="button" data-step="${stepIdx}" data-opt="${order[pos]}">
       <span class="conv-option-de" dir="ltr">${escapeHtml(op.d)}</span>
       <span class="conv-option-fa">${escapeHtml(op.f)}</span>
       <span class="conv-option-en" dir="ltr">${escapeHtml(op.e)}</span>
@@ -3313,7 +3430,7 @@ function showConversation(id) {
   const grid = $("grid");
   if (grid) grid.style.display = "";
   const saved = loadConvDone()[conv.id];
-  convState = { conv, idx: 0, correct: 0, total: convChoiceCount(conv), answered: 0, answers: {}, shadow: false, revealed: {}, done: false, playing: false, playIdx: 0, playToken: 0, playWaiting: false };
+  convState = { conv, idx: 0, correct: 0, total: convChoiceCount(conv), answered: 0, answers: {}, optionOrders: {}, shadow: false, revealed: {}, done: false, playing: false, playIdx: 0, playToken: 0, playWaiting: false };
   grid.innerHTML = `
   <div class="conv-view">
     <div class="conv-lesson"><span class="conv-lesson-label">${t("convLesson")}:</span> ${escapeHtml(convLessonText(conv))}</div>
@@ -4874,9 +4991,11 @@ function buildDayExamQuestions() {
       const steps = EXAM_choiceStepsFor(conv.level.toUpperCase());
       const mine = steps.filter(s => s.convId === conv.id);
       const qs = mine.map(s => {
-        const opts = s.step.options.map(o => o.d);
-        const correctIdx = s.step.options.findIndex(o => o.correct);
-        const correct = s.step.options[correctIdx < 0 ? 0 : correctIdx];
+        const order = shuffle(s.step.options.map((o, i) => i));
+        const opts = order.map(i => s.step.options[i].d);
+        const origCorrectIdx = s.step.options.findIndex(o => o.correct);
+        const correctIdx = order.indexOf(origCorrectIdx < 0 ? 0 : origCorrectIdx);
+        const correct = s.step.options[origCorrectIdx < 0 ? 0 : origCorrectIdx];
         const ctx = s.ctxLines.map(l => l.d).join(" ");
         return { kind: "story", prompt: ctx || convLessonText(conv), promptDir: "ltr", sub: convTitle(conv) + " — " + t("convChoose"), options: opts, optionsDir: "ltr", correctIndex: correctIdx < 0 ? 0 : correctIdx, explain_fa: s.step.explain_fa, explain_en: s.step.explain_en, word: dayExamQuestionWord(correct.d, correct.f, correct.e), promptAudio: false, chosen: null, daySource: "reading:" + rid };
       });
@@ -6210,7 +6329,9 @@ function EXAM_renderSpeakItem() {
     box.innerHTML = "<div class=\"today-section-title\">" + EXAM_esc(item.convTitle || "") + "</div>" + ctx;
     wrap.appendChild(box);
     const optsBox = EXAM_mkDiv("today-section", "");
-    item.step.options.forEach((opt, oi) => {
+    if (!item.optionOrder) item.optionOrder = shuffle(item.step.options.map((o, i) => i));
+    item.optionOrder.forEach(oi => {
+      const opt = item.step.options[oi];
       const b = EXAM_mkBtn(opt.d, "quiz-btn", () => {
         if (b.disabled) return;
         optsBox.querySelectorAll(".quiz-btn").forEach(x => { x.disabled = true; });
@@ -7367,6 +7488,7 @@ function renderDifficult() {
 }
 let speed = null;
 function resetViewState() {
+  if (typeof casesMode !== "undefined") casesMode = false;
   todayMode = false;
   convMode = false;
   reviewMode = false;
@@ -7671,7 +7793,7 @@ function syncLevelCatsBtn() {
   const btn = $("levelCatsBtn");
   if (!btn) return;
   const qb = $("levelQuizBtn");
-  const show = !!activeLevel && activeLevel.number > 0 && !categoryMode && !sentenceMode && !reviewMode && !grammarMode && !storyMode && !todayMode && !convMode && !levelCatsMode && (!qb || qb.style.display !== "none");
+  const show = !!activeLevel && activeLevel.number > 0 && !categoryMode && !sentenceMode && !reviewMode && !grammarMode && !storyMode && !todayMode && !convMode && !levelCatsMode && (typeof casesMode === "undefined" || !casesMode) && (!qb || qb.style.display !== "none");
   btn.style.display = show ? "" : "none";
   btn.classList.toggle("active", selectedCats.size > 0);
 }
@@ -8195,10 +8317,12 @@ function highlightExample(ex, w) {
   return escapeHtml(raw);
 }
 function renderCard(w) {
-  const articleClass = (w.a === "der" || w.a === "die" || w.a === "das") ? w.a : "";
+  const articleClass = (w.a === "der" || w.a === "die" || w.a === "das") ? w.a : (w.a === "der/die" ? "der die" : "");
   const badge = w.a ? `<span class="badge">${escapeHtml(w.a)}</span>` : "";
   const typeBadge = w.t ? `<span class="type-badge">${escapeHtml(typeLabel(w.t))}</span>` : "";
-  const plural = w.p ? `<span class="plural">${t("plural")}: ${escapeHtml(w.p)}</span>` : "";
+  const caseEntry = (typeof nounCaseEntryFor === "function") ? nounCaseEntryFor(w) : null;
+  const pluralText = caseEntry ? (caseEntry.plural ? "die " + caseEntry.plural : "") : (w.p || "");
+  const plural = pluralText ? `<span class="plural" dir="ltr">${t("plural")}: ${escapeHtml(pluralText)}</span>` : "";
   const ipa = w.i ? `<span class="ipa" dir="ltr">${escapeHtml(w.i)}</span>` : "";
   const fp = w.fp ? `<span class="fp" dir="rtl">${t("fpLabel")}: ${escapeHtml(w.fp)}</span>` : "";
   const isLearned = learned.has(w.d);
@@ -8217,7 +8341,7 @@ function renderCard(w) {
     <div class="card-head">
       <span class="word-icon" aria-hidden="true">${svgIcon(categoryIcon(w.c || ""))}</span>
       ${isDifficultWord(w.d) ? `<span class="diff-icon" aria-hidden="true">${svgIcon("zap")}</span>` : ""}
-      <span class="word" dir="ltr">${w.a ? `<span class="word-art" style="color: var(--${w.a})">${escapeHtml(capFirst(w.a))}</span> ` : ""}${escapeHtml(w.d)}</span>
+      <span class="word" dir="ltr">${w.a ? `<span class="word-art" style="color: var(--${w.a === "der/die" ? "die" : w.a})">${escapeHtml(capFirst(w.a))}</span> ` : ""}${escapeHtml(w.d)}</span>
       ${badge}
       ${typeBadge}
       ${levelBadge}
@@ -8270,6 +8394,7 @@ function renderCard(w) {
         ${inflectRows.length ? `<table class="inflect-table"><tbody>${inflectRows.map(r => `<tr><td>${escapeHtml(r[0])}</td><td dir="ltr">${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join("")}</tbody></table>` : ""}
         ${(inflect.examples || []).slice(0, 2).map(ex2 => `<div class="example"><div class="example-de" dir="ltr">${escapeHtml(ex2.d)}</div><div class="example-fa">${escapeHtml(ex2.f)}</div><div class="example-en" dir="ltr">${escapeHtml(ex2.e)}</div></div>`).join("")}
     </div>` : ""}
+    ${typeof nounCaseBlockHtml === "function" ? nounCaseBlockHtml(w) : ""}
     ${(note || fam.length) ? `<div class="divider"></div>
     <div class="wordnote">
       <button class="wordnote-toggle" type="button" aria-expanded="false">\u25b8 ${note ? escapeHtml(t("wordNoteTitle")) + " \u2014 " + escapeHtml(wordNoteKindLabel(note.k)) : escapeHtml(t("wordFamilyTitle"))}</button>
@@ -8290,6 +8415,7 @@ function renderCard(w) {
       infToggle.textContent = (open ? "\u25be " : "\u25b8 ") + (open ? t("inflectHide") : t("inflectToggle")) + " \u2014 " + inflectTitle(inflect);
     });
   }
+  if (typeof bindNounCaseToggles === "function") bindNounCaseToggles(card);
   const noteToggle = card.querySelector(".wordnote-toggle");
   if (noteToggle) {
     noteToggle.addEventListener("click", () => {
@@ -8333,7 +8459,7 @@ function renderMore() {
   return pageShown < pageList.length;
 }
 function applyFilters() {
-  if (grammarMode || storyMode || todayMode || levelCatsMode) return;
+  if (grammarMode || storyMode || todayMode || levelCatsMode || (typeof casesMode !== "undefined" && casesMode)) return;
   query = ($("searchInput").value || "").trim();
   pageList = filterWords();
   pageShown = 0;
@@ -8554,7 +8680,9 @@ function explanationFor(q) {
     parts.push("It means «" + w.e + "»" + (w.f ? " (Persian: «" + w.f + "»)" : "") + ".");
     if (w.t) parts.push("Word type: «" + typeLabel(w.t) + "».");
     if (w.fp) parts.push("Its Persian pronunciation is «" + w.fp + "» and its exact pronunciation (IPA) is " + w.i + ".");
-    if (w.a) parts.push("Its article is «" + w.a + "»" + (w.p ? " and its plural is «" + w.p + "»." : "."));
+    const caseEntryEn = (typeof nounCaseEntryFor === "function") ? nounCaseEntryFor(w) : null;
+    const pluralEn = caseEntryEn ? (caseEntryEn.plural ? "die " + caseEntryEn.plural : "") : (w.p || "");
+    if (w.a) parts.push("Its article is «" + w.a + "»" + (pluralEn ? " and its plural is «" + pluralEn + "»." : "."));
     if (q.kind === "type") {
       parts.push("So the correct option is «" + typeLabel(w.t) + "», because «" + wordDisplay(w) + "» acts as a " + typeLabel(w.t) + " in a sentence.");
     }
@@ -8568,7 +8696,9 @@ function explanationFor(q) {
   parts.push("به معنای «" + w.f + "» است (" + w.e + ").");
   if (w.t) parts.push("نوع کلمه: «" + w.t + "».");
   if (w.fp) parts.push("تلفظ فارسی آن «" + w.fp + "» و تلفظ دقیق (IPA) آن " + w.i + " است.");
-  if (w.a) parts.push("حرف تعریف آن «" + w.a + "» است" + (w.p ? " و جمع آن «" + w.p + "» است." : "."));
+  const caseEntryFa = (typeof nounCaseEntryFor === "function") ? nounCaseEntryFor(w) : null;
+  const pluralFa = caseEntryFa ? (caseEntryFa.plural ? "die " + caseEntryFa.plural : "") : (w.p || "");
+  if (w.a) parts.push("حرف تعریف آن «" + w.a + "» است" + (pluralFa ? " و جمع آن «" + pluralFa + "» است." : "."));
   if (q.kind === "type") {
     parts.push("پس گزینه صحیح، «" + w.t + "» است؛ چون «" + wordDisplay(w) + "» در جمله نقش " + w.t + " را دارد.");
   }
@@ -9151,7 +9281,7 @@ const TOUR_STEPS_OLD = [
   { t_fa: "لغات", t_en: "Vocabulary", b_fa: "۱۰ سطح با ۹٬۸۸۶ واژه. یک سطح را انتخاب کن؛ دسته‌های آن سطح کنار دکمه «آزمون این سطح» قرار دارند و با زدن هر دسته فقط واژه‌های همان دسته را می‌بینی. با فیلتر «مرور شده / مرور نشده / بلدم / همه» هم می‌توانی واژه‌ها را جدا کنی.", b_en: "10 levels with 9,886 words. Pick a level; its categories sit next to the level quiz button, and tapping one shows only that category's words. The Reviewed / Not reviewed / Known / All filter separates the words you have already reviewed." },
   { t_fa: "گرامر", t_en: "Grammar", b_fa: "گرامر کامل از صفر تا صد: از A1.1 تا C1.2، چهل فصل. هر فصل درس کامل با مثال‌های صوتی دارد و در پایان هر فصل آزمون و برای هر سطح یک مرور کامل هست.", b_en: "Complete grammar from zero to advanced: A1.1 to C1.2, forty chapters. Every chapter has a full lesson with spoken examples, a chapter quiz at the end, and a full review for each level." },
   { t_fa: "آزمون‌ها", t_en: "Quizzes", b_fa: "در «انتخاب آزمون» اول بخش را انتخاب کن: لغت، گرامر، روزمرگی یا داستانی. می‌توانی چند سطح و چند نوع سؤال را با هم انتخاب کنی و آزمون ترکیبی گرامر و لغت بسازی.", b_en: "In the quiz picker first choose the section: vocabulary, grammar, daily life or story. You can pick several levels and several question types together and build a mixed grammar and vocabulary quiz." },
-  { t_fa: "داستان‌ها", t_en: "Stories", b_fa: "۶۰ داستان مکالمه‌ای سطح‌بندی‌شده. اول داستان را با صدای آرام و واضح گوش کن و بخوان؛ رنگ هر کلمه نوع آن را نشان می‌دهد. وقتی آماده بودی «آماده‌ام» را بزن و به سه سؤال جواب بده.", b_en: "60 levelled dialogue stories. First listen to and read the story in a slow, clear voice; each word's colour shows its type. When you are ready, tap “I'm ready” and answer three questions." },
+  { t_fa: "داستان‌ها", t_en: "Stories", b_fa: "۷۰ داستان مکالمه‌ای سطح‌بندی‌شده. اول داستان را با صدای آرام و واضح گوش کن و بخوان؛ رنگ هر کلمه نوع آن را نشان می‌دهد. وقتی آماده بودی «آماده‌ام» را بزن و به سه سؤال جواب بده.", b_en: "70 levelled dialogue stories. First listen to and read the story in a slow, clear voice; each word's colour shows its type. When you are ready, tap “I'm ready” and answer three questions." },
   { t_fa: "روزمرگی در آلمان", t_en: "Daily life in Germany", b_fa: "جملات محاوره‌ای و خودمونی، فحش‌ها (هم محترمانه هم ۱۸+ بدون سانسور) و تیکه‌کلام‌های روزمره؛ همه با صدا و ترجمه فارسی و انگلیسی.", b_en: "Colloquial and casual sentences, swear words (both polite and uncensored 18+) and everyday catchphrases; all with audio and Persian and English translations." },
   { t_fa: "پروفایل و پشتیبان", t_en: "Profile and backup", b_fa: "پروفایل کنار لوگوی برنامه است. مدال‌های گرامر و داستان هم به مدال‌هایت اضافه شده‌اند. پشتیبان فقط نام، سطح، تعداد واژه‌های پاس‌شده هر سطح، مدال‌ها و تنظیمات را ذخیره می‌کند؛ با کپی یا QR منتقل می‌شود.", b_en: "Your profile sits next to the app logo. Grammar and story medals are added to your medals. The backup saves only your name, level, passed words per level, medals and settings; it moves by copy or QR." }
 ];
@@ -9299,6 +9429,9 @@ function applyLanguage() {
   const tools = $("levelTools");
   if (quiz) {
     if (tools) tools.style.display = "none";
+  } else if (typeof casesMode !== "undefined" && casesMode && typeof renderCasesView === "function") {
+    if (tools) tools.style.display = "none";
+    renderCasesView();
   } else if (todayMode) {
     if (tools) tools.style.display = "none";
     renderToday();
@@ -9384,6 +9517,8 @@ function welcomeGo(target) {
     openHelp();
   } else if (target === "grammar") {
     if (GRAMMAR.levels.length) openGrammarLevel(GRAMMAR.levels[0].id);
+  } else if (target === "cases") {
+    if (typeof openCases === "function") openCases();
   } else if (target === "stories") {
     openStoryPicker();
   } else if (target === "conv") {
@@ -9442,6 +9577,7 @@ function lastViewName(target) {
   if (base === "profile") return t("goProfile");
   if (base === "settings") return t("settings");
   if (base === "help") return t("goHelp");
+  if (base === "cases") return t("cases");
   if (base === "stories") return t("stories");
   if (base === "conv") return t("conv");
   if (base === "sentences") return t("colloquialSection");
@@ -11623,6 +11759,8 @@ function bindEvents() {
   if (csb) csb.addEventListener("click", openCategoryPicker);
   const cvb = $("convSideBtn");
   if (cvb) cvb.addEventListener("click", openConvPicker);
+  const csb2 = $("casesSideBtn");
+  if (csb2 && typeof openCases === "function") csb2.addEventListener("click", openCases);
   const tdb = $("todayOpenBtn");
   if (tdb) tdb.addEventListener("click", openToday);
   const dfb = $("difficultOpenBtn");
@@ -11718,6 +11856,7 @@ function bindEvents() {
       e.preventDefault();
       const rate = btn.dataset.rate ? parseFloat(btn.dataset.rate) : undefined;
       if (btn.dataset.convSp) { playConvLine(btn.dataset.say, btn.dataset.convSp, btn, rate); return; }
+      if (btn.classList.contains("case-audio-btn")) { playAudioFile(btn.dataset.say, btn, null, rate); return; }
       speakGerman(btn.dataset.say, btn, rate, btn.dataset.art || undefined);
       return;
     }

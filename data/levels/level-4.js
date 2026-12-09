@@ -876,7 +876,7 @@ window.LEVEL_4 = {
     {d:"Wunder",a:"das",p:"Wunder",f:"معجزه",e:"miracle, wonder",i:"/ˈvʊndɐ/",c:"general",fp:"وُندِر",t:"اسم"},
     {d:"irgendwelche",a:"",p:"",f:"هر ... ای، چند تا",e:"some, any",i:"/ˈɪʁɡəntˌvɛlçə/",c:"general",fp:"اِرگِنتوِلخِه",t:"ضمیر"},
     {d:"korrekt",a:"",p:"",f:"درست، صحیح",e:"correct",i:"/kɔˈʁɛkt/",c:"general",fp:"کُرِکت",t:"صفت"},
-    {d:"Vorsitzende",a:"der/die",p:"Vorsitzende",f:"رئیس، رئیس جلسه",e:"chairperson",i:"/ˈfoːɐ̯ˌzɪtsəndə/",c:"سیاست و حکومت",fp:"فورزِتسِندِه",t:"اسم"},
+    {d:"Vorsitzende",a:"der/die",p:"Vorsitzenden",f:"رئیس، رئیس جلسه",e:"chairperson",i:"/ˈfoːɐ̯ˌzɪtsəndə/",c:"سیاست و حکومت",fp:"فورزِتسِندِه",t:"اسم"},
     {d:"verraten",a:"",p:"",f:"لو دادن، خیانت کردن",e:"to betray, to reveal",i:"/fɛɐ̯ˈʁaːtən/",c:"verb",fp:"فِرراتِن",t:"فعل"},
     {d:"Erkrankung",a:"die",p:"Erkrankungen",f:"بیماری",e:"illness, disease",i:"/ɛɐ̯ˈkʁaŋkʊŋ/",c:"health",fp:"اِرکرَنکُنگ",t:"اسم"},
     {d:"spanisch",a:"",p:"",f:"اسپانیایی",e:"Spanish",i:"/ˈʃpaːnɪʃ/",c:"general",fp:"شپانِش",t:"صفت"},

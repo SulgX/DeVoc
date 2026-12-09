@@ -773,7 +773,7 @@ window.LEVEL_6 = {
     {d:"Weber",a:"der",p:"Weber",f:"بافنده",e:"weaver",i:"/ˈveːbɐ/",c:"general",fp:"وِیبِر",t:"اسم"},
     {d:"effektiv",a:"",p:"",f:"مؤثر، کارآمد",e:"effective",i:"/ʔɛfɛkˈtiːf/",c:"general",fp:"اِفِکتیف",t:"صفت"},
     {d:"Eingang",a:"der",p:"Eingänge",f:"ورودی",e:"entrance",i:"/ˈʔaɪ̯nˌɡaŋ/",c:"معماری و ساختمان‌سازی",fp:"آینگَنگ",t:"اسم"},
-    {d:"Erbe",a:"das",p:"Erben",f:"ارث، میراث؛ وارث",e:"inheritance, heir",i:"/ˈʔɛʁbə/",c:"خانواده و خویشاوندی",fp:"اِربِه",t:"اسم"},
+    {d:"Erbe",a:"das",p:"",f:"ارث، میراث",e:"inheritance",i:"/ˈʔɛʁbə/",c:"خانواده و خویشاوندی",fp:"اِربِه",t:"اسم"},
     {d:"islamisch",a:"",p:"",f:"اسلامی",e:"Islamic",i:"/ʔɪsˈlaːmɪʃ/",c:"دین و باورها",fp:"اِسلامِش",t:"صفت"},
     {d:"Ausbau",a:"der",p:"Ausbauten",f:"گسترش، توسعه",e:"expansion, extension",i:"/ˈʔaʊ̯sˌbaʊ̯/",c:"مهندسی عمران و زیرساخت",fp:"آوسباو",t:"اسم"},
     {d:"registrieren",a:"",p:"",f:"ثبت کردن، ثبت‌نام کردن",e:"to register",i:"/ʁeɡɪsˈtʁiːʁən/",c:"general",fp:"رِگِستریرِن",t:"فعل"},

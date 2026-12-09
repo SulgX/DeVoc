@@ -7352,5 +7352,2795 @@ window.CONVERSATIONS = [
         "fp": "زِیر گِرن آوف ویدِرزِیِن اُنت آینِن شونِن تاک نُخ"
       }
     ]
+  },
+  {
+    "id": "cv63",
+    "level": "a1",
+    "topic": "post-office",
+    "title_fa": "در اداره پست: فرستادن یک بسته",
+    "title_en": "At the post office: sending a parcel",
+    "lesson_fa": "«mit» همیشه داتیو می‌گیرد: «mit dem Zug»، نه «mit den Zug». مفعول مستقیم (آکوزاتیو) برای مذکر «den/einen» می‌شود.",
+    "lesson_en": "'mit' always takes the dative: 'mit dem Zug', not 'mit den Zug'. A masculine direct object (accusative) takes 'den/einen'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Guten Tag! Ich möchte ein Paket schicken.",
+        "f": "سلام! می‌خواهم یک بسته بفرستم.",
+        "e": "Hello! I would like to send a parcel.",
+        "i": "/ˈɡuːtn̩ taːk ɪç ˈmœçtə aɪn paˈkeːt ˈʃɪkn̩/",
+        "fp": "گوتِن تاک اِخ مُختِه آین پَکِیت شِکِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Gern. Wohin geht das Paket?",
+        "f": "حتماً. بسته به کجا می‌رود؟",
+        "e": "Of course. Where is the parcel going?",
+        "i": "/ɡɛʁn voˈhɪn ɡeːt das paˈkeːt/",
+        "fp": "گِرن وُهِن گِیت دَس پَکِیت"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Das Paket geht an meinen Bruder in Hamburg.",
+            "f": "بسته برای برادرم در هامبورگ است.",
+            "e": "The parcel is for my brother in Hamburg.",
+            "i": "/das paˈkeːt ɡeːt an ˈmaɪnən ˈbʁuːdɐ ɪn ˈhambʊʁk/",
+            "fp": "دَس پَکِیت گِیت اَن ماینِن برودِر اِن هَمبُرک",
+            "correct": true
+          },
+          {
+            "d": "Das Paket geht an mein Bruder in Hamburg.",
+            "f": "بسته برای برادرِ من در هامبورگ است.",
+            "e": "The parcel is for my brother in Hamburg.",
+            "i": "/das paˈkeːt ɡeːt an maɪn ˈbʁuːdɐ ɪn ˈhambʊʁk/",
+            "fp": "دَس پَکِیت گِیت اَن ماین برودِر اِن هَمبُرک",
+            "correct": false
+          },
+          {
+            "d": "Das Paket geht mit meinen Bruder in Hamburg.",
+            "f": "بسته با برادرم به هامبورگ می‌رود.",
+            "e": "The parcel travels with my brother to Hamburg.",
+            "i": "/das paˈkeːt ɡeːt mɪt ˈmaɪnən ˈbʁuːdɐ ɪn ˈhambʊʁk/",
+            "fp": "دَس پَکِیت گِیت مِت ماینِن برودِر اِن هَمبُرک",
+            "correct": false
+          },
+          {
+            "d": "Mein Bruder schickt mir ein Paket.",
+            "f": "برادرم برای من یک بسته می‌فرستد.",
+            "e": "My brother is sending me a parcel.",
+            "i": "/maɪn ˈbʁuːdɐ ʃɪkt miːɐ̯ aɪn paˈkeːt/",
+            "fp": "ماین برودِر شِکت میر آین پَکِیت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«an» برای گیرنده آکوزاتیو می‌گیرد: «an meinen Bruder». «Das Paket geht an mein Bruder in Hamburg.» «mein» نومیناتیو است و غلط است؛ «Das Paket geht mit meinen Bruder in Hamburg.» هم «mit» را با آکوزاتیو آورده و معنی‌اش «همراه برادرم» می‌شود؛ «Mein Bruder schickt mir ein Paket.» جهت فرستادن را برعکس می‌کند.",
+        "explain_en": "'an' for the recipient takes the accusative: 'an meinen Bruder'. 'Das Paket geht an mein Bruder in Hamburg.' uses nominative 'mein', which is wrong; 'Das Paket geht mit meinen Bruder in Hamburg.' pairs 'mit' with the accusative and means 'with my brother'; 'Mein Bruder schickt mir ein Paket.' reverses who sends the parcel."
+      },
+      {
+        "sp": "lara",
+        "d": "Dann brauche ich die Adresse Ihres Bruders.",
+        "f": "پس نشانی برادرتان را لازم دارم.",
+        "e": "Then I need your brother's address.",
+        "i": "/dan ˈbʁaʊxə ɪç diː aˈdʁɛsə ˈiːʁəs ˈbʁuːdɐs/",
+        "fp": "دَن براوخِه اِخ دی اَدرِسِه ایرِس برودِرس"
+      },
+      {
+        "sp": "amir",
+        "d": "Hier ist die Adresse. Was kostet das Paket?",
+        "f": "این نشانی است. هزینهٔ بسته چقدر است؟",
+        "e": "Here is the address. How much does the parcel cost?",
+        "i": "/hiːɐ̯ ɪst diː aˈdʁɛsə vas ˈkɔstət das paˈkeːt/",
+        "fp": "هیر اِست دی اَدرِسِه وَس کُستِت دَس پَکِیت"
+      },
+      {
+        "sp": "lara",
+        "d": "Das Paket kostet sechs Euro.",
+        "f": "هزینهٔ بسته شش یورو است.",
+        "e": "The parcel costs six euros.",
+        "i": "/das paˈkeːt ˈkɔstət zɛks ˈɔʏʁo/",
+        "fp": "دَس پَکِیت کُستِت زِکس اُیرُ"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Gut, ich zahle mit der Karte.",
+            "f": "خوب است، با کارت پرداخت می‌کنم.",
+            "e": "Good, I'll pay by card.",
+            "i": "/ɡuːt ɪç ˈtsaːlə mɪt deːɐ̯ ˈkaʁtə/",
+            "fp": "گوت اِخ تسالِه مِت دِیر کَرتِه",
+            "correct": true
+          },
+          {
+            "d": "Gut, ich zahle mit die Karte.",
+            "f": "خوب است، با کارت پرداخت می‌کنم.",
+            "e": "Good, I'll pay by card.",
+            "i": "/ɡuːt ɪç ˈtsaːlə mɪt diː ˈkaʁtə/",
+            "fp": "گوت اِخ تسالِه مِت دی کَرتِه",
+            "correct": false
+          },
+          {
+            "d": "Gut, ich zahle die Karte.",
+            "f": "خوب است، خودِ کارت را پرداخت می‌کنم.",
+            "e": "Good, I'll pay for the card itself.",
+            "i": "/ɡuːt ɪç ˈtsaːlə diː ˈkaʁtə/",
+            "fp": "گوت اِخ تسالِه دی کَرتِه",
+            "correct": false
+          },
+          {
+            "d": "Nein, das Paket ist zu schwer.",
+            "f": "نه، بسته خیلی سنگین است.",
+            "e": "No, the parcel is too heavy.",
+            "i": "/naɪn das paˈkeːt ɪst tsuː ʃveːɐ̯/",
+            "fp": "ناین دَس پَکِیت اِست تسو شوِیر",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«mit» داتیو می‌خواهد: «mit der Karte». «Gut, ich zahle mit die Karte.» «die» آکوزاتیو/نومیناتیو است و بعد از «mit» غلط است؛ «Gut, ich zahle die Karte.» یعنی خودِ کارت را می‌خرید؛ «Nein, das Paket ist zu schwer.» به قیمت جواب نمی‌دهد.",
+        "explain_en": "'mit' needs the dative: 'mit der Karte'. 'Gut, ich zahle mit die Karte.' uses 'die' after 'mit', which is wrong; 'Gut, ich zahle die Karte.' means you are buying the card itself; 'Nein, das Paket ist zu schwer.' does not answer the price."
+      },
+      {
+        "sp": "lara",
+        "d": "Hier ist Ihre Quittung.",
+        "f": "این رسید شماست.",
+        "e": "Here is your receipt.",
+        "i": "/hiːɐ̯ ɪst ˈiːʁə ˈkvɪtʊŋ/",
+        "fp": "هیر اِست ایرِه کوِتُنگ"
+      },
+      {
+        "sp": "amir",
+        "d": "Vielen Dank! Auf Wiedersehen.",
+        "f": "خیلی ممنون! خداحافظ.",
+        "e": "Thank you very much! Goodbye.",
+        "i": "/ˈfiːlən daŋk aʊf ˈviːdɐzeːən/",
+        "fp": "فیلِن دَنک آوف ویدِرزِیِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Auf Wiedersehen und einen schönen Tag!",
+        "f": "خداحافظ و روز خوبی داشته باشید!",
+        "e": "Goodbye, and have a nice day!",
+        "i": "/aʊf ˈviːdɐzeːən ʊnt ˈaɪnən ˈʃøːnən taːk/",
+        "fp": "آوف ویدِرزِیِن اُنت آینِن شونِن تاک"
+      }
+    ]
+  },
+  {
+    "id": "cv64",
+    "level": "a1",
+    "topic": "bus-tram",
+    "title_fa": "در اتوبوس: بلیت و ایستگاه",
+    "title_en": "On the bus: ticket and stop",
+    "lesson_fa": "«in» با حرکت (به داخل) آکوزاتیو و با ماندن (در داخل) داتیو می‌گیرد: «Ich steige in den Bus ein» ولی «Ich sitze im Bus».",
+    "lesson_en": "'in' takes the accusative for movement into something and the dative for being inside: 'Ich steige in den Bus ein' but 'Ich sitze im Bus'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Entschuldigung, fährt dieser Bus zum Bahnhof?",
+        "f": "ببخشید، این اتوبوس به ایستگاه قطار می‌رود؟",
+        "e": "Excuse me, does this bus go to the station?",
+        "i": "/ɛntˈʃʊldɪɡʊŋ fɛːɐ̯t ˈdiːzɐ bʊs tsʊm ˈbaːnhoːf/",
+        "fp": "اِنچُلدِگُنگ فِیرت دیزِر بُس تسُم بانهوف"
+      },
+      {
+        "sp": "amir",
+        "d": "Ja, der Bus fährt direkt zum Bahnhof.",
+        "f": "بله، اتوبوس مستقیم به ایستگاه می‌رود.",
+        "e": "Yes, the bus goes straight to the station.",
+        "i": "/jaː deːɐ̯ bʊs fɛːɐ̯t diˈʁɛkt tsʊm ˈbaːnhoːf/",
+        "fp": "یا دِیر بُس فِیرت دِرِکت تسُم بانهوف"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Gut, dann steige ich in den Bus ein.",
+            "f": "خوب است، پس سوار اتوبوس می‌شوم.",
+            "e": "Good, then I'll get on the bus.",
+            "i": "/ɡuːt dan ˈʃtaɪɡə ɪç ɪn deːn bʊs aɪn/",
+            "fp": "گوت دَن شتایگِه اِخ اِن دِین بُس آین",
+            "correct": true
+          },
+          {
+            "d": "Gut, dann steige ich in dem Bus ein.",
+            "f": "خوب است، پس در اتوبوس سوار می‌شوم.",
+            "e": "Good, then I'll get on in the bus.",
+            "i": "/ɡuːt dan ˈʃtaɪɡə ɪç ɪn deːm bʊs aɪn/",
+            "fp": "گوت دَن شتایگِه اِخ اِن دِیم بُس آین",
+            "correct": false
+          },
+          {
+            "d": "Gut, dann fahre ich den Bus.",
+            "f": "خوب است، پس خودم اتوبوس را می‌رانم.",
+            "e": "Good, then I'll drive the bus myself.",
+            "i": "/ɡuːt dan ˈfaːʁə ɪç deːn bʊs/",
+            "fp": "گوت دَن فارِه اِخ دِین بُس",
+            "correct": false
+          },
+          {
+            "d": "Nein, ich gehe lieber zu Fuß.",
+            "f": "نه، ترجیح می‌دهم پیاده بروم.",
+            "e": "No, I prefer to walk.",
+            "i": "/naɪn ɪç ˈɡeːə ˈliːbɐ tsuː fuːs/",
+            "fp": "ناین اِخ گِیِه لیبِر تسو فوس",
+            "correct": false
+          }
+        ],
+        "explain_fa": "سوار شدن حرکت به داخل است، پس «in den Bus» با آکوزاتیو درست است. «in dem Bus» برای ماندن در داخل است؛ «den Bus fahren» یعنی رانندگی کردن؛ «Nein, ich gehe lieber zu Fuß.» تصمیم را عوض می‌کند.",
+        "explain_en": "Getting on is movement into the bus, so 'in den Bus' with the accusative is right. 'in dem Bus' describes being inside; 'den Bus fahren' means driving it; 'Nein, ich gehe lieber zu Fuß.' changes the decision."
+      },
+      {
+        "sp": "amir",
+        "d": "Haben Sie schon eine Fahrkarte?",
+        "f": "بلیت دارید؟",
+        "e": "Do you already have a ticket?",
+        "i": "/ˈhaːbn̩ ziː ʃoːn ˈaɪnə ˈfaːɐ̯kaʁtə/",
+        "fp": "هابِن زی شون آینِه فارکَرتِه"
+      },
+      {
+        "sp": "lara",
+        "d": "Ja, hier ist meine Monatskarte.",
+        "f": "بله، این کارت ماهانهٔ من است.",
+        "e": "Yes, here is my monthly pass.",
+        "i": "/jaː hiːɐ̯ ɪst ˈmaɪnə ˈmoːnatsˌkaʁtə/",
+        "fp": "یا هیر اِست ماینِه مونَتسکَرتِه"
+      },
+      {
+        "sp": "amir",
+        "d": "Die Monatskarte ist sehr praktisch.",
+        "f": "کارت ماهانه خیلی کاربردی است.",
+        "e": "The monthly pass is very practical.",
+        "i": "/diː ˈmoːnatsˌkaʁtə ɪst zeːɐ̯ ˈpʁaktɪʃ/",
+        "fp": "دی مونَتسکَرتِه اِست زِیر پرَکتِش"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Stimmt. Ich fahre jeden Tag mit dem Bus zur Arbeit.",
+            "f": "درست است. هر روز با اتوبوس سر کار می‌روم.",
+            "e": "True. I take the bus to work every day.",
+            "i": "/ʃtɪmt ɪç ˈfaːʁə ˈjeːdn̩ taːk mɪt deːm bʊs tsuːɐ̯ ˈaʁbaɪt/",
+            "fp": "شتِمت اِخ فارِه یِیدِن تاک مِت دِیم بُس تسور اَربایت",
+            "correct": true
+          },
+          {
+            "d": "Stimmt. Ich fahre jeden Tag mit den Bus zur Arbeit.",
+            "f": "درست است. هر روز با اتوبوس سر کار می‌روم.",
+            "e": "True. I take the bus to work every day.",
+            "i": "/ʃtɪmt ɪç ˈfaːʁə ˈjeːdn̩ taːk mɪt deːn bʊs tsuːɐ̯ ˈaʁbaɪt/",
+            "fp": "شتِمت اِخ فارِه یِیدِن تاک مِت دِین بُس تسور اَربایت",
+            "correct": false
+          },
+          {
+            "d": "Stimmt. Ich fahre jeden Tag in den Bus zur Arbeit.",
+            "f": "درست است. هر روز داخل اتوبوس به سر کار می‌روم.",
+            "e": "True. I ride into the bus to work every day.",
+            "i": "/ʃtɪmt ɪç ˈfaːʁə ˈjeːdn̩ taːk ɪn deːn bʊs tsuːɐ̯ ˈaʁbaɪt/",
+            "fp": "شتِمت اِخ فارِه یِیدِن تاک اِن دِین بُس تسور اَربایت",
+            "correct": false
+          },
+          {
+            "d": "Stimmt. Der Bus ist heute zu voll.",
+            "f": "درست است. اتوبوس امروز خیلی شلوغ است.",
+            "e": "True. The bus is too full today.",
+            "i": "/ʃtɪmt deːɐ̯ bʊs ɪst ˈhɔʏtə tsuː fɔl/",
+            "fp": "شتِمت دِیر بُس اِست هُویتِه تسو فُل",
+            "correct": false
+          }
+        ],
+        "explain_fa": "وسیلهٔ نقلیه با «mit» و داتیو می‌آید: «mit dem Bus». «Stimmt. Ich fahre jeden Tag mit den Bus zur Arbeit.» بعد از «mit» آکوزاتیو آورده؛ «Stimmt. Ich fahre jeden Tag in den Bus zur Arbeit.» حرکت به داخل اتوبوس را می‌گوید نه سفر با آن را؛ «Stimmt. Der Bus ist heute zu voll.» دربارهٔ شلوغی است، نه کاربردی بودن کارت.",
+        "explain_en": "Means of transport use 'mit' plus dative: 'mit dem Bus'. 'Stimmt. Ich fahre jeden Tag mit den Bus zur Arbeit.' puts the accusative after 'mit'; 'Stimmt. Ich fahre jeden Tag in den Bus zur Arbeit.' describes moving into the bus, not travelling by it; 'Stimmt. Der Bus ist heute zu voll.' talks about crowding, not the pass."
+      },
+      {
+        "sp": "amir",
+        "d": "Wir sind gleich am Bahnhof.",
+        "f": "به‌زودی به ایستگاه می‌رسیم.",
+        "e": "We'll be at the station in a moment.",
+        "i": "/viːɐ̯ zɪnt ɡlaɪç am ˈbaːnhoːf/",
+        "fp": "ویر زِنت گلایخ اَم بانهوف"
+      },
+      {
+        "sp": "lara",
+        "d": "Danke für Ihre Hilfe!",
+        "f": "ممنون بابت کمکتان!",
+        "e": "Thanks for your help!",
+        "i": "/ˈdaŋkə fyːɐ̯ ˈiːʁə ˈhɪlfə/",
+        "fp": "دَنکِه فور ایرِه هِلفِه"
+      },
+      {
+        "sp": "amir",
+        "d": "Gern geschehen. Gute Fahrt!",
+        "f": "خواهش می‌کنم. سفر خوبی داشته باشید!",
+        "e": "You're welcome. Have a good trip!",
+        "i": "/ɡɛʁn ɡəˈʃeːən ˈɡuːtə faːɐ̯t/",
+        "fp": "گِرن گِشِیِن گوتِه فارت"
+      }
+    ]
+  },
+  {
+    "id": "cv65",
+    "level": "a1",
+    "topic": "flatshare",
+    "title_fa": "در آشپزخانهٔ خانهٔ اشتراکی",
+    "title_en": "In the flatshare kitchen",
+    "lesson_fa": "بعد از «für» آکوزاتیو می‌آید: «für dich»، «für den Salat». «gehören» داتیو می‌گیرد: «Das gehört mir».",
+    "lesson_en": "'für' takes the accusative: 'für dich', 'für den Salat'. 'gehören' takes the dative: 'Das gehört mir'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Guten Morgen, Amir! Kochst du schon?",
+        "f": "صبح بخیر امیر! داری غذا می‌پزی؟",
+        "e": "Good morning, Amir! Are you cooking already?",
+        "i": "/ˈɡuːtn̩ ˈmɔʁɡn̩ aˈmiːɐ̯ kɔxst duː ʃoːn/",
+        "fp": "گوتِن مُرگِن اَمیر کُخست دو شون"
+      },
+      {
+        "sp": "amir",
+        "d": "Ja, ich koche Reis für uns beide.",
+        "f": "بله، برای هر دومان برنج می‌پزم.",
+        "e": "Yes, I'm cooking rice for both of us.",
+        "i": "/jaː ɪç ˈkɔxə ʁaɪs fyːɐ̯ ʊns ˈbaɪdə/",
+        "fp": "یا اِخ کُخِه رایس فور اُنس بایدِه"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Toll! Ich mache einen Salat dazu.",
+            "f": "عالی است! من هم یک سالاد درست می‌کنم.",
+            "e": "Great! I'll make a salad to go with it.",
+            "i": "/tɔl ɪç ˈmaxə ˈaɪnən zaˈlaːt daˈtsuː/",
+            "fp": "تُل اِخ مَخِه آینِن زَلات دَتسو",
+            "correct": true
+          },
+          {
+            "d": "Toll! Ich mache ein Salat dazu.",
+            "f": "عالی است! من هم یک سالاد درست می‌کنم.",
+            "e": "Great! I'll make a salad to go with it.",
+            "i": "/tɔl ɪç ˈmaxə aɪn zaˈlaːt daˈtsuː/",
+            "fp": "تُل اِخ مَخِه آین زَلات دَتسو",
+            "correct": false
+          },
+          {
+            "d": "Toll! Der Salat macht mich.",
+            "f": "عالی است! سالاد من را درست می‌کند.",
+            "e": "Great! The salad is making me.",
+            "i": "/tɔl deːɐ̯ zaˈlaːt maxt mɪç/",
+            "fp": "تُل دِیر زَلات مَخت مِخ",
+            "correct": false
+          },
+          {
+            "d": "Nein, ich esse heute nichts.",
+            "f": "نه، امروز چیزی نمی‌خورم.",
+            "e": "No, I'm not eating anything today.",
+            "i": "/naɪn ɪç ˈɛsə ˈhɔʏtə nɪçts/",
+            "fp": "ناین اِخ اِسِه هُویتِه نِختس",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«Salat» مذکر و مفعول مستقیم است: «einen Salat» با آکوزاتیو. «ein Salat» نومیناتیو است؛ «Toll! Der Salat macht mich.» فاعل و مفعول را جابه‌جا می‌کند؛ «Nein, ich esse heute nichts.» پیشنهاد غذا را رد می‌کند.",
+        "explain_en": "'Salat' is masculine and the direct object: 'einen Salat' in the accusative. 'ein Salat' is nominative; 'Toll! Der Salat macht mich.' swaps subject and object; 'Nein, ich esse heute nichts.' refuses the food."
+      },
+      {
+        "sp": "amir",
+        "d": "Der Reis braucht noch zehn Minuten.",
+        "f": "برنج هنوز ده دقیقه لازم دارد.",
+        "e": "The rice needs another ten minutes.",
+        "i": "/deːɐ̯ ʁaɪs bʁaʊxt nɔx tseːn miˈnuːtn̩/",
+        "fp": "دِیر رایس براوخت نُخ تسِین مِنوتِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Dann decke ich den Tisch.",
+        "f": "پس من میز را می‌چینم.",
+        "e": "Then I'll set the table.",
+        "i": "/dan ˈdɛkə ɪç deːn tɪʃ/",
+        "fp": "دَن دِکِه اِخ دِین تِش"
+      },
+      {
+        "sp": "amir",
+        "d": "Wem gehört dieser Teller?",
+        "f": "این بشقاب مال کیست؟",
+        "e": "Whose plate is this?",
+        "i": "/veːm ɡəˈhøːɐ̯t ˈdiːzɐ ˈtɛlɐ/",
+        "fp": "وِیم گِهورت دیزِر تِلِر"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Der Teller gehört mir.",
+            "f": "بشقاب مال من است.",
+            "e": "The plate belongs to me.",
+            "i": "/deːɐ̯ ˈtɛlɐ ɡəˈhøːɐ̯t miːɐ̯/",
+            "fp": "دِیر تِلِر گِهورت میر",
+            "correct": true
+          },
+          {
+            "d": "Der Teller gehört mich.",
+            "f": "بشقاب مال من است.",
+            "e": "The plate belongs to me.",
+            "i": "/deːɐ̯ ˈtɛlɐ ɡəˈhøːɐ̯t mɪç/",
+            "fp": "دِیر تِلِر گِهورت مِخ",
+            "correct": false
+          },
+          {
+            "d": "Der Teller gehört mein.",
+            "f": "بشقاب مالِ من است.",
+            "e": "The plate belongs my.",
+            "i": "/deːɐ̯ ˈtɛlɐ ɡəˈhøːɐ̯t maɪn/",
+            "fp": "دِیر تِلِر گِهورت ماین",
+            "correct": false
+          },
+          {
+            "d": "Ich gehöre dem Teller.",
+            "f": "من مال بشقاب هستم.",
+            "e": "I belong to the plate.",
+            "i": "/ɪç ɡəˈhøːʁə deːm ˈtɛlɐ/",
+            "fp": "اِخ گِهورِه دِیم تِلِر",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«gehören» داتیو می‌گیرد: «gehört mir». «mich» آکوزاتیو و غلط است؛ «mein» به‌تنهایی اینجا نمی‌آید؛ «Ich gehöre dem Teller.» معنی را برعکس می‌کند.",
+        "explain_en": "'gehören' takes the dative: 'gehört mir'. 'mich' is accusative and wrong; bare 'mein' does not work here; 'Ich gehöre dem Teller.' reverses the meaning."
+      },
+      {
+        "sp": "amir",
+        "d": "Gut, dann essen wir gleich zusammen.",
+        "f": "خوب است، پس به‌زودی با هم غذا می‌خوریم.",
+        "e": "Good, then we'll eat together in a moment.",
+        "i": "/ɡuːt dan ˈɛsn̩ viːɐ̯ ɡlaɪç tsuˈzamən/",
+        "fp": "گوت دَن اِسِن ویر گلایخ تسُزَمِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Ich freue mich schon auf den Reis.",
+        "f": "از همین حالا منتظر برنج هستم.",
+        "e": "I'm already looking forward to the rice.",
+        "i": "/ɪç ˈfʁɔʏə mɪç ʃoːn aʊf deːn ʁaɪs/",
+        "fp": "اِخ فرُویِه مِخ شون آوف دِین رایس"
+      },
+      {
+        "sp": "amir",
+        "d": "Und ich mich auf deinen Salat!",
+        "f": "و من منتظر سالاد تو هستم!",
+        "e": "And I'm looking forward to your salad!",
+        "i": "/ʊnt ɪç mɪç aʊf ˈdaɪnən zaˈlaːt/",
+        "fp": "اُنت اِخ مِخ آوف داینِن زَلات"
+      }
+    ]
+  },
+  {
+    "id": "cv66",
+    "level": "a2",
+    "topic": "health-insurance",
+    "title_fa": "بیمهٔ درمانی و کارت سلامت",
+    "title_en": "Health insurance and the insurance card",
+    "lesson_fa": "«bei» داتیو می‌گیرد: «bei der Krankenkasse». «helfen» هم داتیو می‌گیرد: «Ich helfe dir»، نه «ich helfe dich».",
+    "lesson_en": "'bei' takes the dative: 'bei der Krankenkasse'. 'helfen' also takes the dative: 'Ich helfe dir', not 'ich helfe dich'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Lara, ich brauche eine neue Versicherungskarte.",
+        "f": "لارا، به یک کارت بیمهٔ جدید نیاز دارم.",
+        "e": "Lara, I need a new insurance card.",
+        "i": "/ˈlaːʁa ɪç ˈbʁaʊxə ˈaɪnə ˈnɔʏə fɛɐ̯ˈzɪçəʁʊŋsˌkaʁtə/",
+        "fp": "لارَ اِخ براوخِه آینِه نُویِه فِرزِخِرُنگسکَرتِه"
+      },
+      {
+        "sp": "lara",
+        "d": "Hast du deine alte Karte verloren?",
+        "f": "کارت قدیمی‌ات را گم کرده‌ای؟",
+        "e": "Have you lost your old card?",
+        "i": "/hast duː ˈdaɪnə ˈaltə ˈkaʁtə fɛɐ̯ˈloːʁən/",
+        "fp": "هَست دو داینِه اَلتِه کَرتِه فِرلورِن"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ja, ich habe sie gestern verloren.",
+            "f": "بله، دیروز آن را گم کردم.",
+            "e": "Yes, I lost it yesterday.",
+            "i": "/jaː ɪç ˈhaːbə ziː ˈɡɛstɐn fɛɐ̯ˈloːʁən/",
+            "fp": "یا اِخ هابِه زی گِستِرن فِرلورِن",
+            "correct": true
+          },
+          {
+            "d": "Ja, ich habe ihr gestern verloren.",
+            "f": "بله، دیروز او را گم کردم.",
+            "e": "Yes, I lost her yesterday.",
+            "i": "/jaː ɪç ˈhaːbə iːɐ̯ ˈɡɛstɐn fɛɐ̯ˈloːʁən/",
+            "fp": "یا اِخ هابِه ایر گِستِرن فِرلورِن",
+            "correct": false
+          },
+          {
+            "d": "Ja, sie hat mich gestern verloren.",
+            "f": "بله، او دیروز من را گم کرد.",
+            "e": "Yes, it lost me yesterday.",
+            "i": "/jaː ziː hat mɪç ˈɡɛstɐn fɛɐ̯ˈloːʁən/",
+            "fp": "یا زی هَت مِخ گِستِرن فِرلورِن",
+            "correct": false
+          },
+          {
+            "d": "Nein, die Karte liegt zu Hause.",
+            "f": "نه، کارت در خانه است.",
+            "e": "No, the card is at home.",
+            "i": "/naɪn diː ˈkaʁtə liːkt tsuː ˈhaʊzə/",
+            "fp": "ناین دی کَرتِه لیکت تسو هاوزِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«die Karte» مؤنث و مفعول آکوزاتیو است، پس ضمیرش «sie» می‌شود. «ihr» داتیو است؛ «Ja, sie hat mich gestern verloren.» فاعل و مفعول را برعکس می‌کند؛ «Nein, die Karte liegt zu Hause.» با نیاز به کارت جدید نمی‌خواند.",
+        "explain_en": "'die Karte' is feminine and the accusative object, so its pronoun is 'sie'. 'ihr' is dative; 'Ja, sie hat mich gestern verloren.' swaps subject and object; 'Nein, die Karte liegt zu Hause.' contradicts needing a new card."
+      },
+      {
+        "sp": "lara",
+        "d": "Dann ruf bei deiner Krankenkasse an.",
+        "f": "پس به بیمهٔ درمانی‌ات زنگ بزن.",
+        "e": "Then call your health insurance company.",
+        "i": "/dan ʁuːf baɪ ˈdaɪnɐ ˈkʁaŋkn̩ˌkasə an/",
+        "fp": "دَن روف بای داینِر کرَنکِنکَسِه اَن"
+      },
+      {
+        "sp": "amir",
+        "d": "Die Nummer steht auf der Website.",
+        "f": "شماره روی وب‌سایت است.",
+        "e": "The number is on the website.",
+        "i": "/diː ˈnʊmɐ ʃteːt aʊf deːɐ̯ ˈvɛpsaɪt/",
+        "fp": "دی نُمِر شتِیت آوف دِیر وِپسایت"
+      },
+      {
+        "sp": "lara",
+        "d": "Ich helfe dir gern beim Anruf.",
+        "f": "با کمال میل در تماس کمکت می‌کنم.",
+        "e": "I'll gladly help you with the call.",
+        "i": "/ɪç ˈhɛlfə diːɐ̯ ɡɛʁn baɪm ˈanʁuːf/",
+        "fp": "اِخ هِلفِه دیر گِرن بایم اَنروف"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Danke, das hilft mir sehr.",
+            "f": "ممنون، این خیلی به من کمک می‌کند.",
+            "e": "Thanks, that helps me a lot.",
+            "i": "/ˈdaŋkə das hɪlft miːɐ̯ zeːɐ̯/",
+            "fp": "دَنکِه دَس هِلفت میر زِیر",
+            "correct": true
+          },
+          {
+            "d": "Danke, das hilft mich sehr.",
+            "f": "ممنون، این خیلی به من کمک می‌کند.",
+            "e": "Thanks, that helps me a lot.",
+            "i": "/ˈdaŋkə das hɪlft mɪç zeːɐ̯/",
+            "fp": "دَنکِه دَس هِلفت مِخ زِیر",
+            "correct": false
+          },
+          {
+            "d": "Danke, ich helfe das sehr.",
+            "f": "ممنون، من به این خیلی کمک می‌کنم.",
+            "e": "Thanks, I help that a lot.",
+            "i": "/ˈdaŋkə ɪç ˈhɛlfə das zeːɐ̯/",
+            "fp": "دَنکِه اِخ هِلفِه دَس زِیر",
+            "correct": false
+          },
+          {
+            "d": "Nein, ich rufe nie an.",
+            "f": "نه، من هیچ‌وقت زنگ نمی‌زنم.",
+            "e": "No, I never call.",
+            "i": "/naɪn ɪç ˈʁuːfə niː an/",
+            "fp": "ناین اِخ روفِه نی اَن",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«helfen» داتیو می‌گیرد: «das hilft mir». «mich» آکوزاتیو و غلط است؛ «Danke, ich helfe das sehr.» جهت کمک را برعکس می‌کند؛ «Nein, ich rufe nie an.» تماس لازم را رد می‌کند.",
+        "explain_en": "'helfen' takes the dative: 'das hilft mir'. 'mich' is accusative and wrong; 'Danke, ich helfe das sehr.' reverses who helps whom; 'Nein, ich rufe nie an.' refuses the needed call."
+      },
+      {
+        "sp": "lara",
+        "d": "Die neue Karte kommt in einer Woche.",
+        "f": "کارت جدید یک هفتهٔ دیگر می‌رسد.",
+        "e": "The new card will arrive in a week.",
+        "i": "/diː ˈnɔʏə ˈkaʁtə kɔmt ɪn ˈaɪnɐ ˈvɔxə/",
+        "fp": "دی نُویِه کَرتِه کُمت اِن آینِر وُخِه"
+      },
+      {
+        "sp": "amir",
+        "d": "Bis dahin nehme ich den Brief der Krankenkasse mit.",
+        "f": "تا آن موقع نامهٔ بیمه را با خودم می‌برم.",
+        "e": "Until then I'll take the insurance company's letter with me.",
+        "i": "/bɪs daˈhɪn ˈneːmə ɪç deːn bʁiːf deːɐ̯ ˈkʁaŋkn̩ˌkasə mɪt/",
+        "fp": "بِس دَهِن نِیمِه اِخ دِین بریف دِیر کرَنکِنکَسِه مِت"
+      },
+      {
+        "sp": "lara",
+        "d": "Genau, damit bist du beim Arzt sicher.",
+        "f": "دقیقاً، با آن پیش پزشک خیالت راحت است.",
+        "e": "Exactly, with that you're covered at the doctor's.",
+        "i": "/ɡəˈnaʊ daˈmɪt bɪst duː baɪm aʁtst ˈzɪçɐ/",
+        "fp": "گِناو دَمِت بِست دو بایم اَرتست زِخِر"
+      }
+    ]
+  },
+  {
+    "id": "cv67",
+    "level": "a2",
+    "topic": "housing-repair",
+    "title_fa": "تعمیر در خانه: شیر آب خراب",
+    "title_en": "A repair at home: the broken tap",
+    "lesson_fa": "«wegen» در آلمانی رسمی گنیتیو می‌گیرد: «wegen des Wassers». در گفتار روزمره داتیو هم شنیده می‌شود، ولی در نامهٔ رسمی گنیتیو درست است.",
+    "lesson_en": "'wegen' takes the genitive in formal German: 'wegen des Wassers'. The dative is heard in speech, but the genitive is correct in a formal letter.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Amir, in der Küche tropft der Wasserhahn.",
+        "f": "امیر، در آشپزخانه شیر آب چکه می‌کند.",
+        "e": "Amir, the tap in the kitchen is dripping.",
+        "i": "/aˈmiːɐ̯ ɪn deːɐ̯ ˈkʏçə tʁɔpft deːɐ̯ ˈvasɐhaːn/",
+        "fp": "اَمیر اِن دِیر کُخِه ترُپفت دِیر وَسِرهان"
+      },
+      {
+        "sp": "amir",
+        "d": "Oh nein! Seit wann tropft er?",
+        "f": "اوه نه! از کی چکه می‌کند؟",
+        "e": "Oh no! Since when has it been dripping?",
+        "i": "/oː naɪn zaɪt van tʁɔpft eːɐ̯/",
+        "fp": "او ناین زایت وَن ترُپفت اِیر"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Seit gestern Abend tropft er stark.",
+            "f": "از دیروز عصر به‌شدت چکه می‌کند.",
+            "e": "It has been dripping heavily since yesterday evening.",
+            "i": "/zaɪt ˈɡɛstɐn ˈaːbn̩t tʁɔpft eːɐ̯ ʃtaʁk/",
+            "fp": "زایت گِستِرن آبِنت ترُپفت اِیر شتَرک",
+            "correct": true
+          },
+          {
+            "d": "Seit gestern Abend tropft ihn stark.",
+            "f": "از دیروز عصر او را به‌شدت چکه می‌کند.",
+            "e": "It has been dripping him heavily since yesterday evening.",
+            "i": "/zaɪt ˈɡɛstɐn ˈaːbn̩t tʁɔpft iːn ʃtaʁk/",
+            "fp": "زایت گِستِرن آبِنت ترُپفت این شتَرک",
+            "correct": false
+          },
+          {
+            "d": "Gestern Abend hat er mich repariert.",
+            "f": "دیروز عصر او من را تعمیر کرد.",
+            "e": "Yesterday evening it repaired me.",
+            "i": "/ˈɡɛstɐn ˈaːbn̩t hat eːɐ̯ mɪç ʁepaˈʁiːɐ̯t/",
+            "fp": "گِستِرن آبِنت هَت اِیر مِخ رِپَریرت",
+            "correct": false
+          },
+          {
+            "d": "Der Wasserhahn ist ganz neu.",
+            "f": "شیر آب کاملاً نو است.",
+            "e": "The tap is brand new.",
+            "i": "/deːɐ̯ ˈvasɐhaːn ɪst ɡants nɔʏ/",
+            "fp": "دِیر وَسِرهان اِست گَنتس نُوی",
+            "correct": false
+          }
+        ],
+        "explain_fa": "شیر آب فاعل است و ضمیرش «er» می‌شود. «ihn» آکوزاتیو است و اینجا غلط است؛ «Gestern Abend hat er mich repariert.» معنی را برعکس می‌کند؛ «Der Wasserhahn ist ganz neu.» با چکه کردن نمی‌خواند.",
+        "explain_en": "The tap is the subject, so its pronoun is 'er'. 'ihn' is accusative and wrong here; 'Gestern Abend hat er mich repariert.' reverses the meaning; 'Der Wasserhahn ist ganz neu.' contradicts the dripping."
+      },
+      {
+        "sp": "amir",
+        "d": "Dann rufen wir den Hausmeister an.",
+        "f": "پس به سرایدار زنگ می‌زنیم.",
+        "e": "Then we'll call the caretaker.",
+        "i": "/dan ˈʁuːfn̩ viːɐ̯ deːn ˈhaʊsmaɪstɐ an/",
+        "fp": "دَن روفِن ویر دِین هاوسمایستِر اَن"
+      },
+      {
+        "sp": "lara",
+        "d": "Er kommt morgen um neun Uhr.",
+        "f": "او فردا ساعت نه می‌آید.",
+        "e": "He is coming tomorrow at nine o'clock.",
+        "i": "/eːɐ̯ kɔmt ˈmɔʁɡn̩ ʊm nɔʏn uːɐ̯/",
+        "fp": "اِیر کُمت مُرگِن اُم نُوین اور"
+      },
+      {
+        "sp": "amir",
+        "d": "Ich schreibe ihm eine kurze Nachricht.",
+        "f": "یک پیام کوتاه برایش می‌نویسم.",
+        "e": "I'll write him a short message.",
+        "i": "/ɪç ˈʃʁaɪbə iːm ˈaɪnə ˈkʊʁtsə ˈnaːxʁɪçt/",
+        "fp": "اِخ شرایبِه ایم آینِه کُرتسِه ناخرِخت"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Gut. Wegen des Wassers stelle ich einen Eimer darunter.",
+            "f": "خوب است. به‌خاطر آب، یک سطل زیرش می‌گذارم.",
+            "e": "Good. Because of the water, I'll put a bucket under it.",
+            "i": "/ɡuːt ˈveːɡn̩ dɛs ˈvasɐs ˈʃtɛlə ɪç ˈaɪnən ˈaɪmɐ daˈʁʊntɐ/",
+            "fp": "گوت وِیگِن دِس وَسِرس شتِلِه اِخ آینِن آیمِر دَرُنتِر",
+            "correct": true
+          },
+          {
+            "d": "Gut. Wegen dem Wasser stelle ich einen Eimer darunter.",
+            "f": "خوب است. به‌خاطر آب، یک سطل زیرش می‌گذارم (گفتاری).",
+            "e": "Good. Because of the water, I'll put a bucket under it (colloquial).",
+            "i": "/ɡuːt ˈveːɡn̩ deːm ˈvasɐ ˈʃtɛlə ɪç ˈaɪnən ˈaɪmɐ daˈʁʊntɐ/",
+            "fp": "گوت وِیگِن دِیم وَسِر شتِلِه اِخ آینِن آیمِر دَرُنتِر",
+            "correct": false
+          },
+          {
+            "d": "Gut. Wegen den Wasser stelle ich einen Eimer darunter.",
+            "f": "خوب است. به‌خاطر آب، یک سطل زیرش می‌گذارم.",
+            "e": "Good. Because of the water, I'll put a bucket under it.",
+            "i": "/ɡuːt ˈveːɡn̩ deːn ˈvasɐ ˈʃtɛlə ɪç ˈaɪnən ˈaɪmɐ daˈʁʊntɐ/",
+            "fp": "گوت وِیگِن دِین وَسِر شتِلِه اِخ آینِن آیمِر دَرُنتِر",
+            "correct": false
+          },
+          {
+            "d": "Gut. Der Eimer stellt mich darunter.",
+            "f": "خوب است. سطل من را زیرش می‌گذارد.",
+            "e": "Good. The bucket puts me under it.",
+            "i": "/ɡuːt deːɐ̯ ˈaɪmɐ ʃtɛlt mɪç daˈʁʊntɐ/",
+            "fp": "گوت دِیر آیمِر شتِلت مِخ دَرُنتِر",
+            "correct": false
+          }
+        ],
+        "explain_fa": "در آلمانی معیار «wegen» گنیتیو می‌گیرد: «wegen des Wassers». «wegen dem Wasser» فقط گفتاری است؛ «wegen den Wasser» کاملاً غلط است؛ «Gut. Der Eimer stellt mich darunter.» فاعل و مفعول را جابه‌جا می‌کند.",
+        "explain_en": "In standard German 'wegen' takes the genitive: 'wegen des Wassers'. 'wegen dem Wasser' is only colloquial; 'wegen den Wasser' is simply wrong; 'Gut. Der Eimer stellt mich darunter.' swaps subject and object."
+      },
+      {
+        "sp": "amir",
+        "d": "Morgen früh bin ich zu Hause.",
+        "f": "فردا صبح در خانه هستم.",
+        "e": "I'll be at home tomorrow morning.",
+        "i": "/ˈmɔʁɡn̩ fʁyː bɪn ɪç tsuː ˈhaʊzə/",
+        "fp": "مُرگِن فرو بِن اِخ تسو هاوزِه"
+      },
+      {
+        "sp": "lara",
+        "d": "Dann öffnest du dem Hausmeister die Tür.",
+        "f": "پس تو در را برای سرایدار باز می‌کنی.",
+        "e": "Then you'll open the door for the caretaker.",
+        "i": "/dan ˈœfnəst duː deːm ˈhaʊsmaɪstɐ diː tyːɐ̯/",
+        "fp": "دَن اُفنِست دو دِیم هاوسمایستِر دی تور"
+      },
+      {
+        "sp": "amir",
+        "d": "Ja, und danach ist die Küche wieder trocken.",
+        "f": "بله، و بعد از آن آشپزخانه دوباره خشک است.",
+        "e": "Yes, and after that the kitchen will be dry again.",
+        "i": "/jaː ʊnt daˈnaːx ɪst diː ˈkʏçə ˈviːdɐ ˈtʁɔkn̩/",
+        "fp": "یا اُنت دَناخ اِست دی کُخِه ویدِر ترُکِن"
+      }
+    ]
+  },
+  {
+    "id": "cv68",
+    "level": "a2",
+    "topic": "school-enrolment",
+    "title_fa": "ثبت‌نام در مدرسه",
+    "title_en": "Enrolling at school",
+    "lesson_fa": "«sich anmelden» با «bei» و داتیو می‌آید: «sich bei der Schule anmelden». «für» آکوزاتیو می‌گیرد: «für meinen Sohn».",
+    "lesson_en": "'sich anmelden' goes with 'bei' plus dative: 'sich bei der Schule anmelden'. 'für' takes the accusative: 'für meinen Sohn'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Meine Tochter kommt im Sommer in die Schule.",
+        "f": "دخترم تابستان به مدرسه می‌رود.",
+        "e": "My daughter starts school in the summer.",
+        "i": "/ˈmaɪnə ˈtɔxtɐ kɔmt ɪm ˈzɔmɐ ɪn diː ˈʃuːlə/",
+        "fp": "ماینِه تُختِر کُمت اِم زُمِر اِن دی شولِه"
+      },
+      {
+        "sp": "lara",
+        "d": "Hast du sie schon angemeldet?",
+        "f": "او را ثبت‌نام کرده‌ای؟",
+        "e": "Have you already enrolled her?",
+        "i": "/hast duː ziː ʃoːn ˈanɡəmɛldət/",
+        "fp": "هَست دو زی شون اَنگِمِلدِت"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Nein, ich melde sie morgen bei der Schule an.",
+            "f": "نه، فردا او را در مدرسه ثبت‌نام می‌کنم.",
+            "e": "No, I'll enrol her at the school tomorrow.",
+            "i": "/naɪn ɪç ˈmɛldə ziː ˈmɔʁɡn̩ baɪ deːɐ̯ ˈʃuːlə an/",
+            "fp": "ناین اِخ مِلدِه زی مُرگِن بای دِیر شولِه اَن",
+            "correct": true
+          },
+          {
+            "d": "Nein, ich melde sie morgen bei die Schule an.",
+            "f": "نه، فردا او را در مدرسه ثبت‌نام می‌کنم.",
+            "e": "No, I'll enrol her at the school tomorrow.",
+            "i": "/naɪn ɪç ˈmɛldə ziː ˈmɔʁɡn̩ baɪ diː ˈʃuːlə an/",
+            "fp": "ناین اِخ مِلدِه زی مُرگِن بای دی شولِه اَن",
+            "correct": false
+          },
+          {
+            "d": "Nein, die Schule meldet mich morgen an.",
+            "f": "نه، مدرسه فردا من را ثبت‌نام می‌کند.",
+            "e": "No, the school will enrol me tomorrow.",
+            "i": "/naɪn diː ˈʃuːlə ˈmɛldət mɪç ˈmɔʁɡn̩ an/",
+            "fp": "ناین دی شولِه مِلدِت مِخ مُرگِن اَن",
+            "correct": false
+          },
+          {
+            "d": "Ja, sie geht schon seit Jahren zur Schule.",
+            "f": "بله، او سال‌هاست به مدرسه می‌رود.",
+            "e": "Yes, she has been going to school for years.",
+            "i": "/jaː ziː ɡeːt ʃoːn zaɪt ˈjaːʁən tsuːɐ̯ ˈʃuːlə/",
+            "fp": "یا زی گِیت شون زایت یارِن تسور شولِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«bei» داتیو می‌گیرد: «bei der Schule». «bei die Schule» غلط است؛ «Nein, die Schule meldet mich morgen an.» جهت ثبت‌نام را برعکس می‌کند؛ «Ja, sie geht schon seit Jahren zur Schule.» با شروع مدرسه در تابستان نمی‌خواند.",
+        "explain_en": "'bei' takes the dative: 'bei der Schule'. 'bei die Schule' is wrong; 'Nein, die Schule meldet mich morgen an.' reverses who enrols whom; 'Ja, sie geht schon seit Jahren zur Schule.' contradicts starting school in the summer."
+      },
+      {
+        "sp": "lara",
+        "d": "Welche Unterlagen brauchst du dafür?",
+        "f": "چه مدارکی برای آن لازم داری؟",
+        "e": "Which documents do you need for that?",
+        "i": "/ˈvɛlçə ˈʊntɐlaːɡn̩ bʁaʊxst duː daˈfyːɐ̯/",
+        "fp": "وِلخِه اُنتِرلاگِن براوخست دو دَفور"
+      },
+      {
+        "sp": "amir",
+        "d": "Die Geburtsurkunde und meinen Ausweis.",
+        "f": "شناسنامه و کارت شناسایی‌ام را.",
+        "e": "The birth certificate and my ID card.",
+        "i": "/diː ɡəˈbʊʁtsˌʊʁkʊndə ʊnt ˈmaɪnən ˈaʊsvaɪs/",
+        "fp": "دی گِبُرتسُرکُندِه اُنت ماینِن آوسوایس"
+      },
+      {
+        "sp": "lara",
+        "d": "Die Schule ist in der Nähe eurer Wohnung.",
+        "f": "مدرسه نزدیک خانهٔ شماست.",
+        "e": "The school is near your flat.",
+        "i": "/diː ˈʃuːlə ɪst ɪn deːɐ̯ ˈnɛːə ˈɔʏʁɐ ˈvoːnʊŋ/",
+        "fp": "دی شولِه اِست اِن دِیر نِیِه اُیرِر وونُنگ"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Genau. Der Weg ist kurz für meine Tochter.",
+            "f": "دقیقاً. مسیر برای دخترم کوتاه است.",
+            "e": "Exactly. The way is short for my daughter.",
+            "i": "/ɡəˈnaʊ deːɐ̯ veːk ɪst kʊʁts fyːɐ̯ ˈmaɪnə ˈtɔxtɐ/",
+            "fp": "گِناو دِیر وِیک اِست کُرتس فور ماینِه تُختِر",
+            "correct": true
+          },
+          {
+            "d": "Genau. Der Weg ist kurz für meiner Tochter.",
+            "f": "دقیقاً. مسیر برای دخترم کوتاه است.",
+            "e": "Exactly. The way is short for my daughter.",
+            "i": "/ɡəˈnaʊ deːɐ̯ veːk ɪst kʊʁts fyːɐ̯ ˈmaɪnɐ ˈtɔxtɐ/",
+            "fp": "گِناو دِیر وِیک اِست کُرتس فور ماینِر تُختِر",
+            "correct": false
+          },
+          {
+            "d": "Genau. Meine Tochter ist kurz für den Weg.",
+            "f": "دقیقاً. دخترم برای مسیر کوتاه است.",
+            "e": "Exactly. My daughter is short for the way.",
+            "i": "/ɡəˈnaʊ ˈmaɪnə ˈtɔxtɐ ɪst kʊʁts fyːɐ̯ deːn veːk/",
+            "fp": "گِناو ماینِه تُختِر اِست کُرتس فور دِین وِیک",
+            "correct": false
+          },
+          {
+            "d": "Nein, die Schule ist in einer anderen Stadt.",
+            "f": "نه، مدرسه در شهر دیگری است.",
+            "e": "No, the school is in another town.",
+            "i": "/naɪn diː ˈʃuːlə ɪst ɪn ˈaɪnɐ ˈandəʁən ʃtat/",
+            "fp": "ناین دی شولِه اِست اِن آینِر اَندِرِن شتَت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«für» آکوزاتیو می‌گیرد: «für meine Tochter». «für meiner Tochter» داتیو/گنیتیو و غلط است؛ «Genau. Meine Tochter ist kurz für den Weg.» معنی را به‌هم می‌ریزد؛ «Nein, die Schule ist in einer anderen Stadt.» با نزدیک بودن مدرسه نمی‌خواند.",
+        "explain_en": "'für' takes the accusative: 'für meine Tochter'. 'für meiner Tochter' is the wrong case; 'Genau. Meine Tochter ist kurz für den Weg.' scrambles the meaning; 'Nein, die Schule ist in einer anderen Stadt.' contradicts the school being nearby."
+      },
+      {
+        "sp": "lara",
+        "d": "Dann kann sie bald allein zur Schule gehen.",
+        "f": "پس به‌زودی می‌تواند تنها به مدرسه برود.",
+        "e": "Then she'll soon be able to walk to school alone.",
+        "i": "/dan kan ziː balt aˈlaɪn tsuːɐ̯ ˈʃuːlə ˈɡeːən/",
+        "fp": "دَن کَن زی بَلت اَلاین تسور شولِه گِیِن"
+      },
+      {
+        "sp": "amir",
+        "d": "Das wünsche ich mir auch.",
+        "f": "من هم همین را آرزو می‌کنم.",
+        "e": "I hope so too.",
+        "i": "/das ˈvʏnʃə ɪç miːɐ̯ aʊx/",
+        "fp": "دَس وُنشِه اِخ میر آوخ"
+      },
+      {
+        "sp": "lara",
+        "d": "Sie wird das sicher schaffen.",
+        "f": "حتماً از پسش برمی‌آید.",
+        "e": "She will certainly manage it.",
+        "i": "/ziː vɪʁt das ˈzɪçɐ ˈʃafn̩/",
+        "fp": "زی وِرت دَس زِخِر شَفِن"
+      }
+    ]
+  },
+  {
+    "id": "cv69",
+    "level": "b1",
+    "topic": "emergency",
+    "title_fa": "در شرایط اضطراری: تماس با اورژانس",
+    "title_en": "In an emergency: calling for help",
+    "lesson_fa": "در اضطرار کوتاه و روشن بگویید: «Ich brauche einen Krankenwagen.» شمارهٔ اضطراری در آلمان ۱۱۲ است. «Angst haben vor» داتیو می‌گیرد.",
+    "lesson_en": "In an emergency speak briefly and clearly: 'Ich brauche einen Krankenwagen.' The emergency number in Germany is 112. 'Angst haben vor' takes the dative.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Amir, mein Nachbar ist im Treppenhaus gestürzt!",
+        "f": "امیر، همسایه‌ام در راه‌پله زمین خورده است!",
+        "e": "Amir, my neighbour has fallen in the stairwell!",
+        "i": "/aˈmiːɐ̯ maɪn ˈnaxbaːɐ̯ ɪst ɪm ˈtʁɛpn̩haʊs ɡəˈʃtʏʁtst/",
+        "fp": "اَمیر ماین نَخبار اِست اِم ترِپِنهاوس گِشتُرتست"
+      },
+      {
+        "sp": "amir",
+        "d": "Bleib ruhig. Ist er bei Bewusstsein?",
+        "f": "آرام باش. هوشیار است؟",
+        "e": "Stay calm. Is he conscious?",
+        "i": "/blaɪp ˈʁuːɪç ɪst eːɐ̯ baɪ bəˈvʊstzaɪn/",
+        "fp": "بلایپ روِخ اِست اِیر بای بِوُستزاین"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ja, aber er hat starke Schmerzen im Bein.",
+            "f": "بله، ولی در پایش درد شدیدی دارد.",
+            "e": "Yes, but he has severe pain in his leg.",
+            "i": "/jaː ˈaːbɐ eːɐ̯ hat ˈʃtaʁkə ˈʃmɛʁtsn̩ ɪm baɪn/",
+            "fp": "یا آبِر اِیر هَت شتَرکِه شمِرتسِن اِم باین",
+            "correct": true
+          },
+          {
+            "d": "Ja, aber er hat starke Schmerzen in das Bein.",
+            "f": "بله، ولی در پایش درد شدیدی دارد.",
+            "e": "Yes, but he has severe pain in his leg.",
+            "i": "/jaː ˈaːbɐ eːɐ̯ hat ˈʃtaʁkə ˈʃmɛʁtsn̩ ɪn das baɪn/",
+            "fp": "یا آبِر اِیر هَت شتَرکِه شمِرتسِن اِن دَس باین",
+            "correct": false
+          },
+          {
+            "d": "Ja, das Bein hat starke Schmerzen in ihm.",
+            "f": "بله، پا در او درد شدیدی دارد.",
+            "e": "Yes, the leg has severe pain in him.",
+            "i": "/jaː das baɪn hat ˈʃtaʁkə ˈʃmɛʁtsn̩ ɪn iːm/",
+            "fp": "یا دَس باین هَت شتَرکِه شمِرتسِن اِن ایم",
+            "correct": false
+          },
+          {
+            "d": "Nein, er schläft nur ein bisschen.",
+            "f": "نه، او فقط کمی خوابیده است.",
+            "e": "No, he is just sleeping a little.",
+            "i": "/naɪn eːɐ̯ ʃlɛːft nuːɐ̯ aɪn ˈbɪsçən/",
+            "fp": "ناین اِیر شلِیفت نور آین بِسخِن",
+            "correct": false
+          }
+        ],
+        "explain_fa": "درد «در» پا ماندن است، پس «im Bein» با داتیو درست است. «in das Bein» حرکت را نشان می‌دهد و غلط است؛ «Ja, das Bein hat starke Schmerzen in ihm.» فاعل را عوض می‌کند؛ «Nein, er schläft nur ein bisschen.» خطر را دست‌کم می‌گیرد.",
+        "explain_en": "Pain located in the leg is a state, so 'im Bein' with the dative is right. 'in das Bein' shows movement and is wrong; 'Ja, das Bein hat starke Schmerzen in ihm.' changes the subject; 'Nein, er schläft nur ein bisschen.' plays down the danger."
+      },
+      {
+        "sp": "amir",
+        "d": "Dann rufen wir sofort die 112 an.",
+        "f": "پس فوراً با ۱۱۲ تماس می‌گیریم.",
+        "e": "Then we'll call 112 right away.",
+        "i": "/dan ˈʁuːfn̩ viːɐ̯ zoˈfɔʁt diː ˈaɪnsˈaɪnsˈtsvaɪ an/",
+        "fp": "دَن روفِن ویر زُفُرت دی آینساینستسوای اَن"
+      },
+      {
+        "sp": "lara",
+        "d": "Ich sage der Leitstelle unsere Adresse.",
+        "f": "نشانی‌مان را به مرکز اورژانس می‌گویم.",
+        "e": "I'll tell the control centre our address.",
+        "i": "/ɪç ˈzaːɡə deːɐ̯ ˈlaɪtʃtɛlə ˈʊnzəʁə aˈdʁɛsə/",
+        "fp": "اِخ زاگِه دِیر لایچتِلِه اُنزِرِه اَدرِسِه"
+      },
+      {
+        "sp": "amir",
+        "d": "Und ich bleibe bei dem Nachbarn.",
+        "f": "و من پیش همسایه می‌مانم.",
+        "e": "And I'll stay with the neighbour.",
+        "i": "/ʊnt ɪç ˈblaɪbə baɪ deːm ˈnaxbaːɐ̯n/",
+        "fp": "اُنت اِخ بلایبِه بای دِیم نَخبارن"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Gut. Er hat Angst vor dem Krankenhaus.",
+            "f": "خوب است. او از بیمارستان می‌ترسد.",
+            "e": "Good. He is afraid of the hospital.",
+            "i": "/ɡuːt eːɐ̯ hat aŋst foːɐ̯ deːm ˈkʁaŋkn̩haʊs/",
+            "fp": "گوت اِیر هَت اَنگست فور دِیم کرَنکِنهاوس",
+            "correct": true
+          },
+          {
+            "d": "Gut. Er hat Angst vor das Krankenhaus.",
+            "f": "خوب است. او از بیمارستان می‌ترسد.",
+            "e": "Good. He is afraid of the hospital.",
+            "i": "/ɡuːt eːɐ̯ hat aŋst foːɐ̯ das ˈkʁaŋkn̩haʊs/",
+            "fp": "گوت اِیر هَت اَنگست فور دَس کرَنکِنهاوس",
+            "correct": false
+          },
+          {
+            "d": "Gut. Das Krankenhaus hat Angst vor ihm.",
+            "f": "خوب است. بیمارستان از او می‌ترسد.",
+            "e": "Good. The hospital is afraid of him.",
+            "i": "/ɡuːt das ˈkʁaŋkn̩haʊs hat aŋst foːɐ̯ iːm/",
+            "fp": "گوت دَس کرَنکِنهاوس هَت اَنگست فور ایم",
+            "correct": false
+          },
+          {
+            "d": "Gut. Dann gehen wir einfach nach Hause.",
+            "f": "خوب است. پس به‌سادگی به خانه می‌رویم.",
+            "e": "Good. Then we'll just go home.",
+            "i": "/ɡuːt dan ˈɡeːən viːɐ̯ ˈaɪnfax naːx ˈhaʊzə/",
+            "fp": "گوت دَن گِیِن ویر آینفَخ ناخ هاوزِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«Angst haben vor» داتیو می‌گیرد: «vor dem Krankenhaus». «vor das» غلط است؛ «Gut. Das Krankenhaus hat Angst vor ihm.» جهت ترس را برعکس می‌کند؛ «Gut. Dann gehen wir einfach nach Hause.» همسایهٔ زخمی را تنها می‌گذارد.",
+        "explain_en": "'Angst haben vor' takes the dative: 'vor dem Krankenhaus'. 'vor das' is wrong; 'Gut. Das Krankenhaus hat Angst vor ihm.' reverses who is afraid; 'Gut. Dann gehen wir einfach nach Hause.' leaves the injured neighbour alone."
+      },
+      {
+        "sp": "amir",
+        "d": "Keine Sorge, die Ärzte helfen ihm.",
+        "f": "نگران نباش، پزشکان به او کمک می‌کنند.",
+        "e": "Don't worry, the doctors will help him.",
+        "i": "/ˈkaɪnə ˈzɔʁɡə diː ˈɛʁtstə ˈhɛlfn̩ iːm/",
+        "fp": "کاینِه زُرگِه دی اِرتستِه هِلفِن ایم"
+      },
+      {
+        "sp": "lara",
+        "d": "Der Krankenwagen ist schon da.",
+        "f": "آمبولانس همین حالا رسیده است.",
+        "e": "The ambulance is already here.",
+        "i": "/deːɐ̯ ˈkʁaŋkn̩ˌvaːɡn̩ ɪst ʃoːn daː/",
+        "fp": "دِیر کرَنکِنواگِن اِست شون دا"
+      },
+      {
+        "sp": "amir",
+        "d": "Gott sei Dank. Jetzt wird alles gut.",
+        "f": "خدا را شکر. حالا همه‌چیز خوب می‌شود.",
+        "e": "Thank goodness. Now everything will be fine.",
+        "i": "/ɡɔt zaɪ daŋk jɛtst vɪʁt ˈaləs ɡuːt/",
+        "fp": "گُت زای دَنک یِتست وِرت اَلِس گوت"
+      }
+    ]
+  },
+  {
+    "id": "cv70",
+    "level": "b1",
+    "topic": "sick-note",
+    "title_fa": "گواهی بیماری برای محل کار",
+    "title_en": "A sick note for work",
+    "lesson_fa": "«sich krankmelden» یعنی اعلام بیماری کردن. «wegen» با گنیتیو: «wegen der Grippe». گواهی پزشک «die Krankschreibung» است.",
+    "lesson_en": "'sich krankmelden' means reporting sick. 'wegen' with the genitive: 'wegen der Grippe'. A doctor's note is 'die Krankschreibung'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Lara, ich fühle mich heute gar nicht gut.",
+        "f": "لارا، امروز اصلاً حالم خوب نیست.",
+        "e": "Lara, I don't feel well at all today.",
+        "i": "/ˈlaːʁa ɪç ˈfyːlə mɪç ˈhɔʏtə ɡaːɐ̯ nɪçt ɡuːt/",
+        "fp": "لارَ اِخ فولِه مِخ هُویتِه گار نِخت گوت"
+      },
+      {
+        "sp": "lara",
+        "d": "Hast du Fieber oder nur Kopfschmerzen?",
+        "f": "تب داری یا فقط سردرد؟",
+        "e": "Do you have a fever or just a headache?",
+        "i": "/hast duː ˈfiːbɐ ˈoːdɐ nuːɐ̯ ˈkɔpfʃmɛʁtsn̩/",
+        "fp": "هَست دو فیبِر اودِر نور کُپفشمِرتسِن"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ich habe Fieber und bleibe heute zu Hause.",
+            "f": "تب دارم و امروز در خانه می‌مانم.",
+            "e": "I have a fever and I'm staying home today.",
+            "i": "/ɪç ˈhaːbə ˈfiːbɐ ʊnt ˈblaɪbə ˈhɔʏtə tsuː ˈhaʊzə/",
+            "fp": "اِخ هابِه فیبِر اُنت بلایبِه هُویتِه تسو هاوزِه",
+            "correct": true
+          },
+          {
+            "d": "Ich habe Fieber und bleibe heute in das Haus.",
+            "f": "تب دارم و امروز به داخل خانه می‌مانم.",
+            "e": "I have a fever and I'm staying into the house today.",
+            "i": "/ɪç ˈhaːbə ˈfiːbɐ ʊnt ˈblaɪbə ˈhɔʏtə ɪn das haʊs/",
+            "fp": "اِخ هابِه فیبِر اُنت بلایبِه هُویتِه اِن دَس هاوس",
+            "correct": false
+          },
+          {
+            "d": "Das Fieber bleibt heute bei mir zu Hause.",
+            "f": "تب امروز پیش من در خانه می‌ماند.",
+            "e": "The fever is staying at my home today.",
+            "i": "/das ˈfiːbɐ blaɪpt ˈhɔʏtə baɪ miːɐ̯ tsuː ˈhaʊzə/",
+            "fp": "دَس فیبِر بلایپت هُویتِه بای میر تسو هاوزِه",
+            "correct": false
+          },
+          {
+            "d": "Nein, ich arbeite heute doppelt so viel.",
+            "f": "نه، امروز دو برابر کار می‌کنم.",
+            "e": "No, I'm working twice as much today.",
+            "i": "/naɪn ɪç ˈaʁbaɪtə ˈhɔʏtə ˈdɔplt zoː fiːl/",
+            "fp": "ناین اِخ اَربایتِه هُویتِه دُپلت زو فیل",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«zu Hause bleiben» عبارت ثابت است. «in das Haus» حرکت به داخل را نشان می‌دهد؛ «Das Fieber bleibt heute bei mir zu Hause.» فاعل را تب می‌کند؛ «Nein, ich arbeite heute doppelt so viel.» با بیماری نمی‌خواند.",
+        "explain_en": "'zu Hause bleiben' is the fixed phrase. 'in das Haus' shows movement inside; 'Das Fieber bleibt heute bei mir zu Hause.' makes the fever the subject; 'Nein, ich arbeite heute doppelt so viel.' contradicts being ill."
+      },
+      {
+        "sp": "lara",
+        "d": "Dann melde dich bei deinem Chef krank.",
+        "f": "پس به رئیست اعلام بیماری کن.",
+        "e": "Then report sick to your boss.",
+        "i": "/dan ˈmɛldə dɪç baɪ ˈdaɪnəm ʃɛf kʁaŋk/",
+        "fp": "دَن مِلدِه دِخ بای داینِم شِف کرَنک"
+      },
+      {
+        "sp": "amir",
+        "d": "Ich rufe ihn gleich an.",
+        "f": "همین حالا به او زنگ می‌زنم.",
+        "e": "I'll call him right away.",
+        "i": "/ɪç ˈʁuːfə iːn ɡlaɪç an/",
+        "fp": "اِخ روفِه این گلایخ اَن"
+      },
+      {
+        "sp": "lara",
+        "d": "Und geh danach zum Arzt.",
+        "f": "و بعد از آن پیش پزشک برو.",
+        "e": "And go to the doctor after that.",
+        "i": "/ʊnt ɡeː daˈnaːx tsʊm aʁtst/",
+        "fp": "اُنت گِی دَناخ تسُم اَرتست"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ja, wegen der Grippe brauche ich eine Krankschreibung.",
+            "f": "بله، به‌خاطر آنفلوآنزا به گواهی بیماری نیاز دارم.",
+            "e": "Yes, because of the flu I need a sick note.",
+            "i": "/jaː ˈveːɡn̩ deːɐ̯ ˈɡʁɪpə ˈbʁaʊxə ɪç ˈaɪnə ˈkʁaŋkʃʁaɪbʊŋ/",
+            "fp": "یا وِیگِن دِیر گرِپِه براوخِه اِخ آینِه کرَنکشرایبُنگ",
+            "correct": true
+          },
+          {
+            "d": "Ja, wegen die Grippe brauche ich eine Krankschreibung.",
+            "f": "بله، به‌خاطر آنفلوآنزا به گواهی بیماری نیاز دارم.",
+            "e": "Yes, because of the flu I need a sick note.",
+            "i": "/jaː ˈveːɡn̩ diː ˈɡʁɪpə ˈbʁaʊxə ɪç ˈaɪnə ˈkʁaŋkʃʁaɪbʊŋ/",
+            "fp": "یا وِیگِن دی گرِپِه براوخِه اِخ آینِه کرَنکشرایبُنگ",
+            "correct": false
+          },
+          {
+            "d": "Ja, die Grippe braucht eine Krankschreibung von mir.",
+            "f": "بله، آنفلوآنزا از من گواهی بیماری لازم دارد.",
+            "e": "Yes, the flu needs a sick note from me.",
+            "i": "/jaː diː ˈɡʁɪpə bʁaʊxt ˈaɪnə ˈkʁaŋkʃʁaɪbʊŋ fɔn miːɐ̯/",
+            "fp": "یا دی گرِپِه براوخت آینِه کرَنکشرایبُنگ فُن میر",
+            "correct": false
+          },
+          {
+            "d": "Nein, der Arzt braucht keine Krankschreibung.",
+            "f": "نه، پزشک به گواهی بیماری نیاز ندارد.",
+            "e": "No, the doctor doesn't need a sick note.",
+            "i": "/naɪn deːɐ̯ aʁtst bʁaʊxt ˈkaɪnə ˈkʁaŋkʃʁaɪbʊŋ/",
+            "fp": "ناین دِیر اَرتست براوخت کاینِه کرَنکشرایبُنگ",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«wegen» گنیتیو می‌گیرد: «wegen der Grippe». «wegen die Grippe» غلط است؛ «Ja, die Grippe braucht eine Krankschreibung von mir.» نیاز را به آنفلوآنزا نسبت می‌دهد؛ «Nein, der Arzt braucht keine Krankschreibung.» موضوع را عوض می‌کند.",
+        "explain_en": "'wegen' takes the genitive: 'wegen der Grippe'. 'wegen die Grippe' is wrong; 'Ja, die Grippe braucht eine Krankschreibung von mir.' gives the need to the flu; 'Nein, der Arzt braucht keine Krankschreibung.' changes the subject."
+      },
+      {
+        "sp": "lara",
+        "d": "Die Krankschreibung schickst du an die Firma.",
+        "f": "گواهی بیماری را به شرکت می‌فرستی.",
+        "e": "You send the sick note to the company.",
+        "i": "/diː ˈkʁaŋkʃʁaɪbʊŋ ʃɪkst duː an diː ˈfɪʁma/",
+        "fp": "دی کرَنکشرایبُنگ شِکست دو اَن دی فِرمَ"
+      },
+      {
+        "sp": "amir",
+        "d": "Genau, und dann ruhe ich mich aus.",
+        "f": "دقیقاً، و بعد استراحت می‌کنم.",
+        "e": "Exactly, and then I'll rest.",
+        "i": "/ɡəˈnaʊ ʊnt dan ˈʁuːə ɪç mɪç aʊs/",
+        "fp": "گِناو اُنت دَن روِه اِخ مِخ آوس"
+      },
+      {
+        "sp": "lara",
+        "d": "Gute Besserung, Amir!",
+        "f": "امیدوارم زود خوب شوی، امیر!",
+        "e": "Get well soon, Amir!",
+        "i": "/ˈɡuːtə ˈbɛsəʁʊŋ aˈmiːɐ̯/",
+        "fp": "گوتِه بِسِرُنگ اَمیر"
+      }
+    ]
+  },
+  {
+    "id": "cv71",
+    "level": "b1",
+    "topic": "flat-viewing",
+    "title_fa": "بازدید از آپارتمان",
+    "title_en": "Viewing a flat",
+    "lesson_fa": "«sich interessieren für» آکوزاتیو می‌گیرد. «gefallen» داتیو می‌گیرد: «Die Wohnung gefällt mir».",
+    "lesson_en": "'sich interessieren für' takes the accusative. 'gefallen' takes the dative: 'Die Wohnung gefällt mir'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Die Wohnung liegt in der Nähe des Bahnhofs.",
+        "f": "آپارتمان نزدیک ایستگاه قطار است.",
+        "e": "The flat is near the station.",
+        "i": "/diː ˈvoːnʊŋ liːkt ɪn deːɐ̯ ˈnɛːə dɛs ˈbaːnhoːfs/",
+        "fp": "دی وونُنگ لیکت اِن دِیر نِیِه دِس بانهوفس"
+      },
+      {
+        "sp": "amir",
+        "d": "Das ist praktisch für meinen Arbeitsweg.",
+        "f": "این برای مسیر کارم کاربردی است.",
+        "e": "That is practical for my commute.",
+        "i": "/das ɪst ˈpʁaktɪʃ fyːɐ̯ ˈmaɪnən ˈaʁbaɪtsveːk/",
+        "fp": "دَس اِست پرَکتِش فور ماینِن اَربایتسوِیک"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Interessierst du dich für die Wohnung?",
+            "f": "به این آپارتمان علاقه داری؟",
+            "e": "Are you interested in the flat?",
+            "i": "/ɪntəʁɛˈsiːɐ̯st duː dɪç fyːɐ̯ diː ˈvoːnʊŋ/",
+            "fp": "اِنتِرِسیرست دو دِخ فور دی وونُنگ",
+            "correct": true
+          },
+          {
+            "d": "Interessierst du dich für der Wohnung?",
+            "f": "به این آپارتمان علاقه داری؟",
+            "e": "Are you interested in the flat?",
+            "i": "/ɪntəʁɛˈsiːɐ̯st duː dɪç fyːɐ̯ deːɐ̯ ˈvoːnʊŋ/",
+            "fp": "اِنتِرِسیرست دو دِخ فور دِیر وونُنگ",
+            "correct": false
+          },
+          {
+            "d": "Interessiert die Wohnung sich für dich?",
+            "f": "آپارتمان به تو علاقه دارد؟",
+            "e": "Is the flat interested in you?",
+            "i": "/ɪntəʁɛˈsiːɐ̯t diː ˈvoːnʊŋ zɪç fyːɐ̯ dɪç/",
+            "fp": "اِنتِرِسیرت دی وونُنگ زِخ فور دِخ",
+            "correct": false
+          },
+          {
+            "d": "Die Wohnung interessiert sich gar nicht.",
+            "f": "آپارتمان اصلاً علاقه‌ای ندارد.",
+            "e": "The flat is not interested at all.",
+            "i": "/diː ˈvoːnʊŋ ɪntəʁɛˈsiːɐ̯t zɪç ɡaːɐ̯ nɪçt/",
+            "fp": "دی وونُنگ اِنتِرِسیرت زِخ گار نِخت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«sich interessieren für» آکوزاتیو می‌خواهد: «für die Wohnung». «für der» غلط است؛ «Interessiert die Wohnung sich für dich?» و «Die Wohnung interessiert sich gar nicht.» علاقه را به خودِ آپارتمان نسبت می‌دهند.",
+        "explain_en": "'sich interessieren für' needs the accusative: 'für die Wohnung'. 'für der' is wrong; 'Interessiert die Wohnung sich für dich?' and 'Die Wohnung interessiert sich gar nicht.' give the interest to the flat itself."
+      },
+      {
+        "sp": "amir",
+        "d": "Ja, aber die Miete ist ziemlich hoch.",
+        "f": "بله، ولی اجاره نسبتاً بالاست.",
+        "e": "Yes, but the rent is quite high.",
+        "i": "/jaː ˈaːbɐ diː ˈmiːtə ɪst ˈtsiːmlɪç hoːx/",
+        "fp": "یا آبِر دی میتِه اِست تسیملِخ هوخ"
+      },
+      {
+        "sp": "lara",
+        "d": "Dafür ist die Küche neu und hell.",
+        "f": "در عوض آشپزخانه نو و روشن است.",
+        "e": "In return, the kitchen is new and bright.",
+        "i": "/daˈfyːɐ̯ ɪst diː ˈkʏçə nɔʏ ʊnt hɛl/",
+        "fp": "دَفور اِست دی کُخِه نُوی اُنت هِل"
+      },
+      {
+        "sp": "amir",
+        "d": "Der Balkon gefällt mir besonders gut.",
+        "f": "بالکن به‌خصوص خیلی به دلم می‌نشیند.",
+        "e": "I particularly like the balcony.",
+        "i": "/deːɐ̯ balˈkɔŋ ɡəˈfɛlt miːɐ̯ bəˈzɔndɐs ɡuːt/",
+        "fp": "دِیر بَلکُنگ گِفِلت میر بِزُندِرس گوت"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Mir gefällt auch das große Fenster.",
+            "f": "من هم پنجرهٔ بزرگ را دوست دارم.",
+            "e": "I also like the big window.",
+            "i": "/miːɐ̯ ɡəˈfɛlt aʊx das ˈɡʁoːsə ˈfɛnstɐ/",
+            "fp": "میر گِفِلت آوخ دَس گروسِه فِنستِر",
+            "correct": true
+          },
+          {
+            "d": "Mich gefällt auch das große Fenster.",
+            "f": "من هم پنجرهٔ بزرگ را دوست دارم.",
+            "e": "I also like the big window.",
+            "i": "/mɪç ɡəˈfɛlt aʊx das ˈɡʁoːsə ˈfɛnstɐ/",
+            "fp": "مِخ گِفِلت آوخ دَس گروسِه فِنستِر",
+            "correct": false
+          },
+          {
+            "d": "Das große Fenster gefällt mich auch.",
+            "f": "پنجرهٔ بزرگ هم من را دوست دارد.",
+            "e": "The big window likes me too.",
+            "i": "/das ˈɡʁoːsə ˈfɛnstɐ ɡəˈfɛlt mɪç aʊx/",
+            "fp": "دَس گروسِه فِنستِر گِفِلت مِخ آوخ",
+            "correct": false
+          },
+          {
+            "d": "Das Fenster ist leider kaputt.",
+            "f": "متأسفانه پنجره خراب است.",
+            "e": "Unfortunately the window is broken.",
+            "i": "/das ˈfɛnstɐ ɪst ˈlaɪdɐ kaˈpʊt/",
+            "fp": "دَس فِنستِر اِست لایدِر کَپُت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«gefallen» داتیو می‌گیرد: «Mir gefällt das Fenster». «mich» آکوزاتیو و غلط است؛ «Das große Fenster gefällt mich auch.» جهت پسندیدن را برعکس می‌کند؛ «Das Fenster ist leider kaputt.» نکتهٔ منفی تازه‌ای می‌آورد.",
+        "explain_en": "'gefallen' takes the dative: 'Mir gefällt das Fenster'. 'mich' is accusative and wrong; 'Das große Fenster gefällt mich auch.' reverses who likes whom; 'Das Fenster ist leider kaputt.' adds a new negative point."
+      },
+      {
+        "sp": "amir",
+        "d": "Ich spreche morgen mit dem Vermieter.",
+        "f": "فردا با صاحبخانه صحبت می‌کنم.",
+        "e": "I'll talk to the landlord tomorrow.",
+        "i": "/ɪç ˈʃpʁɛçə ˈmɔʁɡn̩ mɪt deːm fɛɐ̯ˈmiːtɐ/",
+        "fp": "اِخ شپرِخِه مُرگِن مِت دِیم فِرمیتِر"
+      },
+      {
+        "sp": "lara",
+        "d": "Frag ihn auch nach den Nebenkosten.",
+        "f": "دربارهٔ هزینه‌های جانبی هم از او بپرس.",
+        "e": "Ask him about the additional costs too.",
+        "i": "/fʁaːk iːn aʊx naːx deːn ˈneːbn̩ˌkɔstn̩/",
+        "fp": "فراک این آوخ ناخ دِین نِیبِنکُستِن"
+      },
+      {
+        "sp": "amir",
+        "d": "Gute Idee, das mache ich.",
+        "f": "ایدهٔ خوبی است، همین کار را می‌کنم.",
+        "e": "Good idea, I'll do that.",
+        "i": "/ˈɡuːtə iˈdeː das ˈmaxə ɪç/",
+        "fp": "گوتِه اِدِی دَس مَخِه اِخ"
+      }
+    ]
+  },
+  {
+    "id": "cv72",
+    "level": "b1",
+    "topic": "bank-account",
+    "title_fa": "باز کردن حساب بانکی",
+    "title_en": "Opening a bank account",
+    "lesson_fa": "«ein Konto eröffnen» یعنی حساب باز کردن. «auf» با حرکت آکوزاتیو می‌گیرد: «Geld auf das Konto überweisen».",
+    "lesson_en": "'ein Konto eröffnen' means opening an account. 'auf' with movement takes the accusative: 'Geld auf das Konto überweisen'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Ich möchte ein Girokonto eröffnen.",
+        "f": "می‌خواهم یک حساب جاری باز کنم.",
+        "e": "I would like to open a current account.",
+        "i": "/ɪç ˈmœçtə aɪn ˈʒiːʁoˌkɔnto ɛɐ̯ˈœfnən/",
+        "fp": "اِخ مُختِه آین ژیرُکُنتُ اِرُفنِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Dafür brauchst du deinen Ausweis und deine Adresse.",
+        "f": "برای آن به کارت شناسایی و نشانی‌ات نیاز داری.",
+        "e": "For that you need your ID and your address.",
+        "i": "/daˈfyːɐ̯ bʁaʊxst duː ˈdaɪnən ˈaʊsvaɪs ʊnt ˈdaɪnə aˈdʁɛsə/",
+        "fp": "دَفور براوخست دو داینِن آوسوایس اُنت داینِه اَدرِسِه"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Die Bank schickt mir danach eine Karte.",
+            "f": "بانک بعد از آن یک کارت برایم می‌فرستد.",
+            "e": "The bank will then send me a card.",
+            "i": "/diː baŋk ʃɪkt miːɐ̯ daˈnaːx ˈaɪnə ˈkaʁtə/",
+            "fp": "دی بَنک شِکت میر دَناخ آینِه کَرتِه",
+            "correct": true
+          },
+          {
+            "d": "Die Bank schickt mich danach eine Karte.",
+            "f": "بانک بعد از آن من را یک کارت می‌فرستد.",
+            "e": "The bank will then send me a card.",
+            "i": "/diː baŋk ʃɪkt mɪç daˈnaːx ˈaɪnə ˈkaʁtə/",
+            "fp": "دی بَنک شِکت مِخ دَناخ آینِه کَرتِه",
+            "correct": false
+          },
+          {
+            "d": "Ich schicke der Bank danach eine Karte.",
+            "f": "من بعد از آن یک کارت برای بانک می‌فرستم.",
+            "e": "I'll then send the bank a card.",
+            "i": "/ɪç ˈʃɪkə deːɐ̯ baŋk daˈnaːx ˈaɪnə ˈkaʁtə/",
+            "fp": "اِخ شِکِه دِیر بَنک دَناخ آینِه کَرتِه",
+            "correct": false
+          },
+          {
+            "d": "Die Karte eröffnet ein Konto für die Bank.",
+            "f": "کارت برای بانک یک حساب باز می‌کند.",
+            "e": "The card opens an account for the bank.",
+            "i": "/diː ˈkaʁtə ɛɐ̯ˈœfnət aɪn ˈkɔnto fyːɐ̯ diː baŋk/",
+            "fp": "دی کَرتِه اِرُفنِت آین کُنتُ فور دی بَنک",
+            "correct": false
+          }
+        ],
+        "explain_fa": "گیرنده داتیو است: «schickt mir eine Karte». «mich» آکوزاتیو و غلط است؛ «Ich schicke der Bank danach eine Karte.» جهت فرستادن را برعکس می‌کند؛ «Die Karte eröffnet ein Konto für die Bank.» فاعل را کارت می‌کند.",
+        "explain_en": "The recipient is dative: 'schickt mir eine Karte'. 'mich' is accusative and wrong; 'Ich schicke der Bank danach eine Karte.' reverses the sending; 'Die Karte eröffnet ein Konto für die Bank.' makes the card the subject."
+      },
+      {
+        "sp": "lara",
+        "d": "Mit der Karte kannst du überall bezahlen.",
+        "f": "با کارت می‌توانی همه‌جا پرداخت کنی.",
+        "e": "With the card you can pay everywhere.",
+        "i": "/mɪt deːɐ̯ ˈkaʁtə kanst duː yːbɐˈal bəˈtsaːlən/",
+        "fp": "مِت دِیر کَرتِه کَنست دو اوبِرَل بِتسالِن"
+      },
+      {
+        "sp": "amir",
+        "d": "Mein Gehalt kommt dann auf das Konto.",
+        "f": "حقوقم آن‌وقت به حساب واریز می‌شود.",
+        "e": "My salary will then go into the account.",
+        "i": "/maɪn ɡəˈhalt kɔmt dan aʊf das ˈkɔnto/",
+        "fp": "ماین گِهَلت کُمت دَن آوف دَس کُنتُ"
+      },
+      {
+        "sp": "lara",
+        "d": "Und die Miete geht jeden Monat ab.",
+        "f": "و اجاره هر ماه از حساب کم می‌شود.",
+        "e": "And the rent goes out every month.",
+        "i": "/ʊnt diː ˈmiːtə ɡeːt ˈjeːdn̩ ˈmoːnat ap/",
+        "fp": "اُنت دی میتِه گِیت یِیدِن مونَت اَپ"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ich überweise die Miete an den Vermieter.",
+            "f": "اجاره را به صاحبخانه حواله می‌کنم.",
+            "e": "I transfer the rent to the landlord.",
+            "i": "/ɪç yːbɐˈvaɪzə diː ˈmiːtə an deːn fɛɐ̯ˈmiːtɐ/",
+            "fp": "اِخ اوبِروایزِه دی میتِه اَن دِین فِرمیتِر",
+            "correct": true
+          },
+          {
+            "d": "Ich überweise die Miete an dem Vermieter.",
+            "f": "اجاره را در صاحبخانه حواله می‌کنم.",
+            "e": "I transfer the rent at the landlord.",
+            "i": "/ɪç yːbɐˈvaɪzə diː ˈmiːtə an deːm fɛɐ̯ˈmiːtɐ/",
+            "fp": "اِخ اوبِروایزِه دی میتِه اَن دِیم فِرمیتِر",
+            "correct": false
+          },
+          {
+            "d": "Der Vermieter überweist mir die Miete.",
+            "f": "صاحبخانه اجاره را به من حواله می‌کند.",
+            "e": "The landlord transfers the rent to me.",
+            "i": "/deːɐ̯ fɛɐ̯ˈmiːtɐ yːbɐˈvaɪst miːɐ̯ diː ˈmiːtə/",
+            "fp": "دِیر فِرمیتِر اوبِروایست میر دی میتِه",
+            "correct": false
+          },
+          {
+            "d": "Die Miete überweist mich an den Vermieter.",
+            "f": "اجاره من را به صاحبخانه حواله می‌کند.",
+            "e": "The rent transfers me to the landlord.",
+            "i": "/diː ˈmiːtə yːbɐˈvaɪst mɪç an deːn fɛɐ̯ˈmiːtɐ/",
+            "fp": "دی میتِه اوبِروایست مِخ اَن دِین فِرمیتِر",
+            "correct": false
+          }
+        ],
+        "explain_fa": "گیرنده با «an» آکوزاتیو می‌گیرد: «an den Vermieter». «an dem» برای مکان ثابت است؛ «Der Vermieter überweist mir die Miete.» جهت پرداخت را برعکس می‌کند؛ «Die Miete überweist mich an den Vermieter.» فاعل را اجاره می‌کند.",
+        "explain_en": "The recipient with 'an' takes the accusative: 'an den Vermieter'. 'an dem' is for a fixed place; 'Der Vermieter überweist mir die Miete.' reverses the payment; 'Die Miete überweist mich an den Vermieter.' makes the rent the subject."
+      },
+      {
+        "sp": "lara",
+        "d": "Dann hast du alles an einem Ort.",
+        "f": "آن‌وقت همه‌چیز را یکجا داری.",
+        "e": "Then you have everything in one place.",
+        "i": "/dan hast duː ˈaləs an ˈaɪnəm ɔʁt/",
+        "fp": "دَن هَست دو اَلِس اَن آینِم اُرت"
+      },
+      {
+        "sp": "amir",
+        "d": "Genau, das ist viel einfacher.",
+        "f": "دقیقاً، این خیلی ساده‌تر است.",
+        "e": "Exactly, that is much simpler.",
+        "i": "/ɡəˈnaʊ das ɪst fiːl ˈaɪnfaxɐ/",
+        "fp": "گِناو دَس اِست فیل آینفَخِر"
+      },
+      {
+        "sp": "lara",
+        "d": "Viel Erfolg bei der Bank!",
+        "f": "در بانک موفق باشی!",
+        "e": "Good luck at the bank!",
+        "i": "/fiːl ɛɐ̯ˈfɔlk baɪ deːɐ̯ baŋk/",
+        "fp": "فیل اِرفُلک بای دِیر بَنک"
+      }
+    ]
+  },
+  {
+    "id": "cv73",
+    "level": "b1",
+    "topic": "appointment-formal",
+    "title_fa": "جابه‌جا کردن قرار رسمی",
+    "title_en": "Postponing a formal appointment",
+    "lesson_fa": "در تماس رسمی با «Sie» صحبت کنید: «Könnten Sie den Termin verschieben?» «wegen» با گنیتیو: «wegen eines Termins».",
+    "lesson_en": "On a formal call use 'Sie': 'Könnten Sie den Termin verschieben?' 'wegen' with the genitive: 'wegen eines Termins'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Guten Tag, hier spricht Lara Weber.",
+        "f": "سلام، لارا وبر صحبت می‌کند.",
+        "e": "Hello, this is Lara Weber speaking.",
+        "i": "/ˈɡuːtn̩ taːk hiːɐ̯ ʃpʁɪçt ˈlaːʁa ˈveːbɐ/",
+        "fp": "گوتِن تاک هیر شپرِخت لارَ وِیبِر"
+      },
+      {
+        "sp": "amir",
+        "d": "Guten Tag, Frau Weber. Was kann ich für Sie tun?",
+        "f": "سلام خانم وبر. چه کاری می‌توانم برایتان انجام دهم؟",
+        "e": "Hello, Ms Weber. What can I do for you?",
+        "i": "/ˈɡuːtn̩ taːk fʁaʊ ˈveːbɐ vas kan ɪç fyːɐ̯ ziː tuːn/",
+        "fp": "گوتِن تاک فراو وِیبِر وَس کَن اِخ فور زی تون"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Könnten Sie meinen Termin bitte verschieben?",
+            "f": "می‌توانید لطفاً قرار من را جابه‌جا کنید؟",
+            "e": "Could you please postpone my appointment?",
+            "i": "/ˈkœntn̩ ziː ˈmaɪnən tɛʁˈmiːn ˈbɪtə fɛɐ̯ˈʃiːbn̩/",
+            "fp": "کُنتِن زی ماینِن تِرمین بِتِه فِرشیبِن",
+            "correct": true
+          },
+          {
+            "d": "Kannst du meinen Termin bitte verschieben?",
+            "f": "می‌توانی لطفاً قرار من را جابه‌جا کنی؟ (غیررسمی)",
+            "e": "Can you please postpone my appointment? (informal)",
+            "i": "/kanst duː ˈmaɪnən tɛʁˈmiːn ˈbɪtə fɛɐ̯ˈʃiːbn̩/",
+            "fp": "کَنست دو ماینِن تِرمین بِتِه فِرشیبِن",
+            "correct": false
+          },
+          {
+            "d": "Könnten Sie mich bitte verschieben?",
+            "f": "می‌توانید لطفاً خودِ من را جابه‌جا کنید؟",
+            "e": "Could you please postpone me myself?",
+            "i": "/ˈkœntn̩ ziː mɪç ˈbɪtə fɛɐ̯ˈʃiːbn̩/",
+            "fp": "کُنتِن زی مِخ بِتِه فِرشیبِن",
+            "correct": false
+          },
+          {
+            "d": "Ich verschiebe Sie auf nächste Woche.",
+            "f": "من شما را به هفتهٔ آینده جابه‌جا می‌کنم.",
+            "e": "I'll postpone you to next week.",
+            "i": "/ɪç fɛɐ̯ˈʃiːbə ziː aʊf ˈnɛːçstə ˈvɔxə/",
+            "fp": "اِخ فِرشیبِه زی آوف نِیخستِه وُخِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "در تماس رسمی «Sie» درست است، نه «du». «Könnten Sie mich bitte verschieben?» به‌جای قرار، خودِ شخص را جابه‌جا می‌کند؛ «Ich verschiebe Sie auf nächste Woche.» جهت درخواست را برعکس می‌کند.",
+        "explain_en": "On a formal call 'Sie' is right, not 'du'. 'Könnten Sie mich bitte verschieben?' postpones the person instead of the appointment; 'Ich verschiebe Sie auf nächste Woche.' reverses the request."
+      },
+      {
+        "sp": "amir",
+        "d": "Natürlich. Passt Ihnen der Freitag?",
+        "f": "حتماً. جمعه برایتان مناسب است؟",
+        "e": "Of course. Does Friday suit you?",
+        "i": "/naˈtyːɐ̯lɪç past ˈiːnən deːɐ̯ ˈfʁaɪtaːk/",
+        "fp": "نَتورلِخ پَست اینِن دِیر فرایتاک"
+      },
+      {
+        "sp": "lara",
+        "d": "Am Freitag habe ich leider keine Zeit.",
+        "f": "جمعه متأسفانه وقت ندارم.",
+        "e": "Unfortunately I have no time on Friday.",
+        "i": "/am ˈfʁaɪtaːk ˈhaːbə ɪç ˈlaɪdɐ ˈkaɪnə tsaɪt/",
+        "fp": "اَم فرایتاک هابِه اِخ لایدِر کاینِه تسایت"
+      },
+      {
+        "sp": "amir",
+        "d": "Dann schlage ich Ihnen den Montag vor.",
+        "f": "پس دوشنبه را به شما پیشنهاد می‌کنم.",
+        "e": "Then I suggest Monday to you.",
+        "i": "/dan ˈʃlaːɡə ɪç ˈiːnən deːn ˈmoːntaːk foːɐ̯/",
+        "fp": "دَن شلاگِه اِخ اینِن دِین مونتاک فور"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Der Montag passt mir gut, vielen Dank.",
+            "f": "دوشنبه برایم مناسب است، خیلی ممنون.",
+            "e": "Monday suits me well, thank you very much.",
+            "i": "/deːɐ̯ ˈmoːntaːk past miːɐ̯ ɡuːt ˈfiːlən daŋk/",
+            "fp": "دِیر مونتاک پَست میر گوت فیلِن دَنک",
+            "correct": true
+          },
+          {
+            "d": "Der Montag passt mich gut, vielen Dank.",
+            "f": "دوشنبه برایم مناسب است، خیلی ممنون.",
+            "e": "Monday suits me well, thank you very much.",
+            "i": "/deːɐ̯ ˈmoːntaːk past mɪç ɡuːt ˈfiːlən daŋk/",
+            "fp": "دِیر مونتاک پَست مِخ گوت فیلِن دَنک",
+            "correct": false
+          },
+          {
+            "d": "Ich passe dem Montag gut, vielen Dank.",
+            "f": "من برای دوشنبه مناسبم، خیلی ممنون.",
+            "e": "I suit Monday well, thank you very much.",
+            "i": "/ɪç ˈpasə deːm ˈmoːntaːk ɡuːt ˈfiːlən daŋk/",
+            "fp": "اِخ پَسِه دِیم مونتاک گوت فیلِن دَنک",
+            "correct": false
+          },
+          {
+            "d": "Der Montag ist leider schon vorbei.",
+            "f": "متأسفانه دوشنبه گذشته است.",
+            "e": "Unfortunately Monday is already over.",
+            "i": "/deːɐ̯ ˈmoːntaːk ɪst ˈlaɪdɐ ʃoːn foːɐ̯ˈbaɪ/",
+            "fp": "دِیر مونتاک اِست لایدِر شون فوربای",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«passen» داتیو می‌گیرد: «Der Montag passt mir». «mich» غلط است؛ «Ich passe dem Montag gut, vielen Dank.» فاعل و مفعول را برعکس می‌کند؛ «Der Montag ist leider schon vorbei.» پیشنهاد را رد می‌کند.",
+        "explain_en": "'passen' takes the dative: 'Der Montag passt mir'. 'mich' is wrong; 'Ich passe dem Montag gut, vielen Dank.' swaps subject and object; 'Der Montag ist leider schon vorbei.' rejects the suggestion."
+      },
+      {
+        "sp": "amir",
+        "d": "Gut, ich trage den Termin für Montag ein.",
+        "f": "خوب است، قرار را برای دوشنبه ثبت می‌کنم.",
+        "e": "Good, I'll enter the appointment for Monday.",
+        "i": "/ɡuːt ɪç ˈtʁaːɡə deːn tɛʁˈmiːn fyːɐ̯ ˈmoːntaːk aɪn/",
+        "fp": "گوت اِخ تراگِه دِین تِرمین فور مونتاک آین"
+      },
+      {
+        "sp": "lara",
+        "d": "Vielen Dank für Ihre Unterstützung.",
+        "f": "خیلی ممنون بابت پشتیبانی‌تان.",
+        "e": "Thank you very much for your support.",
+        "i": "/ˈfiːlən daŋk fyːɐ̯ ˈiːʁə ʊntɐˈʃtʏtsʊŋ/",
+        "fp": "فیلِن دَنک فور ایرِه اُنتِرشتُتسُنگ"
+      },
+      {
+        "sp": "amir",
+        "d": "Gern geschehen. Auf Wiedersehen, Frau Weber.",
+        "f": "خواهش می‌کنم. خداحافظ، خانم وبر.",
+        "e": "You're welcome. Goodbye, Ms Weber.",
+        "i": "/ɡɛʁn ɡəˈʃeːən aʊf ˈviːdɐzeːən fʁaʊ ˈveːbɐ/",
+        "fp": "گِرن گِشِیِن آوف ویدِرزِیِن فراو وِیبِر"
+      }
+    ]
+  },
+  {
+    "id": "cv74",
+    "level": "b2",
+    "topic": "rental-contract",
+    "title_fa": "قرارداد اجاره و ودیعه",
+    "title_en": "The rental contract and the deposit",
+    "lesson_fa": "«die Kaution» ودیعه است و معمولاً سه اجارهٔ سرد است. «innerhalb» گنیتیو می‌گیرد: «innerhalb eines Monats».",
+    "lesson_en": "'die Kaution' is the deposit, usually three months' cold rent. 'innerhalb' takes the genitive: 'innerhalb eines Monats'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Ich habe den Mietvertrag gestern erhalten.",
+        "f": "قرارداد اجاره را دیروز دریافت کردم.",
+        "e": "I received the rental contract yesterday.",
+        "i": "/ɪç ˈhaːbə deːn ˈmiːtfɛɐ̯tʁaːk ˈɡɛstɐn ɛɐ̯ˈhaltn̩/",
+        "fp": "اِخ هابِه دِین میتفِرتراک گِستِرن اِرهَلتِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Hast du die Klausel zur Kaution gelesen?",
+        "f": "بند مربوط به ودیعه را خوانده‌ای؟",
+        "e": "Have you read the clause about the deposit?",
+        "i": "/hast duː diː ˈklaʊzl̩ tsuːɐ̯ kaʊˈtsjoːn ɡəˈleːzn̩/",
+        "fp": "هَست دو دی کلاوزِل تسور کاوتسیون گِلِیزِن"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ja, die Kaution beträgt drei Kaltmieten.",
+            "f": "بله، ودیعه معادل سه اجارهٔ سرد است.",
+            "e": "Yes, the deposit is three months' cold rent.",
+            "i": "/jaː diː kaʊˈtsjoːn bəˈtʁɛːkt dʁaɪ ˈkaltmiːtn̩/",
+            "fp": "یا دی کاوتسیون بِترِیکت درای کَلتمیتِن",
+            "correct": true
+          },
+          {
+            "d": "Ja, die Kaution beträgt drei Kaltmiete.",
+            "f": "بله، ودیعه معادل سه اجارهٔ سرد است.",
+            "e": "Yes, the deposit is three cold rent.",
+            "i": "/jaː diː kaʊˈtsjoːn bəˈtʁɛːkt dʁaɪ ˈkaltmiːtə/",
+            "fp": "یا دی کاوتسیون بِترِیکت درای کَلتمیتِه",
+            "correct": false
+          },
+          {
+            "d": "Ja, drei Kaltmieten betragen die Kaution mich.",
+            "f": "بله، سه اجارهٔ سرد ودیعهٔ من را تشکیل می‌دهند.",
+            "e": "Yes, three cold rents amount to the deposit me.",
+            "i": "/jaː dʁaɪ ˈkaltmiːtn̩ bəˈtʁaːɡn̩ diː kaʊˈtsjoːn mɪç/",
+            "fp": "یا درای کَلتمیتِن بِتراگِن دی کاوتسیون مِخ",
+            "correct": false
+          },
+          {
+            "d": "Nein, eine Kaution gibt es nicht.",
+            "f": "نه، ودیعه‌ای وجود ندارد.",
+            "e": "No, there is no deposit.",
+            "i": "/naɪn ˈaɪnə kaʊˈtsjoːn ɡiːpt ɛs nɪçt/",
+            "fp": "ناین آینِه کاوتسیون گیپت اِس نِخت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "بعد از «drei» جمع می‌آید: «drei Kaltmieten». «Ja, die Kaution beträgt drei Kaltmiete.» مفرد آورده؛ «Ja, drei Kaltmieten betragen die Kaution mich.» ساختار جمله را به‌هم می‌ریزد؛ «Nein, eine Kaution gibt es nicht.» با بند قرارداد نمی‌خواند.",
+        "explain_en": "After 'drei' the plural is needed: 'drei Kaltmieten'. 'Ja, die Kaution beträgt drei Kaltmiete.' uses the singular; 'Ja, drei Kaltmieten betragen die Kaution mich.' garbles the sentence; 'Nein, eine Kaution gibt es nicht.' contradicts the contract clause."
+      },
+      {
+        "sp": "lara",
+        "d": "Du kannst die Kaution in drei Raten zahlen.",
+        "f": "می‌توانی ودیعه را در سه قسط پرداخت کنی.",
+        "e": "You can pay the deposit in three instalments.",
+        "i": "/duː kanst diː kaʊˈtsjoːn ɪn dʁaɪ ˈʁaːtn̩ ˈtsaːlən/",
+        "fp": "دو کَنست دی کاوتسیون اِن درای راتِن تسالِن"
+      },
+      {
+        "sp": "amir",
+        "d": "Das hilft mir am Anfang sehr.",
+        "f": "این در شروع خیلی به من کمک می‌کند.",
+        "e": "That helps me a lot at the beginning.",
+        "i": "/das hɪlft miːɐ̯ am ˈanfaŋ zeːɐ̯/",
+        "fp": "دَس هِلفت میر اَم اَنفَنگ زِیر"
+      },
+      {
+        "sp": "lara",
+        "d": "Prüfe auch die Frist für die Kündigung.",
+        "f": "مهلت فسخ را هم بررسی کن.",
+        "e": "Check the notice period for termination too.",
+        "i": "/ˈpʁyːfə aʊx diː fʁɪst fyːɐ̯ diː ˈkʏndɪɡʊŋ/",
+        "fp": "پروفِه آوخ دی فرِست فور دی کُندِگُنگ"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Die Kündigung ist innerhalb eines Monats möglich.",
+            "f": "فسخ ظرف یک ماه ممکن است.",
+            "e": "Termination is possible within one month.",
+            "i": "/diː ˈkʏndɪɡʊŋ ɪst ˈɪnɐhalp ˈaɪnəs ˈmoːnats ˈmøːklɪç/",
+            "fp": "دی کُندِگُنگ اِست اِنِرهَلپ آینِس مونَتس موکلِخ",
+            "correct": true
+          },
+          {
+            "d": "Die Kündigung ist innerhalb einem Monat möglich.",
+            "f": "فسخ ظرف یک ماه ممکن است.",
+            "e": "Termination is possible within one month.",
+            "i": "/diː ˈkʏndɪɡʊŋ ɪst ˈɪnɐhalp ˈaɪnəm ˈmoːnat ˈmøːklɪç/",
+            "fp": "دی کُندِگُنگ اِست اِنِرهَلپ آینِم مونَت موکلِخ",
+            "correct": false
+          },
+          {
+            "d": "Innerhalb eines Monats kündigt mich die Wohnung.",
+            "f": "ظرف یک ماه آپارتمان من را فسخ می‌کند.",
+            "e": "Within one month the flat terminates me.",
+            "i": "/ˈɪnɐhalp ˈaɪnəs ˈmoːnats ˈkʏndɪçt mɪç diː ˈvoːnʊŋ/",
+            "fp": "اِنِرهَلپ آینِس مونَتس کُندِخت مِخ دی وونُنگ",
+            "correct": false
+          },
+          {
+            "d": "Eine Kündigung ist nie möglich.",
+            "f": "فسخ هیچ‌وقت ممکن نیست.",
+            "e": "Termination is never possible.",
+            "i": "/ˈaɪnə ˈkʏndɪɡʊŋ ɪst niː ˈmøːklɪç/",
+            "fp": "آینِه کُندِگُنگ اِست نی موکلِخ",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«innerhalb» گنیتیو می‌گیرد: «innerhalb eines Monats». «einem Monat» داتیو و غلط است؛ «Innerhalb eines Monats kündigt mich die Wohnung.» فاعل را آپارتمان می‌کند؛ «Eine Kündigung ist nie möglich.» با قرارداد نمی‌خواند.",
+        "explain_en": "'innerhalb' takes the genitive: 'innerhalb eines Monats'. 'einem Monat' is dative and wrong; 'Innerhalb eines Monats kündigt mich die Wohnung.' makes the flat the subject; 'Eine Kündigung ist nie möglich.' contradicts the contract."
+      },
+      {
+        "sp": "lara",
+        "d": "Dann unterschreibe erst nach dem Lesen.",
+        "f": "پس فقط بعد از خواندن امضا کن.",
+        "e": "Then only sign after reading it.",
+        "i": "/dan ʊntɐˈʃʁaɪbə eːɐ̯st naːx deːm ˈleːzn̩/",
+        "fp": "دَن اُنتِرشرایبِه اِیرست ناخ دِیم لِیزِن"
+      },
+      {
+        "sp": "amir",
+        "d": "Genau, ich lese jeden Absatz in Ruhe.",
+        "f": "دقیقاً، هر بند را با آرامش می‌خوانم.",
+        "e": "Exactly, I'll read every paragraph in peace.",
+        "i": "/ɡəˈnaʊ ɪç ˈleːzə ˈjeːdn̩ ˈapzats ɪn ˈʁuːə/",
+        "fp": "گِناو اِخ لِیزِه یِیدِن اَپزَتس اِن روِه"
+      },
+      {
+        "sp": "lara",
+        "d": "So vermeidest du böse Überraschungen.",
+        "f": "این‌طور از غافلگیری‌های بد جلوگیری می‌کنی.",
+        "e": "That way you avoid nasty surprises.",
+        "i": "/zoː fɛɐ̯ˈmaɪdəst duː ˈbøːzə yːbɐˈʁaʃʊŋən/",
+        "fp": "زو فِرمایدِست دو بوزِه اوبِررَشُنگِن"
+      }
+    ]
+  },
+  {
+    "id": "cv75",
+    "level": "b2",
+    "topic": "employment-contract",
+    "title_fa": "قرارداد کاری و دورهٔ آزمایشی",
+    "title_en": "The employment contract and probation",
+    "lesson_fa": "«die Probezeit» دورهٔ آزمایشی است. «während» گنیتیو می‌گیرد: «während der Probezeit».",
+    "lesson_en": "'die Probezeit' is the probationary period. 'während' takes the genitive: 'während der Probezeit'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Herzlichen Glückwunsch zur neuen Stelle, Amir!",
+        "f": "تبریک برای شغل جدید، امیر!",
+        "e": "Congratulations on the new job, Amir!",
+        "i": "/ˈhɛʁtslɪçn̩ ˈɡlʏkvʊnʃ tsuːɐ̯ ˈnɔʏən ˈʃtɛlə aˈmiːɐ̯/",
+        "fp": "هِرتسلِخِن گلُکوُنش تسور نُویِن شتِلِه اَمیر"
+      },
+      {
+        "sp": "amir",
+        "d": "Danke! Der Arbeitsvertrag kam gestern an.",
+        "f": "ممنون! قرارداد کاری دیروز رسید.",
+        "e": "Thanks! The employment contract arrived yesterday.",
+        "i": "/ˈdaŋkə deːɐ̯ ˈaʁbaɪtsfɛɐ̯tʁaːk kaːm ˈɡɛstɐn an/",
+        "fp": "دَنکِه دِیر اَربایتسفِرتراک کام گِستِرن اَن"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Wie lange dauert die Probezeit?",
+            "f": "دورهٔ آزمایشی چقدر طول می‌کشد؟",
+            "e": "How long does the probationary period last?",
+            "i": "/viː ˈlaŋə ˈdaʊɐt diː ˈpʁoːbətsaɪt/",
+            "fp": "وی لَنگِه داوِرت دی پروبِتسایت",
+            "correct": true
+          },
+          {
+            "d": "Wie lange dauert der Probezeit?",
+            "f": "دورهٔ آزمایشی چقدر طول می‌کشد؟",
+            "e": "How long does the probationary period last?",
+            "i": "/viː ˈlaŋə ˈdaʊɐt deːɐ̯ ˈpʁoːbətsaɪt/",
+            "fp": "وی لَنگِه داوِرت دِیر پروبِتسایت",
+            "correct": false
+          },
+          {
+            "d": "Wie lange dauere ich die Probezeit?",
+            "f": "من چقدر دورهٔ آزمایشی طول می‌کشم؟",
+            "e": "How long do I last the probationary period?",
+            "i": "/viː ˈlaŋə ˈdaʊəʁə ɪç diː ˈpʁoːbətsaɪt/",
+            "fp": "وی لَنگِه داوِرِه اِخ دی پروبِتسایت",
+            "correct": false
+          },
+          {
+            "d": "Die Probezeit dauert mich sechs Monate.",
+            "f": "دورهٔ آزمایشی من را شش ماه طول می‌کشد.",
+            "e": "The probationary period lasts me six months.",
+            "i": "/diː ˈpʁoːbətsaɪt ˈdaʊɐt mɪç zɛks ˈmoːnatə/",
+            "fp": "دی پروبِتسایت داوِرت مِخ زِکس مونَتِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«Probezeit» مؤنث است: «die Probezeit». «der» غلط است؛ «Wie lange dauere ich die Probezeit?» و «Die Probezeit dauert mich sechs Monate.» ساختار «dauern» را به‌هم می‌ریزند.",
+        "explain_en": "'Probezeit' is feminine: 'die Probezeit'. 'der' is wrong; 'Wie lange dauere ich die Probezeit?' and 'Die Probezeit dauert mich sechs Monate.' garble the structure of 'dauern'."
+      },
+      {
+        "sp": "amir",
+        "d": "Die Probezeit dauert sechs Monate.",
+        "f": "دورهٔ آزمایشی شش ماه طول می‌کشد.",
+        "e": "The probationary period lasts six months.",
+        "i": "/diː ˈpʁoːbətsaɪt ˈdaʊɐt zɛks ˈmoːnatə/",
+        "fp": "دی پروبِتسایت داوِرت زِکس مونَتِه"
+      },
+      {
+        "sp": "lara",
+        "d": "Während der Probezeit gilt eine kurze Frist.",
+        "f": "در دورهٔ آزمایشی مهلت کوتاهی برقرار است.",
+        "e": "During probation a short notice period applies.",
+        "i": "/ˈvɛːʁənt deːɐ̯ ˈpʁoːbətsaɪt ɡɪlt ˈaɪnə ˈkʊʁtsə fʁɪst/",
+        "fp": "وِیرِنت دِیر پروبِتسایت گِلت آینِه کُرتسِه فرِست"
+      },
+      {
+        "sp": "amir",
+        "d": "Danach habe ich dreißig Tage Urlaub.",
+        "f": "بعد از آن سی روز مرخصی دارم.",
+        "e": "After that I have thirty days of holiday.",
+        "i": "/daˈnaːx ˈhaːbə ɪç ˈdʁaɪsɪç ˈtaːɡə ˈuːɐ̯laʊp/",
+        "fp": "دَناخ هابِه اِخ درایسِخ تاگِه اورلاوپ"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Das klingt fair. Unterschreibst du morgen?",
+            "f": "منصفانه به نظر می‌رسد. فردا امضا می‌کنی؟",
+            "e": "That sounds fair. Will you sign tomorrow?",
+            "i": "/das klɪŋt fɛːɐ̯ ʊntɐˈʃʁaɪpst duː ˈmɔʁɡn̩/",
+            "fp": "دَس کلِنگت فِیر اُنتِرشرایپست دو مُرگِن",
+            "correct": true
+          },
+          {
+            "d": "Das klingt fair. Unterschreibst dich morgen?",
+            "f": "منصفانه به نظر می‌رسد. فردا خودت را امضا می‌کنی؟",
+            "e": "That sounds fair. Will you sign yourself tomorrow?",
+            "i": "/das klɪŋt fɛːɐ̯ ʊntɐˈʃʁaɪpst dɪç ˈmɔʁɡn̩/",
+            "fp": "دَس کلِنگت فِیر اُنتِرشرایپست دِخ مُرگِن",
+            "correct": false
+          },
+          {
+            "d": "Das klingt fair. Der Vertrag unterschreibt dich.",
+            "f": "منصفانه به نظر می‌رسد. قرارداد تو را امضا می‌کند.",
+            "e": "That sounds fair. The contract signs you.",
+            "i": "/das klɪŋt fɛːɐ̯ deːɐ̯ fɛɐ̯ˈtʁaːk ʊntɐˈʃʁaɪpt dɪç/",
+            "fp": "دَس کلِنگت فِیر دِیر فِرتراک اُنتِرشرایپت دِخ",
+            "correct": false
+          },
+          {
+            "d": "Nein, Urlaub gibt es in Deutschland nicht.",
+            "f": "نه، در آلمان مرخصی وجود ندارد.",
+            "e": "No, there is no holiday in Germany.",
+            "i": "/naɪn ˈuːɐ̯laʊp ɡiːpt ɛs ɪn ˈdɔʏtʃlant nɪçt/",
+            "fp": "ناین اورلاوپ گیپت اِس اِن دُویچلَنت نِخت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«unterschreiben» اینجا بدون مفعول انعکاسی می‌آید: «Unterschreibst du?». «dich» اضافی و غلط است؛ «Das klingt fair. Der Vertrag unterschreibt dich.» فاعل را قرارداد می‌کند؛ «Nein, Urlaub gibt es in Deutschland nicht.» نادرست است.",
+        "explain_en": "'unterschreiben' is used without a reflexive object here: 'Unterschreibst du?' 'dich' is extra and wrong; 'Das klingt fair. Der Vertrag unterschreibt dich.' makes the contract the subject; 'Nein, Urlaub gibt es in Deutschland nicht.' is untrue."
+      },
+      {
+        "sp": "amir",
+        "d": "Ja, morgen früh unterschreibe ich den Vertrag.",
+        "f": "بله، فردا صبح قرارداد را امضا می‌کنم.",
+        "e": "Yes, I'll sign the contract tomorrow morning.",
+        "i": "/jaː ˈmɔʁɡn̩ fʁyː ʊntɐˈʃʁaɪbə ɪç deːn fɛɐ̯ˈtʁaːk/",
+        "fp": "یا مُرگِن فرو اُنتِرشرایبِه اِخ دِین فِرتراک"
+      },
+      {
+        "sp": "lara",
+        "d": "Dann beginnt ein neues Kapitel für dich.",
+        "f": "آن‌وقت فصل جدیدی برایت شروع می‌شود.",
+        "e": "Then a new chapter begins for you.",
+        "i": "/dan bəˈɡɪnt aɪn ˈnɔʏəs kaˈpɪtl̩ fyːɐ̯ dɪç/",
+        "fp": "دَن بِگِنت آین نُویِس کَپِتِل فور دِخ"
+      },
+      {
+        "sp": "amir",
+        "d": "Ich freue mich auf die Kollegen.",
+        "f": "منتظر همکاران هستم.",
+        "e": "I'm looking forward to my colleagues.",
+        "i": "/ɪç ˈfʁɔʏə mɪç aʊf diː kɔˈleːɡn̩/",
+        "fp": "اِخ فرُویِه مِخ آوف دی کُلِیگِن"
+      }
+    ]
+  },
+  {
+    "id": "cv76",
+    "level": "b2",
+    "topic": "insurance-claim",
+    "title_fa": "گزارش خسارت به بیمه",
+    "title_en": "Reporting damage to the insurance",
+    "lesson_fa": "«einen Schaden melden» یعنی خسارت را گزارش کردن. «trotz» گنیتیو می‌گیرد: «trotz des Schadens».",
+    "lesson_en": "'einen Schaden melden' means reporting damage. 'trotz' takes the genitive: 'trotz des Schadens'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Mein Fahrrad wurde gestern gestohlen.",
+        "f": "دوچرخه‌ام دیروز دزدیده شد.",
+        "e": "My bicycle was stolen yesterday.",
+        "i": "/maɪn ˈfaːɐ̯ʁaːt ˈvʊʁdə ˈɡɛstɐn ɡəˈʃtoːlən/",
+        "fp": "ماین فاررات وُردِه گِستِرن گِشتولِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Oh nein! Hast du den Diebstahl gemeldet?",
+        "f": "اوه نه! دزدی را گزارش کرده‌ای؟",
+        "e": "Oh no! Have you reported the theft?",
+        "i": "/oː naɪn hast duː deːn ˈdiːpʃtaːl ɡəˈmɛldət/",
+        "fp": "او ناین هَست دو دِین دیپشتال گِمِلدِت"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ja, ich habe ihn der Polizei gemeldet.",
+            "f": "بله، آن را به پلیس گزارش کردم.",
+            "e": "Yes, I reported it to the police.",
+            "i": "/jaː ɪç ˈhaːbə iːn deːɐ̯ poliˈtsaɪ ɡəˈmɛldət/",
+            "fp": "یا اِخ هابِه این دِیر پُلِتسای گِمِلدِت",
+            "correct": true
+          },
+          {
+            "d": "Ja, ich habe ihn die Polizei gemeldet.",
+            "f": "بله، آن را پلیس گزارش کردم.",
+            "e": "Yes, I reported it the police.",
+            "i": "/jaː ɪç ˈhaːbə iːn diː poliˈtsaɪ ɡəˈmɛldət/",
+            "fp": "یا اِخ هابِه این دی پُلِتسای گِمِلدِت",
+            "correct": false
+          },
+          {
+            "d": "Ja, die Polizei hat mich gemeldet.",
+            "f": "بله، پلیس من را گزارش کرد.",
+            "e": "Yes, the police reported me.",
+            "i": "/jaː diː poliˈtsaɪ hat mɪç ɡəˈmɛldət/",
+            "fp": "یا دی پُلِتسای هَت مِخ گِمِلدِت",
+            "correct": false
+          },
+          {
+            "d": "Nein, Fahrräder meldet man nie.",
+            "f": "نه، دوچرخه‌ها را هیچ‌وقت گزارش نمی‌کنند.",
+            "e": "No, you never report bicycles.",
+            "i": "/naɪn ˈfaːɐ̯ʁɛːdɐ ˈmɛldət man niː/",
+            "fp": "ناین فاررِیدِر مِلدِت مَن نی",
+            "correct": false
+          }
+        ],
+        "explain_fa": "گیرندهٔ گزارش داتیو است: «der Polizei melden». «die Polizei» در این جایگاه غلط است؛ «Ja, die Polizei hat mich gemeldet.» جهت گزارش را برعکس می‌کند؛ «Nein, Fahrräder meldet man nie.» توصیهٔ نادرستی است.",
+        "explain_en": "The recipient of the report is dative: 'der Polizei melden'. 'die Polizei' is wrong in this position; 'Ja, die Polizei hat mich gemeldet.' reverses the report; 'Nein, Fahrräder meldet man nie.' is bad advice."
+      },
+      {
+        "sp": "lara",
+        "d": "Und deine Hausratversicherung?",
+        "f": "و بیمهٔ لوازم خانه‌ات چه؟",
+        "e": "And your household insurance?",
+        "i": "/ʊnt ˈdaɪnə ˈhaʊsʁaːtfɛɐ̯ˌzɪçəʁʊŋ/",
+        "fp": "اُنت داینِه هاوسراتفِرزِخِرُنگ"
+      },
+      {
+        "sp": "amir",
+        "d": "Ich melde den Schaden heute online.",
+        "f": "خسارت را امروز آنلاین گزارش می‌کنم.",
+        "e": "I'll report the damage online today.",
+        "i": "/ɪç ˈmɛldə deːn ˈʃaːdn̩ ˈhɔʏtə ˈɔnlaɪn/",
+        "fp": "اِخ مِلدِه دِین شادِن هُویتِه اُنلاین"
+      },
+      {
+        "sp": "lara",
+        "d": "Du brauchst die Rechnung des Fahrrads.",
+        "f": "به فاکتور دوچرخه نیاز داری.",
+        "e": "You need the bicycle's receipt.",
+        "i": "/duː bʁaʊxst diː ˈʁɛçnʊŋ dɛs ˈfaːɐ̯ʁaːts/",
+        "fp": "دو براوخست دی رِخنُنگ دِس فارراتس"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Trotz des Schadens bleibe ich ruhig.",
+            "f": "با وجود خسارت آرام می‌مانم.",
+            "e": "Despite the damage, I'm staying calm.",
+            "i": "/tʁɔts dɛs ˈʃaːdns ˈblaɪbə ɪç ˈʁuːɪç/",
+            "fp": "ترُتس دِس شادنس بلایبِه اِخ روِخ",
+            "correct": true
+          },
+          {
+            "d": "Trotz dem Schaden bleibe ich ruhig.",
+            "f": "با وجود خسارت آرام می‌مانم (گفتاری).",
+            "e": "Despite the damage, I'm staying calm (colloquial).",
+            "i": "/tʁɔts deːm ˈʃaːdn̩ ˈblaɪbə ɪç ˈʁuːɪç/",
+            "fp": "ترُتس دِیم شادِن بلایبِه اِخ روِخ",
+            "correct": false
+          },
+          {
+            "d": "Trotz den Schaden bleibe ich ruhig.",
+            "f": "با وجود خسارت آرام می‌مانم.",
+            "e": "Despite the damage, I'm staying calm.",
+            "i": "/tʁɔts deːn ˈʃaːdn̩ ˈblaɪbə ɪç ˈʁuːɪç/",
+            "fp": "ترُتس دِین شادِن بلایبِه اِخ روِخ",
+            "correct": false
+          },
+          {
+            "d": "Der Schaden bleibt trotz mir ruhig.",
+            "f": "خسارت با وجود من آرام می‌ماند.",
+            "e": "The damage stays calm despite me.",
+            "i": "/deːɐ̯ ˈʃaːdn̩ blaɪpt tʁɔts miːɐ̯ ˈʁuːɪç/",
+            "fp": "دِیر شادِن بلایپت ترُتس میر روِخ",
+            "correct": false
+          }
+        ],
+        "explain_fa": "در آلمانی معیار «trotz» گنیتیو می‌گیرد: «trotz des Schadens». «trotz dem» گفتاری است؛ «trotz den» غلط است؛ «Der Schaden bleibt trotz mir ruhig.» فاعل را خسارت می‌کند.",
+        "explain_en": "In standard German 'trotz' takes the genitive: 'trotz des Schadens'. 'trotz dem' is colloquial; 'trotz den' is wrong; 'Der Schaden bleibt trotz mir ruhig.' makes the damage the subject."
+      },
+      {
+        "sp": "lara",
+        "d": "Die Versicherung antwortet meist schnell.",
+        "f": "بیمه معمولاً سریع جواب می‌دهد.",
+        "e": "The insurance usually answers quickly.",
+        "i": "/diː fɛɐ̯ˈzɪçəʁʊŋ ˈantvɔʁtət maɪst ʃnɛl/",
+        "fp": "دی فِرزِخِرُنگ اَنتوُرتِت مایست شنِل"
+      },
+      {
+        "sp": "amir",
+        "d": "Hoffentlich bekomme ich das Geld zurück.",
+        "f": "امیدوارم پول را پس بگیرم.",
+        "e": "Hopefully I'll get the money back.",
+        "i": "/ˈhɔfn̩tlɪç bəˈkɔmə ɪç das ɡɛlt tsuˈʁʏk/",
+        "fp": "هُفِنتلِخ بِکُمِه اِخ دَس گِلت تسُرُک"
+      },
+      {
+        "sp": "lara",
+        "d": "Ich drücke dir die Daumen.",
+        "f": "برای موفقت دعا می‌کنم.",
+        "e": "I'm keeping my fingers crossed for you.",
+        "i": "/ɪç ˈdʁʏkə diːɐ̯ diː ˈdaʊmən/",
+        "fp": "اِخ درُکِه دیر دی داومِن"
+      }
+    ]
+  },
+  {
+    "id": "cv77",
+    "level": "c1",
+    "topic": "register-du-sie",
+    "title_fa": "دو یا زی؟ آگاهی از سطح گفتار",
+    "title_en": "Du or Sie? Register awareness",
+    "lesson_fa": "«du» برای دوست و خانواده است، «Sie» برای اداره و غریبه‌ها. واژه‌هایی مثل «Spinner» توهین‌آمیزند؛ شناختنشان مهم است، به‌کاربردنشان نه.",
+    "lesson_en": "'du' is for friends and family, 'Sie' for offices and strangers. Words like 'Spinner' are insulting; recognising them matters, using them does not.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Im Büro sagt meine Chefin immer Sie zu mir.",
+        "f": "در اداره رئیسم همیشه با «Sie» با من صحبت می‌کند.",
+        "e": "At the office my boss always addresses me with 'Sie'.",
+        "i": "/ɪm byˈʁoː zaːkt ˈmaɪnə ˈʃɛfɪn ˈɪmɐ ziː tsuː miːɐ̯/",
+        "fp": "اِم بُرو زاکت ماینِه شِفِن اِمِر زی تسو میر"
+      },
+      {
+        "sp": "lara",
+        "d": "Das ist in vielen Firmen ganz normal.",
+        "f": "این در بسیاری از شرکت‌ها کاملاً عادی است.",
+        "e": "That is quite normal in many companies.",
+        "i": "/das ɪst ɪn ˈfiːlən ˈfɪʁmən ɡants nɔʁˈmaːl/",
+        "fp": "دَس اِست اِن فیلِن فِرمِن گَنتس نُرمال"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Soll ich sie auch mit Sie ansprechen?",
+            "f": "من هم باید با «Sie» او را خطاب کنم؟",
+            "e": "Should I address her with 'Sie' too?",
+            "i": "/zɔl ɪç ziː aʊx mɪt ziː ˈanʃpʁɛçn̩/",
+            "fp": "زُل اِخ زی آوخ مِت زی اَنشپرِخِن",
+            "correct": true
+          },
+          {
+            "d": "Soll ich ihr auch mit Sie ansprechen?",
+            "f": "من هم باید او را با «Sie» خطاب کنم؟",
+            "e": "Should I address her with 'Sie' too?",
+            "i": "/zɔl ɪç iːɐ̯ aʊx mɪt ziː ˈanʃpʁɛçn̩/",
+            "fp": "زُل اِخ ایر آوخ مِت زی اَنشپرِخِن",
+            "correct": false
+          },
+          {
+            "d": "Soll sie mich mit du ansprechen müssen?",
+            "f": "او باید مجبور شود با «du» من را خطاب کند؟",
+            "e": "Should she have to address me with 'du'?",
+            "i": "/zɔl ziː mɪç mɪt duː ˈanʃpʁɛçn̩ ˈmʏsn̩/",
+            "fp": "زُل زی مِخ مِت دو اَنشپرِخِن مُسِن",
+            "correct": false
+          },
+          {
+            "d": "Ich sage einfach gar nichts mehr.",
+            "f": "من به‌سادگی دیگر هیچ نمی‌گویم.",
+            "e": "I'll simply say nothing at all any more.",
+            "i": "/ɪç ˈzaːɡə ˈaɪnfax ɡaːɐ̯ nɪçts meːɐ̯/",
+            "fp": "اِخ زاگِه آینفَخ گار نِختس مِیر",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«ansprechen» آکوزاتیو می‌گیرد: «sie ansprechen». «ihr» داتیو و غلط است؛ «Soll sie mich mit du ansprechen müssen?» رئیس را مجبور می‌کند؛ «Ich sage einfach gar nichts mehr.» راه‌حل نیست.",
+        "explain_en": "'ansprechen' takes the accusative: 'sie ansprechen'. 'ihr' is dative and wrong; 'Soll sie mich mit du ansprechen müssen?' forces the boss; 'Ich sage einfach gar nichts mehr.' is no solution."
+      },
+      {
+        "sp": "lara",
+        "d": "Ja, bis sie dir das Du anbietet.",
+        "f": "بله، تا وقتی خودش «du» را پیشنهاد کند.",
+        "e": "Yes, until she offers you the 'du' herself.",
+        "i": "/jaː bɪs ziː diːɐ̯ das duː ˈanbiːtət/",
+        "fp": "یا بِس زی دیر دَس دو اَنبیتِت"
+      },
+      {
+        "sp": "amir",
+        "d": "Gestern hat ein Autofahrer mich Spinner genannt.",
+        "f": "دیروز یک راننده من را «Spinner» صدا زد.",
+        "e": "Yesterday a driver called me a 'Spinner'.",
+        "i": "/ˈɡɛstɐn hat aɪn ˈaʊtofaːʁɐ mɪç ˈʃpɪnɐ ɡəˈnant/",
+        "fp": "گِستِرن هَت آین آوتُفارِر مِخ شپِنِر گِنَنت"
+      },
+      {
+        "sp": "lara",
+        "d": "Das ist eine Beleidigung, kein normales Wort.",
+        "f": "این یک توهین است، نه یک واژهٔ عادی.",
+        "e": "That is an insult, not a normal word.",
+        "i": "/das ɪst ˈaɪnə bəˈlaɪdɪɡʊŋ kaɪn nɔʁˈmaːləs vɔʁt/",
+        "fp": "دَس اِست آینِه بِلایدِگُنگ کاین نُرمالِس وُرت"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ich bleibe ruhig und antworte ihm nicht.",
+            "f": "آرام می‌مانم و جوابش را نمی‌دهم.",
+            "e": "I'll stay calm and not answer him.",
+            "i": "/ɪç ˈblaɪbə ˈʁuːɪç ʊnt ˈantvɔʁtə iːm nɪçt/",
+            "fp": "اِخ بلایبِه روِخ اُنت اَنتوُرتِه ایم نِخت",
+            "correct": true
+          },
+          {
+            "d": "Ich bleibe ruhig und antworte ihn nicht.",
+            "f": "آرام می‌مانم و جواب او را نمی‌دهم.",
+            "e": "I'll stay calm and not answer him.",
+            "i": "/ɪç ˈblaɪbə ˈʁuːɪç ʊnt ˈantvɔʁtə iːn nɪçt/",
+            "fp": "اِخ بلایبِه روِخ اُنت اَنتوُرتِه این نِخت",
+            "correct": false
+          },
+          {
+            "d": "Ich nenne ihn auch einen Spinner.",
+            "f": "من هم او را «Spinner» صدا می‌زنم.",
+            "e": "I'll call him a 'Spinner' too.",
+            "i": "/ɪç ˈnɛnə iːn aʊx ˈaɪnən ˈʃpɪnɐ/",
+            "fp": "اِخ نِنِه این آوخ آینِن شپِنِر",
+            "correct": false
+          },
+          {
+            "d": "Ich schreie ihn laut an.",
+            "f": "سرش فریاد می‌زنم.",
+            "e": "I'll shout at him loudly.",
+            "i": "/ɪç ˈʃʁaɪə iːn laʊt an/",
+            "fp": "اِخ شرایِه این لاوت اَن",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«antworten» داتیو می‌گیرد: «ihm antworten». «ihn» غلط است؛ «Ich nenne ihn auch einen Spinner.» و «Ich schreie ihn laut an.» درگیری را بیشتر می‌کنند و سطح گفتار را پایین می‌آورند.",
+        "explain_en": "'antworten' takes the dative: 'ihm antworten'. 'ihn' is wrong; 'Ich nenne ihn auch einen Spinner.' and 'Ich schreie ihn laut an.' escalate the conflict and lower the register."
+      },
+      {
+        "sp": "lara",
+        "d": "Genau. Ruhe ist hier die stärkste Antwort.",
+        "f": "دقیقاً. آرامش اینجا قوی‌ترین پاسخ است.",
+        "e": "Exactly. Calm is the strongest answer here.",
+        "i": "/ɡəˈnaʊ ˈʁuːə ɪst hiːɐ̯ diː ˈʃtɛʁkstə ˈantvɔʁt/",
+        "fp": "گِناو روِه اِست هیر دی شتِرکستِه اَنتوُرت"
+      },
+      {
+        "sp": "amir",
+        "d": "Und im Büro bleibe ich beim Sie.",
+        "f": "و در اداره با «Sie» می‌مانم.",
+        "e": "And at the office I'll stick with 'Sie'.",
+        "i": "/ʊnt ɪm byˈʁoː ˈblaɪbə ɪç baɪm ziː/",
+        "fp": "اُنت اِم بُرو بلایبِه اِخ بایم زی"
+      },
+      {
+        "sp": "lara",
+        "d": "Damit liegst du immer richtig.",
+        "f": "با این کار همیشه درست عمل می‌کنی.",
+        "e": "With that you are always right.",
+        "i": "/daˈmɪt liːkst duː ˈɪmɐ ˈʁɪçtɪç/",
+        "fp": "دَمِت لیکست دو اِمِر رِختِخ"
+      }
+    ]
+  },
+  {
+    "id": "cv78",
+    "level": "c1",
+    "topic": "formal-letter",
+    "title_fa": "نامهٔ رسمی به اداره",
+    "title_en": "A formal letter to an authority",
+    "lesson_fa": "در نامهٔ رسمی گنیتیو نشانهٔ سطح بالاست: «aufgrund Ihres Schreibens»، «innerhalb der Frist». آغاز نامه: «Sehr geehrte Damen und Herren».",
+    "lesson_en": "In a formal letter the genitive signals a high register: 'aufgrund Ihres Schreibens', 'innerhalb der Frist'. Opening: 'Sehr geehrte Damen und Herren'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Ich muss der Behörde eine Antwort schreiben.",
+        "f": "باید به اداره یک پاسخ بنویسم.",
+        "e": "I have to write a reply to the authority.",
+        "i": "/ɪç mʊs deːɐ̯ bəˈhøːʁdə ˈaɪnə ˈantvɔʁt ˈʃʁaɪbn̩/",
+        "fp": "اِخ مُس دِیر بِهوردِه آینِه اَنتوُرت شرایبِن"
+      },
+      {
+        "sp": "amir",
+        "d": "Beginne mit Sehr geehrte Damen und Herren.",
+        "f": "با «Sehr geehrte Damen und Herren» شروع کن.",
+        "e": "Begin with 'Sehr geehrte Damen und Herren'.",
+        "i": "/bəˈɡɪnə mɪt zeːɐ̯ ɡəˈeːɐ̯tə ˈdaːmən ʊnt ˈhɛʁən/",
+        "fp": "بِگِنِه مِت زِیر گِیرتِه دامِن اُنت هِرِن"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Aufgrund Ihres Schreibens sende ich die Unterlagen.",
+            "f": "بر اساس نامهٔ شما مدارک را می‌فرستم.",
+            "e": "Based on your letter, I am sending the documents.",
+            "i": "/ˈaʊfɡʁʊnt ˈiːʁəs ˈʃʁaɪbns ˈzɛndə ɪç diː ˈʊntɐlaːɡn̩/",
+            "fp": "آوفگرُنت ایرِس شرایبنس زِندِه اِخ دی اُنتِرلاگِن",
+            "correct": true
+          },
+          {
+            "d": "Aufgrund Ihrem Schreiben sende ich die Unterlagen.",
+            "f": "بر اساس نامهٔ شما مدارک را می‌فرستم.",
+            "e": "Based on your letter, I am sending the documents.",
+            "i": "/ˈaʊfɡʁʊnt ˈiːʁəm ˈʃʁaɪbn̩ ˈzɛndə ɪç diː ˈʊntɐlaːɡn̩/",
+            "fp": "آوفگرُنت ایرِم شرایبِن زِندِه اِخ دی اُنتِرلاگِن",
+            "correct": false
+          },
+          {
+            "d": "Aufgrund Ihres Schreibens senden mich die Unterlagen.",
+            "f": "بر اساس نامهٔ شما مدارک من را می‌فرستند.",
+            "e": "Based on your letter, the documents are sending me.",
+            "i": "/ˈaʊfɡʁʊnt ˈiːʁəs ˈʃʁaɪbns ˈzɛndn̩ mɪç diː ˈʊntɐlaːɡn̩/",
+            "fp": "آوفگرُنت ایرِس شرایبنس زِندِن مِخ دی اُنتِرلاگِن",
+            "correct": false
+          },
+          {
+            "d": "Hey Leute, hier sind meine Papiere.",
+            "f": "سلام بچه‌ها، این هم مدارکم.",
+            "e": "Hey guys, here are my papers.",
+            "i": "/heɪ ˈlɔʏtə hiːɐ̯ zɪnt ˈmaɪnə paˈpiːʁə/",
+            "fp": "هِی لُویتِه هیر زِنت ماینِه پَپیرِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«aufgrund» گنیتیو می‌گیرد: «aufgrund Ihres Schreibens». «Ihrem Schreiben» داتیو و غلط است؛ «Aufgrund Ihres Schreibens senden mich die Unterlagen.» فاعل را مدارک می‌کند؛ «Hey Leute, hier sind meine Papiere.» برای اداره خیلی غیررسمی است.",
+        "explain_en": "'aufgrund' takes the genitive: 'aufgrund Ihres Schreibens'. 'Ihrem Schreiben' is dative and wrong; 'Aufgrund Ihres Schreibens senden mich die Unterlagen.' makes the documents the subject; 'Hey Leute, hier sind meine Papiere.' is far too informal for an authority."
+      },
+      {
+        "sp": "amir",
+        "d": "Vergiss das Aktenzeichen nicht.",
+        "f": "شمارهٔ پرونده را فراموش نکن.",
+        "e": "Don't forget the file reference.",
+        "i": "/fɛɐ̯ˈɡɪs das ˈaktn̩ˌtsaɪçn̩ nɪçt/",
+        "fp": "فِرگِس دَس اَکتِنتسایخِن نِخت"
+      },
+      {
+        "sp": "lara",
+        "d": "Es steht oben rechts auf dem Brief.",
+        "f": "بالای نامه سمت راست نوشته شده است.",
+        "e": "It is at the top right of the letter.",
+        "i": "/ɛs ʃteːt ˈoːbn̩ ʁɛçts aʊf deːm bʁiːf/",
+        "fp": "اِس شتِیت اوبِن رِختس آوف دِیم بریف"
+      },
+      {
+        "sp": "amir",
+        "d": "Und antworte innerhalb der Frist.",
+        "f": "و ظرف مهلت پاسخ بده.",
+        "e": "And reply within the deadline.",
+        "i": "/ʊnt ˈantvɔʁtə ˈɪnɐhalp deːɐ̯ fʁɪst/",
+        "fp": "اُنت اَنتوُرتِه اِنِرهَلپ دِیر فرِست"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ich bitte um eine Bestätigung des Eingangs.",
+            "f": "درخواست تأیید دریافت را دارم.",
+            "e": "I request confirmation of receipt.",
+            "i": "/ɪç ˈbɪtə ʊm ˈaɪnə bəˈʃtɛːtɪɡʊŋ dɛs ˈaɪnɡaŋs/",
+            "fp": "اِخ بِتِه اُم آینِه بِشتِیتِگُنگ دِس آینگَنگس",
+            "correct": true
+          },
+          {
+            "d": "Ich bitte um eine Bestätigung dem Eingang.",
+            "f": "درخواست تأیید دریافت را دارم.",
+            "e": "I request confirmation of receipt.",
+            "i": "/ɪç ˈbɪtə ʊm ˈaɪnə bəˈʃtɛːtɪɡʊŋ deːm ˈaɪnɡaŋ/",
+            "fp": "اِخ بِتِه اُم آینِه بِشتِیتِگُنگ دِیم آینگَنگ",
+            "correct": false
+          },
+          {
+            "d": "Der Eingang bittet mich um eine Bestätigung.",
+            "f": "دریافت از من تأیید می‌خواهد.",
+            "e": "The receipt asks me for confirmation.",
+            "i": "/deːɐ̯ ˈaɪnɡaŋ ˈbɪtət mɪç ʊm ˈaɪnə bəˈʃtɛːtɪɡʊŋ/",
+            "fp": "دِیر آینگَنگ بِتِت مِخ اُم آینِه بِشتِیتِگُنگ",
+            "correct": false
+          },
+          {
+            "d": "Schreibt mir mal schnell zurück, okay?",
+            "f": "سریع جوابم را بدهید، باشه؟",
+            "e": "Write me back quickly, okay?",
+            "i": "/ʃʁaɪpt miːɐ̯ maːl ʃnɛl tsuˈʁʏk oˈkeɪ/",
+            "fp": "شرایپت میر مال شنِل تسُرُک اُکِی",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«die Bestätigung des Eingangs» گنیتیو است. «dem Eingang» داتیو و غلط است؛ «Der Eingang bittet mich um eine Bestätigung.» جهت درخواست را برعکس می‌کند؛ «Schreibt mir mal schnell zurück, okay?» سطح گفتار نامهٔ رسمی را ندارد.",
+        "explain_en": "'die Bestätigung des Eingangs' is genitive. 'dem Eingang' is dative and wrong; 'Der Eingang bittet mich um eine Bestätigung.' reverses the request; 'Schreibt mir mal schnell zurück, okay?' lacks the register of a formal letter."
+      },
+      {
+        "sp": "amir",
+        "d": "Am Ende schreibst du Mit freundlichen Grüßen.",
+        "f": "در پایان «Mit freundlichen Grüßen» می‌نویسی.",
+        "e": "At the end you write 'Mit freundlichen Grüßen'.",
+        "i": "/am ˈɛndə ʃʁaɪpst duː mɪt ˈfʁɔʏntlɪçn̩ ˈɡʁyːsn̩/",
+        "fp": "اَم اِندِه شرایپست دو مِت فرُوینتلِخِن گروسِن"
+      },
+      {
+        "sp": "lara",
+        "d": "Und darunter meine Unterschrift.",
+        "f": "و زیر آن امضایم را.",
+        "e": "And below that my signature.",
+        "i": "/ʊnt daˈʁʊntɐ ˈmaɪnə ˈʊntɐʃʁɪft/",
+        "fp": "اُنت دَرُنتِر ماینِه اُنتِرشرِفت"
+      },
+      {
+        "sp": "amir",
+        "d": "So wirkt der Brief professionell.",
+        "f": "این‌طور نامه حرفه‌ای به نظر می‌رسد.",
+        "e": "That way the letter looks professional.",
+        "i": "/zoː vɪʁkt deːɐ̯ bʁiːf pʁofɛsjoˈnɛl/",
+        "fp": "زو وِرکت دِیر بریف پرُفِسیُنِل"
+      }
+    ]
+  },
+  {
+    "id": "cv79",
+    "level": "c1",
+    "topic": "rent-increase",
+    "title_fa": "اعتراض به افزایش اجاره",
+    "title_en": "Objecting to a rent increase",
+    "lesson_fa": "«Widerspruch einlegen» یعنی اعتراض رسمی کردن. «gegen» آکوزاتیو می‌گیرد: «gegen die Erhöhung».",
+    "lesson_en": "'Widerspruch einlegen' means lodging a formal objection. 'gegen' takes the accusative: 'gegen die Erhöhung'.",
+    "steps": [
+      {
+        "sp": "amir",
+        "d": "Der Vermieter erhöht unsere Miete um zehn Prozent.",
+        "f": "صاحبخانه اجارهٔ ما را ده درصد افزایش می‌دهد.",
+        "e": "The landlord is raising our rent by ten percent.",
+        "i": "/deːɐ̯ fɛɐ̯ˈmiːtɐ ɛɐ̯ˈhøːt ˈʊnzəʁə ˈmiːtə ʊm tseːn pʁoˈtsɛnt/",
+        "fp": "دِیر فِرمیتِر اِرهوت اُنزِرِه میتِه اُم تسِین پرُتسِنت"
+      },
+      {
+        "sp": "lara",
+        "d": "Ist die Erhöhung überhaupt begründet?",
+        "f": "آیا افزایش اصلاً توجیهی دارد؟",
+        "e": "Is the increase justified at all?",
+        "i": "/ɪst diː ɛɐ̯ˈhøːʊŋ yːbɐˈhaʊpt bəˈɡʁʏndət/",
+        "fp": "اِست دی اِرهوُنگ اوبِرهاوپت بِگرُندِت"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Nein, deshalb lege ich Widerspruch ein.",
+            "f": "نه، برای همین اعتراض رسمی می‌کنم.",
+            "e": "No, that is why I'm lodging an objection.",
+            "i": "/naɪn ˈdɛshalp ˈleːɡə ɪç ˈviːdɐʃpʁʊx aɪn/",
+            "fp": "ناین دِسهَلپ لِیگِه اِخ ویدِرشپرُخ آین",
+            "correct": true
+          },
+          {
+            "d": "Nein, deshalb lege ich dem Widerspruch ein.",
+            "f": "نه، برای همین به اعتراض وارد می‌کنم.",
+            "e": "No, that is why I'm lodging to the objection.",
+            "i": "/naɪn ˈdɛshalp ˈleːɡə ɪç deːm ˈviːdɐʃpʁʊx aɪn/",
+            "fp": "ناین دِسهَلپ لِیگِه اِخ دِیم ویدِرشپرُخ آین",
+            "correct": false
+          },
+          {
+            "d": "Nein, der Widerspruch legt mich ein.",
+            "f": "نه، اعتراض من را وارد می‌کند.",
+            "e": "No, the objection lodges me.",
+            "i": "/naɪn deːɐ̯ ˈviːdɐʃpʁʊx leːkt mɪç aɪn/",
+            "fp": "ناین دِیر ویدِرشپرُخ لِیکت مِخ آین",
+            "correct": false
+          },
+          {
+            "d": "Ja, ich zahle einfach das Doppelte.",
+            "f": "بله، به‌سادگی دو برابر پرداخت می‌کنم.",
+            "e": "Yes, I'll simply pay double.",
+            "i": "/jaː ɪç ˈtsaːlə ˈaɪnfax das ˈdɔpltə/",
+            "fp": "یا اِخ تسالِه آینفَخ دَس دُپلتِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "عبارت ثابت «Widerspruch einlegen» است، بدون حرف تعریف داتیو. «Nein, deshalb lege ich dem Widerspruch ein.» «dem» اضافی دارد؛ «Nein, der Widerspruch legt mich ein.» فاعل را اعتراض می‌کند؛ «Ja, ich zahle einfach das Doppelte.» بدون دلیل بیشتر پرداخت می‌کند.",
+        "explain_en": "The fixed phrase is 'Widerspruch einlegen', without a dative article. 'Nein, deshalb lege ich dem Widerspruch ein.' adds a wrong 'dem'; 'Nein, der Widerspruch legt mich ein.' makes the objection the subject; 'Ja, ich zahle einfach das Doppelte.' pays more without reason."
+      },
+      {
+        "sp": "lara",
+        "d": "Der Mieterverein berät dich kostenlos.",
+        "f": "انجمن مستأجران رایگان به تو مشاوره می‌دهد.",
+        "e": "The tenants' association advises you free of charge.",
+        "i": "/deːɐ̯ ˈmiːtɐfɛɐ̯ˌaɪn bəˈʁɛːt dɪç ˈkɔstn̩loːs/",
+        "fp": "دِیر میتِرفِراین بِرِیت دِخ کُستِنلوس"
+      },
+      {
+        "sp": "amir",
+        "d": "Ich bringe den Vertrag und das Schreiben mit.",
+        "f": "قرارداد و نامه را با خودم می‌آورم.",
+        "e": "I'll bring the contract and the letter.",
+        "i": "/ɪç ˈbʁɪŋə deːn fɛɐ̯ˈtʁaːk ʊnt das ˈʃʁaɪbn̩ mɪt/",
+        "fp": "اِخ برِنگِه دِین فِرتراک اُنت دَس شرایبِن مِت"
+      },
+      {
+        "sp": "lara",
+        "d": "Achte auf die Frist des Widerspruchs.",
+        "f": "به مهلت اعتراض توجه کن.",
+        "e": "Mind the deadline for the objection.",
+        "i": "/ˈaxtə aʊf diː fʁɪst dɛs ˈviːdɐʃpʁʊxs/",
+        "fp": "اَختِه آوف دی فرِست دِس ویدِرشپرُخس"
+      },
+      {
+        "sp": "amir",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ich widerspreche der Erhöhung schriftlich.",
+            "f": "به‌صورت کتبی با افزایش مخالفت می‌کنم.",
+            "e": "I object to the increase in writing.",
+            "i": "/ɪç viːdɐˈʃpʁɛçə deːɐ̯ ɛɐ̯ˈhøːʊŋ ˈʃʁɪftlɪç/",
+            "fp": "اِخ ویدِرشپرِخِه دِیر اِرهوُنگ شرِفتلِخ",
+            "correct": true
+          },
+          {
+            "d": "Ich widerspreche die Erhöhung schriftlich.",
+            "f": "به‌صورت کتبی با افزایش مخالفت می‌کنم.",
+            "e": "I object to the increase in writing.",
+            "i": "/ɪç viːdɐˈʃpʁɛçə diː ɛɐ̯ˈhøːʊŋ ˈʃʁɪftlɪç/",
+            "fp": "اِخ ویدِرشپرِخِه دی اِرهوُنگ شرِفتلِخ",
+            "correct": false
+          },
+          {
+            "d": "Die Erhöhung widerspricht mir schriftlich.",
+            "f": "افزایش به‌صورت کتبی با من مخالفت می‌کند.",
+            "e": "The increase objects to me in writing.",
+            "i": "/diː ɛɐ̯ˈhøːʊŋ viːdɐˈʃpʁɪçt miːɐ̯ ˈʃʁɪftlɪç/",
+            "fp": "دی اِرهوُنگ ویدِرشپرِخت میر شرِفتلِخ",
+            "correct": false
+          },
+          {
+            "d": "Ich unterschreibe die Erhöhung sofort.",
+            "f": "افزایش را فوراً امضا می‌کنم.",
+            "e": "I'll sign the increase immediately.",
+            "i": "/ɪç ʊntɐˈʃʁaɪbə diː ɛɐ̯ˈhøːʊŋ zoˈfɔʁt/",
+            "fp": "اِخ اُنتِرشرایبِه دی اِرهوُنگ زُفُرت",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«widersprechen» داتیو می‌گیرد: «der Erhöhung widersprechen». «die Erhöhung» آکوزاتیو و غلط است؛ «Die Erhöhung widerspricht mir schriftlich.» جهت مخالفت را برعکس می‌کند؛ «Ich unterschreibe die Erhöhung sofort.» افزایش را می‌پذیرد.",
+        "explain_en": "'widersprechen' takes the dative: 'der Erhöhung widersprechen'. 'die Erhöhung' is accusative and wrong; 'Die Erhöhung widerspricht mir schriftlich.' reverses the objection; 'Ich unterschreibe die Erhöhung sofort.' accepts the increase."
+      },
+      {
+        "sp": "lara",
+        "d": "Schriftlich ist immer besser als mündlich.",
+        "f": "کتبی همیشه بهتر از شفاهی است.",
+        "e": "In writing is always better than verbally.",
+        "i": "/ˈʃʁɪftlɪç ɪst ˈɪmɐ ˈbɛsɐ als ˈmʏntlɪç/",
+        "fp": "شرِفتلِخ اِست اِمِر بِسِر اَلس مُنتلِخ"
+      },
+      {
+        "sp": "amir",
+        "d": "Und ich bewahre eine Kopie auf.",
+        "f": "و یک نسخه نگه می‌دارم.",
+        "e": "And I'll keep a copy.",
+        "i": "/ʊnt ɪç bəˈvaːʁə ˈaɪnə koˈpiː aʊf/",
+        "fp": "اُنت اِخ بِوارِه آینِه کُپی آوف"
+      },
+      {
+        "sp": "lara",
+        "d": "So bist du auf der sicheren Seite.",
+        "f": "این‌طور در سمت امن هستی.",
+        "e": "That way you are on the safe side.",
+        "i": "/zoː bɪst duː aʊf deːɐ̯ ˈzɪçəʁən ˈzaɪtə/",
+        "fp": "زو بِست دو آوف دِیر زِخِرِن زایتِه"
+      }
+    ]
+  },
+  {
+    "id": "cv80",
+    "level": "c1",
+    "topic": "integration-debate",
+    "title_fa": "بحث دربارهٔ ادغام و زبان",
+    "title_en": "Debating integration and language",
+    "lesson_fa": "«sich einsetzen für» آکوزاتیو می‌گیرد. «trotz» و «wegen» در سطح رسمی گنیتیو می‌گیرند: «trotz aller Schwierigkeiten».",
+    "lesson_en": "'sich einsetzen für' takes the accusative. 'trotz' and 'wegen' take the genitive in formal register: 'trotz aller Schwierigkeiten'.",
+    "steps": [
+      {
+        "sp": "lara",
+        "d": "Sprache ist der Schlüssel zur Integration.",
+        "f": "زبان کلید ادغام است.",
+        "e": "Language is the key to integration.",
+        "i": "/ˈʃpʁaːxə ɪst deːɐ̯ ˈʃlʏsl̩ tsuːɐ̯ ɪnteɡʁaˈtsjoːn/",
+        "fp": "شپراخِه اِست دِیر شلُسِل تسور اِنتِگرَتسیون"
+      },
+      {
+        "sp": "amir",
+        "d": "Aber Sprache allein reicht nicht aus.",
+        "f": "ولی زبان به‌تنهایی کافی نیست.",
+        "e": "But language alone is not enough.",
+        "i": "/ˈaːbɐ ˈʃpʁaːxə aˈlaɪn ʁaɪçt nɪçt aʊs/",
+        "fp": "آبِر شپراخِه اَلاین رایخت نِخت آوس"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Stimmt, man braucht auch Arbeit und Kontakte.",
+            "f": "درست است، آدم به کار و ارتباط هم نیاز دارد.",
+            "e": "True, you also need work and contacts.",
+            "i": "/ʃtɪmt man bʁaʊxt aʊx ˈaʁbaɪt ʊnt kɔnˈtaktə/",
+            "fp": "شتِمت مَن براوخت آوخ اَربایت اُنت کُنتَکتِه",
+            "correct": true
+          },
+          {
+            "d": "Stimmt, man braucht auch der Arbeit und Kontakte.",
+            "f": "درست است، آدم به کار و ارتباط هم نیاز دارد.",
+            "e": "True, you also need work and contacts.",
+            "i": "/ʃtɪmt man bʁaʊxt aʊx deːɐ̯ ˈaʁbaɪt ʊnt kɔnˈtaktə/",
+            "fp": "شتِمت مَن براوخت آوخ دِیر اَربایت اُنت کُنتَکتِه",
+            "correct": false
+          },
+          {
+            "d": "Stimmt, die Arbeit braucht auch mich und Kontakte.",
+            "f": "درست است، کار هم به من و ارتباط نیاز دارد.",
+            "e": "True, work also needs me and contacts.",
+            "i": "/ʃtɪmt diː ˈaʁbaɪt bʁaʊxt aʊx mɪç ʊnt kɔnˈtaktə/",
+            "fp": "شتِمت دی اَربایت براوخت آوخ مِخ اُنت کُنتَکتِه",
+            "correct": false
+          },
+          {
+            "d": "Nein, Kontakte sind völlig unwichtig.",
+            "f": "نه، ارتباط‌ها کاملاً بی‌اهمیت‌اند.",
+            "e": "No, contacts are completely unimportant.",
+            "i": "/naɪn kɔnˈtaktə zɪnt ˈfœlɪç ˈʊnvɪçtɪç/",
+            "fp": "ناین کُنتَکتِه زِنت فُلِخ اُنوِختِخ",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«brauchen» آکوزاتیو می‌گیرد و اینجا بدون حرف تعریف می‌آید: «Arbeit und Kontakte». «der Arbeit» غلط است؛ «Stimmt, die Arbeit braucht auch mich und Kontakte.» فاعل را کار می‌کند؛ «Nein, Kontakte sind völlig unwichtig.» با بحث نمی‌خواند.",
+        "explain_en": "'brauchen' takes the accusative, here without an article: 'Arbeit und Kontakte'. 'der Arbeit' is wrong; 'Stimmt, die Arbeit braucht auch mich und Kontakte.' makes work the subject; 'Nein, Kontakte sind völlig unwichtig.' contradicts the discussion."
+      },
+      {
+        "sp": "amir",
+        "d": "Viele Vereine helfen neuen Nachbarn.",
+        "f": "بسیاری از انجمن‌ها به همسایه‌های جدید کمک می‌کنند.",
+        "e": "Many associations help new neighbours.",
+        "i": "/ˈfiːlə fɛɐ̯ˈaɪnə ˈhɛlfn̩ ˈnɔʏən ˈnaxbaːɐ̯n/",
+        "fp": "فیلِه فِراینِه هِلفِن نُویِن نَخبارن"
+      },
+      {
+        "sp": "lara",
+        "d": "Ehrenamtliche geben kostenlose Kurse.",
+        "f": "داوطلبان دوره‌های رایگان برگزار می‌کنند.",
+        "e": "Volunteers give free courses.",
+        "i": "/ˈeːʁənˌamtlɪçə ˈɡeːbn̩ ˈkɔstn̩loːzə ˈkʊʁzə/",
+        "fp": "اِیرِنَمتلِخِه گِیبِن کُستِنلوزِه کُرزِه"
+      },
+      {
+        "sp": "amir",
+        "d": "Trotz aller Schwierigkeiten geben viele nicht auf.",
+        "f": "با وجود همهٔ دشواری‌ها بسیاری تسلیم نمی‌شوند.",
+        "e": "Despite all difficulties, many do not give up.",
+        "i": "/tʁɔts ˈalɐ ˈʃviːʁɪçkaɪtn̩ ˈɡeːbn̩ ˈfiːlə nɪçt aʊf/",
+        "fp": "ترُتس اَلِر شویرِخکایتِن گِیبِن فیلِه نِخت آوف"
+      },
+      {
+        "sp": "lara",
+        "choice": true,
+        "options": [
+          {
+            "d": "Ich setze mich für diese Menschen ein.",
+            "f": "من برای این آدم‌ها تلاش و حمایت می‌کنم.",
+            "e": "I stand up for these people.",
+            "i": "/ɪç ˈzɛtsə mɪç fyːɐ̯ ˈdiːzə ˈmɛnʃn̩ aɪn/",
+            "fp": "اِخ زِتسِه مِخ فور دیزِه مِنشِن آین",
+            "correct": true
+          },
+          {
+            "d": "Ich setze mich für diesen Menschen ein.",
+            "f": "من برای این آدم‌ها تلاش می‌کنم.",
+            "e": "I stand up for these people.",
+            "i": "/ɪç ˈzɛtsə mɪç fyːɐ̯ ˈdiːzn̩ ˈmɛnʃn̩ aɪn/",
+            "fp": "اِخ زِتسِه مِخ فور دیزِن مِنشِن آین",
+            "correct": false
+          },
+          {
+            "d": "Diese Menschen setzen sich für mich ein.",
+            "f": "این آدم‌ها برای من تلاش می‌کنند.",
+            "e": "These people stand up for me.",
+            "i": "/ˈdiːzə ˈmɛnʃn̩ ˈzɛtsn̩ zɪç fyːɐ̯ mɪç aɪn/",
+            "fp": "دیزِه مِنشِن زِتسِن زِخ فور مِخ آین",
+            "correct": false
+          },
+          {
+            "d": "Ich setze mich einfach hin und warte.",
+            "f": "من به‌سادگی می‌نشینم و منتظر می‌مانم.",
+            "e": "I'll simply sit down and wait.",
+            "i": "/ɪç ˈzɛtsə mɪç ˈaɪnfax hɪn ʊnt ˈvaʁtə/",
+            "fp": "اِخ زِتسِه مِخ آینفَخ هِن اُنت وَرتِه",
+            "correct": false
+          }
+        ],
+        "explain_fa": "«sich einsetzen für» آکوزاتیو جمع می‌گیرد: «für diese Menschen». «diesen» داتیو و غلط است؛ «Diese Menschen setzen sich für mich ein.» جهت حمایت را برعکس می‌کند؛ «Ich setze mich einfach hin und warte.» «sich hinsetzen» است، نه حمایت کردن.",
+        "explain_en": "'sich einsetzen für' takes the accusative plural: 'für diese Menschen'. 'diesen' is dative and wrong; 'Diese Menschen setzen sich für mich ein.' reverses the support; 'Ich setze mich einfach hin und warte.' is 'sich hinsetzen', sitting down, not standing up for anyone."
+      },
+      {
+        "sp": "amir",
+        "d": "Das bewundere ich wirklich an dir.",
+        "f": "این را واقعاً در تو تحسین می‌کنم.",
+        "e": "I really admire that about you.",
+        "i": "/das bəˈvʊndəʁə ɪç ˈvɪʁklɪç an diːɐ̯/",
+        "fp": "دَس بِوُندِرِه اِخ وِرکلِخ اَن دیر"
+      },
+      {
+        "sp": "lara",
+        "d": "Integration gelingt nur gemeinsam.",
+        "f": "ادغام فقط با هم موفق می‌شود.",
+        "e": "Integration only succeeds together.",
+        "i": "/ɪnteɡʁaˈtsjoːn ɡəˈlɪŋt nuːɐ̯ ɡəˈmaɪnzaːm/",
+        "fp": "اِنتِگرَتسیون گِلِنگت نور گِماینزام"
+      },
+      {
+        "sp": "amir",
+        "d": "Da stimme ich dir voll und ganz zu.",
+        "f": "کاملاً با تو موافقم.",
+        "e": "I agree with you completely.",
+        "i": "/daː ˈʃtɪmə ɪç diːɐ̯ fɔl ʊnt ɡants tsuː/",
+        "fp": "دا شتِمِه اِخ دیر فُل اُنت گَنتس تسو"
+      }
+    ]
   }
 ];

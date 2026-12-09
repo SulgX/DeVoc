@@ -6,7 +6,8 @@
 
 - **9,886 words** in 10 levels (A1–C1), each with Persian and English meanings, pronunciation, plural forms and an example sentence
 - **Natural German audio** for every word — normal speed and slow (0.5×) — plus audio for sentences, conversations and grammar questions
-- **62 conversations** (Amir and Lara), **60 stories**, **40 grammar chapters** with 557 questions and explanations
+- **80 conversations** (Amir and Lara), **70 stories**, **40 grammar chapters** with 557 questions and explanations
+- **Cases section** with Nominativ, Akkusativ, Dativ and Genitiv tables (singular and plural) for all **6,469 noun entries**, each with a gender and declension explanation and audio at normal and slow speed
 - **50 reading texts**, **20 Goethe-style mock exams** and a TestDaF path
 - **Smart review (FSRS)**, XP and ranks, daily plan, streaks, dictation and writing practice
 - Everything runs in your browser — no account, no server of its own, no ads
@@ -31,7 +32,8 @@ Contact: **@DeVocab** on Telegram.
 
 - **۹٬۸۸۶ واژه** در ۱۰ سطح (A1 تا C1)؛ هر واژه با معنی فارسی و انگلیسی، تلفظ، جمع و یک جمله‌ی نمونه
 - **صدای طبیعی آلمانی** برای همه‌ی واژه‌ها — سرعت معمولی و آهسته (۰٫۵×) — به‌علاوه‌ی صدای جمله‌ها، مکالمه‌ها و سوال‌های گرامر
-- **۶۲ مکالمه** (امیر و لارا)، **۶۰ داستان**، **۴۰ فصل گرامر** با ۵۵۷ سوال و توضیح
+- **۸۰ مکالمه** (امیر و لارا)، **۷۰ داستان**، **۴۰ فصل گرامر** با ۵۵۷ سوال و توضیح
+- **بخش حالت‌ها** با جدول فاعلی، مفعول مستقیم، مفعول غیرمستقیم و مالکیت (مفرد و جمع) برای هر **۶٬۴۶۹ اسم**، همراه با توضیح جنسیت و صرف هر اسم و صدا با سرعت عادی و آهسته
 - **۵۰ متن خواندنی**، **۲۰ آزمون آزمایشی شبیه گوته** و مسیر TestDaF
 - **مرور هوشمند (FSRS)**، XP و رتبه، برنامه‌ی روزانه، استریک، دیکته و تمرین نوشتار
 - همه‌چیز داخل مرورگر اجرا می‌شود — بدون حساب کاربری، بدون سرور، بدون تبلیغ

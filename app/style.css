@@ -1301,3 +1301,70 @@ body.dark .empty::before { background-image: url("data:image/svg+xml,%3Csvg xmln
 .level-cats-page .picker-list { max-height: none; overflow: visible; }
 .level-cats-page .picker-option.active { border-color: var(--accent); background: var(--surface-2); box-shadow: 0 0 0 1px var(--accent); }
 .level-cats-page .picker-option.active .picker-option-label::after { content: " ✓"; color: var(--accent); font-weight: 800; }
+
+/* v19: cases section and noun case block */
+.cases-wrap { grid-column: 1 / -1; }
+.cases-section { min-width: 0; }
+.cases-p { margin: 0; line-height: 1.9; color: var(--text-1); overflow-wrap: break-word; }
+.cases-subtitle { font-weight: 800; margin-block-start: var(--space-2); overflow-wrap: break-word; }
+.cases-question { color: var(--text-2); font-weight: 700; line-height: 1.8; }
+.case-table-wrap { overflow-x: auto; max-width: 100%; border: var(--card-border); border-radius: var(--radius-m); background: var(--surface); }
+.case-table { width: 100%; border-collapse: collapse; font-size: var(--font-sm); min-width: 300px; }
+.case-table th, .case-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; overflow-wrap: break-word; }
+.case-table thead th { background: var(--surface-2); color: var(--text-2); font-weight: 800; }
+.case-table tbody tr:last-child td { border-bottom: none; }
+.case-name { font-weight: 800; overflow-wrap: break-word; }
+.case-name-fa { display: block; font-weight: 600; color: var(--text-2); font-size: var(--font-xs); }
+.case-phrase { font-weight: 700; display: inline-block; margin-inline-end: 8px; }
+.case-art { font-weight: 800; }
+.case-none { color: var(--text-3); }
+.case-row-focus td { background: var(--accent-soft); }
+.case-row-dim td { opacity: 0.55; }
+.case-audio-group { display: inline-flex; flex-wrap: wrap; gap: 6px; vertical-align: middle; }
+.case-audio-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.noun-cases { min-width: 0; }
+.noun-cases-toggle { width: 100%; text-align: start; background: var(--surface-2); color: var(--text-1); border: var(--card-border); border-radius: var(--radius-m); padding: 10px 12px; font-family: inherit; font-size: var(--font-sm); font-weight: 800; cursor: pointer; min-height: 44px; overflow-wrap: break-word; }
+.noun-cases-body { display: flex; flex-direction: column; gap: var(--space-2); margin-block-start: var(--space-2); min-width: 0; }
+.case-gender-why { line-height: 1.8; color: var(--text-2); overflow-wrap: break-word; }
+.case-gender-why-label { font-weight: 800; color: var(--accent); }
+.case-decl-why { line-height: 1.8; color: var(--text-2); overflow-wrap: break-word; background: var(--surface-2); border: var(--card-border); border-radius: var(--radius-m); padding: 8px 10px; min-width: 0; }
+.case-decl-why-label { font-weight: 800; color: var(--accent); }
+.cases-gender-block { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cases-rule { display: flex; flex-wrap: wrap; gap: 8px; line-height: 1.8; border-bottom: 1px solid var(--line); padding-block: 6px; overflow-wrap: break-word; }
+.cases-rule-de { font-weight: 800; color: var(--accent); flex-shrink: 0; }
+.cases-example { border-bottom: 1px solid var(--line); padding-block: 8px; }
+.cases-why { line-height: 1.8; color: var(--text-2); overflow-wrap: break-word; }
+.case-chip-label { display: inline-block; font-weight: 800; color: var(--accent-on); background: var(--accent); border-radius: var(--radius-pill); padding: 1px 10px; font-size: var(--font-xs); }
+.cases-count-line { color: var(--text-2); font-weight: 700; }
+.cases-search-wrap { max-width: 100%; }
+.cases-filter-label { font-weight: 800; color: var(--text-2); margin-block-start: var(--space-2); }
+.cases-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cases-chip { min-height: 44px; }
+.cases-level-label { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text-2); flex-wrap: wrap; }
+.cases-level-select { font-family: inherit; font-size: var(--font-base); min-height: 44px; border-radius: var(--radius-m); border: 1px solid var(--line-2); background: var(--surface); color: var(--text-1); padding-inline: 10px; }
+.cases-noun { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.cases-nodata, .cases-empty { color: var(--text-2); line-height: 1.8; }
+.cases-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; margin-block-start: var(--space-2); }
+.cases-page-info { font-weight: 800; color: var(--text-2); }
+.cases-pager .quiz-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (max-width: 560px) {
+  .case-table { min-width: 260px; font-size: var(--font-xs); }
+  .case-table th, .case-table td { padding: 6px; }
+  .case-name { white-space: normal; }
+  .case-phrase { display: block; margin-inline-end: 0; margin-block-end: 4px; }
+}
+/* v20: declension patterns and cases quiz */
+.cases-pattern-rule { border: 1px solid var(--line); border-radius: var(--radius-m); padding: 10px 12px; background: var(--surface-2); min-width: 0; }
+.cases-quiz-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: var(--space-2); }
+.cases-quiz-start { min-height: 44px; }
+.cases-quiz-panel { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.cases-quiz-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 800; color: var(--text-2); }
+.cases-quiz-prompt { font-size: var(--font-lg, 1.15rem); font-weight: 800; line-height: 1.8; overflow-wrap: break-word; }
+.cases-quiz-sub { color: var(--text-2); line-height: 1.8; overflow-wrap: break-word; }
+.cases-quiz-options { min-width: 0; }
+.cases-quiz-feedback { min-width: 0; overflow-wrap: break-word; }
+.cases-quiz-audio { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-block-start: 8px; font-weight: 800; }
+.cases-quiz-result { display: flex; flex-direction: column; gap: var(--space-2); }
+.cases-quiz-score { font-weight: 900; font-size: var(--font-lg, 1.15rem); }
+.cases-pattern-examples { display: flex; flex-direction: column; gap: var(--space-2); margin-block-start: var(--space-2); min-width: 0; }
+.cases-pattern-example { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-block-start: var(--space-2); min-width: 0; }

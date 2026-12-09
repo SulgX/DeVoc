@@ -13623,5 +13623,1961 @@ window.STORIES = [
   "title_fa": "دفتر کار فردا",
   "topic_en": "The future of work",
   "topic_fa": "آینده کار"
+ },
+ {
+  "id": "st61",
+  "level": "A1",
+  "topic_fa": "کتابخانه",
+  "topic_en": "Library",
+  "title_fa": "کارت کتابخانه",
+  "title_en": "The Library Card",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Guten Tag! Ich brauche einen Ausweis für die Bibliothek.",
+    "f": "سلام! برای کتابخانه به یک کارت نیاز دارم.",
+    "e": "Hello! I need a card for the library.",
+    "i": "/ˈɡuːtn̩ taːk ɪç ˈbʁaʊxə ˈaɪnən ˈaʊsvaɪs fyːɐ̯ diː biblioˈteːk/",
+    "tags": {
+     "Guten": "adj",
+     "Tag": "noun",
+     "Ich": "pron",
+     "einen": "art",
+     "Ausweis": "noun",
+     "für": "prep",
+     "die": "art",
+     "Bibliothek": "noun"
+    },
+    "fp": "گوتِن تاک اِخ براوخِه آینِن آوسوایس فور دی بِبلِاُتِیک"
+   },
+   {
+    "sp": "B",
+    "d": "Gern. Haben Sie Ihren Personalausweis dabei?",
+    "f": "حتماً. کارت شناسایی‌تان همراهتان است؟",
+    "e": "Of course. Do you have your ID card with you?",
+    "i": "/ɡɛʁn ˈhaːbn̩ ziː ˈiːʁən pɛʁzoˈnaːlaʊsvaɪs daˈbaɪ/",
+    "tags": {
+     "Gern": "adv",
+     "Haben": "verb",
+     "Sie": "pron",
+     "Ihren": "pron",
+     "Personalausweis": "noun"
+    },
+    "fp": "گِرن هابِن زی ایرِن پِرزُنالاوسوایس دَبای"
+   },
+   {
+    "sp": "A",
+    "d": "Ja, hier ist mein Ausweis.",
+    "f": "بله، این کارت شناسایی من است.",
+    "e": "Yes, here is my ID card.",
+    "i": "/jaː hiːɐ̯ ɪst maɪn ˈaʊsvaɪs/",
+    "tags": {
+     "Ja": "adv",
+     "hier": "adv",
+     "ist": "verb",
+     "mein": "pron",
+     "Ausweis": "noun"
+    },
+    "fp": "یا هیر اِست ماین آوسوایس"
+   },
+   {
+    "sp": "B",
+    "d": "Der Ausweis kostet fünf Euro im Jahr.",
+    "f": "کارت سالی پنج یورو هزینه دارد.",
+    "e": "The card costs five euros a year.",
+    "i": "/deːɐ̯ ˈaʊsvaɪs ˈkɔstət fʏnf ˈɔʏʁo ɪm jaːɐ̯/",
+    "tags": {
+     "Der": "art",
+     "Ausweis": "noun",
+     "kostet": "verb",
+     "Euro": "noun",
+     "im": "prep",
+     "Jahr": "noun"
+    },
+    "fp": "دِیر آوسوایس کُستِت فُنف اُیرُ اِم یار"
+   },
+   {
+    "sp": "A",
+    "d": "Ich zahle mit der Karte.",
+    "f": "با کارت پرداخت می‌کنم.",
+    "e": "I'll pay by card.",
+    "i": "/ɪç ˈtsaːlə mɪt deːɐ̯ ˈkaʁtə/",
+    "tags": {
+     "Ich": "pron",
+     "mit": "prep",
+     "der": "art",
+     "Karte": "noun"
+    },
+    "fp": "اِخ تسالِه مِت دِیر کَرتِه"
+   },
+   {
+    "sp": "B",
+    "d": "Hier ist Ihr Bibliotheksausweis.",
+    "f": "این کارت کتابخانهٔ شماست.",
+    "e": "Here is your library card.",
+    "i": "/hiːɐ̯ ɪst iːɐ̯ biblioˈteːksˌaʊsvaɪs/",
+    "tags": {
+     "Hier": "adv",
+     "ist": "verb",
+     "Ihr": "pron",
+     "Bibliotheksausweis": "noun"
+    },
+    "fp": "هیر اِست ایر بِبلِاُتِیکساوسوایس"
+   },
+   {
+    "sp": "A",
+    "d": "Vielen Dank! Ich suche ein Buch über Berlin.",
+    "f": "خیلی ممنون! دنبال کتابی دربارهٔ برلین می‌گردم.",
+    "e": "Thank you very much! I'm looking for a book about Berlin.",
+    "i": "/ˈfiːlən daŋk ɪç ˈzuːxə aɪn buːx ˈyːbɐ bɛʁˈliːn/",
+    "tags": {
+     "Vielen": "adj",
+     "Dank": "noun",
+     "Ich": "pron",
+     "ein": "art",
+     "Buch": "noun",
+     "über": "prep",
+     "Berlin": "noun"
+    },
+    "fp": "فیلِن دَنک اِخ زوخِه آین بوخ اوبِر بِرلین"
+   },
+   {
+    "sp": "B",
+    "d": "Die Bücher über Berlin stehen im ersten Stock.",
+    "f": "کتاب‌های دربارهٔ برلین در طبقهٔ اول هستند.",
+    "e": "The books about Berlin are on the first floor.",
+    "i": "/diː ˈbyːçɐ ˈyːbɐ bɛʁˈliːn ˈʃteːən ɪm ˈeːɐ̯stn̩ ʃtɔk/",
+    "tags": {
+     "Die": "art",
+     "Bücher": "noun",
+     "über": "prep",
+     "Berlin": "noun",
+     "stehen": "verb",
+     "im": "prep",
+     "Stock": "noun"
+    },
+    "fp": "دی بوخِر اوبِر بِرلین شتِیِن اِم اِیرستِن شتُک"
+   }
+  ],
+  "questions": [
+   {
+    "q": "کارت کتابخانه چقدر هزینه دارد؟",
+    "qe": "How much does the library card cost?",
+    "o": [
+     "Der Ausweis kostet fünf Euro im Jahr.",
+     "Der Ausweis kostet zehn Euro im Jahr.",
+     "Der Ausweis ist kostenlos.",
+     "Der Ausweis kostet fünf Euro im Monat."
+    ],
+    "oe": [
+     "کارت سالی پنج یورو هزینه دارد.",
+     "کارت سالی ده یورو هزینه دارد.",
+     "کارت رایگان است.",
+     "کارت ماهی پنج یورو هزینه دارد."
+    ],
+    "a": 0,
+    "explain_fa": "در متن آمده «Der Ausweis kostet fünf Euro im Jahr»، یعنی سالی پنج یورو.",
+    "explain_en": "The text says 'Der Ausweis kostet fünf Euro im Jahr', five euros a year."
+   },
+   {
+    "q": "او دنبال چه کتابی می‌گردد؟",
+    "qe": "What book is he looking for?",
+    "o": [
+     "Er sucht ein Buch über München.",
+     "Er sucht ein Buch über Berlin.",
+     "Er sucht ein Kochbuch.",
+     "Er sucht ein Wörterbuch."
+    ],
+    "oe": [
+     "دنبال کتابی دربارهٔ مونیخ می‌گردد.",
+     "دنبال کتابی دربارهٔ برلین می‌گردد.",
+     "دنبال یک کتاب آشپزی می‌گردد.",
+     "دنبال یک فرهنگ لغت می‌گردد."
+    ],
+    "a": 1,
+    "explain_fa": "او می‌گوید «Ich suche ein Buch über Berlin».",
+    "explain_en": "He says 'Ich suche ein Buch über Berlin'."
+   },
+   {
+    "q": "کتاب‌های برلین کجا هستند؟",
+    "qe": "Where are the books about Berlin?",
+    "o": [
+     "Sie stehen im Keller.",
+     "Sie stehen am Eingang.",
+     "Sie stehen im ersten Stock.",
+     "Sie stehen im Garten."
+    ],
+    "oe": [
+     "در زیرزمین هستند.",
+     "کنار ورودی هستند.",
+     "در طبقهٔ اول هستند.",
+     "در باغ هستند."
+    ],
+    "a": 2,
+    "explain_fa": "پاسخ متن «im ersten Stock» است.",
+    "explain_en": "The text answers 'im ersten Stock'."
+   }
+  ]
+ },
+ {
+  "id": "st62",
+  "level": "A1",
+  "topic_fa": "دوچرخه",
+  "topic_en": "Bicycle",
+  "title_fa": "دوچرخهٔ خراب",
+  "title_en": "The Broken Bicycle",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Mein Fahrrad ist kaputt.",
+    "f": "دوچرخه‌ام خراب است.",
+    "e": "My bicycle is broken.",
+    "i": "/maɪn ˈfaːɐ̯ʁaːt ɪst kaˈpʊt/",
+    "tags": {
+     "Mein": "pron",
+     "Fahrrad": "noun",
+     "ist": "verb"
+    },
+    "fp": "ماین فاررات اِست کَپُت"
+   },
+   {
+    "sp": "B",
+    "d": "Was ist denn kaputt?",
+    "f": "چه چیزی خراب است؟",
+    "e": "What is broken, then?",
+    "i": "/vas ɪst dɛn kaˈpʊt/",
+    "tags": {
+     "Was": "pron",
+     "ist": "verb"
+    },
+    "fp": "وَس اِست دِن کَپُت"
+   },
+   {
+    "sp": "A",
+    "d": "Der Reifen hat keine Luft mehr.",
+    "f": "لاستیک دیگر هوا ندارد.",
+    "e": "The tyre has no air left.",
+    "i": "/deːɐ̯ ˈʁaɪfn̩ hat ˈkaɪnə lʊft meːɐ̯/",
+    "tags": {
+     "Der": "art",
+     "Reifen": "noun",
+     "hat": "verb",
+     "Luft": "noun"
+    },
+    "fp": "دِیر رایفِن هَت کاینِه لُفت مِیر"
+   },
+   {
+    "sp": "B",
+    "d": "Dann gehst du zur Werkstatt.",
+    "f": "پس به تعمیرگاه می‌روی.",
+    "e": "Then you go to the workshop.",
+    "i": "/dan ɡeːst duː tsuːɐ̯ ˈvɛʁkʃtat/",
+    "tags": {
+     "Dann": "adv",
+     "gehst": "verb",
+     "du": "pron",
+     "zur": "prep",
+     "Werkstatt": "noun"
+    },
+    "fp": "دَن گِیست دو تسور وِرکشتَت"
+   },
+   {
+    "sp": "A",
+    "d": "Die Werkstatt ist in der Nähe.",
+    "f": "تعمیرگاه نزدیک است.",
+    "e": "The workshop is nearby.",
+    "i": "/diː ˈvɛʁkʃtat ɪst ɪn deːɐ̯ ˈnɛːə/",
+    "tags": {
+     "Die": "art",
+     "Werkstatt": "noun",
+     "ist": "verb",
+     "in": "prep",
+     "der": "art",
+     "Nähe": "noun"
+    },
+    "fp": "دی وِرکشتَت اِست اِن دِیر نِیِه"
+   },
+   {
+    "sp": "B",
+    "d": "Der Mechaniker hilft dir sicher.",
+    "f": "مکانیک حتماً کمکت می‌کند.",
+    "e": "The mechanic will surely help you.",
+    "i": "/deːɐ̯ meˈçaːnɪkɐ hɪlft diːɐ̯ ˈzɪçɐ/",
+    "tags": {
+     "Der": "art",
+     "Mechaniker": "noun",
+     "hilft": "verb",
+     "dir": "pron"
+    },
+    "fp": "دِیر مِخانِکِر هِلفت دیر زِخِر"
+   },
+   {
+    "sp": "A",
+    "d": "Hoffentlich ist die Reparatur nicht teuer.",
+    "f": "امیدوارم تعمیر گران نباشد.",
+    "e": "Hopefully the repair is not expensive.",
+    "i": "/ˈhɔfn̩tlɪç ɪst diː ʁepaʁaˈtuːɐ̯ nɪçt ˈtɔʏɐ/",
+    "tags": {
+     "Hoffentlich": "adv",
+     "ist": "verb",
+     "die": "art",
+     "Reparatur": "noun"
+    },
+    "fp": "هُفِنتلِخ اِست دی رِپَرَتور نِخت تُویِر"
+   },
+   {
+    "sp": "B",
+    "d": "Ein neuer Reifen kostet nicht viel.",
+    "f": "یک لاستیک نو هزینهٔ زیادی ندارد.",
+    "e": "A new tyre does not cost much.",
+    "i": "/aɪn ˈnɔʏɐ ˈʁaɪfn̩ ˈkɔstət nɪçt fiːl/",
+    "tags": {
+     "Ein": "art",
+     "Reifen": "noun",
+     "kostet": "verb"
+    },
+    "fp": "آین نُویِر رایفِن کُستِت نِخت فیل"
+   }
+  ],
+  "questions": [
+   {
+    "q": "چه چیزی خراب است؟",
+    "qe": "What is broken?",
+    "o": [
+     "Die Bremse ist kaputt.",
+     "Der Sattel fehlt.",
+     "Die Lampe ist kaputt.",
+     "Der Reifen hat keine Luft mehr."
+    ],
+    "oe": [
+     "ترمز خراب است.",
+     "زین نیست.",
+     "چراغ خراب است.",
+     "لاستیک دیگر هوا ندارد."
+    ],
+    "a": 3,
+    "explain_fa": "متن می‌گوید «Der Reifen hat keine Luft mehr».",
+    "explain_en": "The text says 'Der Reifen hat keine Luft mehr'."
+   },
+   {
+    "q": "او کجا می‌رود؟",
+    "qe": "Where does he go?",
+    "o": [
+     "Er geht zur Werkstatt.",
+     "Er geht zum Bahnhof.",
+     "Er geht zur Schule.",
+     "Er geht nach Hause."
+    ],
+    "oe": [
+     "به تعمیرگاه می‌رود.",
+     "به ایستگاه قطار می‌رود.",
+     "به مدرسه می‌رود.",
+     "به خانه می‌رود."
+    ],
+    "a": 0,
+    "explain_fa": "پیشنهاد متن رفتن به «die Werkstatt» است.",
+    "explain_en": "The suggestion in the text is going to 'die Werkstatt'."
+   },
+   {
+    "q": "تعمیرگاه کجاست؟",
+    "qe": "Where is the workshop?",
+    "o": [
+     "Sie ist weit weg.",
+     "Sie ist in der Nähe.",
+     "Sie ist in einer anderen Stadt.",
+     "Sie ist im Keller."
+    ],
+    "oe": [
+     "دور است.",
+     "نزدیک است.",
+     "در شهر دیگری است.",
+     "در زیرزمین است."
+    ],
+    "a": 1,
+    "explain_fa": "متن می‌گوید «Die Werkstatt ist in der Nähe».",
+    "explain_en": "The text says 'Die Werkstatt ist in der Nähe'."
+   }
+  ]
+ },
+ {
+  "id": "st63",
+  "level": "A1",
+  "topic_fa": "بازار",
+  "topic_en": "Market",
+  "title_fa": "در بازار هفتگی",
+  "title_en": "At the Weekly Market",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Guten Morgen! Ich brauche frische Tomaten.",
+    "f": "صبح بخیر! به گوجه‌های تازه نیاز دارم.",
+    "e": "Good morning! I need fresh tomatoes.",
+    "i": "/ˈɡuːtn̩ ˈmɔʁɡn̩ ɪç ˈbʁaʊxə ˈfʁɪʃə toˈmaːtn̩/",
+    "tags": {
+     "Guten": "adj",
+     "Morgen": "adv",
+     "Ich": "pron",
+     "frische": "adj",
+     "Tomaten": "noun"
+    },
+    "fp": "گوتِن مُرگِن اِخ براوخِه فرِشِه تُماتِن"
+   },
+   {
+    "sp": "B",
+    "d": "Die Tomaten kommen aus der Region.",
+    "f": "گوجه‌ها از همین منطقه می‌آیند.",
+    "e": "The tomatoes come from the region.",
+    "i": "/diː toˈmaːtn̩ ˈkɔmən aʊs deːɐ̯ ʁeˈɡjoːn/",
+    "tags": {
+     "Die": "art",
+     "Tomaten": "noun",
+     "kommen": "verb",
+     "aus": "prep",
+     "der": "art",
+     "Region": "noun"
+    },
+    "fp": "دی تُماتِن کُمِن آوس دِیر رِگیون"
+   },
+   {
+    "sp": "A",
+    "d": "Ich nehme ein Kilo Tomaten.",
+    "f": "یک کیلو گوجه برمی‌دارم.",
+    "e": "I'll take a kilo of tomatoes.",
+    "i": "/ɪç ˈneːmə aɪn ˈkiːlo toˈmaːtn̩/",
+    "tags": {
+     "Ich": "pron",
+     "ein": "art",
+     "Kilo": "noun",
+     "Tomaten": "noun"
+    },
+    "fp": "اِخ نِیمِه آین کیلُ تُماتِن"
+   },
+   {
+    "sp": "B",
+    "d": "Möchten Sie auch Äpfel?",
+    "f": "سیب هم می‌خواهید؟",
+    "e": "Would you like apples too?",
+    "i": "/ˈmœçtn̩ ziː aʊx ˈɛpfl̩/",
+    "tags": {
+     "Möchten": "verb",
+     "Sie": "pron",
+     "auch": "adv",
+     "Äpfel": "noun"
+    },
+    "fp": "مُختِن زی آوخ اِپفِل"
+   },
+   {
+    "sp": "A",
+    "d": "Ja, bitte. Die Äpfel sehen gut aus.",
+    "f": "بله، لطفاً. سیب‌ها خوب به نظر می‌رسند.",
+    "e": "Yes, please. The apples look good.",
+    "i": "/jaː ˈbɪtə diː ˈɛpfl̩ ˈzeːən ɡuːt aʊs/",
+    "tags": {
+     "Ja": "adv",
+     "Die": "art",
+     "Äpfel": "noun",
+     "sehen": "verb",
+     "aus": "prep"
+    },
+    "fp": "یا بِتِه دی اِپفِل زِیِن گوت آوس"
+   },
+   {
+    "sp": "B",
+    "d": "Alles zusammen kostet sieben Euro.",
+    "f": "همه با هم هفت یورو می‌شود.",
+    "e": "Everything together costs seven euros.",
+    "i": "/ˈaləs tsuˈzamən ˈkɔstət ˈziːbn̩ ˈɔʏʁo/",
+    "tags": {
+     "Alles": "pron",
+     "zusammen": "adv",
+     "kostet": "verb",
+     "Euro": "noun"
+    },
+    "fp": "اَلِس تسُزَمِن کُستِت زیبِن اُیرُ"
+   },
+   {
+    "sp": "A",
+    "d": "Hier sind zehn Euro.",
+    "f": "این ده یورو.",
+    "e": "Here are ten euros.",
+    "i": "/hiːɐ̯ zɪnt tseːn ˈɔʏʁo/",
+    "tags": {
+     "Hier": "adv",
+     "sind": "verb",
+     "Euro": "noun"
+    },
+    "fp": "هیر زِنت تسِین اُیرُ"
+   },
+   {
+    "sp": "B",
+    "d": "Und drei Euro zurück. Schönen Tag!",
+    "f": "و سه یورو پس می‌گیرید. روز خوبی داشته باشید!",
+    "e": "And three euros back. Have a nice day!",
+    "i": "/ʊnt dʁaɪ ˈɔʏʁo tsuˈʁʏk ˈʃøːnən taːk/",
+    "tags": {
+     "Und": "adv",
+     "Euro": "noun",
+     "Schönen": "adj",
+     "Tag": "noun"
+    },
+    "fp": "اُنت درای اُیرُ تسُرُک شونِن تاک"
+   }
+  ],
+  "questions": [
+   {
+    "q": "او چقدر گوجه می‌خرد؟",
+    "qe": "How many tomatoes does he buy?",
+    "o": [
+     "Er kauft eine Tomate.",
+     "Er kauft keine Tomaten.",
+     "Er kauft ein Kilo Tomaten.",
+     "Er kauft zwei Kilo Tomaten."
+    ],
+    "oe": [
+     "یک گوجه می‌خرد.",
+     "گوجه نمی‌خرد.",
+     "یک کیلو گوجه می‌خرد.",
+     "دو کیلو گوجه می‌خرد."
+    ],
+    "a": 2,
+    "explain_fa": "او می‌گوید «Ich nehme ein Kilo Tomaten».",
+    "explain_en": "He says 'Ich nehme ein Kilo Tomaten'."
+   },
+   {
+    "q": "همه با هم چقدر می‌شود؟",
+    "qe": "How much is everything together?",
+    "o": [
+     "Alles kostet zehn Euro.",
+     "Alles kostet drei Euro.",
+     "Alles kostet fünf Euro.",
+     "Alles kostet sieben Euro."
+    ],
+    "oe": [
+     "همه ده یورو می‌شود.",
+     "همه سه یورو می‌شود.",
+     "همه پنج یورو می‌شود.",
+     "همه هفت یورو می‌شود."
+    ],
+    "a": 3,
+    "explain_fa": "متن می‌گوید «Alles zusammen kostet sieben Euro».",
+    "explain_en": "The text says 'Alles zusammen kostet sieben Euro'."
+   },
+   {
+    "q": "او چقدر پس می‌گیرد؟",
+    "qe": "How much change does he get?",
+    "o": [
+     "Er bekommt drei Euro zurück.",
+     "Er bekommt nichts zurück.",
+     "Er bekommt einen Euro zurück.",
+     "Er bekommt zwei Euro zurück."
+    ],
+    "oe": [
+     "سه یورو پس می‌گیرد.",
+     "چیزی پس نمی‌گیرد.",
+     "یک یورو پس می‌گیرد.",
+     "دو یورو پس می‌گیرد."
+    ],
+    "a": 0,
+    "explain_fa": "ده منهای هفت می‌شود سه؛ متن هم «drei Euro zurück» می‌گوید.",
+    "explain_en": "Ten minus seven is three; the text also says 'drei Euro zurück'."
+   }
+  ]
+ },
+ {
+  "id": "st64",
+  "level": "A2",
+  "topic_fa": "کلید گمشده",
+  "topic_en": "Lost keys",
+  "title_fa": "کلید را جا گذاشتم",
+  "title_en": "I Left the Key Inside",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Oh nein, mein Schlüssel liegt in der Wohnung!",
+    "f": "اوه نه، کلیدم در آپارتمان مانده است!",
+    "e": "Oh no, my key is inside the flat!",
+    "i": "/oː naɪn maɪn ˈʃlʏsl̩ liːkt ɪn deːɐ̯ ˈvoːnʊŋ/",
+    "tags": {
+     "Oh": "adv",
+     "mein": "pron",
+     "Schlüssel": "noun",
+     "liegt": "verb",
+     "in": "prep",
+     "der": "art",
+     "Wohnung": "noun"
+    },
+    "fp": "او ناین ماین شلُسِل لیکت اِن دِیر وونُنگ"
+   },
+   {
+    "sp": "B",
+    "d": "Hast du einen zweiten Schlüssel?",
+    "f": "کلید دومی داری؟",
+    "e": "Do you have a second key?",
+    "i": "/hast duː ˈaɪnən ˈtsvaɪtn̩ ˈʃlʏsl̩/",
+    "tags": {
+     "Hast": "verb",
+     "du": "pron",
+     "einen": "art",
+     "Schlüssel": "noun"
+    },
+    "fp": "هَست دو آینِن تسوایتِن شلُسِل"
+   },
+   {
+    "sp": "A",
+    "d": "Ja, meine Nachbarin hat einen Ersatzschlüssel.",
+    "f": "بله، همسایه‌ام یک کلید یدکی دارد.",
+    "e": "Yes, my neighbour has a spare key.",
+    "i": "/jaː ˈmaɪnə ˈnaxbaːʁɪn hat ˈaɪnən ɛɐ̯ˈzatsˌʃlʏsl̩/",
+    "tags": {
+     "Ja": "adv",
+     "meine": "pron",
+     "Nachbarin": "noun",
+     "hat": "verb",
+     "einen": "art",
+     "Ersatzschlüssel": "noun"
+    },
+    "fp": "یا ماینِه نَخبارِن هَت آینِن اِرزَتسشلُسِل"
+   },
+   {
+    "sp": "B",
+    "d": "Dann klingelst du bei deiner Nachbarin.",
+    "f": "پس زنگ همسایه‌ات را می‌زنی.",
+    "e": "Then you ring your neighbour's bell.",
+    "i": "/dan ˈklɪŋəlst duː baɪ ˈdaɪnɐ ˈnaxbaːʁɪn/",
+    "tags": {
+     "Dann": "adv",
+     "klingelst": "verb",
+     "du": "pron",
+     "bei": "prep",
+     "Nachbarin": "noun"
+    },
+    "fp": "دَن کلِنگِلست دو بای داینِر نَخبارِن"
+   },
+   {
+    "sp": "A",
+    "d": "Sie ist leider gerade nicht zu Hause.",
+    "f": "متأسفانه الان خانه نیست.",
+    "e": "Unfortunately she is not at home right now.",
+    "i": "/ziː ɪst ˈlaɪdɐ ɡəˈʁaːdə nɪçt tsuː ˈhaʊzə/",
+    "tags": {
+     "Sie": "pron",
+     "ist": "verb",
+     "leider": "adv",
+     "zu": "prep",
+     "Hause": "noun"
+    },
+    "fp": "زی اِست لایدِر گِرادِه نِخت تسو هاوزِه"
+   },
+   {
+    "sp": "B",
+    "d": "Dann rufst du einen Schlüsseldienst an.",
+    "f": "پس به یک قفل‌ساز زنگ می‌زنی.",
+    "e": "Then you call a locksmith service.",
+    "i": "/dan ʁuːfst duː ˈaɪnən ˈʃlʏsl̩diːnst an/",
+    "tags": {
+     "Dann": "adv",
+     "rufst": "verb",
+     "du": "pron",
+     "einen": "art",
+     "Schlüsseldienst": "noun",
+     "an": "prep"
+    },
+    "fp": "دَن روفست دو آینِن شلُسِلدینست اَن"
+   },
+   {
+    "sp": "A",
+    "d": "Der Schlüsseldienst ist oft sehr teuer.",
+    "f": "قفل‌ساز اغلب خیلی گران است.",
+    "e": "A locksmith service is often very expensive.",
+    "i": "/deːɐ̯ ˈʃlʏsl̩diːnst ɪst ɔft zeːɐ̯ ˈtɔʏɐ/",
+    "tags": {
+     "Der": "art",
+     "Schlüsseldienst": "noun",
+     "ist": "verb",
+     "oft": "adv",
+     "sehr": "adv"
+    },
+    "fp": "دِیر شلُسِلدینست اِست اُفت زِیر تُویِر"
+   },
+   {
+    "sp": "B",
+    "d": "Frag zuerst nach dem Preis am Telefon.",
+    "f": "اول پای تلفن قیمت را بپرس.",
+    "e": "Ask about the price on the phone first.",
+    "i": "/fʁaːk tsuːˈeːɐ̯st naːx deːm pʁaɪs am teleˈfoːn/",
+    "tags": {
+     "Frag": "verb",
+     "zuerst": "adv",
+     "nach": "prep",
+     "dem": "art",
+     "Preis": "noun",
+     "am": "prep",
+     "Telefon": "noun"
+    },
+    "fp": "فراک تسوِیرست ناخ دِیم پرایس اَم تِلِفون"
+   }
+  ],
+  "questions": [
+   {
+    "q": "کلید کجاست؟",
+    "qe": "Where is the key?",
+    "o": [
+     "Der Schlüssel ist verloren.",
+     "Der Schlüssel liegt in der Wohnung.",
+     "Der Schlüssel liegt im Auto.",
+     "Der Schlüssel ist im Büro."
+    ],
+    "oe": [
+     "کلید گم شده است.",
+     "کلید در آپارتمان است.",
+     "کلید در ماشین است.",
+     "کلید در اداره است."
+    ],
+    "a": 1,
+    "explain_fa": "آغاز داستان: «mein Schlüssel liegt in der Wohnung».",
+    "explain_en": "The story begins: 'mein Schlüssel liegt in der Wohnung'."
+   },
+   {
+    "q": "چه کسی کلید یدکی دارد؟",
+    "qe": "Who has a spare key?",
+    "o": [
+     "Niemand hat einen Ersatzschlüssel.",
+     "Der Hausmeister hat einen Ersatzschlüssel.",
+     "Die Nachbarin hat einen Ersatzschlüssel.",
+     "Die Schwester hat einen Ersatzschlüssel."
+    ],
+    "oe": [
+     "هیچ‌کس کلید یدکی ندارد.",
+     "سرایدار کلید یدکی دارد.",
+     "همسایه کلید یدکی دارد.",
+     "خواهر کلید یدکی دارد."
+    ],
+    "a": 2,
+    "explain_fa": "متن می‌گوید همسایه «einen Ersatzschlüssel» دارد.",
+    "explain_en": "The text says the neighbour has 'einen Ersatzschlüssel'."
+   },
+   {
+    "q": "چه توصیه‌ای می‌شود؟",
+    "qe": "What advice is given?",
+    "o": [
+     "Er soll im Hotel schlafen.",
+     "Er soll ein Fenster öffnen.",
+     "Er soll die Tür kaputt machen.",
+     "Er soll zuerst nach dem Preis fragen."
+    ],
+    "oe": [
+     "باید در هتل بخوابد.",
+     "باید پنجره‌ای را باز کند.",
+     "باید در را خراب کند.",
+     "باید اول قیمت را بپرسد."
+    ],
+    "a": 3,
+    "explain_fa": "توصیهٔ پایانی: «Frag zuerst nach dem Preis am Telefon».",
+    "explain_en": "The final advice: 'Frag zuerst nach dem Preis am Telefon'."
+   }
+  ]
+ },
+ {
+  "id": "st65",
+  "level": "B1",
+  "topic_fa": "جلسهٔ اولیا",
+  "topic_en": "Parents' evening",
+  "title_fa": "جلسهٔ اولیا در مدرسه",
+  "title_en": "Parents' Evening at School",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Heute Abend ist der Elternabend in der Schule.",
+    "f": "امشب جلسهٔ اولیا در مدرسه است.",
+    "e": "Tonight is the parents' evening at school.",
+    "i": "/ˈhɔʏtə ˈaːbn̩t ɪst deːɐ̯ ˈɛltɐnˌaːbn̩t ɪn deːɐ̯ ˈʃuːlə/",
+    "tags": {
+     "Heute": "adv",
+     "Abend": "noun",
+     "ist": "verb",
+     "der": "art",
+     "Elternabend": "noun",
+     "in": "prep",
+     "Schule": "noun"
+    },
+    "fp": "هُویتِه آبِنت اِست دِیر اِلتِرنابِنت اِن دِیر شولِه"
+   },
+   {
+    "sp": "B",
+    "d": "Die Lehrerin spricht über die Noten der Kinder.",
+    "f": "معلم دربارهٔ نمره‌های بچه‌ها صحبت می‌کند.",
+    "e": "The teacher talks about the children's grades.",
+    "i": "/diː ˈleːʁəʁɪn ʃpʁɪçt ˈyːbɐ diː ˈnoːtn̩ deːɐ̯ ˈkɪndɐ/",
+    "tags": {
+     "Die": "art",
+     "Lehrerin": "noun",
+     "über": "prep",
+     "die": "art",
+     "Noten": "noun",
+     "der": "art",
+     "Kinder": "noun"
+    },
+    "fp": "دی لِیرِرِن شپرِخت اوبِر دی نوتِن دِیر کِندِر"
+   },
+   {
+    "sp": "A",
+    "d": "Mein Sohn ist gut in Mathe.",
+    "f": "پسرم در ریاضی خوب است.",
+    "e": "My son is good at maths.",
+    "i": "/maɪn zoːn ɪst ɡuːt ɪn ˈmatə/",
+    "tags": {
+     "Mein": "pron",
+     "Sohn": "noun",
+     "ist": "verb",
+     "in": "prep",
+     "Mathe": "noun"
+    },
+    "fp": "ماین زون اِست گوت اِن مَتِه"
+   },
+   {
+    "sp": "B",
+    "d": "Aber in Deutsch braucht er noch Hilfe.",
+    "f": "ولی در آلمانی هنوز به کمک نیاز دارد.",
+    "e": "But in German he still needs help.",
+    "i": "/ˈaːbɐ ɪn dɔʏtʃ bʁaʊxt eːɐ̯ nɔx ˈhɪlfə/",
+    "tags": {
+     "Aber": "adv",
+     "in": "prep",
+     "Deutsch": "noun",
+     "braucht": "verb",
+     "er": "pron",
+     "noch": "adv",
+     "Hilfe": "noun"
+    },
+    "fp": "آبِر اِن دُویچ براوخت اِیر نُخ هِلفِه"
+   },
+   {
+    "sp": "A",
+    "d": "Wir lesen jetzt jeden Abend zusammen.",
+    "f": "حالا هر شب با هم می‌خوانیم.",
+    "e": "We now read together every evening.",
+    "i": "/viːɐ̯ ˈleːzn̩ jɛtst ˈjeːdn̩ ˈaːbn̩t tsuˈzamən/",
+    "tags": {
+     "Wir": "pron",
+     "lesen": "verb",
+     "jetzt": "adv",
+     "Abend": "noun",
+     "zusammen": "adv"
+    },
+    "fp": "ویر لِیزِن یِتست یِیدِن آبِنت تسُزَمِن"
+   },
+   {
+    "sp": "B",
+    "d": "Das hilft ihm bestimmt sehr.",
+    "f": "این حتماً خیلی به او کمک می‌کند.",
+    "e": "That will certainly help him a lot.",
+    "i": "/das hɪlft iːm bəˈʃtɪmt zeːɐ̯/",
+    "tags": {
+     "Das": "art",
+     "hilft": "verb",
+     "ihm": "pron",
+     "sehr": "adv"
+    },
+    "fp": "دَس هِلفت ایم بِشتِمت زِیر"
+   },
+   {
+    "sp": "A",
+    "d": "Die Lehrerin lobt seine Fortschritte.",
+    "f": "معلم پیشرفت‌هایش را تحسین می‌کند.",
+    "e": "The teacher praises his progress.",
+    "i": "/diː ˈleːʁəʁɪn loːpt ˈzaɪnə ˈfɔʁtʃʁɪtə/",
+    "tags": {
+     "Die": "art",
+     "Lehrerin": "noun",
+     "lobt": "verb",
+     "seine": "pron",
+     "Fortschritte": "noun"
+    },
+    "fp": "دی لِیرِرِن لوپت زاینِه فُرچرِتِه"
+   },
+   {
+    "sp": "B",
+    "d": "Dann war der Abend ein Erfolg.",
+    "f": "پس آن شب موفقیت‌آمیز بود.",
+    "e": "Then the evening was a success.",
+    "i": "/dan vaːɐ̯ deːɐ̯ ˈaːbn̩t aɪn ɛɐ̯ˈfɔlk/",
+    "tags": {
+     "Dann": "adv",
+     "war": "verb",
+     "der": "art",
+     "Abend": "noun",
+     "ein": "art",
+     "Erfolg": "noun"
+    },
+    "fp": "دَن وار دِیر آبِنت آین اِرفُلک"
+   }
+  ],
+  "questions": [
+   {
+    "q": "پسر در چه درسی خوب است؟",
+    "qe": "Which subject is the son good at?",
+    "o": [
+     "Er ist gut in Mathe.",
+     "Er ist gut in Deutsch.",
+     "Er ist gut in Sport.",
+     "Er ist gut in Musik."
+    ],
+    "oe": [
+     "در ریاضی خوب است.",
+     "در آلمانی خوب است.",
+     "در ورزش خوب است.",
+     "در موسیقی خوب است."
+    ],
+    "a": 0,
+    "explain_fa": "متن می‌گوید «Mein Sohn ist gut in Mathe».",
+    "explain_en": "The text says 'Mein Sohn ist gut in Mathe'."
+   },
+   {
+    "q": "در چه درسی به کمک نیاز دارد؟",
+    "qe": "In which subject does he need help?",
+    "o": [
+     "Er braucht Hilfe in Mathe.",
+     "Er braucht Hilfe in Deutsch.",
+     "Er braucht Hilfe in Englisch.",
+     "Er braucht keine Hilfe."
+    ],
+    "oe": [
+     "در ریاضی به کمک نیاز دارد.",
+     "در آلمانی به کمک نیاز دارد.",
+     "در انگلیسی به کمک نیاز دارد.",
+     "به کمکی نیاز ندارد."
+    ],
+    "a": 1,
+    "explain_fa": "متن: «in Deutsch braucht er noch Hilfe».",
+    "explain_en": "The text: 'in Deutsch braucht er noch Hilfe'."
+   },
+   {
+    "q": "خانواده هر شب چه می‌کند؟",
+    "qe": "What does the family do every evening?",
+    "o": [
+     "Sie kochen zusammen.",
+     "Sie sehen fern.",
+     "Sie lesen zusammen.",
+     "Sie spielen Fußball."
+    ],
+    "oe": [
+     "با هم غذا می‌پزند.",
+     "تلویزیون می‌بینند.",
+     "با هم می‌خوانند.",
+     "فوتبال بازی می‌کنند."
+    ],
+    "a": 2,
+    "explain_fa": "متن می‌گوید «Wir lesen jetzt jeden Abend zusammen».",
+    "explain_en": "The text says 'Wir lesen jetzt jeden Abend zusammen'."
+   }
+  ]
+ },
+ {
+  "id": "st66",
+  "level": "B2",
+  "topic_fa": "بلیت سراسری",
+  "topic_en": "Nationwide ticket",
+  "title_fa": "بلیت آلمان و سفر ارزان",
+  "title_en": "The Deutschlandticket and Cheap Travel",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Mit dem Deutschlandticket fahre ich im ganzen Land.",
+    "f": "با بلیت آلمان در سراسر کشور سفر می‌کنم.",
+    "e": "With the Deutschlandticket I travel all over the country.",
+    "i": "/mɪt deːm ˈdɔʏtʃlantˌtɪkət ˈfaːʁə ɪç ɪm ˈɡantsn̩ lant/",
+    "tags": {
+     "Mit": "prep",
+     "dem": "art",
+     "Deutschlandticket": "noun",
+     "ich": "pron",
+     "im": "prep",
+     "Land": "noun"
+    },
+    "fp": "مِت دِیم دُویچلَنتتِکِت فارِه اِخ اِم گَنتسِن لَنت"
+   },
+   {
+    "sp": "B",
+    "d": "Das Ticket kostet einen festen Preis im Monat.",
+    "f": "بلیت ماهانه قیمت ثابتی دارد.",
+    "e": "The ticket costs a fixed price per month.",
+    "i": "/das ˈtɪkət ˈkɔstət ˈaɪnən ˈfɛstn̩ pʁaɪs ɪm ˈmoːnat/",
+    "tags": {
+     "Das": "art",
+     "Ticket": "noun",
+     "kostet": "verb",
+     "einen": "art",
+     "Preis": "noun",
+     "im": "prep",
+     "Monat": "noun"
+    },
+    "fp": "دَس تِکِت کُستِت آینِن فِستِن پرایس اِم مونَت"
+   },
+   {
+    "sp": "A",
+    "d": "Für Pendler lohnt sich das Ticket besonders.",
+    "f": "برای مسافران روزانه بلیت به‌خصوص به‌صرفه است.",
+    "e": "For commuters the ticket is especially worthwhile.",
+    "i": "/fyːɐ̯ ˈpɛndlɐ loːnt zɪç das ˈtɪkət bəˈzɔndɐs/",
+    "tags": {
+     "Für": "prep",
+     "Pendler": "noun",
+     "sich": "pron",
+     "das": "art",
+     "Ticket": "noun"
+    },
+    "fp": "فور پِندلِر لونت زِخ دَس تِکِت بِزُندِرس"
+   },
+   {
+    "sp": "B",
+    "d": "Aber schnelle Züge sind nicht enthalten.",
+    "f": "ولی قطارهای سریع شامل آن نیستند.",
+    "e": "But fast trains are not included.",
+    "i": "/ˈaːbɐ ˈʃnɛlə ˈtsyːɡə zɪnt nɪçt ɛntˈhaltn̩/",
+    "tags": {
+     "Aber": "adv",
+     "Züge": "noun",
+     "sind": "verb"
+    },
+    "fp": "آبِر شنِلِه تسوگِه زِنت نِخت اِنتهَلتِن"
+   },
+   {
+    "sp": "A",
+    "d": "Trotz dieser Grenze nutze ich es jeden Tag.",
+    "f": "با وجود این محدودیت هر روز از آن استفاده می‌کنم.",
+    "e": "Despite this limit I use it every day.",
+    "i": "/tʁɔts ˈdiːzɐ ˈɡʁɛntsə ˈnʊtsə ɪç ɛs ˈjeːdn̩ taːk/",
+    "tags": {
+     "Trotz": "prep",
+     "dieser": "pron",
+     "Grenze": "noun",
+     "ich": "pron",
+     "es": "pron",
+     "Tag": "noun"
+    },
+    "fp": "ترُتس دیزِر گرِنتسِه نُتسِه اِخ اِس یِیدِن تاک"
+   },
+   {
+    "sp": "B",
+    "d": "Die Städte hoffen auf weniger Autos.",
+    "f": "شهرها امیدوارند ماشین‌های کمتری باشد.",
+    "e": "Cities hope for fewer cars.",
+    "i": "/diː ˈʃtɛːtə ˈhɔfn̩ aʊf ˈveːnɪɡɐ ˈaʊtos/",
+    "tags": {
+     "Die": "art",
+     "Städte": "noun",
+     "auf": "prep",
+     "Autos": "noun"
+    },
+    "fp": "دی شتِیتِه هُفِن آوف وِینِگِر آوتُس"
+   },
+   {
+    "sp": "A",
+    "d": "Wegen des Tickets lasse ich mein Auto stehen.",
+    "f": "به‌خاطر بلیت ماشینم را کنار می‌گذارم.",
+    "e": "Because of the ticket I leave my car standing.",
+    "i": "/ˈveːɡn̩ dɛs ˈtɪkəts ˈlasə ɪç maɪn ˈaʊto ˈʃteːən/",
+    "tags": {
+     "Wegen": "prep",
+     "des": "art",
+     "Tickets": "noun",
+     "ich": "pron",
+     "mein": "pron",
+     "Auto": "noun",
+     "stehen": "verb"
+    },
+    "fp": "وِیگِن دِس تِکِتس لَسِه اِخ ماین آوتُ شتِیِن"
+   },
+   {
+    "sp": "B",
+    "d": "So sparst du Geld und schützt die Umwelt.",
+    "f": "این‌طور پول پس‌انداز می‌کنی و از محیط زیست محافظت می‌کنی.",
+    "e": "That way you save money and protect the environment.",
+    "i": "/zoː ʃpaːɐ̯st duː ɡɛlt ʊnt ʃʏtst diː ˈʊmvɛlt/",
+    "tags": {
+     "So": "adv",
+     "du": "pron",
+     "Geld": "noun",
+     "und": "adv",
+     "die": "art",
+     "Umwelt": "noun"
+    },
+    "fp": "زو شپارست دو گِلت اُنت شُتست دی اُموِلت"
+   }
+  ],
+  "questions": [
+   {
+    "q": "چه چیزی شامل بلیت نیست؟",
+    "qe": "What is not included in the ticket?",
+    "o": [
+     "Straßenbahnen sind nicht enthalten.",
+     "Regionalzüge sind nicht enthalten.",
+     "Busse sind nicht enthalten.",
+     "Schnelle Züge sind nicht enthalten."
+    ],
+    "oe": [
+     "ترامواها شامل نیستند.",
+     "قطارهای منطقه‌ای شامل نیستند.",
+     "اتوبوس‌ها شامل نیستند.",
+     "قطارهای سریع شامل نیستند."
+    ],
+    "a": 3,
+    "explain_fa": "متن می‌گوید «schnelle Züge sind nicht enthalten».",
+    "explain_en": "The text says 'schnelle Züge sind nicht enthalten'."
+   },
+   {
+    "q": "بلیت برای چه کسانی به‌خصوص به‌صرفه است؟",
+    "qe": "For whom is the ticket especially worthwhile?",
+    "o": [
+     "Für Pendler lohnt es sich besonders.",
+     "Für Kinder lohnt es sich besonders.",
+     "Für Rentner lohnt es sich besonders.",
+     "Für Touristen lohnt es sich besonders."
+    ],
+    "oe": [
+     "برای مسافران روزانه به‌خصوص به‌صرفه است.",
+     "برای بچه‌ها به‌خصوص به‌صرفه است.",
+     "برای بازنشستگان به‌خصوص به‌صرفه است.",
+     "برای گردشگران به‌خصوص به‌صرفه است."
+    ],
+    "a": 0,
+    "explain_fa": "متن: «Für Pendler lohnt sich das Ticket besonders».",
+    "explain_en": "The text: 'Für Pendler lohnt sich das Ticket besonders'."
+   },
+   {
+    "q": "چرا او ماشینش را کنار می‌گذارد؟",
+    "qe": "Why does he leave his car standing?",
+    "o": [
+     "Wegen des Urlaubs lässt er das Auto stehen.",
+     "Wegen des Tickets lässt er das Auto stehen.",
+     "Wegen des Wetters lässt er das Auto stehen.",
+     "Wegen der Arbeit lässt er das Auto stehen."
+    ],
+    "oe": [
+     "به‌خاطر مرخصی ماشین را کنار می‌گذارد.",
+     "به‌خاطر بلیت ماشین را کنار می‌گذارد.",
+     "به‌خاطر هوا ماشین را کنار می‌گذارد.",
+     "به‌خاطر کار ماشین را کنار می‌گذارد."
+    ],
+    "a": 1,
+    "explain_fa": "متن می‌گوید «Wegen des Tickets lasse ich mein Auto stehen» با گنیتیو بعد از wegen.",
+    "explain_en": "The text says 'Wegen des Tickets lasse ich mein Auto stehen', with the genitive after wegen."
+   }
+  ]
+ },
+ {
+  "id": "st67",
+  "level": "B2",
+  "topic_fa": "مراقبت",
+  "topic_en": "Care",
+  "title_fa": "مراقبت از مادر",
+  "title_en": "Caring for Mother",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Meine Mutter braucht nach der Operation Hilfe.",
+    "f": "مادرم بعد از عمل به کمک نیاز دارد.",
+    "e": "My mother needs help after the operation.",
+    "i": "/ˈmaɪnə ˈmʊtɐ bʁaʊxt naːx deːɐ̯ opəʁaˈtsjoːn ˈhɪlfə/",
+    "tags": {
+     "Meine": "pron",
+     "Mutter": "noun",
+     "braucht": "verb",
+     "nach": "prep",
+     "der": "art",
+     "Operation": "noun",
+     "Hilfe": "noun"
+    },
+    "fp": "ماینِه مُتِر براوخت ناخ دِیر اُپِرَتسیون هِلفِه"
+   },
+   {
+    "sp": "B",
+    "d": "Ein Pflegedienst kommt jeden Morgen zu ihr.",
+    "f": "یک خدمات مراقبتی هر صبح پیش او می‌آید.",
+    "e": "A care service comes to her every morning.",
+    "i": "/aɪn ˈpfleːɡədiːnst kɔmt ˈjeːdn̩ ˈmɔʁɡn̩ tsuː iːɐ̯/",
+    "tags": {
+     "Ein": "art",
+     "Pflegedienst": "noun",
+     "kommt": "verb",
+     "Morgen": "adv",
+     "zu": "prep",
+     "ihr": "pron"
+    },
+    "fp": "آین پفلِیگِدینست کُمت یِیدِن مُرگِن تسو ایر"
+   },
+   {
+    "sp": "A",
+    "d": "Die Pflegekasse übernimmt einen Teil der Kosten.",
+    "f": "صندوق مراقبت بخشی از هزینه‌ها را بر عهده می‌گیرد.",
+    "e": "The care insurance covers part of the costs.",
+    "i": "/diː ˈpfleːɡəkasə yːbɐˈnɪmt ˈaɪnən taɪl deːɐ̯ ˈkɔstn̩/",
+    "tags": {
+     "Die": "art",
+     "Pflegekasse": "noun",
+     "einen": "art",
+     "Teil": "noun",
+     "der": "art",
+     "Kosten": "verb"
+    },
+    "fp": "دی پفلِیگِکَسِه اوبِرنِمت آینِن تایل دِیر کُستِن"
+   },
+   {
+    "sp": "B",
+    "d": "Trotzdem bleibt viel Arbeit für die Familie.",
+    "f": "با این حال کار زیادی برای خانواده می‌ماند.",
+    "e": "Nevertheless a lot of work remains for the family.",
+    "i": "/ˈtʁɔtsdeːm blaɪpt fiːl ˈaʁbaɪt fyːɐ̯ diː faˈmiːljə/",
+    "tags": {
+     "Trotzdem": "adv",
+     "bleibt": "verb",
+     "Arbeit": "noun",
+     "für": "prep",
+     "die": "art",
+     "Familie": "noun"
+    },
+    "fp": "ترُتسدِیم بلایپت فیل اَربایت فور دی فَمیلیِه"
+   },
+   {
+    "sp": "A",
+    "d": "Ich besuche sie nach der Arbeit.",
+    "f": "بعد از کار به دیدنش می‌روم.",
+    "e": "I visit her after work.",
+    "i": "/ɪç bəˈzuːxə ziː naːx deːɐ̯ ˈaʁbaɪt/",
+    "tags": {
+     "Ich": "pron",
+     "sie": "pron",
+     "nach": "prep",
+     "der": "art",
+     "Arbeit": "noun"
+    },
+    "fp": "اِخ بِزوخِه زی ناخ دِیر اَربایت"
+   },
+   {
+    "sp": "B",
+    "d": "Sie freut sich über jeden Besuch.",
+    "f": "او از هر دیدار خوشحال می‌شود.",
+    "e": "She is happy about every visit.",
+    "i": "/ziː fʁɔʏt zɪç ˈyːbɐ ˈjeːdn̩ bəˈzuːx/",
+    "tags": {
+     "Sie": "pron",
+     "sich": "pron",
+     "über": "prep",
+     "Besuch": "noun"
+    },
+    "fp": "زی فرُویت زِخ اوبِر یِیدِن بِزوخ"
+   },
+   {
+    "sp": "A",
+    "d": "Wegen ihrer Gesundheit kocht sie jetzt leichter.",
+    "f": "به‌خاطر سلامتی‌اش حالا سبک‌تر غذا می‌پزد.",
+    "e": "Because of her health she now cooks lighter food.",
+    "i": "/ˈveːɡn̩ ˈiːʁɐ ɡəˈzʊnthaɪt kɔxt ziː jɛtst ˈlaɪçtɐ/",
+    "tags": {
+     "Wegen": "prep",
+     "Gesundheit": "noun",
+     "kocht": "verb",
+     "sie": "pron",
+     "jetzt": "adv"
+    },
+    "fp": "وِیگِن ایرِر گِزُنتهایت کُخت زی یِتست لایختِر"
+   },
+   {
+    "sp": "B",
+    "d": "Gemeinsam schafft ihr diese schwere Zeit.",
+    "f": "با هم این دوران سخت را پشت سر می‌گذارید.",
+    "e": "Together you will get through this difficult time.",
+    "i": "/ɡəˈmaɪnzaːm ʃaft iːɐ̯ ˈdiːzə ˈʃveːʁə tsaɪt/",
+    "tags": {
+     "Gemeinsam": "adv",
+     "ihr": "pron",
+     "diese": "pron",
+     "schwere": "adj",
+     "Zeit": "noun"
+    },
+    "fp": "گِماینزام شَفت ایر دیزِه شوِیرِه تسایت"
+   }
+  ],
+  "questions": [
+   {
+    "q": "مادر بعد از چه چیزی به کمک نیاز دارد؟",
+    "qe": "After what does the mother need help?",
+    "o": [
+     "Sie braucht Hilfe nach der Arbeit.",
+     "Sie braucht Hilfe nach dem Umzug.",
+     "Sie braucht Hilfe nach der Operation.",
+     "Sie braucht Hilfe nach dem Urlaub."
+    ],
+    "oe": [
+     "بعد از کار به کمک نیاز دارد.",
+     "بعد از اسباب‌کشی به کمک نیاز دارد.",
+     "بعد از عمل به کمک نیاز دارد.",
+     "بعد از مرخصی به کمک نیاز دارد."
+    ],
+    "a": 2,
+    "explain_fa": "آغاز داستان: «nach der Operation».",
+    "explain_en": "The story begins: 'nach der Operation'."
+   },
+   {
+    "q": "چه کسی بخشی از هزینه‌ها را می‌پردازد؟",
+    "qe": "Who pays part of the costs?",
+    "o": [
+     "Die Stadt übernimmt einen Teil.",
+     "Der Arbeitgeber übernimmt einen Teil.",
+     "Die Krankenkasse übernimmt einen Teil.",
+     "Die Pflegekasse übernimmt einen Teil."
+    ],
+    "oe": [
+     "شهر بخشی را بر عهده می‌گیرد.",
+     "کارفرما بخشی را بر عهده می‌گیرد.",
+     "بیمهٔ درمانی بخشی را بر عهده می‌گیرد.",
+     "صندوق مراقبت بخشی را بر عهده می‌گیرد."
+    ],
+    "a": 3,
+    "explain_fa": "متن «die Pflegekasse» را نام می‌برد.",
+    "explain_en": "The text names 'die Pflegekasse'."
+   },
+   {
+    "q": "چرا مادر سبک‌تر غذا می‌پزد؟",
+    "qe": "Why does the mother cook lighter food?",
+    "o": [
+     "Wegen ihrer Gesundheit kocht sie leichter.",
+     "Wegen des Geldes kocht sie leichter.",
+     "Wegen der Zeit kocht sie leichter.",
+     "Wegen des Wetters kocht sie leichter."
+    ],
+    "oe": [
+     "به‌خاطر سلامتی‌اش سبک‌تر می‌پزد.",
+     "به‌خاطر پول سبک‌تر می‌پزد.",
+     "به‌خاطر وقت سبک‌تر می‌پزد.",
+     "به‌خاطر هوا سبک‌تر می‌پزد."
+    ],
+    "a": 0,
+    "explain_fa": "متن: «Wegen ihrer Gesundheit» با گنیتیو.",
+    "explain_en": "The text: 'Wegen ihrer Gesundheit', with the genitive."
+   }
+  ]
+ },
+ {
+  "id": "st68",
+  "level": "B2",
+  "topic_fa": "داوطلبی",
+  "topic_en": "Volunteering",
+  "title_fa": "کار داوطلبانه در محله",
+  "title_en": "Volunteering in the Neighbourhood",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Ich helfe am Wochenende im Stadtteilzentrum.",
+    "f": "آخر هفته در مرکز محله کمک می‌کنم.",
+    "e": "I help at the neighbourhood centre at the weekend.",
+    "i": "/ɪç ˈhɛlfə am ˈvɔxn̩ˌɛndə ɪm ˈʃtattaɪlˌtsɛntʁʊm/",
+    "tags": {
+     "Ich": "pron",
+     "am": "prep",
+     "Wochenende": "noun",
+     "im": "prep",
+     "Stadtteilzentrum": "noun"
+    },
+    "fp": "اِخ هِلفِه اَم وُخِنِندِه اِم شتَتتایلتسِنترُم"
+   },
+   {
+    "sp": "B",
+    "d": "Was machst du dort genau?",
+    "f": "آنجا دقیقاً چه کار می‌کنی؟",
+    "e": "What exactly do you do there?",
+    "i": "/vas maxst duː dɔʁt ɡəˈnaʊ/",
+    "tags": {
+     "Was": "pron",
+     "du": "pron",
+     "dort": "adv",
+     "genau": "adv"
+    },
+    "fp": "وَس مَخست دو دُرت گِناو"
+   },
+   {
+    "sp": "A",
+    "d": "Ich gebe neuen Nachbarn Deutschstunden.",
+    "f": "به همسایه‌های جدید آلمانی درس می‌دهم.",
+    "e": "I give German lessons to new neighbours.",
+    "i": "/ɪç ˈɡeːbə ˈnɔʏən ˈnaxbaːɐ̯n ˈdɔʏtʃʃtʊndn̩/",
+    "tags": {
+     "Ich": "pron",
+     "neuen": "adj",
+     "Nachbarn": "noun",
+     "Deutschstunden": "noun"
+    },
+    "fp": "اِخ گِیبِه نُویِن نَخبارن دُویچشتُندِن"
+   },
+   {
+    "sp": "B",
+    "d": "Die Schüler sind dir sicher dankbar.",
+    "f": "دانش‌آموزان حتماً سپاسگزارت هستند.",
+    "e": "The students are surely grateful to you.",
+    "i": "/diː ˈʃyːlɐ zɪnt diːɐ̯ ˈzɪçɐ ˈdaŋkbaːɐ̯/",
+    "tags": {
+     "Die": "art",
+     "Schüler": "noun",
+     "sind": "verb",
+     "dir": "pron"
+    },
+    "fp": "دی شولِر زِنت دیر زِخِر دَنکبار"
+   },
+   {
+    "sp": "A",
+    "d": "Trotz der Arbeit macht mir das Freude.",
+    "f": "با وجود کار، این کار به من لذت می‌دهد.",
+    "e": "Despite the work, it gives me joy.",
+    "i": "/tʁɔts deːɐ̯ ˈaʁbaɪt maxt miːɐ̯ das ˈfʁɔʏdə/",
+    "tags": {
+     "Trotz": "prep",
+     "der": "art",
+     "Arbeit": "noun",
+     "macht": "verb",
+     "mir": "pron",
+     "das": "art",
+     "Freude": "noun"
+    },
+    "fp": "ترُتس دِیر اَربایت مَخت میر دَس فرُویدِه"
+   },
+   {
+    "sp": "B",
+    "d": "Du lernst dabei auch neue Menschen kennen.",
+    "f": "در این میان آدم‌های جدیدی هم می‌شناسی.",
+    "e": "You also get to know new people in the process.",
+    "i": "/duː lɛʁnst daˈbaɪ aʊx ˈnɔʏə ˈmɛnʃn̩ ˈkɛnən/",
+    "tags": {
+     "Du": "pron",
+     "auch": "adv",
+     "neue": "adj",
+     "Menschen": "noun"
+    },
+    "fp": "دو لِرنست دَبای آوخ نُویِه مِنشِن کِنِن"
+   },
+   {
+    "sp": "A",
+    "d": "Ein Schüler kocht jetzt für die ganze Gruppe.",
+    "f": "یک دانش‌آموز حالا برای کل گروه غذا می‌پزد.",
+    "e": "One student now cooks for the whole group.",
+    "i": "/aɪn ˈʃyːlɐ kɔxt jɛtst fyːɐ̯ diː ˈɡantsə ˈɡʁʊpə/",
+    "tags": {
+     "Ein": "art",
+     "Schüler": "noun",
+     "kocht": "verb",
+     "jetzt": "adv",
+     "für": "prep",
+     "die": "art",
+     "Gruppe": "noun"
+    },
+    "fp": "آین شولِر کُخت یِتست فور دی گَنتسِه گرُپِه"
+   },
+   {
+    "sp": "B",
+    "d": "So entsteht echte Gemeinschaft.",
+    "f": "این‌طور اجتماع واقعی شکل می‌گیرد.",
+    "e": "That is how real community is created.",
+    "i": "/zoː ɛntˈʃteːt ˈɛçtə ɡəˈmaɪnʃaft/",
+    "tags": {
+     "So": "adv",
+     "Gemeinschaft": "noun"
+    },
+    "fp": "زو اِنچتِیت اِختِه گِماینشَفت"
+   }
+  ],
+  "questions": [
+   {
+    "q": "او آخر هفته کجا کمک می‌کند؟",
+    "qe": "Where does he help at the weekend?",
+    "o": [
+     "Er hilft im Krankenhaus.",
+     "Er hilft im Stadtteilzentrum.",
+     "Er hilft in der Schule.",
+     "Er hilft im Sportverein."
+    ],
+    "oe": [
+     "در بیمارستان کمک می‌کند.",
+     "در مرکز محله کمک می‌کند.",
+     "در مدرسه کمک می‌کند.",
+     "در باشگاه ورزشی کمک می‌کند."
+    ],
+    "a": 1,
+    "explain_fa": "متن: «im Stadtteilzentrum».",
+    "explain_en": "The text: 'im Stadtteilzentrum'."
+   },
+   {
+    "q": "او چه چیزی درس می‌دهد؟",
+    "qe": "What does he teach?",
+    "o": [
+     "Er gibt Sportstunden.",
+     "Er gibt Mathe-Stunden.",
+     "Er gibt Deutschstunden.",
+     "Er gibt Musikstunden."
+    ],
+    "oe": [
+     "ورزش درس می‌دهد.",
+     "ریاضی درس می‌دهد.",
+     "آلمانی درس می‌دهد.",
+     "موسیقی درس می‌دهد."
+    ],
+    "a": 2,
+    "explain_fa": "متن می‌گوید «Ich gebe neuen Nachbarn Deutschstunden»؛ گیرنده داتیو جمع است.",
+    "explain_en": "The text says 'Ich gebe neuen Nachbarn Deutschstunden'; the recipients are dative plural."
+   },
+   {
+    "q": "یک دانش‌آموز حالا چه می‌کند؟",
+    "qe": "What does one student do now?",
+    "o": [
+     "Er fährt die Gruppe nach Hause.",
+     "Er kauft Bücher für die Gruppe.",
+     "Er singt für die Gruppe.",
+     "Er kocht für die ganze Gruppe."
+    ],
+    "oe": [
+     "گروه را به خانه می‌رساند.",
+     "برای گروه کتاب می‌خرد.",
+     "برای گروه آواز می‌خواند.",
+     "برای کل گروه غذا می‌پزد."
+    ],
+    "a": 3,
+    "explain_fa": "متن: «Ein Schüler kocht jetzt für die ganze Gruppe».",
+    "explain_en": "The text: 'Ein Schüler kocht jetzt für die ganze Gruppe'."
+   }
+  ]
+ },
+ {
+  "id": "st69",
+  "level": "C1",
+  "topic_fa": "حقوق اجاره",
+  "topic_en": "Tenancy law",
+  "title_fa": "حقوق مستأجر در برابر صاحبخانه",
+  "title_en": "Tenants' Rights Against the Landlord",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Die Kündigung des Vermieters kam völlig überraschend.",
+    "f": "فسخ صاحبخانه کاملاً غافلگیرکننده رسید.",
+    "e": "The landlord's termination came completely unexpectedly.",
+    "i": "/diː ˈkʏndɪɡʊŋ dɛs fɛɐ̯ˈmiːtɐs kaːm ˈfœlɪç yːbɐˈʁaʃn̩t/",
+    "tags": {
+     "Die": "art",
+     "Kündigung": "noun",
+     "des": "art",
+     "Vermieters": "noun"
+    },
+    "fp": "دی کُندِگُنگ دِس فِرمیتِرس کام فُلِخ اوبِررَشِنت"
+   },
+   {
+    "sp": "B",
+    "d": "Ohne Begründung ist eine Kündigung oft unwirksam.",
+    "f": "بدون توجیه، فسخ اغلب بی‌اثر است.",
+    "e": "Without justification, a termination is often ineffective.",
+    "i": "/ˈoːnə bəˈɡʁʏndʊŋ ɪst ˈaɪnə ˈkʏndɪɡʊŋ ɔft ˈʊnvɪʁkzaːm/",
+    "tags": {
+     "Ohne": "prep",
+     "Begründung": "noun",
+     "ist": "verb",
+     "eine": "art",
+     "Kündigung": "noun",
+     "oft": "adv"
+    },
+    "fp": "اونِه بِگرُندُنگ اِست آینِه کُندِگُنگ اُفت اُنوِرکزام"
+   },
+   {
+    "sp": "A",
+    "d": "Ich habe dem Schreiben sofort widersprochen.",
+    "f": "فوراً با نامه مخالفت کردم.",
+    "e": "I objected to the letter immediately.",
+    "i": "/ɪç ˈhaːbə deːm ˈʃʁaɪbn̩ zoˈfɔʁt viːdɐˈʃpʁɔxn̩/",
+    "tags": {
+     "Ich": "pron",
+     "habe": "verb",
+     "dem": "art",
+     "Schreiben": "verb",
+     "widersprochen": "verb"
+    },
+    "fp": "اِخ هابِه دِیم شرایبِن زُفُرت ویدِرشپرُخِن"
+   },
+   {
+    "sp": "B",
+    "d": "Wegen der kurzen Frist war Eile geboten.",
+    "f": "به‌خاطر مهلت کوتاه، عجله لازم بود.",
+    "e": "Because of the short deadline, haste was necessary.",
+    "i": "/ˈveːɡn̩ deːɐ̯ ˈkʊʁtsn̩ fʁɪst vaːɐ̯ ˈaɪlə ɡəˈboːtn̩/",
+    "tags": {
+     "Wegen": "prep",
+     "der": "art",
+     "kurzen": "adj",
+     "Frist": "noun",
+     "war": "verb",
+     "Eile": "noun"
+    },
+    "fp": "وِیگِن دِیر کُرتسِن فرِست وار آیلِه گِبوتِن"
+   },
+   {
+    "sp": "A",
+    "d": "Der Mieterverein prüft jetzt meinen Fall.",
+    "f": "انجمن مستأجران حالا پرونده‌ام را بررسی می‌کند.",
+    "e": "The tenants' association is now examining my case.",
+    "i": "/deːɐ̯ ˈmiːtɐfɛɐ̯ˌaɪn pʁʏft jɛtst ˈmaɪnən fal/",
+    "tags": {
+     "Der": "art",
+     "Mieterverein": "noun",
+     "prüft": "verb",
+     "jetzt": "adv",
+     "meinen": "pron",
+     "Fall": "noun"
+    },
+    "fp": "دِیر میتِرفِراین پرُفت یِتست ماینِن فَل"
+   },
+   {
+    "sp": "B",
+    "d": "Trotz des Streits bleibst du erstaunlich ruhig.",
+    "f": "با وجود اختلاف، به‌طرز شگفت‌انگیزی آرام می‌مانی.",
+    "e": "Despite the dispute, you remain surprisingly calm.",
+    "i": "/tʁɔts dɛs ʃtʁaɪts blaɪpst duː ɛɐ̯ˈʃtaʊnlɪç ˈʁuːɪç/",
+    "tags": {
+     "Trotz": "prep",
+     "des": "art",
+     "Streits": "noun",
+     "du": "pron"
+    },
+    "fp": "ترُتس دِس شترایتس بلایپست دو اِرشتاونلِخ روِخ"
+   },
+   {
+    "sp": "A",
+    "d": "Innerhalb eines Monats erwarte ich eine Antwort.",
+    "f": "ظرف یک ماه منتظر پاسخ هستم.",
+    "e": "Within a month I expect an answer.",
+    "i": "/ˈɪnɐhalp ˈaɪnəs ˈmoːnats ɛɐ̯ˈvaʁtə ɪç ˈaɪnə ˈantvɔʁt/",
+    "tags": {
+     "Innerhalb": "prep",
+     "eines": "art",
+     "Monats": "noun",
+     "ich": "pron",
+     "eine": "art",
+     "Antwort": "noun"
+    },
+    "fp": "اِنِرهَلپ آینِس مونَتس اِروَرتِه اِخ آینِه اَنتوُرت"
+   },
+   {
+    "sp": "B",
+    "d": "Das Recht schützt Mieter vor Willkür.",
+    "f": "قانون مستأجران را از خودسری محافظت می‌کند.",
+    "e": "The law protects tenants from arbitrariness.",
+    "i": "/das ʁɛçt ʃʏtst ˈmiːtɐ foːɐ̯ ˈvɪlkʏːɐ̯/",
+    "tags": {
+     "Das": "art",
+     "Recht": "noun",
+     "Mieter": "noun",
+     "vor": "prep",
+     "Willkür": "noun"
+    },
+    "fp": "دَس رِخت شُتست میتِر فور وِلکور"
+   },
+   {
+    "sp": "A",
+    "d": "Darauf verlasse ich mich jetzt.",
+    "f": "حالا به همین تکیه می‌کنم.",
+    "e": "That is what I am relying on now.",
+    "i": "/daˈʁaʊf fɛɐ̯ˈlasə ɪç mɪç jɛtst/",
+    "tags": {
+     "Darauf": "adv",
+     "ich": "pron",
+     "mich": "pron",
+     "jetzt": "adv"
+    },
+    "fp": "دَراوف فِرلَسِه اِخ مِخ یِتست"
+   },
+   {
+    "sp": "B",
+    "d": "Und notfalls entscheidet ein Gericht.",
+    "f": "و در صورت لزوم دادگاه تصمیم می‌گیرد.",
+    "e": "And if necessary, a court will decide.",
+    "i": "/ʊnt ˈnoːtfals ɛntˈʃaɪdət aɪn ɡəˈʁɪçt/",
+    "tags": {
+     "Und": "adv",
+     "ein": "art",
+     "Gericht": "noun"
+    },
+    "fp": "اُنت نوتفَلس اِنچایدِت آین گِرِخت"
+   }
+  ],
+  "questions": [
+   {
+    "q": "فسخ بدون چه چیزی اغلب بی‌اثر است؟",
+    "qe": "Without what is a termination often ineffective?",
+    "o": [
+     "Ohne Begründung ist sie oft unwirksam.",
+     "Ohne Unterschrift ist sie oft unwirksam.",
+     "Ohne Datum ist sie oft unwirksam.",
+     "Ohne Zeugen ist sie oft unwirksam."
+    ],
+    "oe": [
+     "بدون توجیه اغلب بی‌اثر است.",
+     "بدون امضا اغلب بی‌اثر است.",
+     "بدون تاریخ اغلب بی‌اثر است.",
+     "بدون شاهد اغلب بی‌اثر است."
+    ],
+    "a": 0,
+    "explain_fa": "متن: «Ohne Begründung ist eine Kündigung oft unwirksam».",
+    "explain_en": "The text: 'Ohne Begründung ist eine Kündigung oft unwirksam'."
+   },
+   {
+    "q": "چه کسی پرونده را بررسی می‌کند؟",
+    "qe": "Who is examining the case?",
+    "o": [
+     "Der Vermieter prüft den Fall.",
+     "Der Mieterverein prüft den Fall.",
+     "Die Polizei prüft den Fall.",
+     "Die Bank prüft den Fall."
+    ],
+    "oe": [
+     "صاحبخانه پرونده را بررسی می‌کند.",
+     "انجمن مستأجران پرونده را بررسی می‌کند.",
+     "پلیس پرونده را بررسی می‌کند.",
+     "بانک پرونده را بررسی می‌کند."
+    ],
+    "a": 1,
+    "explain_fa": "متن «Der Mieterverein prüft jetzt meinen Fall» می‌گوید.",
+    "explain_en": "The text says 'Der Mieterverein prüft jetzt meinen Fall'."
+   },
+   {
+    "q": "او ظرف چه مدتی منتظر پاسخ است؟",
+    "qe": "Within what period does he expect an answer?",
+    "o": [
+     "Innerhalb eines Tages erwartet er eine Antwort.",
+     "Innerhalb einer Woche erwartet er eine Antwort.",
+     "Innerhalb eines Monats erwartet er eine Antwort.",
+     "Innerhalb eines Jahres erwartet er eine Antwort."
+    ],
+    "oe": [
+     "ظرف یک روز منتظر پاسخ است.",
+     "ظرف یک هفته منتظر پاسخ است.",
+     "ظرف یک ماه منتظر پاسخ است.",
+     "ظرف یک سال منتظر پاسخ است."
+    ],
+    "a": 2,
+    "explain_fa": "متن: «Innerhalb eines Monats» با گنیتیو بعد از innerhalb.",
+    "explain_en": "The text: 'Innerhalb eines Monats', with the genitive after innerhalb."
+   }
+  ]
+ },
+ {
+  "id": "st70",
+  "level": "C1",
+  "topic_fa": "سیاست زبان",
+  "topic_en": "Language policy",
+  "title_fa": "زبان، تعلق و آینده",
+  "title_en": "Language, Belonging and the Future",
+  "lines": [
+   {
+    "sp": "A",
+    "d": "Wer eine Sprache lernt, gewinnt eine neue Heimat.",
+    "f": "هر کس زبانی بیاموزد، وطن تازه‌ای به دست می‌آورد.",
+    "e": "Whoever learns a language gains a new home.",
+    "i": "/veːɐ̯ ˈaɪnə ˈʃpʁaːxə lɛʁnt ɡəˈvɪnt ˈaɪnə ˈnɔʏə ˈhaɪmaːt/",
+    "tags": {
+     "Wer": "pron",
+     "eine": "art",
+     "Sprache": "noun",
+     "lernt": "verb",
+     "neue": "adj",
+     "Heimat": "noun"
+    },
+    "fp": "وِیر آینِه شپراخِه لِرنت گِوِنت آینِه نُویِه هایمات"
+   },
+   {
+    "sp": "B",
+    "d": "Trotzdem bleibt die Muttersprache ein Teil der Identität.",
+    "f": "با این حال زبان مادری بخشی از هویت می‌ماند.",
+    "e": "Nevertheless the mother tongue remains part of one's identity.",
+    "i": "/ˈtʁɔtsdeːm blaɪpt diː ˈmʊtɐʃpʁaːxə aɪn taɪl deːɐ̯ identiˈtɛːt/",
+    "tags": {
+     "Trotzdem": "adv",
+     "bleibt": "verb",
+     "die": "art",
+     "Muttersprache": "noun",
+     "ein": "art",
+     "Teil": "noun",
+     "der": "art",
+     "Identität": "noun"
+    },
+    "fp": "ترُتسدِیم بلایپت دی مُتِرشپراخِه آین تایل دِیر اِدِنتِتِیت"
+   },
+   {
+    "sp": "A",
+    "d": "Kinder wachsen oft mit zwei Sprachen auf.",
+    "f": "بچه‌ها اغلب با دو زبان بزرگ می‌شوند.",
+    "e": "Children often grow up with two languages.",
+    "i": "/ˈkɪndɐ ˈvaksn̩ ɔft mɪt tsvaɪ ˈʃpʁaːxn̩ aʊf/",
+    "tags": {
+     "Kinder": "noun",
+     "oft": "adv",
+     "mit": "prep",
+     "Sprachen": "noun",
+     "auf": "prep"
+    },
+    "fp": "کِندِر وَکسِن اُفت مِت تسوای شپراخِن آوف"
+   },
+   {
+    "sp": "B",
+    "d": "Wegen dieser Vielfalt bereichern sie die Gesellschaft.",
+    "f": "به‌خاطر این تنوع، جامعه را غنی می‌کنند.",
+    "e": "Because of this diversity, they enrich society.",
+    "i": "/ˈveːɡn̩ ˈdiːzɐ ˈfiːlfalt bəˈʁaɪçɐn ziː diː ɡəˈzɛlʃaft/",
+    "tags": {
+     "Wegen": "prep",
+     "dieser": "pron",
+     "Vielfalt": "noun",
+     "sie": "pron",
+     "die": "art",
+     "Gesellschaft": "noun"
+    },
+    "fp": "وِیگِن دیزِر فیلفَلت بِرایخِرن زی دی گِزِلشَفت"
+   },
+   {
+    "sp": "A",
+    "d": "Schulen sollten beide Sprachen ernst nehmen.",
+    "f": "مدارس باید هر دو زبان را جدی بگیرند.",
+    "e": "Schools should take both languages seriously.",
+    "i": "/ˈʃuːlən ˈzɔltn̩ ˈbaɪdə ˈʃpʁaːxn̩ ɛʁnst ˈneːmən/",
+    "tags": {
+     "Schulen": "noun",
+     "Sprachen": "noun",
+     "nehmen": "verb"
+    },
+    "fp": "شولِن زُلتِن بایدِه شپراخِن اِرنست نِیمِن"
+   },
+   {
+    "sp": "B",
+    "d": "Trotz aller Debatten bleibt Sprache eine Brücke.",
+    "f": "با وجود همهٔ بحث‌ها، زبان یک پل می‌ماند.",
+    "e": "Despite all debates, language remains a bridge.",
+    "i": "/tʁɔts ˈalɐ deˈbatn̩ blaɪpt ˈʃpʁaːxə ˈaɪnə ˈbʁʏkə/",
+    "tags": {
+     "Trotz": "prep",
+     "Debatten": "noun",
+     "bleibt": "verb",
+     "Sprache": "noun",
+     "eine": "art",
+     "Brücke": "noun"
+    },
+    "fp": "ترُتس اَلِر دِبَتِن بلایپت شپراخِه آینِه برُکِه"
+   },
+   {
+    "sp": "A",
+    "d": "Wer zuhört, versteht den anderen besser.",
+    "f": "هر کس گوش دهد، دیگری را بهتر می‌فهمد.",
+    "e": "Whoever listens understands the other better.",
+    "i": "/veːɐ̯ ˈtsuːhøːɐ̯t fɛɐ̯ˈʃteːt deːn ˈandəʁən ˈbɛsɐ/",
+    "tags": {
+     "Wer": "pron",
+     "den": "art"
+    },
+    "fp": "وِیر تسوهورت فِرشتِیت دِین اَندِرِن بِسِر"
+   },
+   {
+    "sp": "B",
+    "d": "Innerhalb einer Generation verändert sich viel.",
+    "f": "در یک نسل چیزهای زیادی تغییر می‌کند.",
+    "e": "Within one generation, a lot changes.",
+    "i": "/ˈɪnɐhalp ˈaɪnɐ ɡenəʁaˈtsjoːn fɛɐ̯ˈɛndɐt zɪç fiːl/",
+    "tags": {
+     "Innerhalb": "prep",
+     "einer": "art",
+     "Generation": "noun",
+     "sich": "pron"
+    },
+    "fp": "اِنِرهَلپ آینِر گِنِرَتسیون فِرِندِرت زِخ فیل"
+   },
+   {
+    "sp": "A",
+    "d": "Die Zukunft gehört den Mehrsprachigen.",
+    "f": "آینده از آنِ چندزبانه‌هاست.",
+    "e": "The future belongs to the multilingual.",
+    "i": "/diː ˈtsuːkʊnft ɡəˈhøːɐ̯t deːn ˈmeːɐ̯ʃpʁaːxɪɡn̩/",
+    "tags": {
+     "Die": "art",
+     "Zukunft": "noun",
+     "gehört": "verb",
+     "den": "art",
+     "Mehrsprachigen": "noun"
+    },
+    "fp": "دی تسوکُنفت گِهورت دِین مِیرشپراخِگِن"
+   },
+   {
+    "sp": "B",
+    "d": "Darauf können wir gemeinsam bauen.",
+    "f": "بر همین می‌توانیم با هم بنا کنیم.",
+    "e": "On that we can build together.",
+    "i": "/daˈʁaʊf ˈkœnən viːɐ̯ ɡəˈmaɪnzaːm ˈbaʊən/",
+    "tags": {
+     "Darauf": "adv",
+     "können": "verb",
+     "wir": "pron",
+     "gemeinsam": "adv"
+    },
+    "fp": "دَراوف کُنِن ویر گِماینزام باوِن"
+   }
+  ],
+  "questions": [
+   {
+    "q": "زبان مادری چه می‌ماند؟",
+    "qe": "What does the mother tongue remain?",
+    "o": [
+     "Sie bleibt ein Problem.",
+     "Sie bleibt verboten.",
+     "Sie bleibt geheim.",
+     "Sie bleibt ein Teil der Identität."
+    ],
+    "oe": [
+     "یک مشکل می‌ماند.",
+     "ممنوع می‌ماند.",
+     "پنهان می‌ماند.",
+     "بخشی از هویت می‌ماند."
+    ],
+    "a": 3,
+    "explain_fa": "متن: «die Muttersprache ein Teil der Identität».",
+    "explain_en": "The text: 'die Muttersprache ein Teil der Identität'."
+   },
+   {
+    "q": "مدارس چه باید بکنند؟",
+    "qe": "What should schools do?",
+    "o": [
+     "Sie sollten beide Sprachen ernst nehmen.",
+     "Sie sollten keine Sprachen lehren.",
+     "Sie sollten nur Sport anbieten.",
+     "Sie sollten eine Sprache verbieten."
+    ],
+    "oe": [
+     "باید هر دو زبان را جدی بگیرند.",
+     "نباید زبانی درس بدهند.",
+     "باید فقط ورزش ارائه کنند.",
+     "باید یک زبان را ممنوع کنند."
+    ],
+    "a": 0,
+    "explain_fa": "متن می‌گوید «Schulen sollten beide Sprachen ernst nehmen».",
+    "explain_en": "The text says 'Schulen sollten beide Sprachen ernst nehmen'."
+   },
+   {
+    "q": "آینده از آنِ کیست؟",
+    "qe": "To whom does the future belong?",
+    "o": [
+     "Die Zukunft gehört niemandem.",
+     "Die Zukunft gehört den Mehrsprachigen.",
+     "Die Zukunft gehört den Reichen.",
+     "Die Zukunft gehört den Lauten."
+    ],
+    "oe": [
+     "آینده از آنِ هیچ‌کس نیست.",
+     "آینده از آنِ چندزبانه‌هاست.",
+     "آینده از آنِ ثروتمندان است.",
+     "آینده از آنِ پرسر‌وصداهاست."
+    ],
+    "a": 1,
+    "explain_fa": "متن: «Die Zukunft gehört den Mehrsprachigen»؛ gehören با داتیو جمع.",
+    "explain_en": "The text: 'Die Zukunft gehört den Mehrsprachigen'; gehören with the dative plural."
+   }
+  ]
  }
 ];
