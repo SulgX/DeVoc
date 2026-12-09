@@ -1082,6 +1082,7 @@ function answerCasesQuiz(idx) {
   const q = casesQuiz.questions[casesQuiz.index];
   if (q.chosen !== null && q.chosen !== undefined) return;
   q.chosen = idx;
+  if (typeof pathRecordParts === "function") pathRecordParts(state.nodeId, state.index + 1, state.questions.length);
   if (idx === q.correctIndex) {
     casesQuiz.score += 1;
     if (typeof playFeedback === "function") playFeedback("correct");

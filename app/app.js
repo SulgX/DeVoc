@@ -1802,6 +1802,7 @@ Object.assign(STR.fa, {
   pathReadingWordQ: "معنی واژه «{a}» چیست؟",
   pathWritingScope: "فقط با واژه‌هایی که تا این درسنامه یاد گرفته‌ای بنویس؛ معنی فارسی و انگلیسی هر جمله داده شده است و بانک واژه‌ها زیر آن است.",
   pathSessionInfo: "تا حالا {a} از {b} واژه این درسنامه تمرین شده است؛ این درسنامه {c} جلسه دارد و هر جلسه حدود {d} واژه است.",
+  pathParts: "{a} از {b} بخش",
   pathNewWords: "واژه‌های تازه این متن",
   pathNewWordUnknown: "واژه تازه",
   pathReviewIntro: "مرور هوشمند اشتباه‌های خودت از لغت، گرامر، گفتار و نوشتار؛ برای هر پاسخ، دلیل درستی‌اش را می‌بینی.",
@@ -1997,6 +1998,7 @@ Object.assign(STR.en, {
   pathReadingWordQ: "What does the word “{a}” mean?",
   pathWritingScope: "Write only with words you have learned up to this lesson; the Persian and English meaning of every sentence is given, with a word bank below.",
   pathSessionInfo: "So far {a} of {b} words of this lesson are practised; this lesson has {c} sessions of about {d} words each.",
+  pathParts: "{a} of {b} parts",
   pathNewWords: "New words in this text",
   pathNewWordUnknown: "New word",
   pathReviewIntro: "A smart review of your own mistakes from vocabulary, grammar, speaking and writing; every answer comes with its explanation.",
@@ -4070,6 +4072,7 @@ function convAnswerChoice(stepIdx, optIdx) {
   const ok = !!picked.correct;
   st.answers[stepIdx] = { picked, correctOpt, ok };
   st.answered++;
+  if (st.pathUnit && typeof pathRecordParts === "function") pathRecordParts("u" + st.pathUnit.index + "-2", st.answered, st.total);
   if (ok) st.correct++;
   else recordMistake({ source: "conversation", skill: "reading", key: st.conv.id + ":" + stepIdx, prompt: convTitle(st.conv) + " — " + t("convChoose"), chosen: picked.d, correct: correctOpt.d, explanationFa: step.explain_fa || ("پاسخ درست: «" + correctOpt.d + "» — " + correctOpt.f), explanationEn: step.explain_en || ("Correct answer: «" + correctOpt.d + "» — " + correctOpt.e), audioKey: correctOpt.d });
   playFeedback(ok ? "correct" : "wrong");
@@ -4436,6 +4439,7 @@ function checkWriting() {
   const ok = normWrite(rawTyped) === normWrite(it.d);
   playFeedback(ok ? "correct" : "wrong");
   writing.answered = true;
+  if (writingPathUnit && !writing.retryMode && typeof pathRecordParts === "function") pathRecordParts("u" + writingPathUnit.index + "-6", writing.index + 1, writing.total);
   if (ok) {
     if (!writing.retryMode) writing.correct++;
   } else {
@@ -6011,6 +6015,10 @@ function openGrammarMicro(doseId) {
             grid.querySelectorAll("[data-micro-opt]").forEach(b => { b.dataset.microCounted = "1"; });
             session.answered++;
             if (correct) session.correct++;
+            if (typeof pathRecordParts === "function" && typeof pathUnitsAll === "function") {
+              const partUnit = pathUnitsAll().find(u => u.dose && u.dose.id === session.doseId);
+              if (partUnit) pathRecordParts("u" + partUnit.index + "-1", session.answered, session.totalQ);
+            }
             const pl = grid.querySelector(".micro-progress-line");
             if (pl) pl.textContent = t("microProgressLine", { a: num(Math.min(session.answered, session.totalQ)), b: num(session.totalQ), c: num(session.correct), d: num(session.needCorrect) });
           }
@@ -10027,6 +10035,8 @@ function answerQuiz(chosenIdx) {
     });
   }
   quiz.answered += 1;
+  const pathExamMatch = /^path-exam-u(\d+)$/.exec(String(quiz.id || ""));
+  if (pathExamMatch && typeof pathRecordParts === "function") pathRecordParts("u" + pathExamMatch[1] + "-9", quiz.answered, quiz.questions.length);
   const section = $("quizSection");
   section.querySelectorAll(".quiz-option").forEach((btn, i) => {
     btn.disabled = true;
@@ -13818,7 +13828,7 @@ function loadPathStore() {
     if (pathStoreCacheObj && raw === pathStoreCacheRaw) return pathStoreCacheObj;
     const o = JSON.parse(raw);
     if (o && typeof o === "object") {
-      const store = { v: 2, done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, ex: o.ex && typeof o.ex === "object" ? o.ex : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
+      const store = { v: 2, done: o.done && typeof o.done === "object" ? o.done : {}, xpAwarded: o.xpAwarded && typeof o.xpAwarded === "object" ? o.xpAwarded : {}, ex: o.ex && typeof o.ex === "object" ? o.ex : {}, parts: o.parts && typeof o.parts === "object" ? o.parts : {}, baseline: o.baseline ? 1 : 0, verifiedThrough: typeof o.verifiedThrough === "number" ? o.verifiedThrough : -1 };
       if (o.v !== 2) {
         const remap = bag => {
           const out = {};
@@ -13829,6 +13839,7 @@ function loadPathStore() {
           return out;
         };
         store.done = remap(store.done);
+        store.parts = remap(store.parts);
         store.xpAwarded = remap(store.xpAwarded);
         if (store.verifiedThrough >= 0) store.verifiedThrough = pathMigrateUnitIndex(store.verifiedThrough);
       }
@@ -14070,6 +14081,82 @@ function pathNodeStateClass(node) {
   if (node.state === "current") return "is-current";
   if (node.state === "locked") return "is-upcoming is-muted";
   return "is-available";
+}
+function pathRecordParts(nodeId, doneParts, totalParts) {
+  if (!nodeId || !totalParts) return;
+  const store = loadPathStore();
+  if (!store.parts) store.parts = {};
+  const prev = store.parts[nodeId] || {};
+  const total = Math.max(1, parseInt(totalParts, 10) || 1);
+  const done = Math.max(0, Math.min(total, parseInt(doneParts, 10) || 0));
+  store.parts[nodeId] = { done: Math.max(done, Math.min(total, parseInt(prev.done, 10) || 0)), total: total };
+  savePathStore(store);
+}
+function pathNodeParts(node) {
+  const unit = node.unit;
+  const stored = (loadPathStore().parts || {})[node.id] || {};
+  let total = 1;
+  let derived = 0;
+  if (node.type === "words" || node.type === "matching" || node.type === "flash" || node.type === "dictation" || node.type === "listening") {
+    total = pathSessionCount(unit);
+    derived = Math.floor(pathClamp01(node.fraction) * total);
+  } else if (node.type === "grammar") {
+    const dose = unit.dose;
+    const found = grammarChapterById(dose.chapter);
+    const blocks = found ? grammarChapterBlockCount(found.ch) : 0;
+    const startStep = Math.floor(blocks * (dose.dose - 1) / dose.doses);
+    const endStep = Math.max(startStep + 1, Math.ceil(blocks * dose.dose / dose.doses));
+    total = Math.max(1, endStep - startStep);
+    const storedStep = Math.max(0, Math.min(blocks, parseInt(loadMicro().grammar[dose.chapter], 10) || 0));
+    derived = Math.max(0, Math.min(total, storedStep - startStep));
+    if (typeof grammarDoseSession !== "undefined" && grammarDoseSession && grammarDoseSession.doseId === dose.id) {
+      derived = Math.max(derived, Math.min(total, grammarDoseSession.answered || 0));
+    }
+    if (doseDone(dose)) derived = total;
+  } else if (node.type === "conv") {
+    const conv = pathConvForUnit(unit);
+    total = conv ? Math.max(1, conv.steps.filter(st => st.choice).length) : 1;
+  } else if (node.type === "reading") {
+    const sentences = pathReadingCount(unit);
+    total = sentences + Math.min(2, sentences);
+  } else if (node.type === "writing") {
+    total = pathWritingCount(unit);
+  } else if (node.type === "cases") {
+    total = typeof casesPathQuestionCount === "function" ? casesPathQuestionCount(unit) : Math.max(6, Math.min(12, Math.round(pathChunkWords(unit).length / 9)));
+  } else if (node.type === "review") {
+    const mistakes = mistakesCounts().total;
+    total = mistakes > 0 ? Math.min(8, mistakes) : 5;
+  } else if (node.type === "exam") {
+    total = Math.max(10, Math.min(14, Math.round(pathChunkWords(unit).length / 8) + 4));
+  } else {
+    total = 1;
+  }
+  if (stored.total && (node.type === "reading" || node.type === "review" || node.type === "exam" || node.type === "conv" || node.type === "cases" || node.type === "writing")) {
+    total = Math.max(1, parseInt(stored.total, 10) || total);
+  }
+  let done = Math.max(derived, Math.min(total, parseInt(stored.done, 10) || 0));
+  if (node.done) done = total;
+  done = Math.max(0, Math.min(total, done));
+  return { done: done, total: total };
+}
+function pathPartsText(node) {
+  const parts = pathNodeParts(node);
+  return t("pathParts", { a: num(parts.done), b: num(parts.total) });
+}
+function pathNodeRingHtml(node) {
+  const parts = pathNodeParts(node);
+  const total = parts.total;
+  const radius = 35;
+  const circumference = 2 * Math.PI * radius;
+  const gap = total > 1 ? Math.min(5, circumference / total * 0.18) : 0;
+  const segment = circumference / total;
+  let circles = "";
+  for (let i = 0; i < total; i++) {
+    const state = i < parts.done ? "done" : (i === parts.done && !node.done && node.state !== "locked" ? "current" : "todo");
+    const length = Math.max(1, segment - gap);
+    circles += "<circle class=\"path-ring-seg " + state + "\" cx=\"40\" cy=\"40\" r=\"" + radius + "\" stroke-dasharray=\"" + length.toFixed(2) + " " + (circumference - length).toFixed(2) + "\" stroke-dashoffset=\"" + (-i * segment).toFixed(2) + "\"></circle>";
+  }
+  return "<span class=\"path-node-ring\" data-parts-done=\"" + parts.done + "\" data-parts-total=\"" + total + "\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" focusable=\"false\">" + circles + "</svg></span>";
 }
 function pathSnapshot() {
   const ach = loadAchievements();
@@ -14972,6 +15059,7 @@ function pathSkillQuiz(unit, nodeType, title, introHtml, questions) {
         const chosen = parseInt(btn.dataset.pathOpt, 10);
         const ok = chosen === q.correctIndex;
         if (ok) correct++;
+        pathRecordParts("u" + unit.index + "-" + (nodeType === "reading" ? 5 : 8), index + 1, total);
         playFeedback(ok ? "correct" : "wrong");
         body.querySelectorAll("[data-path-opt]").forEach(function (b, i) {
           b.classList.toggle("correct", i === q.correctIndex);
@@ -15092,15 +15180,18 @@ function openPathPopup(nodeId) {
   overlay.className = "path-popup-overlay";
   overlay.id = "pathPopup";
   let body = "";
+  const partsLine = "<div class=\"path-popup-parts\">" + escapeHtml(pathPartsText(node)) + "</div>";
   if (canGate) {
     body = "<h2 class=\"path-popup-title\">" + escapeHtml(t("pathGateTitle", { a: num(node.unit.index + 1) })) + "</h2>" +
       "<p class=\"path-popup-teach\">" + escapeHtml(t("pathGateBody", { a: num(node.unit.index + 1), b: num(gateLevel + 1) })) + "</p>" +
+      partsLine +
       "<div class=\"path-popup-xp\">" + icon("trophy") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
       "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathGateBtn\">" + escapeHtml(t("pathGateStart", { a: num(gateLevel + 1) })) + "</button>" +
       "<button class=\"quiz-close path-popup-later\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathLater")) + "</button></div>";
   } else if (locked) {
     body = "<h2 class=\"path-popup-title\">" + escapeHtml(t("pathLockedTitle")) + "</h2>" +
       "<p class=\"path-popup-teach\">" + escapeHtml(t("pathLockedBody", { a: prevNode ? pathNodeTitle(prevNode) : "" })) + "</p>" +
+      partsLine +
       "<div class=\"path-popup-xp\">" + icon(pathNodeIcon(node)) + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
       "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathClose")) + "</button></div>";
   } else {
@@ -15108,6 +15199,7 @@ function openPathPopup(nodeId) {
       "<h2 class=\"path-popup-title\">" + escapeHtml(pathNodeTitle(node)) + "</h2>" +
       "<div class=\"path-popup-level\">" + escapeHtml(pathLessonName(node.unit)) + " · " + escapeHtml(node.unit.code) + (node.done ? " · " + escapeHtml(t("pathDone")) : node.state === "current" ? " · " + escapeHtml(t("pathCurrent")) : "") + "</div>" +
       "<p class=\"path-popup-teach\">" + escapeHtml(pathNodeTeach(node)) + "</p>" +
+      partsLine +
       "<div class=\"path-popup-xp\">" + icon("zap") + "<span>" + escapeHtml(t("pathXpReward", { a: num(node.xp) })) + "</span></div>" +
       "<div class=\"path-popup-actions\"><button class=\"quiz-btn path-popup-start\" type=\"button\" id=\"pathStartBtn\">" + escapeHtml(t(node.done ? "pathReplay" : "pathStart")) + "</button>" +
       "<button class=\"quiz-close path-popup-later\" type=\"button\" id=\"pathLaterBtn\">" + escapeHtml(t("pathLater")) + "</button></div>";
@@ -15198,8 +15290,10 @@ function pathNodeHtml(node, winding) {
   const off = winding ? offsets[node.slot] : 0;
   const label = pathNodeTitle(node);
   const stateLabel = node.done ? t("pathDone") : node.state === "current" ? t("pathCurrent") : node.state === "locked" ? t("pathLocked") : t("pathAvailable");
+  const parts = pathNodeParts(node);
   return "<div class=\"path-node-row\" style=\"transform: translateX(" + off + "px)\">" +
-    "<button class=\"path-node " + node.state + " " + pathNodeStateClass(node) + (node.type === "exam" ? " exam" : "") + "\" type=\"button\" data-path-node=\"" + node.id + "\" data-node-type=\"" + escapeHtml(node.type) + "\" data-node-state=\"" + escapeHtml(node.done ? "done" : node.state) + "\" aria-label=\"" + escapeHtml(label + " — " + t("pathUnit", { a: num(node.unit.index + 1) }) + " — " + stateLabel + " — " + t("pathXpReward", { a: num(node.xp) })) + "\"" + (node.state === "current" ? " aria-current=\"step\"" : "") + ">" +
+    "<button class=\"path-node " + node.state + " " + pathNodeStateClass(node) + (node.type === "exam" ? " exam" : "") + "\" type=\"button\" data-path-node=\"" + node.id + "\" data-node-type=\"" + escapeHtml(node.type) + "\" data-node-state=\"" + escapeHtml(node.done ? "done" : node.state) + "\" data-parts-done=\"" + parts.done + "\" data-parts-total=\"" + parts.total + "\" aria-label=\"" + escapeHtml(label + " — " + t("pathUnit", { a: num(node.unit.index + 1) }) + " — " + stateLabel + " — " + t("pathParts", { a: num(parts.done), b: num(parts.total) }) + " — " + t("pathXpReward", { a: num(node.xp) })) + "\"" + (node.state === "current" ? " aria-current=\"step\"" : "") + ">" +
+    pathNodeRingHtml(node) +
     "<span class=\"path-node-icon " + pathNodeStateClass(node) + "\" aria-hidden=\"true\">" + svgIcon(pathNodeIcon(node)) + "</span>" +
     (node.done ? "<span class=\"path-node-done-badge\" aria-hidden=\"true\">" + svgIcon("check") + "</span>" : "") +
     (node.state === "current" ? "<span class=\"path-node-start path-start-badge\" aria-hidden=\"true\">" + escapeHtml(t("pathStartBadge")) + "</span>" : "") +
