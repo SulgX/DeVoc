@@ -611,6 +611,9 @@ const STR = {
     badgeSPerfectD: "در یک آزمون داستانی نمره کامل بگیر",
     conv: "مکالمه‌ها",
     convTitle: "انتخاب مکالمه",
+    lessonGroup: "درسنامه‌ها",
+    lessonCurrentEntry: "درسنامه فعلی: {a}",
+    lessonEntryHint: "با واژه‌ها و محتوای همین درسنامه",
     convLesson: "نکته",
     convChoose: "کدام پاسخ درست است؟",
     convCorrect: "درست!",
@@ -1203,6 +1206,9 @@ const STR = {
     badgeSPerfectD: "Get a perfect score in a story quiz",
     conv: "Conversations",
     convTitle: "Choose a conversation",
+    lessonGroup: "Lessons",
+    lessonCurrentEntry: "Current lesson: {a}",
+    lessonEntryHint: "With the words and content of this lesson",
     convLesson: "Lesson",
     convChoose: "Which answer is correct?",
     convCorrect: "Correct!",
@@ -1726,6 +1732,7 @@ Object.assign(STR.fa, {
   skillSpeaking: "گفتار",
   grammarChapterOf: "فصل {a} از {b}",
   grammarFormsLabel: "صورت‌های آلمانی",
+  grammarListen: "گوش کنید:",
   grammarExplainLabel: "توضیح",
   grammarMistakeLabel: "اشتباه رایج",
   navMenu: "منو",
@@ -1922,6 +1929,7 @@ Object.assign(STR.en, {
   skillSpeaking: "Speaking",
   grammarChapterOf: "Chapter {a} of {b}",
   grammarFormsLabel: "German forms",
+  grammarListen: "Listen:",
   grammarExplainLabel: "Explanation",
   grammarMistakeLabel: "Common mistake",
   navMenu: "Menu",
@@ -3277,6 +3285,13 @@ function openQuizPicker() {
     grid.appendChild(b);
     return b;
   };
+  if (typeof pathCurrentUnit === "function") {
+    const cur = pathCurrentUnit();
+    if (cur) {
+      const lg = mkGroup(t("lessonGroup"));
+      lg.appendChild(pickerOption(t("lessonCurrentEntry", { a: pathLessonName(cur) }), t("lessonEntryHint"), () => openLessonSection("exam"), "trophy"));
+    }
+  }
   const domWrap = mkGroup(t("pickerDomain"));
   const domGrid = mkGrid(domWrap);
   let startBtn = null;
@@ -3696,6 +3711,19 @@ function openStoryPicker() {
   const list = document.createElement("div");
   recordLastView("stories");
   list.className = "picker-list";
+  if (typeof pathCurrentUnit === "function") {
+    const cur = pathCurrentUnit();
+    if (cur) {
+      const group = document.createElement("div");
+      group.className = "picker-group";
+      group.innerHTML = `<div class="picker-group-title">${escapeHtml(t("lessonGroup"))}</div>`;
+      const inner = document.createElement("div");
+      inner.className = "picker-list";
+      inner.appendChild(pickerOption(t("lessonCurrentEntry", { a: pathLessonName(cur) }), t("lessonEntryHint"), () => openLessonSection("reading"), "book"));
+      group.appendChild(inner);
+      list.appendChild(group);
+    }
+  }
   ["A1", "A2", "B1", "B2", "C1"].forEach(lv => {
     const group = document.createElement("div");
     group.className = "picker-group";
@@ -3894,6 +3922,22 @@ function openConvPicker() {
   syncNavCurrent("conv");
   const list = document.createElement("div");
   list.className = "picker-list";
+  if (typeof pathUnitsAll === "function" && typeof pathConvForUnit === "function") {
+    const cur = pathCurrentUnit();
+    if (cur) {
+      const group = document.createElement("div");
+      group.className = "picker-group";
+      group.innerHTML = `<div class="picker-group-title">${escapeHtml(t("lessonGroup"))}</div>`;
+      const inner = document.createElement("div");
+      inner.className = "picker-list";
+      pathUnitsAll().filter(u => u.index <= cur.index).slice(-10).reverse().forEach(u => {
+        const c = pathConvForUnit(u);
+        if (c) inner.appendChild(pickerOption(pathLessonName(u), t("lessonEntryHint"), () => showConversation(c.id, u), "chat"));
+      });
+      group.appendChild(inner);
+      list.appendChild(group);
+    }
+  }
   CONV_BANDS.forEach(lv => {
     const group = document.createElement("div");
     group.className = "picker-group";
@@ -4352,11 +4396,12 @@ function openWriting() {
       </div>
       <label class="practice-label">${t("convWriteLevel")}</label>
       <div class="picker-chip-row" id="writeLevels"></div>
-      <button class="quiz-btn" type="button" id="writeStartBtn">${t("start")}</button>
+      ${lessonEntryButtonHtml("writeLessonBtn")}<button class="quiz-btn" type="button" id="writeStartBtn">${t("start")}</button>
     </div>
     <div id="writeCard" hidden></div>
   `;
   $("writeStartBtn").addEventListener("click", startWriting);
+  const wlb = $("writeLessonBtn"); if (wlb) wlb.addEventListener("click", () => openLessonSection("writing"));
   recordLastView("writing");
   const writeLevels = [["all", t("convWriteAll")], ["a1", "A1"], ["a2", "A2"], ["b1", "B1"], ["b2", "B2"], ["c1", "C1"], ["daily", t("convWriteDaily")]];
   const writeWrap = $("writeLevels");
@@ -4693,6 +4738,17 @@ function buildGrammarMenu() {
   const menu = $("grammarMenu");
   if (!menu) return;
   menu.innerHTML = "";
+  if (typeof pathCurrentUnit === "function") {
+    const cur = pathCurrentUnit();
+    if (cur) {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "level-tile level-tile-grammar lesson-entry-tile";
+      tile.innerHTML = `<div class="level-num">${num(cur.index + 1)}</div><div class="level-info"><div class="level-title">${icon("book", "tile-icon")}<span class="level-title-text">${escapeHtml(t("lessonCurrentEntry", { a: pathLessonName(cur) }))}</span></div><div class="level-subtitle card-meta">${escapeHtml(t("lessonEntryHint"))}</div></div>`;
+      tile.addEventListener("click", () => openLessonSection("grammar"));
+      menu.appendChild(tile);
+    }
+  }
   GRAMMAR.levels.forEach(lv => {
     const colors = LEVEL_COLORS[GRAMMAR_LEVEL_COLORS[lv.id] || "gray"] || LEVEL_COLORS.gray;
     const tile = document.createElement("button");
@@ -5188,6 +5244,27 @@ function grammarExtractForms(item) {
   }
   return { main: main, forms: forms };
 }
+function grammarListenRowHtml(item, forms) {
+  var text = String(item || "");
+  var re = /[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß ,.!?]*/g;
+  var seen = {};
+  (forms || []).forEach(function (f) { seen[String(f).trim()] = 1; });
+  var keys = [];
+  var m;
+  while ((m = re.exec(text)) !== null && keys.length < 6) {
+    var chunk = m[0].trim().replace(/[,;]+$/, "").trim();
+    if (chunk.length < 3 || chunk.split(/\s+/).length > 9) continue;
+    var key = grammarAudioKey(chunk);
+    if (!key || seen[key]) continue;
+    seen[key] = 1;
+    keys.push(key);
+  }
+  if (!keys.length) return "";
+  return '<div class="grammar-listen-row"><span class="grammar-listen-label">' + escapeHtml(t("grammarListen")) + "</span>" +
+    keys.map(function (k) {
+      return '<span class="grammar-form-chip grammar-form-chip-audio" dir="ltr" lang="de"><span class="grammar-chip-text">' + escapeHtml(k) + '</span><span class="grammar-chip-audio">' + audioButton(k, undefined, "") + "</span></span>";
+    }).join("") + "</div>";
+}
 function grammarItemHtml(item) {
   var parts = grammarExtractForms(item);
   var explainDir = /[\u0627-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/.test(parts.main) ? "rtl" : "ltr";
@@ -5203,6 +5280,7 @@ function grammarItemHtml(item) {
         return '<span class="grammar-form-chip grammar-form-chip-audio" dir="ltr" lang="de"><span class="grammar-chip-text">' + grammarInlineHtml(f) + '</span><span class="grammar-chip-audio">' + audioButton(key, undefined, "") + "</span></span>";
       }).join("") + "</p>";
   }
+  html += grammarListenRowHtml(item, parts.forms);
   var letters = grammarAlphabetLetters(item);
   if (letters.length) {
     html += '<div class="grammar-alpha-audio" dir="ltr">' + letters.map(function (letter) {
@@ -7986,6 +8064,16 @@ function EXAM_openReadingPicker() {
   const body = EXAM_el("pickerBody");
   if (!body) return;
   const store = EXAM_loadStore();
+  if (typeof pathCurrentUnit === "function") {
+    const cur = pathCurrentUnit();
+    if (cur) {
+      const g = document.createElement("div");
+      g.className = "picker-group";
+      g.innerHTML = "<div class=\"picker-group-title\">" + escapeHtml(t("lessonGroup")) + "</div>";
+      g.appendChild(pickerOption(t("lessonCurrentEntry", { a: pathLessonName(cur) }), t("lessonEntryHint"), () => openLessonSection("reading"), "book"));
+      body.appendChild(g);
+    }
+  }
   ["A1", "A2", "B1", "B2", "C1"].forEach(cefr => {
     const g = document.createElement("div");
     g.className = "picker-group";
@@ -8089,6 +8177,16 @@ function EXAM_runReadingQuestions(tx, wrap) {
   };
   renderQ();
 }
+function examLessonGroup(body, type, iconName) {
+  if (typeof pathCurrentUnit !== "function" || !body) return;
+  const cur = pathCurrentUnit();
+  if (!cur) return;
+  const g = document.createElement("div");
+  g.className = "picker-group";
+  g.innerHTML = "<div class=\"picker-group-title\">" + escapeHtml(t("lessonGroup")) + "</div>";
+  g.appendChild(pickerOption(t("lessonCurrentEntry", { a: pathLessonName(cur) }), t("lessonEntryHint"), () => openLessonSection(type), iconName));
+  body.appendChild(g);
+}
 function EXAM_openWritingPicker() {
   syncNavCurrent("exam:3");
   if (typeof openPicker !== "function") return;
@@ -8098,6 +8196,7 @@ function EXAM_openWritingPicker() {
   const writeGuide = EXAM_mkDiv("write-guide-box exam-write-guide", "");
   writeGuide.innerHTML = "<div class=\"write-guide-title\">" + EXAM_esc(EXAM_t("STR_EXAM_writeGuideTitle")) + "</div><ol class=\"write-guide\"><li>" + EXAM_esc(EXAM_t("STR_EXAM_writeGuide1")) + "</li><li>" + EXAM_esc(EXAM_t("STR_EXAM_writeGuide2")) + "</li><li>" + EXAM_esc(EXAM_t("STR_EXAM_writeGuide3")) + "</li></ol>";
   body.appendChild(writeGuide);
+  examLessonGroup(body, "writing", "pen");
   const store = EXAM_loadStore();
   ["A1", "A2", "B1", "B2", "C1", "TestDaF"].forEach(lv => {
     const tasks = (typeof WRITING_TASKS !== "undefined") ? WRITING_TASKS.filter(w => w.level === lv) : [];
@@ -8143,6 +8242,7 @@ function EXAM_openListenPicker() {
   openPicker(EXAM_t("STR_EXAM_listenBank"));
   const body = EXAM_el("pickerBody");
   if (!body) return;
+  examLessonGroup(body, "listening", "headphones");
   const store = EXAM_loadStore();
   ["A1", "A2", "B1", "B2", "C1"].forEach(cefr => {
     const items = EXAM_LISTEN.filter(li => li.level === cefr);
@@ -8249,6 +8349,7 @@ function EXAM_openSpeakTrainer() {
   openPicker(EXAM_t("STR_EXAM_speakTrainer"));
   const body = EXAM_el("pickerBody");
   if (!body) return;
+  examLessonGroup(body, "speaking", "mic");
   const store = EXAM_loadStore();
   EXAM_SPEAK_TOPICS.forEach(tp => {
     const sp = store.speaking["speak-" + tp.level];
@@ -8290,6 +8391,7 @@ function EXAM_openSprachPicker() {
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_questions")) + ": " + EXAM_num(items.length) + "</div>" +
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_best")) + ": " + EXAM_num(store.sprach.best || 0) + "%</div>" +
     "<div class=\"today-stat-line\">" + EXAM_esc(EXAM_t("STR_EXAM_sprachSub")) + "</div></div>";
+  if (typeof pathCurrentUnit === "function" && pathCurrentUnit()) wrap.appendChild(EXAM_mkBtn(t("lessonCurrentEntry", { a: pathLessonName(pathCurrentUnit()) }), "quiz-btn", () => openLessonSection("grammar"), "book"));
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_startRound") + " (20)", "quiz-btn", () => EXAM_runSprachRound(items), "quiz"));
   wrap.appendChild(EXAM_mkBtn(EXAM_t("STR_EXAM_back"), "quiz-btn", () => EXAM_openExamPicker()));
   grid.appendChild(wrap);
@@ -10208,7 +10310,7 @@ function renderQuizResults() {
   });
 }
 
-const ACCENT_NAMES = ["blue", "violet", "teal", "rose", "green", "indigo", "amber", "cyan"];
+const ACCENT_NAMES = ["official", "blue", "violet", "teal", "rose", "green", "indigo", "amber", "cyan"];
 function applySettings() {
   settings.theme = normalizeThemeValue(settings.theme);
   const amoled = settings.theme === "amoled";
@@ -10234,7 +10336,7 @@ function applySettings() {
   document.body.classList.toggle("hide-en", !settings.showEn);
   try { localStorage.setItem("theme", amoled ? "amoled" : "light"); } catch (e) {}
   applyRail();
-  try { const acc = localStorage.getItem("devoc-accent"); document.documentElement.setAttribute("data-accent", ACCENT_NAMES.indexOf(acc) !== -1 ? acc : "blue"); } catch (e) {}
+  try { const acc = localStorage.getItem("devoc-accent"); document.documentElement.setAttribute("data-accent", ACCENT_NAMES.indexOf(acc) !== -1 ? acc : "official"); } catch (e) {}
 }
 
 function segRow(label, name, options, cls) {
@@ -10253,9 +10355,9 @@ function toggleRow(label, name, hint) {
 }
 
 function accentRow() {
-  const cur = document.documentElement.getAttribute("data-accent") || "blue";
+  const cur = document.documentElement.getAttribute("data-accent") || "official";
   const fa = settings.lang !== "en";
-  const opts = [["blue", fa ? "آبی" : "Blue", "#1d4ed8"], ["violet", fa ? "بنفش" : "Violet", "#6d28d9"], ["teal", fa ? "سبزآبی" : "Teal", "#0f766e"], ["rose", fa ? "صورتی" : "Rose", "#be123c"], ["green", fa ? "سبز" : "Green", "#15803d"], ["indigo", fa ? "نیلی" : "Indigo", "#4338ca"], ["amber", fa ? "کهربایی" : "Amber", "#b45309"], ["cyan", fa ? "فیروزه‌ای" : "Cyan", "#0e7490"]];
+  const opts = [["official", fa ? "رسمی پروژه" : "Official", "linear-gradient(135deg,#3560a8,#00a98f)"], ["blue", fa ? "آبی" : "Blue", "#1d4ed8"], ["violet", fa ? "بنفش" : "Violet", "#6d28d9"], ["teal", fa ? "سبزآبی" : "Teal", "#0f766e"], ["rose", fa ? "صورتی" : "Rose", "#be123c"], ["green", fa ? "سبز" : "Green", "#15803d"], ["indigo", fa ? "نیلی" : "Indigo", "#4338ca"], ["amber", fa ? "کهربایی" : "Amber", "#b45309"], ["cyan", fa ? "فیروزه‌ای" : "Cyan", "#0e7490"]];
   return `<div class="settings-row settings-row-stack">
     <div class="settings-label">${t("accent")}</div>
     <div class="accent-pick" data-setting="accent">
@@ -11151,13 +11253,14 @@ function openFlashcards() {
       <label class="practice-label">${t("flashCatsLabel")}</label>
       <div class="flash-cat-hint">${t("flashCatsHint")}</div>
       <div id="flashCatPicker"></div>
-      <button class="quiz-btn" type="button" id="flashStartBtn">${t("flashCatStart")}</button>
+      ${lessonEntryButtonHtml("flashLessonBtn")}<button class="quiz-btn" type="button" id="flashStartBtn">${t("flashCatStart")}</button>
     </div>
     <div id="flashCard" hidden></div>
   `;
   flashCatAll = true;
   flashCatSel = new Set();
   $("flashStartBtn").addEventListener("click", startFlashcards);
+  const flb = $("flashLessonBtn"); if (flb) flb.addEventListener("click", () => openLessonSection("flash"));
   initPoolChips("flashPoolSel", refreshFlashCats);
   refreshFlashCats();
   recordLastView("flash");
@@ -11335,11 +11438,12 @@ function openDictation(levelNum) {
     <div class="practice-setup">
       <label class="practice-label">${t("poolLabel")}</label>
       ${poolSelectHtml("dictPoolSel")}
-      <button class="quiz-btn" type="button" id="dictStartBtn">${t("start")}</button>
+      ${lessonEntryButtonHtml("dictLessonBtn")}<button class="quiz-btn" type="button" id="dictStartBtn">${t("start")}</button>
     </div>
     <div id="dictCard" hidden></div>
   `;
   $("dictStartBtn").addEventListener("click", startDictation);
+  const dlb = $("dictLessonBtn"); if (dlb) dlb.addEventListener("click", () => openLessonSection("dictation"));
   initPoolChips("dictPoolSel");
   if (levelNum) {
     const sel = $("dictPoolSel");
@@ -14740,29 +14844,38 @@ function pathGeneratedConversation(unit) {
       const fa = pathCleanMeaning(w.f, "fa");
       const en = pathCleanMeaning(w.e, "en");
       const options = [{ d: line.a.d, f: line.a.f, e: line.a.e, i: "", fp: "", correct: true }];
+      const otherFa = other ? pathCleanMeaning(other.f, "fa") : "";
+      const otherEn = other ? pathCleanMeaning(other.e, "en") : "";
       if (w.a) {
-        const wrongArt = ["der", "die", "das"].find(a => a !== w.a && a !== pathAccArticle(w.a)) || "die";
-        options.push({ d: "Das ist " + wrongArt + " " + w.d + ".", f: "این «" + fa + "» است. (حرف تعریف نادرست)", e: "This is the " + en + ". (wrong article)", i: "", fp: "", correct: false });
-        options.push({ d: "Das ist " + (w.a === "die" ? "keine" : "kein") + " " + w.d + ".", f: "این «" + fa + "» نیست.", e: "This is not the " + en + ".", i: "", fp: "", correct: false });
+        const wrongArt = ["der", "die", "das"].find(a => a !== w.a) || "die";
+        const wrongAcc = wrongArt === "der" ? "den" : wrongArt;
+        let wrongD = line.a.d.replace(new RegExp("\\b" + w.a + " " + w.d + "\\b"), wrongArt + " " + w.d);
+        if (wrongD === line.a.d) wrongD = line.a.d.replace(new RegExp("\\b" + pathAccArticle(w.a) + " " + w.d + "\\b"), wrongAcc + " " + w.d);
+        if (wrongD === line.a.d) wrongD = "Das ist " + wrongArt + " " + w.d + ".";
+        options.push({ d: wrongD, f: "«" + fa + "» با حرف تعریف نادرست؛ حرف تعریف درست «" + w.a + "» است.", e: "The " + en + " with the wrong article; the correct article is “" + w.a + "”.", i: "", fp: "", correct: false });
+        if (other && other.a && other.d !== w.d) {
+          const otherLine = pathTemplateLine(other, i + unit.index, unit);
+          options.push({ d: otherLine.a.d, f: "این پاسخ درباره «" + otherFa + "» است، نه «" + fa + "».", e: "This reply is about the " + otherEn + ", not the " + en + ".", i: "", fp: "", correct: false });
+        }
       } else {
-        const otherLine = pathTemplateLine(other, i + unit.index, unit);
-        options.push({ d: otherLine.a.d, f: otherLine.a.f, e: otherLine.a.e, i: "", fp: "", correct: false });
-        options.push({ d: "Nein, ich kenne es nicht.", f: "نه، آن را نمی‌شناسم.", e: "No, I do not know it.", i: "", fp: "", correct: false });
-      }
-      if (other && other.d !== w.d) {
-        const otherLine = pathTemplateLine(other, i + unit.index + 1, unit);
-        if (!options.some(o => o.d === otherLine.a.d)) options.push({ d: otherLine.a.d, f: otherLine.a.f, e: otherLine.a.e, i: "", fp: "", correct: false });
+        if (other && other.d !== w.d) {
+          const otherLine = pathTemplateLine(other, i + unit.index, unit);
+          options.push({ d: otherLine.a.d, f: "این پاسخ درباره «" + otherFa + "» است، نه «" + fa + "».", e: "This reply is about “" + otherEn + "”, not “" + en + "”.", i: "", fp: "", correct: false });
+          options.push({ d: "Ja, ich kenne das Wort „" + other.d + "“ gut.", f: "بله، واژه «" + otherFa + "» را خوب می‌شناسم. (واژه دیگر)", e: "Yes, I know the word “" + otherEn + "” well. (a different word)", i: "", fp: "", correct: false });
+        }
       }
       const seenOpt = new Set();
       for (let oi = 0; oi < options.length; oi++) {
         if (seenOpt.has(options[oi].d)) { options.splice(oi, 1); oi--; }
         else seenOpt.add(options[oi].d);
       }
-      if (options.length < 3) options.push({ d: "Ich weiß es nicht.", f: "نمی‌دانم.", e: "I do not know.", i: "", fp: "", correct: false });
+      if (options.length < 3 && other && other.d !== w.d) {
+        options.push({ d: "Das Wort „" + other.d + "“ ist wichtig.", f: "واژه «" + otherFa + "» مهم است. (واژه دیگر)", e: "The word “" + otherEn + "” is important. (a different word)", i: "", fp: "", correct: false });
+      }
       steps.push({
         sp: answerer, choice: true, options: options,
-        explain_fa: "پاسخ درست «" + line.a.d + "» است؛ یعنی «" + line.a.f + "» واژه این درسنامه «" + wordDisplay(w) + "» به معنای «" + w.f + "» است.",
-        explain_en: "The correct reply is “" + line.a.d + "”, meaning “" + line.a.e + "” The lesson word “" + wordDisplay(w) + "” means “" + w.e + "”."
+        explain_fa: "پاسخ درست «" + line.a.d + "» است؛ یعنی «" + line.a.f + "» واژه این درسنامه «" + wordDisplay(w) + "» به معنای «" + w.f + "» است. گزینه‌های دیگر یا درباره واژه دیگری هستند یا حرف تعریف نادرست دارند.",
+        explain_en: "The correct reply is “" + line.a.d + "”, meaning “" + line.a.e + "” The lesson word “" + wordDisplay(w) + "” means “" + w.e + "”. The other options are about a different word or use the wrong article."
       });
     } else {
       push(answerer, line.a);
@@ -15123,6 +15236,26 @@ function openPathMistakes(unit) {
     pathMistakeQuestions(unit));
 }
 let writingPathUnit = null;
+function pathCurrentUnit() {
+  try {
+    const p = pathNodes();
+    if (p.current) return p.current.unit;
+    const first = p.nodes.find(n => !n.done);
+    return first ? first.unit : p.units[p.units.length - 1];
+  } catch (e) { return null; }
+}
+function openLessonSection(type) {
+  const unit = pathCurrentUnit();
+  if (!unit) return;
+  const p = pathNodes();
+  const node = p.nodes.find(n => n.unit.index === unit.index && n.type === type) || p.nodes.find(n => n.unit.index === unit.index);
+  if (node) launchPathNode(node);
+}
+function lessonEntryButtonHtml(id) {
+  const unit = typeof pathCurrentUnit === "function" ? pathCurrentUnit() : null;
+  if (!unit) return "";
+  return '<button class="quiz-btn lesson-entry-btn" type="button" id="' + id + '">' + escapeHtml(t("lessonCurrentEntry", { a: pathLessonName(unit) })) + "</button>";
+}
 function launchPathNode(node) {
   savePathPending({ nodeId: node.id, snapshot: pathSnapshot(), gateThrough: null });
   const unit = node.unit;

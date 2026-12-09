@@ -732,6 +732,7 @@ function scrollToCasesTop() {
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function openCases(part) {
+  if (part === "lesson" && typeof openLessonSection === "function") { openLessonSection("cases"); return; }
   const target = part === "words" || part === "quiz" ? part : "teach";
   navPush("cases:" + target, navCurrentRestore());
   resetViewState();
